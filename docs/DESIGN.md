@@ -88,3 +88,19 @@ All three sets are **multi-class** (generic damage), so any class can use them.
 - Boss AI runs on the server and syncs with `netUpdate`. Projectiles are spawned only where `Main.netMode != MultiplayerClient`.
 - Boss Checklist support is optional (detected at runtime via `ModLoader.TryGetMod`).
 - Sprites are generated with Python/Pillow (`tools/sprites/`). Armor equip sheets recolor tModLoader ExampleMod's MIT-licensed layout templates.
+
+## Build log
+
+**v0.1 (first playable build)**
+- All content above is implemented. It compiles cleanly against the installed tModLoader (stable).
+- Left out for now (possible later additions): Master Mode relics and pets, boss masks, custom music, gore sprites.
+
+### How to test quickly
+1. Rootwarden: craft an **Ancient Acorn** (5 Acorn + 20 Wood + 1 Daybloom at a Work Bench). Use it on the forest surface during the day.
+2. Echo gear: craft **Echo Crystals** at a Mythril/Orichalcum Anvil from Hallowed Bars, a Crystal Shard and Souls of Light and Night.
+3. Mimesis: needs Moon Lord defeated in the world. Craft and place the **Altar of Reflection**, craft a **Mirror Sigil**, then right-click the altar at night.
+
+### Things to watch when playtesting
+- Rootwarden balance: about 1,400 HP in Normal. It's meant to be beatable with wooden or copper gear, but not trivial.
+- Mimesis: 220,000 HP / 80 defense. Tuned for endgame Moon Lord gear, so check fight length in Expert.
+- Mirror Ward (Mimetic set) only plays its dodge effects on the dodging player's own client in multiplayer.
