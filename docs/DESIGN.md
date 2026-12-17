@@ -658,34 +658,34 @@ Boss weapons are crafted from their boss's material, and each one resonates with
 ### Melee
 | Weapon | Effect |
 |---|---|
-| Clawpick | Doubles as a pickaxe; Swings fling two pebbles |
-| Wickblade | Each swing releases a homing wisp |
-| Mossmaul | Doubles as a hammer; Hits send shockwaves along the ground both ways |
-| Riposte | If you're hit just after you start a swing, your next hit ripostes for triple damage |
-| Gearsaw | Throws a grinding gear that comes back to you; Up to two at once |
-| Petalstorm | Swings scatter five homing petals |
-| Khopesh of Kings | Swings throw a khopesh that circles you once, then flies at the cursor |
-| Umbra Edge | Swings alternate between a sun disc and a crescent moon |
-| Meridian | Swings draw a line of starlight through the cursor, alternating across and down |
-| Apotheosis | Swings call three holy spears down on the cursor; Every third swing calls a pillar of light |
-| Shambler's Club | Hits release a spore cloud |
-| Echo Knight's Blade | Hits echo for 40% damage |
+| Clawpick | Doubles as a pickaxe; Swings fling pebbles that ricochet off the ground; Every third swing hurls a rolling boulder |
+| Wickblade | Swings stoke up to three wisps that circle you; Right-click to fling them at your enemies |
+| Mossmaul | Doubles as a hammer; Hits send mossy shockwaves both ways, raising thorns as they go; Swing while falling fast to slam: bigger waves, bigger thorns |
+| Riposte | Right-click to parry for a third of a second; A parried hit deals you no damage and is answered with a counter-slash; Your next blade hit after a parry ripostes for triple damage |
+| Gearsaw | Throws a grinding gear that comes back to you, up to two at once; Right-click to detonate every gear you have out into cog shrapnel |
+| Petalstorm | Swings scatter spiralling petals that seek enemies; Petal hits build bloom; at full bloom, the next swing releases a petal vortex |
+| Khopesh of Kings | Swings summon spectral khopeshes that circle you, up to three; Right-click to hurl them all at the cursor |
+| Umbra Edge | Swings alternate between a slow sun disc and a fast crescent moon; When a moon catches a sun, they merge into an eclipse |
+| Meridian | Swings draw a line of starlight through the cursor, alternating across and down; Where two lines cross, a star node bursts into eight shards |
+| Apotheosis | Swings call three holy spears down on the cursor; Spear hits build Ascension; At full Ascension, right-click to call Judgment |
+| Shambler's Club | Hits plant glowing spores in enemies; The fourth spore in one enemy bursts them all |
+| Echo Knight's Blade | Hits in quick succession build a combo of up to five; Each hit echoes, growing stronger with the combo |
 
 ### Ranged
 | Weapon | Effect |
 |---|---|
-| Pebble Shotsling | Flings four pebbles at once; Needs no ammo |
-| Wispfire Bow | Arrows become homing wispfire |
-| Thornspitter | Bullets become seeds that sprout poisonous thorn bushes where they land |
-| Duelist's Longbow | Every third arrow is a piercing steel arrow for double damage |
-| Escapement | Shots fired on the beat deal double damage; Watch for the ticking sparks |
-| Pollen Cannon | Lobs a pollen shell that bursts into six homing petals; Needs no ammo |
-| Sunbarge Bow | Arrows call a sunbeam down on whatever they hit |
-| Corona Rifle | Bullets become eclipse rounds that leave a ring of light on hit |
-| Sextant Gun | Bullets bounce on to the next nearest enemy, up to twice |
-| Last Rites | Bullets become holy shards that split into three when they land |
-| Jackal Fangs | Throws three fangs; Needs no ammo |
-| Hollow Longbow | Each arrow is joined by two homing echo arrows |
+| Pebble Shotsling | Hold to wind up, release to fling two to six pebbles; A full wind-up adds a heavy stone that shatters into gravel; Needs no ammo |
+| Wispfire Bow | Arrows become wispfire arrows that brand enemies; The third brand on one enemy detonates and frees three wisp motes |
+| Thornspitter | Bullets become seeds that grow thorn bushes where they land; Bushes near each other lash vines between them |
+| Duelist's Longbow | Stand still to focus; A focused shot fires a piercing duel arrow that always crits |
+| Escapement | Shots on the beat deal double damage and wind the spring; Four on-beat shots in a row fire a ricocheting round that sheds gears; Watch for the ticking sparks |
+| Pollen Cannon | Lobs pollen shells that plant flowers, up to three; Flowers shoot petals at nearby enemies; Right-click to detonate them; Needs no ammo |
+| Sunbarge Bow | Hold to draw; A full draw looses a sun arrow that calls sunbeams down along its flight |
+| Corona Rifle | Firing heats the rifle; hot rounds burn in a ring on hit; At full heat it overheats, bursting in a nova around you and locking for a moment |
+| Sextant Gun | Bullets bounce on to the next nearest enemy; A bullet that strikes three enemies joins them in a triangle of starlight |
+| Last Rites | Bullets become holy shards that split on impact; Every seventh shot is a bell of light that tolls three times |
+| Jackal Fangs | Throws three fangs that lodge in enemies; Right-click to rip every lodged fang out for extra damage and bleeding; Needs no ammo |
+| Hollow Longbow | Each shot is replayed twice by echo arrows from where you stood |
 
 ### Magic
 | Weapon | Effect |
@@ -844,3 +844,62 @@ Inspired by the synergy idea in LowQualityTrashXinim's Roguelike-Mod and rebuilt
 - [ ] Owning a boss's trophy boosts its Expert accessory.
 - [ ] Enemies spawn in the right tiers and biomes; sprite frames line up.
 - [ ] Potion buffs show their icons, and their effects work.
+
+# Weapon rework
+
+Goal: every weapon gets its own projectile (no more shared bolts) and a mechanic beyond "on swing, also shoot X": combos, charge-ups, right-click alt-fire, meters and stacking effects. It's done in batches, with a playtest between each:
+
+1. Wave 6 melee and ranged (24): done in v0.6.1
+2. Wave 6 magic and summon (26)
+3. Wave 5 (~45)
+4. Wave 4 (~30)
+5. Waves 1–3 (~45)
+6. The 11 original bosses' attack patterns
+
+## Shared tools (in `Wave6Rework.cs`)
+- `ChargeHeld`: hold to charge, release to fire. The item sets `channel` and spawns it with the ammo type in ai[0].
+- `StickingProjectile`: lodges in an NPC at the hit offset (synced) and stops dealing contact damage. `CountIn` counts how many are stuck in one NPC.
+- `ReworkNPC`: per-NPC marks, such as Wispfire brands.
+- Right-click alt-fire: `AltFunctionUse` plus per-use `useStyle`/`noMelee` switches in `CanUseItem`.
+- Resonance's Volley perk skips charged shots and right-click uses.
+
+## Batch 1: wave 6 melee and ranged
+| Weapon | Mechanic type | New projectiles |
+|---|---|---|
+| Clawpick | 3-swing combo | ClawPebble, ClawBoulder |
+| Wickblade | build-up + right-click release | WickWisp |
+| Mossmaul | falling slam | MossWave, MossSpike |
+| Riposte | right-click parry (FreeDodge) + counter | RiposteSlash |
+| Gearsaw | gear links + right-click detonate | CogShrapnel (gear arcs use beams) |
+| Petalstorm | bloom meter finisher | StormPetal, PetalVortex |
+| Khopesh of Kings | orbit build-up + right-click hurl | RoyalKhopesh |
+| Umbra Edge | projectile merge | UmbraSun, UmbraMoon, EclipseBurst |
+| Meridian | line intersections | StarNode, MeridianShard |
+| Apotheosis | Ascension meter + right-click Judgment | HolySpear |
+| Shambler's Club | per-enemy stacking | StickySpore |
+| Echo Knight's Blade | timed hit combo | EchoSlash |
+| Pebble Shotsling | charge | ShotslingCharge, SlingPebble |
+| Wispfire Bow | per-enemy brands | WispArrow, WispMote |
+| Thornspitter | linked hazards | BushSeed (ThornBush now links vines) |
+| Duelist's Longbow | stand-still focus | DuelArrow |
+| Escapement | rhythm streak | EscapementRound |
+| Pollen Cannon | planted turrets + right-click detonate | PollenShell, PollenFlower |
+| Sunbarge Bow | charge | SunbargeCharge, SunbargeArrow |
+| Corona Rifle | heat / overheat | CoronaBullet |
+| Sextant Gun | 3-target triangle | SextantBullet |
+| Last Rites | every 7th shot | RiteShard, RiteBell |
+| Jackal Fangs | lodge + right-click rip | JackalFang |
+| Hollow Longbow | delayed replay | HollowEcho |
+
+Removed (replaced by the above): SeedRound, OrbitingKhopesh, SunArrow, CoronaRound, SextantRound. Sprites: `tools/sprites/generate_rework1.py`.
+
+### Playtest checklist (rework batch 1)
+- [ ] Riposte: right-click parry negates a hit, shows the counter-slash, and the next hit triples (also check that the 1 s cooldown feels right).
+- [ ] Wickblade and Khopesh of Kings: orbiting projectiles vanish when you switch weapons, and right-click launches them.
+- [ ] Pebble Shotsling and Sunbarge Bow: holding charges (the bow points at the cursor), releasing fires, and only one arrow is used per shot.
+- [ ] Mossmaul slam triggers when you swing while falling.
+- [ ] Umbra Edge: the moon catches the sun often enough for eclipses to happen in normal use.
+- [ ] Meridian: alternating swings at a moving cursor still form star nodes.
+- [ ] Corona Rifle overheat timing: is the lockout too punishing?
+- [ ] Jackal Fangs and Shambler's Club: lodged projectiles follow the enemy and pop or rip correctly.
+- [ ] Multiplayer: a second player sees the orbiting wisps and khopeshes, charge aim, and lodged fangs in the right places.
