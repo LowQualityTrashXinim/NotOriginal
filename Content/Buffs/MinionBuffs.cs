@@ -34,6 +34,16 @@ namespace NotOriginal.Content.Buffs
 		protected override int MinionType => ModContent.ProjectileType<MirrorShardMinion>();
 	}
 
+	public class GlowcapBuff : MinionBuff
+	{
+		protected override int MinionType => ModContent.ProjectileType<GlowcapMinion>();
+	}
+
+	public class ChoristerBuff : MinionBuff
+	{
+		protected override int MinionType => ModContent.ProjectileType<ChoristerMinion>();
+	}
+
 	/// <summary>Shown while the Mimetic armor's Mirror Ward is recharging.</summary>
 	public class MirrorWardCooldown : ModBuff
 	{
