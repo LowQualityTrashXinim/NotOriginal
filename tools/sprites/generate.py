@@ -155,7 +155,9 @@ def barkbow():
     for y in range(3, 37):
         put(img, 15, y, hexc('e8e0c8'))
     outline(img, DARK)
-    return img
+    # Drawn with the string on the right; vanilla bows have the limb on the right, so mirror it.
+    from PIL import ImageOps
+    return ImageOps.mirror(img)
 
 
 def gun(width, height, body_ramp, accent_ramp, out_color, barrel_len, double=False, glow_color=None, mirror=False):

@@ -307,7 +307,9 @@ def bow(height, limb_ramp, string_c, out, deco=None):
     if deco:
         deco(img)
     outline(img, out)
-    return img
+    # Mirror so the limb is on the right and the string on the left, like vanilla bows.
+    from PIL import ImageOps
+    return ImageOps.mirror(img)
 
 
 def sirens_call():
