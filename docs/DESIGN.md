@@ -587,3 +587,260 @@ Each one has its own mechanic and isn't an upgrade or downgrade of anything in v
 - **Bouncecap** stomps count as contact, so you take no damage from the enemy you land on.
 - **Mimic's Mask** returns debuffs to the enemy that last hit you, or else to the nearest enemy. Many player-only debuffs (such as Darkness) do nothing to enemies.
 - **Leviathan Harpoon** and **Bubble Prison** don't drag or trap bosses or knockback-immune enemies.
+
+---
+
+# Wave 6
+
+The biggest wave so far: 10 bosses, 40 enemies, 50 weapons, 20 potions and 40 accessories. Existing content gets adjusted too.
+
+Some ideas were inspired by the author's other mod (Everlasting / Roguelike). They are reimplemented from scratch here and don't depend on that mod:
+- **Resonance** (inspired by its synergy weapons): a weapon gains an extra effect while a specific partner item is in your inventory. The tooltip shows the partner's icon, lit up when the bonus is active.
+- **Boss accessories that grow** (inspired by its Evil Eye): every boss now has an Expert-mode accessory, and carrying that boss's trophy wakes up a second effect on it.
+- **Trial-style humanoid enemies** that fight with real weapons.
+
+## Final boss order (21 bosses)
+
+| Weight | Boss | Gate | Where / when |
+|---|---|---|---|
+| 0.5 | Rootwarden | — | Forest surface, day |
+| **1.5** | **Burrowmother** | after King Slime | Underground |
+| 2.5 | Gloomcap Sovereign | after Eye of Cthulhu | Glowing Mushroom biome |
+| 3.5 | Mirage Matriarch | after the evil boss | Desert |
+| **4.5** | **The Lanternkeeper** | after the evil boss | Surface, night |
+| 5.5 | Cinderbell | after Skeletron | Underworld |
+| **5.8** | **Verdant Colossus** | after Skeletron | Jungle |
+| 6.5 | Cantor of the Deep | Hardmode | Ocean |
+| **6.8** | **Ser Mirrin, the Echo Duelist** | Hardmode | Underground |
+| 7.5 | Refractor | Hardmode | Hallow |
+| **8.5** | **Tick & Tock** | after one mech boss | Anywhere, night |
+| 9.5 | Rimeheart | after a mech boss | Snow |
+| 10.5 | The Archivist | after Plantera | Dungeon |
+| **10.8** | **Heartbloom** | after Plantera | Underground Jungle |
+| **11.5** | **The Dune Sovereign** | after Golem | Desert, day |
+| 12.5 | Starfall Herald | after Golem | Space |
+| **14** | **Penumbra, the Eclipse Moth** | after Lunatic Cultist | Surface, night |
+| **17.5** | **The Cartographer** | after the Celestial Pillars | Anywhere |
+| 18.5 | Mimesis | after Moon Lord | Altar of Reflection, night |
+| 19 | The Original | after Mimesis | Night |
+| **20** | **The Unwritten** | after The Original | Night |
+
+The Unwritten is the "true god" from the Note's lore: the god who abandoned this land. You summon it with a prayer built around the Note.
+
+## Adjustments to existing content
+- **Arena enrage (all bosses):** if you leave a boss's home biome mid-fight, its projectiles hit 50% harder and it glows red until you come back.
+- **Expert accessories:** all 11 earlier bosses now drop an Expert accessory from their treasure bag, like the 10 new bosses do.
+- **Resonance:** earlier boss weapons gain Resonance partners (usually the boss's trophy, a material or a related weapon).
+
+Full details of each boss, enemy and item are in the sections below.
+
+## New bosses (10)
+
+Every new boss has its own material, a treasure bag (material, one of its weapons, its Expert accessory, coins), a trophy, a Boss Checklist entry and an arena: leave the home biome and it enrages.
+
+| Boss | Summon | HP | Mechanic |
+|---|---|---|---|
+| Burrowmother | Wriggling Lure | 2,600 | Tunnels under you, charges, calls burrowling broods |
+| The Lanternkeeper | Unlit Lantern | 5,200 | Wisp volleys, a swinging lantern pendulum, and Blackout (Darkness on you) |
+| Verdant Colossus | Mossy Effigy | 8,500 | Walks; stomps send ground waves; vine-whip beams; seed mortars; leaps in phase 2 |
+| Ser Mirrin | Duelist's Gauntlet | 26,000 | Mirrors the class you're holding; its Guard stance takes 20% damage and hitting it then triggers a Counter |
+| Tick & Tock | Winding Key | 22,000 each | Twin fight on a beat clock: Tick dashes, Tock rings out shockwaves each beat; the survivor overwinds to a double-time beat |
+| Heartbloom | Withered Bloom | 52,000 | Shielded (10% damage) while pollen pods orbit it; pods return at 66% and 33% |
+| The Dune Sovereign | Cartouche of Kings | 72,000 | Sandstorm wind that pushes you, scarab plague, curse glyphs, Sun Judgment in phase 2 |
+| Penumbra | Smoked Glass | 110,000 | Alternates light and dark halves; in the dark, stand in one of two safe circles or take Umbral |
+| The Cartographer | Uncharted Map | 160,000 | Checkerboard grid zones, meridian beams, compass sweeps |
+| The Unwritten | Unanswered Prayer | 900,000 | Spears, Judgment, Prayers, Spiral; at 70% it abandons the fight to three shades; at 15% its Last Prayer |
+
+## New weapons (50): 12 melee, 12 ranged, 13 magic, 13 summon
+
+Boss weapons are crafted from their boss's material, and each one resonates with that boss's trophy. Enemy-drop weapons have no recipe.
+
+### Melee
+| Weapon | Effect |
+|---|---|
+| Clawpick | Doubles as a pickaxe; Swings fling two pebbles |
+| Wickblade | Each swing releases a homing wisp |
+| Mossmaul | Doubles as a hammer; Hits send shockwaves along the ground both ways |
+| Riposte | If you're hit just after you start a swing, your next hit ripostes for triple damage |
+| Gearsaw | Throws a grinding gear that comes back to you; Up to two at once |
+| Petalstorm | Swings scatter five homing petals |
+| Khopesh of Kings | Swings throw a khopesh that circles you once, then flies at the cursor |
+| Umbra Edge | Swings alternate between a sun disc and a crescent moon |
+| Meridian | Swings draw a line of starlight through the cursor, alternating across and down |
+| Apotheosis | Swings call three holy spears down on the cursor; Every third swing calls a pillar of light |
+| Shambler's Club | Hits release a spore cloud |
+| Echo Knight's Blade | Hits echo for 40% damage |
+
+### Ranged
+| Weapon | Effect |
+|---|---|
+| Pebble Shotsling | Flings four pebbles at once; Needs no ammo |
+| Wispfire Bow | Arrows become homing wispfire |
+| Thornspitter | Bullets become seeds that sprout poisonous thorn bushes where they land |
+| Duelist's Longbow | Every third arrow is a piercing steel arrow for double damage |
+| Escapement | Shots fired on the beat deal double damage; Watch for the ticking sparks |
+| Pollen Cannon | Lobs a pollen shell that bursts into six homing petals; Needs no ammo |
+| Sunbarge Bow | Arrows call a sunbeam down on whatever they hit |
+| Corona Rifle | Bullets become eclipse rounds that leave a ring of light on hit |
+| Sextant Gun | Bullets bounce on to the next nearest enemy, up to twice |
+| Last Rites | Bullets become holy shards that split into three when they land |
+| Jackal Fangs | Throws three fangs; Needs no ammo |
+| Hollow Longbow | Each arrow is joined by two homing echo arrows |
+
+### Magic
+| Weapon | Effect |
+|---|---|
+| Geode Wand | Fires a crystal that shatters into four homing shards |
+| Wisp Lantern | Releases three homing wisps |
+| Wildgrowth Tome | Sends a creeping vine along the ground |
+| Feint Tome | Bolts fly off in a random direction, then dart at the nearest enemy |
+| Chrono Spark | Bolts rewind back along their path, able to hit everything again |
+| Bloomheart Staff | Fires three homing petals; Each petal heals you 1 life when it hits |
+| Book of the Dead | Mummified hands burst from the ground under the cursor |
+| Duskflare Tome | A flare that bursts into eclipse fire and three homing moths |
+| Atlas of Elsewhere | Bolts vanish, then reappear behind the nearest enemy |
+| Scripture of Silence | Writes five rings of scripture around the cursor that go off one after another |
+| Twigsnap Wand | Fires a twig that snaps into two splinters |
+| Phantom Quill | Quills pass through walls |
+| Sunstaff | Casts a slow sun that pulses light as it travels |
+
+### Summon
+| Weapon | Effect |
+|---|---|
+| Burrowling Staff | Summons a burrowling that bursts out of the ground under enemies |
+| Keeper's Censer | Summons a floating lantern that fires homing wisps |
+| Mossling Staff | Summons a mossling that rams and poisons enemies |
+| Squire's Banner | Summons a squire that charges in with a lance |
+| Clockwork Sentry Rod | Summons a clockwork turret that fires on every beat |
+| Pod Staff | Summons a pollen pod that spits homing petals |
+| Canopic Staff | Summons a canopic jar that releases homing spirits |
+| Mothlight Staff | Summons an eclipse moth that fires homing dust |
+| Compass Rose Staff | Summons a compass that fires four needles of light |
+| Choir of the Forsaken | Summons a forsaken angel that sings rings of light at enemies |
+| Wraithbell | Summons a floating bell that tolls when enemies come close |
+| Drone Remote | Summons a drone that fires lasers |
+| Shade Whip | 25 summon tag damage; Your summons' hits on the target have a 25% chance to strike again for half |
+
+## New enemies (40)
+
+Six reusable archetypes (fighter, flier, hopper, caster, swimmer, turret) gated by progression and biome.
+
+| Tier | Enemies |
+|---|---|
+| T0 pre-boss | Sapling Sprite, Mossback Beetle, Burrowling, Cobble Crawler |
+| T1 after Eye of Cthulhu | Glowcap Shambler, Spore Bat, Lamp Wisp, Candlewick |
+| T2 after the evil boss | Mirage Jackal, Dune Skipper, Dust Devil, Scarab Swarmer |
+| T3 after Skeletron | Bell Wraith, Cinder Slug, Thornback Toad, Vine Lurker |
+| T4 Hardmode | Siren Eel, Prism Moth, Echo Knight, Echo Archer, Coral Crab |
+| T5 after a mech boss | Frost Revenant, Rime Elemental, Clockwork Drone, Gear Spider |
+| T6 after Plantera | Ink Phantom, Paper Golem, Bloom Mantis, Pollen Drifter |
+| T7 after Golem | Sun Priest, Mummy Sentinel, Star Hound, Meteor Wisp |
+| T8 after the Lunatic Cultist | Eclipse Moth |
+| T8b after Moon Lord | Void Watcher, Cartograph Sentry |
+| T9 after Mimesis | Mirror Shade, Shattered Echo |
+| T10 after The Original | Unwritten Acolyte, Fallen Seraph |
+
+## New potions (20): effects, not stat boosts
+
+| Potion | Effect |
+|---|---|
+| Kindred Potion | Your summons' hits sometimes heal you |
+| Static Potion | Moving builds static charge |
+| Piñata Potion | Hits sometimes knock loose a coin |
+| Last Breath Potion | You'll explode when you die |
+| Gambler's Potion | Your hits are a gamble |
+| Vampire Potion | Kills heal you |
+| Chill Aura Potion | Enemies near you are chilled |
+| Guard Potion | The first hit after a quiet moment is halved |
+| Homing Potion | Your shots home in on enemies |
+| Bloodlust Potion | Kills send you into a frenzy |
+| Prospector Potion | Enemies underground may drop ore |
+| Lumina Potion | Your projectiles glow |
+| Stormcall Potion | Lightning answers you in the rain |
+| Angler's Luck Potion | Fish sometimes come in pairs |
+| Rebound Potion | Attackers are knocked back |
+| Echo Potion | Every 6th hit echoes |
+| Quickdraw Potion | Your first hit after switching weapons is doubled |
+| Spite Potion | Getting hurt fires back |
+| Gale Potion | Jumping makes a gust |
+| Fuse Potion | Every 8th shot leaves a bomb |
+
+## New accessories (40)
+
+As requested for this wave, the no-upgrades rule is lifted. Every Expert boss accessory gets +6% damage and +4 defense while you own that boss's trophy.
+
+### Expert boss accessories (21: one per boss, old and new)
+| Accessory | Effect |
+|---|---|
+| Heartwood Seed | +2 life regeneration on the surface during the day; Every 6th hit makes roots burst up under the target |
+| Spore Sac | Releases a spore cloud around you every 4 seconds |
+| Matriarch's Veil | 12% chance to dodge a hit in a puff of sand |
+| Cracked Bell | Getting hurt sends out a ring of embers |
+| Siren's Heart | Lets you breathe and swim freely underwater; 15% more damage while in water |
+| Prism Core | Every 5 seconds, fires a beam of light at the nearest enemy |
+| Frozen Heart | +6 defense; Enemies that touch you are chilled |
+| Annotated Codex | Your magic and ranged shots sometimes fire an extra copy |
+| Herald's Feather | Jumping calls three falling stars down around you |
+| Hollow Mirror | 25% chance that a projectile hitting you fires a mirror shard back for twice the damage |
+| First Page | Your first hit on each enemy deals triple damage |
+| Loam Heart | While you're on the ground, a tremor knocks nearby enemies back every 4 seconds |
+| Keeper's Wick | You glow with wisp light; Enemies close to you take 8% more damage from you |
+| Colossus Bark | While standing still, you take 20% less damage and attackers take thorn damage |
+| Riposte Charm | After you're hit, your next three hits are critical |
+| Mainspring | Winds up every 10 seconds; your next shot fires twice |
+| Bloom Seed | Below half life: +6 life regeneration, and a homing petal flies out every 2 seconds |
+| Sovereign's Cartouche | Every 6 seconds, if enemies are close, a sand burst erupts around you |
+| Eclipse Scale | Turns every 8 seconds: day gives 12% more damage, night gives 12 defense |
+| Cartographer's Compass | Every 5 seconds, the map square under the cursor detonates |
+| Halo of the Forsaken | Once every 3 minutes, a fatal hit leaves you at 1 life instead; You're briefly invincible afterwards |
+
+### Upgrades (10)
+| Accessory | Effect |
+|---|---|
+| Pyromancer's Kit | Tinder Box and Lamp Oil Flask in one; You deal 10% more damage to burning enemies |
+| Living Ecosystem | Seedling Pouch and Ant Colony Jar in one; +1 minion slot |
+| Carillon of Rest | Tolling Charm and Siren's Lullaby in one; Sleeping enemies take 20% more damage |
+| Comet Stompers | Bouncecap and Meteor Anklet in one; Hitting an enemy while falling onto it bursts into stars |
+| Warden's Chains | Hunter's Snare and Chainlink Sash in one; Snared enemies take 15% more damage |
+| Reaper's Ledger | Execution Scroll and Grave Lantern in one; Executions heal you 10 life |
+| Duelist's Thornguard | Duelist's Glove and Thornheart in one; +4 defense, and attackers take thorn damage |
+| Glacial Core | Frozen Tear and Pressure Valve in one; Chilled enemies take 10% more damage |
+| Vigil of Two | Watcher's Eye and Twin Soul in one; 8% more damage |
+| Grand Ledger | Echo Ledger, Marginalia Bookmark and Celestial Abacus in one; 5% more critical strike chance |
+
+### Standalone (9)
+| Accessory | Effect |
+|---|---|
+| Burrowling Paw | 25% faster mining |
+| Wisp in a Jar | You glow, and a wisp fires at nearby enemies |
+| Gearwork Gauntlet | 8% faster melee; Every 6th melee hit fires a gear at another enemy |
+| Mirage Mirror Shard | 8% chance to dodge a hit |
+| Echo Knight's Crest | +8 defense; Getting hurt sends out four echo blades |
+| Pollen Sachet | Kills heal you 2 life |
+| Sun Disk Amulet | 10% more damage during the day; 5% more critical strike chance at night |
+| Moth Dust Pouch | Critical hits confuse enemies that aren't bosses |
+| Atlas Fragment | +1 minion slot and +1 sentry slot; 5% more damage |
+
+## Resonance
+
+Inspired by the synergy idea in LowQualityTrashXinim's Roguelike-Mod and rebuilt from scratch: a weapon resonates when you carry (or equip) its partner item. The tooltip names the partner and turns gold when the perk is on. Perks: Echo, Ignite, Frost, Shards, Volley, Vamp, Crit, Haste, Slots.
+
+## Build log: wave 6 (v0.6)
+- Framework: `Common/Systems/Wave6Framework.cs` (downed flags, arenas and enrage, Resonance), `W6BossBase`, shared hostile projectiles (`HOrb`, `HShard`, `HBeam`, `HZone`, `HRing`, `HFalling`, `HWave`), and the `W6Enemy` archetype base.
+- Content: 10 bosses, 40 enemies, 50 weapons, 20 potions, 40 accessories, 10 materials, 10 summons, 10 bags, 10 trophies, plus localization for all of it.
+- Sprites: `tools/sprites/generate_wave6.py` (with `gen6_items.py` and `gen6_npcs.py`), 269 textures. A new `layer()` helper shades each part separately so one part's shading can't recolor its neighbors.
+- Multiplayer: attack selection is server-only (`Next()` returns early on clients); the Dune Sovereign's wind direction comes from synced positions.
+- Compiles with 0 errors and 0 warnings; `tools/list_textures.py` reports only known false positives.
+
+### Playtest checklist (wave 6)
+- [ ] Each summon works only in its place and time, and shows its message otherwise.
+- [ ] Leaving the arena enrages the boss (red tint, chat message), and returning calms it.
+- [ ] Ser Mirrin's stance follows your held weapon class; hitting its Guard triggers a Counter.
+- [ ] Tick & Tock: loot drops only after both are dead; the survivor speeds up.
+- [ ] Heartbloom's shield drops once all of its pods are dead.
+- [ ] Penumbra: the safe circles are drawn and protect you in the dark half (also check in multiplayer).
+- [ ] The Unwritten: Abandon phase (shades), then Last Prayer; dialogue lines appear.
+- [ ] Resonance tooltips turn gold when the partner is carried, and the perks fire.
+- [ ] Owning a boss's trophy boosts its Expert accessory.
+- [ ] Enemies spawn in the right tiers and biomes; sprite frames line up.
+- [ ] Potion buffs show their icons, and their effects work.
