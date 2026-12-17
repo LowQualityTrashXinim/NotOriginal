@@ -41,6 +41,31 @@ namespace NotOriginal.Content.Buffs
 		protected override void Apply(PotionPlayer potions, Player player) => potions.encore = true;
 	}
 
+	public class HarvestBuff : PotionBuff
+	{
+		protected override void Apply(PotionPlayer potions, Player player) => potions.harvest = true;
+	}
+
+	public class BlinkBuff : PotionBuff
+	{
+		protected override void Apply(PotionPlayer potions, Player player) => potions.blink = true;
+	}
+
+	public class BountyBuff : PotionBuff
+	{
+		protected override void Apply(PotionPlayer potions, Player player) => potions.bounty = true;
+	}
+
+	public class RicochetBuff : PotionBuff
+	{
+		protected override void Apply(PotionPlayer potions, Player player) => potions.ricochet = true;
+	}
+
+	public class StormlinkBuff : PotionBuff
+	{
+		protected override void Apply(PotionPlayer potions, Player player) => potions.stormlink = true;
+	}
+
 	/// <summary>Shown after the Encore Potion saves you. It cannot save you again until this wears off.</summary>
 	public class EncoreCooldown : ModBuff
 	{

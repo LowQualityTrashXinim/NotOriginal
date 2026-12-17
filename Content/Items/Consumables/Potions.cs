@@ -93,4 +93,64 @@ namespace NotOriginal.Content.Items.Consumables
 			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Moonglow).AddIngredient(ItemID.Ectoplasm).AddIngredient<ArchiveFragment>().AddTile(TileID.Bottles).Register();
 		}
 	}
+
+	public class HarvestPotion : ModPotion
+	{
+		protected override int Buff => ModContent.BuffType<HarvestBuff>();
+		protected override int Minutes => 8;
+		protected override Color[] DrinkColors => new[] { new Color(255, 120, 140), new Color(220, 60, 90), new Color(150, 30, 60) };
+
+		public override void AddRecipes() {
+			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Daybloom).AddIngredient(ItemID.Mushroom).AddIngredient<Heartwood>().AddTile(TileID.Bottles).Register();
+		}
+	}
+
+	public class BlinkPotion : ModPotion
+	{
+		protected override int Buff => ModContent.BuffType<BlinkBuff>();
+		protected override int Minutes => 6;
+		protected override int Rarity => ItemRarityID.Orange;
+		protected override Color[] DrinkColors => new[] { new Color(200, 160, 255), new Color(140, 90, 230), new Color(80, 40, 160) };
+
+		public override void AddRecipes() {
+			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Fireblossom).AddIngredient(ItemID.FallenStar).AddIngredient<EmberBronze>().AddTile(TileID.Bottles).Register();
+		}
+	}
+
+	public class BountyPotion : ModPotion
+	{
+		protected override int Buff => ModContent.BuffType<BountyBuff>();
+		protected override int Minutes => 8;
+		protected override int Rarity => ItemRarityID.Orange;
+		protected override Color[] DrinkColors => new[] { new Color(255, 220, 90), new Color(220, 170, 40), new Color(150, 100, 20) };
+
+		public override void AddRecipes() {
+			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Deathweed).AddIngredient(ItemID.GoldOre).AddIngredient<EmberBronze>().AddTile(TileID.Bottles).Register();
+			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Deathweed).AddIngredient(ItemID.PlatinumOre).AddIngredient<EmberBronze>().AddTile(TileID.Bottles).Register();
+		}
+	}
+
+	public class RicochetPotion : ModPotion
+	{
+		protected override int Buff => ModContent.BuffType<RicochetBuff>();
+		protected override int Minutes => 6;
+		protected override int Rarity => ItemRarityID.Pink;
+		protected override Color[] DrinkColors => new[] { new Color(190, 230, 255), new Color(120, 180, 230), new Color(60, 110, 180) };
+
+		public override void AddRecipes() {
+			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Shiverthorn).AddIngredient<RimeShard>().AddTile(TileID.Bottles).Register();
+		}
+	}
+
+	public class StormlinkPotion : ModPotion
+	{
+		protected override int Buff => ModContent.BuffType<StormlinkBuff>();
+		protected override int Minutes => 6;
+		protected override int Rarity => ItemRarityID.Pink;
+		protected override Color[] DrinkColors => new[] { new Color(170, 240, 255), new Color(90, 200, 255), new Color(40, 120, 200) };
+
+		public override void AddRecipes() {
+			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Waterleaf).AddIngredient(ItemID.SoulofFlight).AddIngredient<RimeShard>().AddTile(TileID.Bottles).Register();
+		}
+	}
 }

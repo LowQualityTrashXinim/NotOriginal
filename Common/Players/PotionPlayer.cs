@@ -21,6 +21,17 @@ namespace NotOriginal.Common.Players
 		public bool sporeburst;
 		public bool mirrorglass;
 		public bool encore;
+		public bool harvest;
+		public bool blink;
+		public bool bounty;
+		public bool ricochet;
+		public bool stormlink;
+
+		private int blinkDir;
+		private int blinkCooldown;
+		private int bountyTimer;
+		private int stormCooldown;
+		public const int BlinkTiles = 10;
 
 		private int pulseTimer;
 		private float fallStartY = -1f;
@@ -31,6 +42,50 @@ namespace NotOriginal.Common.Players
 			sporeburst = false;
 			mirrorglass = false;
 			encore = false;
+			harvest = false;
+			blink = false;
+			bounty = false;
+			ricochet = false;
+			stormlink = false;
+
+			// Double-tap detection, same approach as ExampleMod's dash. Only left/right.
+			if (Player.controlRight && Player.releaseRight && Player.doubleTapCardinalTimer[2] < 15 && Player.doubleTapCardinalTimer[3] == 0) {
+				blinkDir = 1;
+			}
+			else if (Player.controlLeft && Player.releaseLeft && Player.doubleTapCardinalTimer[3] < 15 && Player.doubleTapCardinalTimer[2] == 0) {
+				blinkDir = -1;
+			}
+			else {
+				blinkDir = 0;
+			}
+		}
+
+		// ---------------- Blink ----------------
+		public override void PreUpdateMovement() {
+			if (blinkCooldown > 0) {
+				blinkCooldown--;
+			}
+			if (!blink || blinkDir == 0 || blinkCooldown > 0 || Player.mount.Active || Player.dashType != 0 || Player.whoAmI != Main.myPlayer) {
+				return;
+			}
+			int dir = blinkDir;
+			// Take the farthest free spot up to BlinkTiles away.
+			for (int tiles = BlinkTiles; tiles >= 2; tiles--) {
+				Vector2 target = Player.position + new Vector2(dir * tiles * 16f, 0f);
+				if (!Collision.SolidCollision(target, Player.width, Player.height)) {
+					for (int i = 0; i < 20; i++) {
+						Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.PurpleTorch, 0, 0, 100, default, 1.3f).noGravity = true;
+					}
+					Player.position = target;
+					Player.fallStart = (int)(Player.position.Y / 16f);
+					for (int i = 0; i < 20; i++) {
+						Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.PurpleTorch, 0, 0, 100, default, 1.3f).noGravity = true;
+					}
+					SoundEngine.PlaySound(SoundID.Item8, Player.Center);
+					blinkCooldown = 90;
+					break;
+				}
+			}
 		}
 
 		public override void PostUpdate() {
@@ -41,6 +96,88 @@ namespace NotOriginal.Common.Players
 				EcholocationPulse();
 			}
 			QuakestepLanding();
+			if (bounty) {
+				BountyTick();
+			}
+			if (stormCooldown > 0) {
+				stormCooldown--;
+			}
+		}
+
+		// ---------------- Bounty ----------------
+		private void BountyTick() {
+			if (++bountyTimer < 60) {
+				return;
+			}
+			bountyTimer = 0;
+			int mark = ModContent.BuffType<BountyMark>();
+			foreach (NPC npc in Main.ActiveNPCs) {
+				if (npc.HasBuff(mark)) {
+					return; // someone already carries the bounty
+				}
+			}
+			NPC pick = null;
+			int seen = 0;
+			foreach (NPC npc in Main.ActiveNPCs) {
+				if (npc.CanBeChasedBy() && !npc.boss && Vector2.Distance(npc.Center, Player.Center) < 1200f && Main.rand.Next(++seen) == 0) {
+					pick = npc; // reservoir sampling: a uniformly random eligible enemy
+				}
+			}
+			pick?.AddBuff(mark, 60 * 60);
+		}
+
+		private void PayBounty(NPC target) {
+			int copper = (int)System.Math.Max(2000, target.value * 3);
+			var source = Player.GetSource_FromThis("Bounty");
+			int gold = copper / 10000;
+			int silver = copper % 10000 / 100;
+			if (gold > 0) {
+				Item.NewItem(source, target.getRect(), ItemID.GoldCoin, gold);
+			}
+			if (silver > 0) {
+				Item.NewItem(source, target.getRect(), ItemID.SilverCoin, silver);
+			}
+			SoundEngine.PlaySound(SoundID.CoinPickup, target.Center);
+			CombatText.NewText(target.getRect(), new Color(255, 215, 80), Terraria.Localization.Language.GetTextValue("Mods.NotOriginal.Misc.BountyClaimed"));
+		}
+
+		// ---------------- Harvest / Stormlink / Bounty payouts (all on-hit) ----------------
+		private void OnAnyHit(NPC target, NPC.HitInfo hit, Projectile proj) {
+			if (Player.whoAmI != Main.myPlayer) {
+				return;
+			}
+			if (target.life <= 0) {
+				if (harvest && !target.SpawnedFromStatue && target.lifeMax > 5 && Main.rand.NextFloat() < 0.15f) {
+					Item.NewItem(Player.GetSource_FromThis("Harvest"), target.getRect(), ItemID.Heart);
+				}
+				if (bounty && target.HasBuff(ModContent.BuffType<BountyMark>())) {
+					PayBounty(target);
+				}
+			}
+			if (stormlink && hit.Crit && stormCooldown <= 0 && (proj == null || proj.type != ModContent.ProjectileType<PointStrike>())) {
+				NPC next = null;
+				float best = 400f;
+				foreach (NPC npc in Main.ActiveNPCs) {
+					float d = Vector2.Distance(npc.Center, target.Center);
+					if (npc.whoAmI != target.whoAmI && npc.CanBeChasedBy() && d < best) {
+						best = d;
+						next = npc;
+					}
+				}
+				if (next != null) {
+					stormCooldown = 8;
+					Projectile.NewProjectile(Player.GetSource_FromThis("Stormlink"), next.Center, Vector2.Zero, ModContent.ProjectileType<PointStrike>(),
+						System.Math.Max(1, hit.SourceDamage / 2), 0f, Player.whoAmI);
+					SoundEngine.PlaySound(SoundID.Item94 with { Volume = 0.4f }, next.Center);
+					// draw the arc as a jagged dust line
+					Vector2 from = target.Center;
+					Vector2 to = next.Center;
+					for (int i = 0; i <= 12; i++) {
+						Vector2 pos = Vector2.Lerp(from, to, i / 12f) + Main.rand.NextVector2Circular(6f, 6f);
+						Dust.NewDustPerfect(pos, DustID.Electric, Vector2.Zero, 0, default, 0.9f).noGravity = true;
+					}
+				}
+			}
 		}
 
 		// ---------------- Echolocation ----------------
@@ -95,12 +232,14 @@ namespace NotOriginal.Common.Players
 		// ---------------- Sporeburst ----------------
 		public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone) {
 			TrySporeburst(target, hit);
+			OnAnyHit(target, hit, null);
 		}
 
 		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
 			if (proj.type != ModContent.ProjectileType<FriendlySporeCloud>()) {
 				TrySporeburst(target, hit);
 			}
+			OnAnyHit(target, hit, proj);
 		}
 
 		private void TrySporeburst(NPC target, NPC.HitInfo hit) {
