@@ -24,6 +24,16 @@ namespace NotOriginal.Common.Players
 		public bool emberBronzeSet;
 		public bool rimeglassSet;
 		public bool starfallSet;
+		public bool mirageSet;
+		public bool prismSet;
+		public bool primordialSet;
+
+		public const int MirageShots = 6;
+		public const int PrismInterval = 4 * 60;
+		public const int OriginInterval = 8 * 60;
+		private int mirageCounter;
+		private int prismTimer;
+		private int originTimer;
 
 		public const int TollHits = 10;
 		public const int StarfallHits = 5;
@@ -47,6 +57,69 @@ namespace NotOriginal.Common.Players
 			emberBronzeSet = false;
 			rimeglassSet = false;
 			starfallSet = false;
+			mirageSet = false;
+			prismSet = false;
+			primordialSet = false;
+		}
+
+		public override bool Shoot(Item item, Terraria.DataStructures.EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			// Mirage: every 6th ranged shot is fired a second time.
+			if (mirageSet && item.DamageType.CountsAsClass(DamageClass.Ranged) && !item.channel && ++mirageCounter >= MirageShots) {
+				mirageCounter = 0;
+				Projectile.NewProjectile(source, position, velocity.RotatedBy(Main.rand.NextFloat(-0.08f, 0.08f)), type, damage, knockback, Player.whoAmI);
+				for (int i = 0; i < 4; i++) {
+					Dust.NewDustPerfect(position, DustID.Sand, velocity.RotatedByRandom(0.4f) * 0.3f, 100, default, 0.9f).noGravity = true;
+				}
+			}
+			return true;
+		}
+
+		public override void PostUpdate() {
+			if (Player.whoAmI != Main.myPlayer) {
+				return;
+			}
+			// Prism: every 4 seconds each minion fires a prism bolt at the nearest enemy.
+			if (prismSet && ++prismTimer >= PrismInterval) {
+				prismTimer = 0;
+				foreach (Projectile minion in Main.ActiveProjectiles) {
+					if (minion.owner != Player.whoAmI || !minion.minion) {
+						continue;
+					}
+					NPC target = Common.Utilities.TargetingHelper.ClosestTarget(minion.Center, 600f);
+					if (target != null) {
+						Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("Prism"), minion.Center,
+							(target.Center - minion.Center).SafeNormalize(Vector2.UnitX) * 12f, ModContent.ProjectileType<FriendlyPrismBolt>(),
+							(int)Player.GetTotalDamage(DamageClass.Summon).ApplyTo(30), 1f, Player.whoAmI, 0f, Main.rand.Next(3));
+						p.DamageType = DamageClass.Summon;
+					}
+				}
+			}
+			if (primordialSet && originTimer < OriginInterval) {
+				originTimer++;
+			}
+			else if (primordialSet && Main.rand.NextBool(5)) {
+				Dust.NewDustPerfect(Player.Center + Main.rand.NextVector2CircularEdge(28f, 28f), DustID.RainbowMk2, Vector2.Zero, 0,
+					Main.hslToRgb(Main.rand.NextFloat(), 0.6f, 0.8f), 0.9f).noGravity = true;
+			}
+		}
+
+		/// <summary>Primordial: the charged hit fires a burst from every class.</summary>
+		private void TryOrigin(NPC target, NPC.HitInfo hit) {
+			if (!primordialSet || originTimer < OriginInterval) {
+				return;
+			}
+			originTimer = 0;
+			var src = Player.GetSource_FromThis("Origin");
+			int damage = System.Math.Max(50, (int)(hit.SourceDamage * 0.5f));
+			Vector2 toTarget = (target.Center - Player.Center).SafeNormalize(Vector2.UnitX);
+			SoundEngine.PlaySound(SoundID.Item119 with { Volume = 0.6f }, Player.Center);
+			Projectile w = Projectile.NewProjectileDirect(src, Player.Center, toTarget * 12f, ModContent.ProjectileType<WaterWave>(), damage, 4f, Player.whoAmI);
+			w.DamageType = DamageClass.Melee;
+			for (int i = -1; i <= 1; i++) {
+				Projectile.NewProjectile(src, Player.Center, toTarget.RotatedBy(i * 0.25f) * 12f, ModContent.ProjectileType<EchoArrow>(), damage / 2, 2f, Player.whoAmI);
+			}
+			Projectile.NewProjectile(src, Player.Center, toTarget * 12f, ModContent.ProjectileType<ParadoxOrb>(), damage, 3f, Player.whoAmI);
+			Projectile.NewProjectile(src, target.Center, Vector2.Zero, ModContent.ProjectileType<EchoStrike>(), damage, 0f, Player.whoAmI, target.whoAmI);
 		}
 
 		public override void PostUpdateEquips() {
@@ -76,7 +149,8 @@ namespace NotOriginal.Common.Players
 			int wave = ModContent.ProjectileType<WaterWave>();
 			int cloud = ModContent.ProjectileType<FriendlySporeCloud>();
 			bool fromSetBonus = proj.type == ModContent.ProjectileType<ReverbShockwave>() || proj.type == ModContent.ProjectileType<FriendlyIceShard>()
-				|| proj.type == ModContent.ProjectileType<FriendlyFallingStar>();
+				|| proj.type == ModContent.ProjectileType<FriendlyFallingStar>() || proj.type == ModContent.ProjectileType<EchoStrike>()
+				|| proj.type == ModContent.ProjectileType<FriendlyPrismBolt>();
 			if (proj.type != wave && proj.type != cloud && !fromSetBonus) {
 				TryWaveSetBonuses(target, hit, proj.DamageType, proj.IsMinionOrSentryRelated);
 			}
@@ -107,6 +181,7 @@ namespace NotOriginal.Common.Players
 				target.AddBuff(ModContent.BuffType<Inscribed>(), 240);
 			}
 			TryWave3SetBonuses(target, hit, damageClass);
+			TryOrigin(target, hit);
 		}
 
 		/// <summary>Ember Bronze (melee), Rimeglass (magic) and Starfall (ranged) set bonuses. Local player only.</summary>
