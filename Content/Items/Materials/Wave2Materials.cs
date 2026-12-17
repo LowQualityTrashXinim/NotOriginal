@@ -51,4 +51,25 @@ namespace NotOriginal.Content.Items.Materials
 		protected override int SellValue => Item.sellPrice(silver: 60);
 		protected override Vector3 Light => new Vector3(0.35f, 0.3f, 0.15f);
 	}
+
+	public class EmberBronze : BossMaterial
+	{
+		protected override int Rarity => ItemRarityID.Orange;
+		protected override int SellValue => Item.sellPrice(silver: 15);
+		protected override Vector3 Light => new Vector3(0.45f, 0.25f, 0.05f);
+	}
+
+	public class RimeShard : BossMaterial
+	{
+		protected override int Rarity => ItemRarityID.Pink;
+		protected override int SellValue => Item.sellPrice(silver: 45);
+		protected override Vector3 Light => new Vector3(0.2f, 0.35f, 0.45f);
+	}
+
+	public class StarlitPlume : BossMaterial
+	{
+		protected override int Rarity => ItemRarityID.Yellow;
+		protected override int SellValue => Item.sellPrice(silver: 80);
+		protected override Vector3 Light => new Vector3(0.45f, 0.4f, 0.2f);
+	}
 }

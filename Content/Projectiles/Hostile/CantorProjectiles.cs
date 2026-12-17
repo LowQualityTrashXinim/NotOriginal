@@ -45,7 +45,9 @@ namespace NotOriginal.Content.Projectiles.Hostile
 			Texture2D tex = TextureAssets.Projectile[Type].Value;
 			float scale = Radius * 2f / tex.Width;
 			float fade = Projectile.timeLeft < 30 ? Projectile.timeLeft / 30f : 1f;
-			Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition, null, new Color(120, 230, 255, 0) * 0.8f * fade, 0f, tex.Size() / 2f, scale, SpriteEffects.None, 0);
+			// ai[1] == 1: Cinderbell's ember-coloured toll; otherwise the Cantor's cyan.
+			Color color = Projectile.ai[1] == 1f ? new Color(255, 150, 60, 0) : new Color(120, 230, 255, 0);
+			Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition, null, color * 0.8f * fade, 0f, tex.Size() / 2f, scale, SpriteEffects.None, 0);
 			return false;
 		}
 	}

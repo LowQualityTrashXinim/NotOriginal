@@ -1,0 +1,231 @@
+using System;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
+using Terraria.ModLoader;
+using NotOriginal.Common.Systems;
+using NotOriginal.Common.Utilities;
+using NotOriginal.Content.Items.Consumables;
+using NotOriginal.Content.Items.Materials;
+using NotOriginal.Content.Items.Placeable;
+using NotOriginal.Content.Items.Weapons.Magic;
+using NotOriginal.Content.Items.Weapons.Melee;
+using NotOriginal.Content.Items.Weapons.Ranged;
+using NotOriginal.Content.Items.Weapons.Summon;
+using NotOriginal.Content.Projectiles.Hostile;
+
+namespace NotOriginal.Content.NPCs.Herald
+{
+	/// <summary>Starfall Herald: a winged star-messenger fought at Space height after Golem. See docs/DESIGN.md.</summary>
+	[AutoloadBossHead]
+	public class StarfallHerald : BossBase
+	{
+		private enum Attack { Constellation, StarLances, MeteorShower }
+
+		private const int LinkDamage = 95;
+		private const int StarDamage = 85;
+		private const int MeteorDamage = 100;
+		private static readonly Color TextColor = new Color(255, 230, 150);
+
+		private Attack Current => (Attack)(int)StateRaw;
+		private bool PhaseTwo => Phase >= 1;
+
+		public override void SetStaticDefaults() {
+			Main.npcFrameCount[Type] = 6;
+			NPCID.Sets.MPAllowedEnemies[Type] = true;
+			NPCID.Sets.BossBestiaryPriority.Add(Type);
+			NPCID.Sets.TrailCacheLength[Type] = 8;
+			NPCID.Sets.TrailingMode[Type] = 0;
+			NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;
+		}
+
+		public override void SetDefaults() {
+			NPC.width = 90;
+			NPC.height = 110;
+			NPC.damage = 100;
+			NPC.defense = 45;
+			NPC.lifeMax = 70000;
+			NPC.HitSound = SoundID.NPCHit5;
+			NPC.DeathSound = SoundID.NPCDeath6;
+			NPC.knockBackResist = 0f;
+			NPC.noGravity = true;
+			NPC.noTileCollide = true;
+			NPC.value = Item.buyPrice(gold: 25);
+			NPC.boss = true;
+			NPC.npcSlots = 14f;
+			NPC.aiStyle = -1;
+			if (!Main.dedServ) {
+				Music = MusicID.Boss1;
+			}
+		}
+
+		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {
+			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> {
+				BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Sky,
+				new FlavorTextBestiaryInfoElement("Mods.NotOriginal.Bestiary.StarfallHerald"),
+			});
+		}
+
+		public override void ModifyNPCLoot(NPCLoot npcLoot) {
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<HeraldTrophyItem>(), 10));
+			npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<HeraldBag>()));
+			LeadingConditionRule notExpert = new LeadingConditionRule(new Conditions.NotExpert());
+			notExpert.OnSuccess(ItemDropRule.Common(ModContent.ItemType<StarlitPlume>(), 1, 20, 28));
+			notExpert.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<Starsplitter>(), ModContent.ItemType<AstrolabeRifle>(),
+				ModContent.ItemType<OrreryStaff>(), ModContent.ItemType<StarlaceWhip>()));
+			npcLoot.Add(notExpert);
+		}
+
+		public override void BossLoot(ref int potionType) {
+			potionType = ItemID.GreaterHealingPotion;
+		}
+
+		public override void OnKill() {
+			BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Death", TextColor);
+			NPC.SetEventFlagCleared(ref DownedBossSystem.downedHerald, -1);
+		}
+
+		/// <summary>Phase two: every attack ends in a ring of stars.</summary>
+		private void Next() {
+			if (PhaseTwo) {
+				SoundEngine.PlaySound(SoundID.Item29, NPC.Center);
+				for (int i = 0; i < 16; i++) {
+					Shoot(NPC.Center, (MathHelper.TwoPi * i / 16f).ToRotationVector2() * 5f, ModContent.ProjectileType<HeraldStar>(), StarDamage, 1f);
+				}
+			}
+			SetState(((int)Current + 1) % 3);
+		}
+
+		public override void AI() {
+			if (!UpdateTarget(out Player player)) {
+				return;
+			}
+			if (NPC.localAI[0] == 0f) {
+				NPC.localAI[0] = 1f;
+				BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Spawn", TextColor);
+			}
+			if (Phase == 0 && NPC.life < NPC.lifeMax / 2 && IsServer) {
+				Phase = 1;
+				NPC.netUpdate = true;
+			}
+			if (PhaseTwo && NPC.localAI[1] == 0f) {
+				NPC.localAI[1] = 1f;
+				SoundEngine.PlaySound(SoundID.Item119, NPC.Center);
+				BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Phase2", TextColor);
+			}
+
+			Timer++;
+			switch (Current) {
+				case Attack.Constellation:
+					HoverTo(player.Center + new Vector2(0, -380), 8f, 0.05f);
+					if (Timer == 15 && IsServer) {
+						int nodes = PhaseTwo ? 8 : 6;
+						List<Vector2> points = new List<Vector2>();
+						float offset = Main.rand.NextFloat(MathHelper.TwoPi);
+						for (int i = 0; i < nodes; i++) {
+							float ang = offset + MathHelper.TwoPi * i / nodes + Main.rand.NextFloat(-0.25f, 0.25f);
+							points.Add(player.Center + ang.ToRotationVector2() * Main.rand.NextFloat(240f, 380f));
+						}
+						// Link each node to the one after the next, making a star shape that crosses the player's area.
+						for (int i = 0; i < nodes; i++) {
+							Vector2 a = points[i];
+							Vector2 b = points[(i + 2) % nodes];
+							Shoot(a, Vector2.Zero, ModContent.ProjectileType<StarLink>(), LinkDamage, b.X, b.Y);
+						}
+					}
+					if (Timer >= 15 + StarLink.Warning + 60) {
+						Next();
+					}
+					break;
+
+				case Attack.StarLances:
+					DoLances(player);
+					break;
+
+				case Attack.MeteorShower:
+					HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 320 : -320, -300), 8f, 0.05f);
+					if (Timer > 15 && Timer < 175 && Timer % (PhaseTwo ? 5 : 8) == 0) {
+						Vector2 start = new Vector2(player.Center.X + Main.rand.NextFloat(-500f, 800f), player.Center.Y - 760f);
+						Vector2 vel = new Vector2(-6f, 14f).SafeNormalize(Vector2.UnitY) * 17f;
+						Shoot(start, vel, ModContent.ProjectileType<HeraldMeteor>(), MeteorDamage);
+					}
+					if (Timer >= 175 + HeraldMeteor.Warning + 40) {
+						Next();
+					}
+					break;
+			}
+			if (Current != Attack.StarLances) {
+				NPC.rotation = NPC.rotation.AngleLerp(NPC.velocity.X * 0.02f, 0.1f);
+			}
+			Lighting.AddLight(NPC.Center, 0.8f, 0.7f, 0.4f);
+		}
+
+		/// <summary>Counter: even = aim, odd = dash leaving lingering stars. Three dashes.</summary>
+		private void DoLances(Player player) {
+			if (Counter % 2 == 0) {
+				HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 420 : -420, -100), 18f, 0.12f);
+				NPC.rotation = (player.Center - NPC.Center).ToRotation() - MathHelper.PiOver2;
+				if (Timer >= (PhaseTwo ? 26 : 34)) {
+					Timer = 0;
+					Counter++;
+					NPC.velocity = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitX) * 27f;
+					NPC.netUpdate = true;
+					SoundEngine.PlaySound(SoundID.Item9, NPC.Center);
+				}
+			}
+			else {
+				NPC.rotation = NPC.velocity.ToRotation() - MathHelper.PiOver2;
+				if (Timer % 5 == 0) {
+					Shoot(NPC.Center, Main.rand.NextVector2Circular(2f, 2f), ModContent.ProjectileType<HeraldStar>(), StarDamage);
+				}
+				if (Timer > 24) {
+					NPC.velocity *= 0.88f;
+				}
+				if (Timer >= 36) {
+					Timer = 0;
+					Counter++;
+					if (Counter >= 6) {
+						Next();
+					}
+				}
+			}
+		}
+
+		public override void FindFrame(int frameHeight) {
+			if (++NPC.frameCounter >= 6) {
+				NPC.frameCounter = 0;
+				NPC.frame.Y = (NPC.frame.Y + frameHeight) % (frameHeight * Main.npcFrameCount[Type]);
+			}
+		}
+
+		public override void HitEffect(NPC.HitInfo hit) {
+			if (Main.netMode == NetmodeID.Server) {
+				return;
+			}
+			int count = NPC.life <= 0 ? 70 : 3;
+			for (int i = 0; i < count; i++) {
+				Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.YellowStarDust, hit.HitDirection * 2f, -1f, 0, default, 1.3f);
+			}
+		}
+
+		public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
+			if (Current == Attack.StarLances && Counter % 2 == 1) {
+				Texture2D tex = TextureAssets.Npc[Type].Value;
+				for (int k = 0; k < NPC.oldPos.Length; k++) {
+					Vector2 pos = NPC.oldPos[k] + NPC.Size / 2f - screenPos;
+					Color c = new Color(255, 220, 120, 0) * (0.45f * (NPC.oldPos.Length - k) / NPC.oldPos.Length);
+					spriteBatch.Draw(tex, pos, NPC.frame, c, NPC.rotation, NPC.frame.Size() / 2f, NPC.scale, SpriteEffects.None, 0f);
+				}
+			}
+			return true;
+		}
+
+		public override Color? GetAlpha(Color drawColor) => Color.Lerp(drawColor, Color.White, 0.6f);
+	}
+}

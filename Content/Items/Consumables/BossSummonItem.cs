@@ -123,4 +123,67 @@ namespace NotOriginal.Content.Items.Consumables
 				.Register();
 		}
 	}
+
+	public class TarnishedClapper : BossSummonItem
+	{
+		protected override int BossType => ModContent.NPCType<NPCs.Cinderbell.Cinderbell>();
+		protected override bool ValidSpot(Player player) => NPC.downedBoss3 && player.ZoneUnderworldHeight;
+
+		public override void SetDefaults() {
+			base.SetDefaults();
+			Item.rare = ItemRarityID.Orange;
+			Item.value = Item.sellPrice(silver: 50);
+		}
+
+		public override void AddRecipes() {
+			CreateRecipe()
+				.AddIngredient(ItemID.HellstoneBar, 6)
+				.AddIngredient(ItemID.Bone, 20)
+				.AddTile(TileID.Anvils)
+				.Register();
+		}
+	}
+
+	public class FrigidLocket : BossSummonItem
+	{
+		protected override int BossType => ModContent.NPCType<NPCs.Rimeheart.Rimeheart>();
+		protected override bool ValidSpot(Player player) => Main.hardMode && player.ZoneSnow;
+
+		public override void SetDefaults() {
+			base.SetDefaults();
+			Item.rare = ItemRarityID.Pink;
+			Item.value = Item.sellPrice(gold: 2);
+		}
+
+		public override void AddRecipes() {
+			CreateRecipe()
+				.AddIngredient(ItemID.IceBlock, 30)
+				.AddIngredient(ItemID.HallowedBar, 5)
+				.AddIngredient(ItemID.SoulofLight, 3)
+				.AddIngredient(ItemID.SoulofNight, 3)
+				.AddTile(TileID.MythrilAnvil)
+				.Register();
+		}
+	}
+
+	public class HeraldsBeacon : BossSummonItem
+	{
+		protected override int BossType => ModContent.NPCType<NPCs.Herald.StarfallHerald>();
+		protected override bool ValidSpot(Player player) => NPC.downedGolemBoss && player.ZoneSkyHeight;
+
+		public override void SetDefaults() {
+			base.SetDefaults();
+			Item.rare = ItemRarityID.Yellow;
+			Item.value = Item.sellPrice(gold: 4);
+		}
+
+		public override void AddRecipes() {
+			CreateRecipe()
+				.AddIngredient(ItemID.FallenStar, 15)
+				.AddIngredient<Materials.EchoCrystal>(10)
+				.AddIngredient(ItemID.BeetleHusk, 3)
+				.AddTile(TileID.MythrilAnvil)
+				.Register();
+		}
+	}
 }

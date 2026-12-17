@@ -6,6 +6,9 @@ using NotOriginal.Content.Items.Placeable;
 using NotOriginal.Content.NPCs.Archivist;
 using NotOriginal.Content.NPCs.Cantor;
 using NotOriginal.Content.NPCs.Gloomcap;
+using NotOriginal.Content.NPCs.Cinderbell;
+using NotOriginal.Content.NPCs.Herald;
+using NotOriginal.Content.NPCs.Rimeheart;
 using NotOriginal.Content.NPCs.Mimesis;
 using NotOriginal.Content.NPCs.Rootwarden;
 
@@ -47,6 +50,14 @@ namespace NotOriginal.Common.Systems
 				ModContent.ItemType<SirenConch>(), ModContent.ItemType<CantorTrophyItem>(), ModContent.ItemType<CantorBag>());
 			Log(bossChecklist, nameof(Archivist), 10.5f, () => DownedBossSystem.downedArchivist, ModContent.NPCType<Archivist>(),
 				ModContent.ItemType<ForbiddenIndex>(), ModContent.ItemType<ArchivistTrophyItem>(), ModContent.ItemType<ArchivistBag>());
+
+			// Wave 3. Weights: Skeletron 5, Wall of Flesh 6, mechs 8-10, Plantera 10, Golem 11, Lunatic Cultist 13.
+			Log(bossChecklist, nameof(Cinderbell), 5.5f, () => DownedBossSystem.downedCinderbell, ModContent.NPCType<Cinderbell>(),
+				ModContent.ItemType<TarnishedClapper>(), ModContent.ItemType<CinderbellTrophyItem>(), ModContent.ItemType<CinderbellBag>());
+			Log(bossChecklist, nameof(Rimeheart), 9.5f, () => DownedBossSystem.downedRimeheart, ModContent.NPCType<Rimeheart>(),
+				ModContent.ItemType<FrigidLocket>(), ModContent.ItemType<RimeheartTrophyItem>(), ModContent.ItemType<RimeheartBag>());
+			Log(bossChecklist, nameof(StarfallHerald), 12.5f, () => DownedBossSystem.downedHerald, ModContent.NPCType<StarfallHerald>(),
+				ModContent.ItemType<HeraldsBeacon>(), ModContent.ItemType<HeraldTrophyItem>(), ModContent.ItemType<HeraldBag>());
 		}
 
 		private void Log(Mod bossChecklist, string name, float weight, Func<bool> downed, int npcType, int spawnItem, int trophy, int bag) {

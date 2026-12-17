@@ -58,4 +58,37 @@ namespace NotOriginal.Content.Items.Placeable
 			Item.value = Item.buyPrice(gold: 1);
 		}
 	}
+
+	public class CinderbellTrophyItem : ModItem
+	{
+		public override void SetDefaults() {
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.CinderbellTrophy>());
+			Item.width = 32;
+			Item.height = 32;
+			Item.rare = ItemRarityID.Blue;
+			Item.value = Item.buyPrice(gold: 1);
+		}
+	}
+
+	public class RimeheartTrophyItem : ModItem
+	{
+		public override void SetDefaults() {
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.RimeheartTrophy>());
+			Item.width = 32;
+			Item.height = 32;
+			Item.rare = ItemRarityID.Blue;
+			Item.value = Item.buyPrice(gold: 1);
+		}
+	}
+
+	public class HeraldTrophyItem : ModItem
+	{
+		public override void SetDefaults() {
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.HeraldTrophy>());
+			Item.width = 32;
+			Item.height = 32;
+			Item.rare = ItemRarityID.Blue;
+			Item.value = Item.buyPrice(gold: 1);
+		}
+	}
 }

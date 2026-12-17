@@ -13,6 +13,9 @@ namespace NotOriginal.Common.Systems
 		public static bool downedGloomcap;
 		public static bool downedCantor;
 		public static bool downedArchivist;
+		public static bool downedCinderbell;
+		public static bool downedRimeheart;
+		public static bool downedHerald;
 
 		public override void ClearWorld() {
 			downedRootwarden = false;
@@ -20,6 +23,9 @@ namespace NotOriginal.Common.Systems
 			downedGloomcap = false;
 			downedCantor = false;
 			downedArchivist = false;
+			downedCinderbell = false;
+			downedRimeheart = false;
+			downedHerald = false;
 		}
 
 		public override void SaveWorldData(TagCompound tag) {
@@ -38,6 +44,15 @@ namespace NotOriginal.Common.Systems
 			if (downedArchivist) {
 				tag["downedArchivist"] = true;
 			}
+			if (downedCinderbell) {
+				tag["downedCinderbell"] = true;
+			}
+			if (downedRimeheart) {
+				tag["downedRimeheart"] = true;
+			}
+			if (downedHerald) {
+				tag["downedHerald"] = true;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag) {
@@ -46,6 +61,9 @@ namespace NotOriginal.Common.Systems
 			downedGloomcap = tag.ContainsKey("downedGloomcap");
 			downedCantor = tag.ContainsKey("downedCantor");
 			downedArchivist = tag.ContainsKey("downedArchivist");
+			downedCinderbell = tag.ContainsKey("downedCinderbell");
+			downedRimeheart = tag.ContainsKey("downedRimeheart");
+			downedHerald = tag.ContainsKey("downedHerald");
 		}
 
 		public override void NetSend(BinaryWriter writer) {
@@ -55,6 +73,9 @@ namespace NotOriginal.Common.Systems
 			flags[2] = downedGloomcap;
 			flags[3] = downedCantor;
 			flags[4] = downedArchivist;
+			flags[5] = downedCinderbell;
+			flags[6] = downedRimeheart;
+			flags[7] = downedHerald;
 			writer.Write(flags);
 		}
 
@@ -65,6 +86,9 @@ namespace NotOriginal.Common.Systems
 			downedGloomcap = flags[2];
 			downedCantor = flags[3];
 			downedArchivist = flags[4];
+			downedCinderbell = flags[5];
+			downedRimeheart = flags[6];
+			downedHerald = flags[7];
 		}
 	}
 }
