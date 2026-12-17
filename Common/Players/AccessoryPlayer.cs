@@ -24,6 +24,33 @@ namespace NotOriginal.Common.Players
 		public bool cometTail;
 		public bool deferredHourglass;
 		public bool fracturedSelf;
+		public bool antJar;
+		public bool ambushVeil;
+		public bool graveLantern;
+		public bool refractingLens;
+		public bool appraiserMonocle;
+		public bool pressureValve;
+		public bool thornheart;
+		public bool gyroscope;
+		public bool echoLedger;
+		public bool polymathSpark;
+
+		private int idleTicks;
+		private bool ambushReady;
+		private readonly List<int> souls = new List<int>(); // remaining life of each soul, in ticks
+		private int soulTimer;
+		private int hoverNPC = -1;
+		private int hoverTicks;
+		private int pressure;
+		private int thornCharges;
+		private int lastFastDir;
+		private int lastFastTick;
+		private int gyroCooldown;
+		private int ledgerDamage;
+		private int ledgerTimer;
+		private int lastClass = -1;
+		private int lastClassTick;
+		private int sparkCooldown;
 
 		public const int TollingCharmCooldown = 8 * 60;
 		public const int LullabyCooldown = 15 * 60;
@@ -63,6 +90,16 @@ namespace NotOriginal.Common.Players
 			cometTail = false;
 			deferredHourglass = false;
 			fracturedSelf = false;
+			antJar = false;
+			ambushVeil = false;
+			graveLantern = false;
+			refractingLens = false;
+			appraiserMonocle = false;
+			pressureValve = false;
+			thornheart = false;
+			gyroscope = false;
+			echoLedger = false;
+			polymathSpark = false;
 		}
 
 		public override void PostUpdate() {
@@ -77,6 +114,179 @@ namespace NotOriginal.Common.Players
 			CometTick();
 			MarginaliaTick();
 			DeferredTick();
+			Wave4Tick();
+		}
+
+		private void Wave4Tick() {
+			// Ambusher's Veil
+			if (Player.itemAnimation > 0) {
+				idleTicks = 0;
+			}
+			else if (ambushVeil && ++idleTicks >= 180 && !ambushReady) {
+				ambushReady = true;
+				SoundEngine.PlaySound(SoundID.Item24 with { Volume = 0.4f }, Player.Center);
+			}
+			if (!ambushVeil) {
+				ambushReady = false;
+			}
+			if (ambushReady && Main.rand.NextBool(8)) {
+				Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Sand, 0, 0, 150, default, 0.8f).noGravity = true;
+			}
+
+			// Grave Lantern: souls orbit you and fire bolts.
+			for (int i = souls.Count - 1; i >= 0; i--) {
+				if (--souls[i] <= 0 || !graveLantern) {
+					souls.RemoveAt(i);
+				}
+			}
+			for (int i = 0; i < souls.Count; i++) {
+				float a = Main.GameUpdateCount * 0.05f + i * MathHelper.TwoPi / souls.Count;
+				if (Main.rand.NextBool(3)) {
+					Dust.NewDustPerfect(Player.Center + a.ToRotationVector2() * 40f, DustID.BlueTorch, Vector2.Zero, 100, default, 1f).noGravity = true;
+				}
+			}
+			if (souls.Count > 0 && ++soulTimer >= 120) {
+				soulTimer = 0;
+				NPC target = Utilities.TargetingHelper.ClosestTarget(Player.Center, 700f);
+				if (target != null) {
+					int damage = (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(20);
+					for (int i = 0; i < souls.Count; i++) {
+						Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("GraveLantern"), Player.Center, Main.rand.NextVector2CircularEdge(6f, 6f),
+							ModContent.ProjectileType<SoulBolt>(), damage, 1f, Player.whoAmI);
+						p.DamageType = DamageClass.Generic;
+					}
+				}
+			}
+
+			// Appraiser's Monocle: hover the cursor over an enemy for a second to mark it.
+			if (appraiserMonocle) {
+				int under = -1;
+				foreach (NPC npc in Main.ActiveNPCs) {
+					if (npc.CanBeChasedBy() && npc.Hitbox.Contains(Main.MouseWorld.ToPoint())) {
+						under = npc.whoAmI;
+						break;
+					}
+				}
+				hoverTicks = under != -1 && under == hoverNPC ? hoverTicks + 1 : 0;
+				hoverNPC = under;
+				int mark = ModContent.BuffType<Appraised>();
+				if (hoverTicks == 60 && !Main.npc[under].HasBuff(mark)) {
+					foreach (NPC npc in Main.ActiveNPCs) {
+						if (npc.HasBuff(mark)) {
+							npc.RequestBuffRemoval(mark);
+						}
+					}
+					Main.npc[under].AddBuff(mark, 600);
+					SoundEngine.PlaySound(SoundID.Item4 with { Volume = 0.3f, Pitch = 0.8f }, Main.npc[under].Center);
+				}
+			}
+
+			// Gyroscope: reversing direction at speed releases a spin slash.
+			if (gyroCooldown > 0) {
+				gyroCooldown--;
+			}
+			if (gyroscope) {
+				if (System.Math.Abs(Player.velocity.X) > 4f) {
+					int dir = System.Math.Sign(Player.velocity.X);
+					if (lastFastDir != 0 && dir != lastFastDir && (int)Main.GameUpdateCount - lastFastTick < 20 && gyroCooldown <= 0) {
+						gyroCooldown = 120;
+						SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.3f }, Player.Center);
+						Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("Gyroscope"), Player.Center, Vector2.Zero,
+							ModContent.ProjectileType<ReverbShockwave>(), (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(70), 6f, Player.whoAmI);
+						p.DamageType = DamageClass.Generic;
+					}
+					lastFastDir = dir;
+					lastFastTick = (int)Main.GameUpdateCount;
+				}
+			}
+
+			// Echo Ledger: every 5 seconds, 10% of the damage dealt strikes your last target again.
+			if (echoLedger && ++ledgerTimer >= 300) {
+				ledgerTimer = 0;
+				NPC target = Player.GetModPlayer<WeaponStatePlayer>().RecentTarget;
+				if (target != null && ledgerDamage > 0) {
+					Projectile.NewProjectile(Player.GetSource_FromThis("EchoLedger"), target.Center, Vector2.Zero, ModContent.ProjectileType<PointStrike>(),
+						System.Math.Max(1, ledgerDamage / 10), 0f, Player.whoAmI);
+					for (int i = 0; i < 12; i++) {
+						Dust.NewDustPerfect(target.Center, DustID.GoldFlame, Main.rand.NextVector2Circular(4, 4), 0, default, 1f).noGravity = true;
+					}
+				}
+				ledgerDamage = 0;
+			}
+			if (sparkCooldown > 0) {
+				sparkCooldown--;
+			}
+		}
+
+		private static int ClassIndex(DamageClass c) {
+			if (c.CountsAsClass(DamageClass.Summon)) return 3;
+			if (c.CountsAsClass(DamageClass.Magic)) return 2;
+			if (c.CountsAsClass(DamageClass.Ranged)) return 1;
+			if (c.CountsAsClass(DamageClass.Melee)) return 0;
+			return -1;
+		}
+
+		public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers) => ModifyAnyHit(target, ref modifiers);
+
+		public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers) => ModifyAnyHit(target, ref modifiers);
+
+		private void ModifyAnyHit(NPC target, ref NPC.HitModifiers modifiers) {
+			if (ambushReady) {
+				ambushReady = false;
+				idleTicks = 0;
+				modifiers.SourceDamage *= 2f;
+			}
+			if (appraiserMonocle && target.HasBuff<Appraised>()) {
+				modifiers.SourceDamage *= 1.15f;
+			}
+		}
+
+		private void Wave4OnHit(NPC target, NPC.HitInfo hit, int damageDone, Projectile proj, DamageClass damageClass) {
+			bool helper = proj != null && (proj.type == ModContent.ProjectileType<PointStrike>() || proj.type == ModContent.ProjectileType<FriendlyPrismBolt>()
+				|| proj.type == ModContent.ProjectileType<EchoStrike>() || proj.type == ModContent.ProjectileType<FriendlyAnt>() || proj.type == ModContent.ProjectileType<SoulBolt>());
+			if (target.life <= 0) {
+				if (antJar && !helper) {
+					int damage = (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(8);
+					for (int i = 0; i < 2; i++) {
+						Projectile.NewProjectile(Player.GetSource_FromThis("AntJar"), target.Center, new Vector2(Main.rand.NextFloat(-3f, 3f), -3f),
+							ModContent.ProjectileType<FriendlyAnt>(), damage, 0f, Player.whoAmI);
+					}
+				}
+				if (graveLantern && souls.Count < 5 && Vector2.Distance(target.Center, Player.Center) < 400f) {
+					souls.Add(20 * 60);
+				}
+			}
+			if (helper) {
+				return;
+			}
+			if (echoLedger) {
+				ledgerDamage += damageDone;
+			}
+			if (refractingLens && proj != null && !proj.IsMinionOrSentryRelated && Main.rand.NextFloat() < 0.1f) {
+				for (int i = 0; i < 2; i++) {
+					Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("RefractingLens"), target.Center, Main.rand.NextVector2CircularEdge(11f, 11f),
+						ModContent.ProjectileType<FriendlyPrismBolt>(), System.Math.Max(1, (int)(hit.SourceDamage * 0.3f)), 0f, Player.whoAmI, 0f, Main.rand.Next(3));
+					p.DamageType = DamageClass.Generic;
+				}
+			}
+			if (thornheart && thornCharges > 0) {
+				thornCharges--;
+				target.AddBuff(BuffID.Poisoned, 240);
+				target.AddBuff(BuffID.Venom, 180);
+			}
+			if (polymathSpark) {
+				int cls = ClassIndex(damageClass);
+				if (cls != -1) {
+					if (lastClass != -1 && cls != lastClass && (int)Main.GameUpdateCount - lastClassTick < 180 && sparkCooldown <= 0) {
+						sparkCooldown = 30;
+						Projectile.NewProjectile(Player.GetSource_FromThis("PolymathSpark"), target.Center, Vector2.Zero, ModContent.ProjectileType<EchoStrike>(),
+							System.Math.Max(1, hit.SourceDamage / 2), 0f, Player.whoAmI, target.whoAmI);
+						CombatText.NewText(Player.getRect(), new Color(255, 240, 150), "!", false, true);
+					}
+					lastClass = cls;
+					lastClassTick = (int)Main.GameUpdateCount;
+				}
+			}
 		}
 
 		// ---------------- Seedling Pouch ----------------
@@ -209,10 +419,16 @@ namespace NotOriginal.Common.Players
 		// ---------------- On-hit accessories ----------------
 		public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone) {
 			OnAnyHit(target, hit, null);
+			if (Player.whoAmI == Main.myPlayer) {
+				Wave4OnHit(target, hit, damageDone, null, item.DamageType);
+			}
 		}
 
 		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
 			OnAnyHit(target, hit, proj);
+			if (Player.whoAmI == Main.myPlayer) {
+				Wave4OnHit(target, hit, damageDone, proj, proj.DamageType);
+			}
 		}
 
 		private void OnAnyHit(NPC target, NPC.HitInfo hit, Projectile proj) {
@@ -276,7 +492,26 @@ namespace NotOriginal.Common.Players
 		}
 
 		public override void OnHurt(Player.HurtInfo info) {
-			if (!deferredHourglass || Player.whoAmI != Main.myPlayer) {
+			if (Player.whoAmI != Main.myPlayer) {
+				return;
+			}
+			if (thornheart) {
+				thornCharges = 3;
+			}
+			if (pressureValve) {
+				pressure += info.Damage;
+				if (pressure >= 120) {
+					pressure = 0;
+					SoundEngine.PlaySound(SoundID.Item34 with { Pitch = -0.5f }, Player.Center);
+					for (int i = 0; i < 30; i++) {
+						Dust.NewDustPerfect(Player.Center, DustID.Smoke, Main.rand.NextVector2Circular(8, 8), 100, default, 1.6f).noGravity = true;
+					}
+					Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("PressureValve"), Player.Center, Vector2.Zero,
+						ModContent.ProjectileType<ReverbShockwave>(), (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(100), 8f, Player.whoAmI);
+					p.DamageType = DamageClass.Generic;
+				}
+			}
+			if (!deferredHourglass) {
 				return;
 			}
 			// The half we skipped is owed in 3 seconds.
