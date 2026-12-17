@@ -1,15 +1,30 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.IO;
+using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace NotOriginal
 {
-	// Please read https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Modding-Guide#mod-skeleton-contents for more information about the various files in a mod.
 	public class NotOriginal : Mod
 	{
+		internal enum MessageType : byte
+		{
+			SpawnMimesisAtAltar,
+		}
 
+		public override void HandlePacket(BinaryReader reader, int whoAmI) {
+			MessageType type = (MessageType)reader.ReadByte();
+			switch (type) {
+				case MessageType.SpawnMimesisAtAltar:
+					// Client asked the server to summon Mimesis at an altar position.
+					int x = reader.ReadInt32();
+					int y = reader.ReadInt32();
+					int player = reader.ReadByte();
+					if (Main.netMode == NetmodeID.Server) {
+						Content.Tiles.AltarOfReflection.SpawnMimesis(x, y, player);
+					}
+					break;
+			}
+		}
 	}
 }
