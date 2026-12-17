@@ -1,1 +1,9 @@
-Modify this file with a description of your mod.
+Not Original: everything here is an echo of something older.
+
+Content:
+- 2 bosses: the Rootwarden (before King Slime) and Mimesis, the Hollow Reflection (after the Moon Lord)
+- 10 weapons across melee, ranged, magic and summoner, from the very start of the game to the very end
+- 3 armor sets: Heartwood (pre-Hardmode), Resonant (Hardmode) and Mimetic (post-Mimesis)
+- Boss Checklist support
+
+How to start: craft an Ancient Acorn (5 Acorns, 20 Wood, 1 Daybloom at a Work Bench) and use it in the forest during the day.
