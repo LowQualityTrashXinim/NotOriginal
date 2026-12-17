@@ -1,6 +1,6 @@
 displayName = Un-originalModV9999
 author = Xinim and Claude
-version = 0.1
+version = 0.2
 homepage =
 hideCode = false
 hideResources = false

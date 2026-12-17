@@ -1,294 +1,746 @@
-# This file will automatically update with entries for new content after a build and reload.
-# Please read https://github.com/tModLoader/tModLoader/wiki/Localization to learn more about localization and these files.
-
-Items: {
-	Heartwood: {
-		DisplayName: Heartwood
-		Tooltip: Still warm. Something old grew this.
-	}
-
-	EchoCrystal: {
-		DisplayName: Echo Crystal
-		Tooltip: Hums back whatever you say to it
-	}
-
-	MirrorEssence: {
-		DisplayName: Mirror Essence
-		Tooltip: It looks like you, but not quite
-	}
-
-	AncientAcorn: {
-		DisplayName: Ancient Acorn
-		Tooltip:
-			'''
-			Summons the Rootwarden
-			Use on the forest surface during the day
-			'''
-		WrongPlace: The acorn stays silent. It wants the open forest, under the sun.
-	}
-
-	MirrorSigil: {
-		DisplayName: Mirror Sigil
-		Tooltip:
-			'''
-			Right-click an Altar of Reflection at night while carrying this to summon Mimesis
-			Only works once the Moon Lord has fallen
-			'''
-	}
-
-	RootwardenBag: {
-		DisplayName: Treasure Bag (Rootwarden)
-		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
-	}
-
-	MimesisBag: {
-		DisplayName: Treasure Bag (Mimesis)
-		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
-	}
-
-	RootwardenTrophyItem: {
-		DisplayName: Rootwarden Trophy
-		Tooltip: ""
-	}
-
-	MimesisTrophyItem: {
-		DisplayName: Mimesis Trophy
-		Tooltip: ""
-	}
-
-	AltarOfReflectionItem: {
-		DisplayName: Altar of Reflection
-		Tooltip:
-			'''
-			Place it, then right-click it at night with a Mirror Sigil to summon Mimesis
-			Only works once the Moon Lord has fallen
-			'''
-	}
-
-	Thornlash: {
-		DisplayName: Thornlash
-		Tooltip: Each swing flings a thorn seed
-	}
-
-	Barkbow: {
-		DisplayName: Barkbow
-		Tooltip: Turns wooden arrows into splinter arrows that burst on impact
-	}
-
-	SproutlingStaff: {
-		DisplayName: Sproutling Staff
-		Tooltip: Summons a sproutling that spits seeds at your enemies
-	}
-
-	EchoCleaver: {
-		DisplayName: Echo Cleaver
-		Tooltip: Every hit echoes, striking the same enemy again a moment later for half damage
-	}
-
-	TwinRefrain: {
-		DisplayName: Twin Refrain
-		Tooltip:
-			'''
-			Every shot is followed by a homing echo bullet
-			The echo deals 60% damage
-			'''
-	}
-
-	ResonanceTome: {
-		DisplayName: Resonance Tome
-		Tooltip: Casts resonant bolts that split into two homing echoes on impact
-	}
-
-	ParadoxLens: {
-		DisplayName: Paradox Lens
-		Tooltip: Fires a lens that shatters into three mirrored pairs of homing shards
-	}
-
-	Doppelganger: {
-		DisplayName: Doppelganger
-		Tooltip:
-			'''
-			Every bullet is also fired from the opposite side of your cursor
-			33% chance not to consume ammo
-			'"Which one of you is real?"'
-			'''
-	}
-
-	Mirrorbreaker: {
-		DisplayName: Mirrorbreaker
-		Tooltip:
-			'''
-			Swings throw a shattering blade
-			Hits call down mirror shards on the target from three angles
-			'''
-	}
-
-	ReflectionScepter: {
-		DisplayName: Reflection Scepter
-		Tooltip: Summons a mirror shard that dashes through enemies, leaving damaging afterimages
-	}
-
-	HeartwoodMask: {
-		DisplayName: Heartwood Mask
-		Tooltip: 3% increased damage
-		SetBonus:
-			'''
-			Thornskin: enemies that touch you take damage
-			Increased life regeneration
-			'''
-	}
-
-	HeartwoodTunic: {
-		DisplayName: Heartwood Tunic
-		Tooltip: 3% increased damage
-	}
-
-	HeartwoodLeggings: {
-		DisplayName: Heartwood Leggings
-		Tooltip: 3% increased damage
-	}
-
-	ResonantVisor: {
-		DisplayName: Resonant Visor
-		Tooltip:
-			'''
-			7% increased damage
-			5% increased critical strike chance
-			'''
-		SetBonus: Resonance: your hits have a 20% chance to echo, striking again for 40% damage
-	}
-
-	ResonantChestplate: {
-		DisplayName: Resonant Chestplate
-		Tooltip:
-			'''
-			7% increased damage
-			5% increased critical strike chance
-			'''
-	}
-
-	ResonantGreaves: {
-		DisplayName: Resonant Greaves
-		Tooltip:
-			'''
-			6% increased damage
-			6% increased movement speed
-			'''
-	}
-
-	MimeticMask: {
-		DisplayName: Mimetic Mask
-		Tooltip:
-			'''
-			12% increased damage
-			10% increased critical strike chance
-			'''
-		SetBonus:
-			'''
-			Mirror Ward: every 25 seconds, the next hit you take is negated
-			and shatters into shards that seek nearby enemies
-			'''
-	}
-
-	MimeticPlate: {
-		DisplayName: Mimetic Plate
-		Tooltip:
-			'''
-			12% increased damage
-			10% increased critical strike chance
-			5% damage reduction
-			'''
-	}
-
-	MimeticGreaves: {
-		DisplayName: Mimetic Greaves
-		Tooltip:
-			'''
-			10% increased damage
-			12% increased movement speed
-			'''
-	}
-}
-
-NPCs: {
-	Rootwarden.DisplayName: The Rootwarden
-
-	Mimesis: {
-		DisplayName: Mimesis, the Hollow Reflection
-
-		Dialogue: {
-			Spawn: You came all this way hoping to find something new?
-			Phase2: Everything you have, I have already seen.
-			Phase3: Then show me something I have not seen. Be original.
-			Death: ...So that is what it feels like.
-		}
-	}
-}
-
-Projectiles: {
-	ThornSeed.DisplayName: Thorn Seed
-	SplinterArrow.DisplayName: Splinter Arrow
-	Splinter.DisplayName: Splinter
-	SproutSeed.DisplayName: Sprout Seed
-	EchoStrike.DisplayName: Echo
-	SproutlingMinion.DisplayName: Sproutling
-	MirrorShardMinion.DisplayName: Mirror Shard
-	MirrorAfterimage.DisplayName: Afterimage
-	EchoBullet.DisplayName: Echo Bullet
-	ResonantBolt.DisplayName: Resonant Bolt
-	ParadoxOrb.DisplayName: Paradox Lens
-	ParadoxShard.DisplayName: Paradox Shard
-	MirrorbreakerBlade.DisplayName: Mirrorbreaker
-	MirrorShard.DisplayName: Mirror Shard
-	RootThorn.DisplayName: Root Thorn
-	RootSpike.DisplayName: Root Spike
-	FallingLeaf.DisplayName: Razor Leaf
-	MirrorBolt.DisplayName: Mirror Bolt
-	PhantasmOrb.DisplayName: Echo of the Moon
-	WallShard.DisplayName: Shatter Wall
-	HomingShard.DisplayName: Original Sin
-	ReflectionHitbox.DisplayName: The Reflection
-}
-
-Buffs: {
-	SproutlingBuff: {
-		DisplayName: Sproutling
-		Description: A sproutling is fighting for you
-	}
-
-	MirrorShardBuff: {
-		DisplayName: Mirror Shard
-		Description: A mirror shard is fighting for you
-	}
-
-	MirrorWardCooldown: {
-		DisplayName: Mirror Ward Recharging
-		Description: Your reflection is reforming
-	}
-}
-
-Tiles: {
-	AltarOfReflection: {
-		MapEntry: Altar of Reflection
-		NeedNight: The altar shows only your reflection. Come back at night.
-		NeedMoonLord: The altar is dull. Something greater must fall first.
-		NeedSigil: The altar needs a Mirror Sigil.
-	}
-}
-
-Bestiary: {
-	Rootwarden: The forest's first guardian. It wakes for the sun and sleeps when it sets, and it has never let an intruder pass.
-	Mimesis: It watched every battle you fought and learned them all. It has never had a single original thought.
-}
-
-BossChecklist: {
-	Rootwarden: {
-		SpawnInfo: Use an [i:NotOriginal/AncientAcorn] on the forest surface during the day.
-		Despawn: The Rootwarden sinks back into the earth...
-	}
-
-	Mimesis: {
-		SpawnInfo: After the Moon Lord, place an [i:NotOriginal/AltarOfReflectionItem] and right-click it at night while carrying a [i:NotOriginal/MirrorSigil].
-		Despawn: Mimesis forgets you.
-	}
+{
+  Items:
+  {
+    Heartwood:
+    {
+      DisplayName: Heartwood
+      Tooltip: Still warm. Something old grew this.
+    }
+    EchoCrystal:
+    {
+      DisplayName: Echo Crystal
+      Tooltip: Hums back whatever you say to it
+    }
+    MirrorEssence:
+    {
+      DisplayName: Mirror Essence
+      Tooltip: It looks like you, but not quite
+    }
+    AncientAcorn:
+    {
+      DisplayName: Ancient Acorn
+      Tooltip:
+        '''
+        Summons the Rootwarden
+        Use on the forest surface during the day
+        '''
+      WrongPlace: The acorn stays silent. It wants the open forest, under the sun.
+    }
+    MirrorSigil:
+    {
+      DisplayName: Mirror Sigil
+      Tooltip:
+        '''
+        Right-click an Altar of Reflection at night while carrying this to summon Mimesis
+        Only works once the Moon Lord has fallen
+        '''
+    }
+    RootwardenBag:
+    {
+      DisplayName: Treasure Bag (Rootwarden)
+      Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+    }
+    MimesisBag:
+    {
+      DisplayName: Treasure Bag (Mimesis)
+      Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+    }
+    RootwardenTrophyItem:
+    {
+      DisplayName: Rootwarden Trophy
+      Tooltip: ""
+    }
+    MimesisTrophyItem:
+    {
+      DisplayName: Mimesis Trophy
+      Tooltip: ""
+    }
+    AltarOfReflectionItem:
+    {
+      DisplayName: Altar of Reflection
+      Tooltip:
+        '''
+        Place it, then right-click it at night with a Mirror Sigil to summon Mimesis
+        Only works once the Moon Lord has fallen
+        '''
+    }
+    Thornlash:
+    {
+      DisplayName: Thornlash
+      Tooltip: Each swing flings a thorn seed
+    }
+    Barkbow:
+    {
+      DisplayName: Barkbow
+      Tooltip: Turns wooden arrows into splinter arrows that burst on impact
+    }
+    SproutlingStaff:
+    {
+      DisplayName: Sproutling Staff
+      Tooltip: Summons a sproutling that spits seeds at your enemies
+    }
+    EchoCleaver:
+    {
+      DisplayName: Echo Cleaver
+      Tooltip: Every hit echoes, striking the same enemy again a moment later for half damage
+    }
+    TwinRefrain:
+    {
+      DisplayName: Twin Refrain
+      Tooltip:
+        '''
+        Every shot is followed by a homing echo bullet
+        The echo deals 60% damage
+        '''
+    }
+    ResonanceTome:
+    {
+      DisplayName: Resonance Tome
+      Tooltip: Casts resonant bolts that split into two homing echoes on impact
+    }
+    ParadoxLens:
+    {
+      DisplayName: Paradox Lens
+      Tooltip: Fires a lens that shatters into three mirrored pairs of homing shards
+    }
+    Doppelganger:
+    {
+      DisplayName: Doppelganger
+      Tooltip:
+        '''
+        Every bullet is also fired from the opposite side of your cursor
+        33% chance not to consume ammo
+        '"Which one of you is real?"'
+        '''
+    }
+    Mirrorbreaker:
+    {
+      DisplayName: Mirrorbreaker
+      Tooltip:
+        '''
+        Swings throw a shattering blade
+        Hits call down mirror shards on the target from three angles
+        '''
+    }
+    ReflectionScepter:
+    {
+      DisplayName: Reflection Scepter
+      Tooltip: Summons a mirror shard that dashes through enemies, leaving damaging afterimages
+    }
+    HeartwoodMask:
+    {
+      DisplayName: Heartwood Mask
+      Tooltip: 3% increased damage
+      SetBonus:
+        '''
+        Thornskin: enemies that touch you take damage
+        Increased life regeneration
+        '''
+    }
+    HeartwoodTunic:
+    {
+      DisplayName: Heartwood Tunic
+      Tooltip: 3% increased damage
+    }
+    HeartwoodLeggings:
+    {
+      DisplayName: Heartwood Leggings
+      Tooltip: 3% increased damage
+    }
+    ResonantVisor:
+    {
+      DisplayName: Resonant Visor
+      Tooltip:
+        '''
+        7% increased damage
+        5% increased critical strike chance
+        '''
+      SetBonus: Resonance: your hits have a 20% chance to echo, striking again for 40% damage
+    }
+    ResonantChestplate:
+    {
+      DisplayName: Resonant Chestplate
+      Tooltip:
+        '''
+        7% increased damage
+        5% increased critical strike chance
+        '''
+    }
+    ResonantGreaves:
+    {
+      DisplayName: Resonant Greaves
+      Tooltip:
+        '''
+        6% increased damage
+        6% increased movement speed
+        '''
+    }
+    MimeticMask:
+    {
+      DisplayName: Mimetic Mask
+      Tooltip:
+        '''
+        12% increased damage
+        10% increased critical strike chance
+        '''
+      SetBonus:
+        '''
+        Mirror Ward: every 25 seconds, the next hit you take is negated
+        and shatters into shards that seek nearby enemies
+        '''
+    }
+    MimeticPlate:
+    {
+      DisplayName: Mimetic Plate
+      Tooltip:
+        '''
+        12% increased damage
+        10% increased critical strike chance
+        5% damage reduction
+        '''
+    }
+    MimeticGreaves:
+    {
+      DisplayName: Mimetic Greaves
+      Tooltip:
+        '''
+        10% increased damage
+        12% increased movement speed
+        '''
+    }
+    GlowcapFiber:
+    {
+      DisplayName: Glowcap Fiber
+      Tooltip: Soft, blue and faintly humming
+    }
+    SirenScale:
+    {
+      DisplayName: Siren Scale
+      Tooltip: You can hear the sea in it
+    }
+    ArchiveFragment:
+    {
+      DisplayName: Archive Fragment
+      Tooltip: A torn page that still remembers what it said
+    }
+    LuminousSporeBulb:
+    {
+      DisplayName: Luminous Spore Bulb
+      Tooltip:
+        '''
+        Summons the Gloomcap Sovereign
+        Use in a Glowing Mushroom biome
+        '''
+      WrongPlace: The bulb dims. It needs to be among the glowing mushrooms.
+    }
+    SirenConch:
+    {
+      DisplayName: Siren Conch
+      Tooltip:
+        '''
+        Summons the Cantor of the Deep
+        Use at the ocean in Hardmode
+        '''
+      WrongPlace: Only the sea will answer this call, and only once the world has changed.
+    }
+    ForbiddenIndex:
+    {
+      DisplayName: Forbidden Index
+      Tooltip:
+        '''
+        Summons the Archivist
+        Use in the Dungeon after Plantera has been defeated
+        '''
+      WrongPlace: The pages stay blank. The Dungeon's keeper sleeps until the jungle's guardian falls.
+    }
+    GloomcapBag:
+    {
+      DisplayName: Treasure Bag (Gloomcap Sovereign)
+      Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+    }
+    CantorBag:
+    {
+      DisplayName: Treasure Bag (Cantor of the Deep)
+      Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+    }
+    ArchivistBag:
+    {
+      DisplayName: Treasure Bag (The Archivist)
+      Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+    }
+    GloomcapTrophyItem:
+    {
+      DisplayName: Gloomcap Sovereign Trophy
+      Tooltip: ""
+    }
+    CantorTrophyItem:
+    {
+      DisplayName: Cantor of the Deep Trophy
+      Tooltip: ""
+    }
+    ArchivistTrophyItem:
+    {
+      DisplayName: Archivist Trophy
+      Tooltip: ""
+    }
+    Thornpike:
+    {
+      DisplayName: Thornpike
+      Tooltip: Poisons enemies it pierces
+    }
+    AcornSlingshot:
+    {
+      DisplayName: Acorn Slingshot
+      Tooltip:
+        '''
+        Fires acorns that bounce twice
+        No ammo needed
+        '''
+    }
+    VerdantWand:
+    {
+      DisplayName: Verdant Wand
+      Tooltip: Casts leaves that drift toward enemies
+    }
+    BriarWhip:
+    {
+      DisplayName: Briar Whip
+      Tooltip:
+        '''
+        {$CommonItemTooltip.Whips}
+        Your summons deal 3 extra damage to struck enemies
+        '''
+    }
+    Mycelium:
+    {
+      DisplayName: Mycelium
+      Tooltip: Leaves a trail of damaging spore puffs
+    }
+    Shroomshot:
+    {
+      DisplayName: Shroomshot
+      Tooltip: Turns Musket Balls into spore rounds that burst into three spores
+    }
+    SporeWand:
+    {
+      DisplayName: Spore Wand
+      Tooltip: Grows a lingering spore cloud at your cursor
+    }
+    GlowcapStaff:
+    {
+      DisplayName: Glowcap Staff
+      Tooltip: Summons a floating glowcap that shoots spores at your enemies
+    }
+    Tidebreaker:
+    {
+      DisplayName: Tidebreaker
+      Tooltip: Swings send out a piercing wave of water
+    }
+    SirensCall:
+    {
+      DisplayName: Siren's Call
+      Tooltip: Turns arrows into piercing sonic arrows
+    }
+    TidalHymn:
+    {
+      DisplayName: Tidal Hymn
+      Tooltip:
+        '''
+        Sings a bubble that grows as it drifts
+        Bigger bubbles hit harder, then pop into droplets
+        '''
+    }
+    CoralSpireStaff:
+    {
+      DisplayName: Coral Spire Staff
+      Tooltip: Summons a coral spire sentry that fires water bolts
+    }
+    LexiconGlaive:
+    {
+      DisplayName: Lexicon Glaive
+      Tooltip:
+        '''
+        Up to two can be thrown at once
+        Hits echo for 40% damage
+        '''
+    }
+    QuillRepeater:
+    {
+      DisplayName: Quill Repeater
+      Tooltip: Turns arrows into ink quills that splash enemies on hit
+    }
+    UnfinishedManuscript:
+    {
+      DisplayName: Unfinished Manuscript
+      Tooltip:
+        '''
+        Three pages circle you, then fly to your cursor
+        'It was never meant to be finished'
+        '''
+    }
+    Erratum:
+    {
+      DisplayName: Erratum
+      Tooltip:
+        '''
+        {$CommonItemTooltip.Whips}
+        Your summons deal 12 extra damage to struck enemies
+        The whip's hit echoes for half damage
+        '''
+    }
+    ReverbHammer:
+    {
+      DisplayName: Reverb Hammer
+      Tooltip: Hits release a shockwave that damages nearby enemies
+    }
+    Encore:
+    {
+      DisplayName: Encore
+      Tooltip: Every fourth shot also fires a volley of five homing echo arrows
+    }
+    ConductorsBaton:
+    {
+      DisplayName: Conductor's Baton
+      Tooltip: Summons a chorister that sings piercing notes at your enemies
+    }
+    LastWord:
+    {
+      DisplayName: Last Word
+      Tooltip:
+        '''
+        Marks your cursor with a glyph that detonates, then detonates again as an echo
+        'Have the last word'
+        '''
+    }
+    SporeweaveHood:
+    {
+      DisplayName: Sporeweave Hood
+      Tooltip:
+        '''
+        6% increased magic damage
+        Increases maximum mana by 20
+        '''
+      SetBonus: Spore Bloom: magic hits sometimes release a lingering spore cloud
+    }
+    SporeweaveRobe:
+    {
+      DisplayName: Sporeweave Robe
+      Tooltip:
+        '''
+        6% increased magic damage
+        6% reduced mana cost
+        '''
+    }
+    SporeweavePants:
+    {
+      DisplayName: Sporeweave Pants
+      Tooltip:
+        '''
+        5% increased magic critical strike chance
+        5% increased movement speed
+        '''
+    }
+    TidecallerHelm:
+    {
+      DisplayName: Tidecaller Helm
+      Tooltip: 8% increased melee damage
+      SetBonus: Undertow: every sixth melee hit sends out a tidal wave
+    }
+    TidecallerBreastplate:
+    {
+      DisplayName: Tidecaller Breastplate
+      Tooltip:
+        '''
+        7% increased melee speed
+        4% increased melee critical strike chance
+        '''
+    }
+    TidecallerGreaves:
+    {
+      DisplayName: Tidecaller Greaves
+      Tooltip:
+        '''
+        5% increased melee damage
+        8% increased movement speed
+        '''
+    }
+    ScrivenerHood:
+    {
+      DisplayName: Scrivener Hood
+      Tooltip:
+        '''
+        Increases your max number of minions by 1
+        10% increased summon damage
+        '''
+      SetBonus:
+        '''
+        Annotate: your minions inscribe the enemies they hit
+        Your summons deal 10 extra damage to inscribed enemies
+        '''
+    }
+    ScrivenerRobe:
+    {
+      DisplayName: Scrivener Robe
+      Tooltip:
+        '''
+        Increases your max number of minions by 1
+        10% increased summon damage
+        '''
+    }
+    ScrivenerLeggings:
+    {
+      DisplayName: Scrivener Leggings
+      Tooltip:
+        '''
+        Increases your max number of minions by 1
+        15% increased whip range
+        '''
+    }
+    EcholocationPotion:
+    {
+      DisplayName: Echolocation Potion
+      Tooltip: Every few seconds, a pulse reveals nearby enemies, even in darkness
+    }
+    QuakestepPotion:
+    {
+      DisplayName: Quakestep Potion
+      Tooltip:
+        '''
+        Prevents fall damage
+        Landing after a long fall releases a damaging shockwave
+        '''
+    }
+    SporeburstPotion:
+    {
+      DisplayName: Sporeburst Potion
+      Tooltip: Enemies you kill burst into damaging spore clouds
+    }
+    MirrorglassPotion:
+    {
+      DisplayName: Mirrorglass Potion
+      Tooltip: Gives a 15% chance to deflect enemy projectiles and send a shard back
+    }
+    EncorePotion:
+    {
+      DisplayName: Encore Potion
+      Tooltip: Once every 2 minutes, a fatal blow leaves you at 25% life instead
+    }
+  }
+  NPCs:
+  {
+    Rootwarden.DisplayName: The Rootwarden
+    Mimesis:
+    {
+      DisplayName: Mimesis, the Hollow Reflection
+      Dialogue:
+      {
+        Spawn: You came all this way hoping to find something new?
+        Phase2: Everything you have, I have already seen.
+        Phase3: Then show me something I have not seen. Be original.
+        Death: ...So that is what it feels like.
+      }
+    }
+    GloomcapSovereign:
+    {
+      DisplayName: Gloomcap Sovereign
+    }
+    CantorOfTheDeep:
+    {
+      DisplayName: Cantor of the Deep
+    }
+    Archivist:
+    {
+      DisplayName: The Archivist
+      Dialogue:
+      {
+        Spawn: You wish to borrow something? Everything here is a copy.
+        Phase2: I remember everything you just did. Let me read it back to you.
+        Death: ...Finally, a page I have never read.
+      }
+    }
+  }
+  Projectiles:
+  {
+    ThornSeed.DisplayName: Thorn Seed
+    SplinterArrow.DisplayName: Splinter Arrow
+    Splinter.DisplayName: Splinter
+    SproutSeed.DisplayName: Sprout Seed
+    EchoStrike.DisplayName: Echo
+    SproutlingMinion.DisplayName: Sproutling
+    MirrorShardMinion.DisplayName: Mirror Shard
+    MirrorAfterimage.DisplayName: Afterimage
+    EchoBullet.DisplayName: Echo Bullet
+    ResonantBolt.DisplayName: Resonant Bolt
+    ParadoxOrb.DisplayName: Paradox Lens
+    ParadoxShard.DisplayName: Paradox Shard
+    MirrorbreakerBlade.DisplayName: Mirrorbreaker
+    MirrorShard.DisplayName: Mirror Shard
+    RootThorn.DisplayName: Root Thorn
+    RootSpike.DisplayName: Root Spike
+    FallingLeaf.DisplayName: Razor Leaf
+    MirrorBolt.DisplayName: Mirror Bolt
+    PhantasmOrb.DisplayName: Echo of the Moon
+    WallShard.DisplayName: Shatter Wall
+    HomingShard.DisplayName: Original Sin
+    ReflectionHitbox.DisplayName: The Reflection
+    SporeCloud.DisplayName: Spore Cloud
+    SporeBullet.DisplayName: Spore
+    MyceliumBolt.DisplayName: Mycelium Bolt
+    SporeMine.DisplayName: Spore Mine
+    SonicRing.DisplayName: Sonic Ring
+    WaterLance.DisplayName: Water Lance
+    HostileBubble.DisplayName: Bubble
+    FlyingPage.DisplayName: Page
+    InkGlyph.DisplayName: Glyph
+    InkLine.DisplayName: Ink Line
+    ThornpikeProjectile.DisplayName: Thornpike
+    AcornShot.DisplayName: Acorn
+    VerdantLeaf.DisplayName: Leaf
+    FriendlySporeCloud.DisplayName: Spore Cloud
+    FriendlySpore.DisplayName: Spore
+    MyceliumYoyo.DisplayName: Mycelium
+    SporeRound.DisplayName: Spore Round
+    WaterWave.DisplayName: Water Wave
+    SonicArrow.DisplayName: Sonic Arrow
+    HymnBubble.DisplayName: Hymn Bubble
+    WaterDroplet.DisplayName: Droplet
+    CoralSpire.DisplayName: Coral Spire
+    SentryWaterBolt.DisplayName: Water Bolt
+    LexiconGlaiveProjectile.DisplayName: Lexicon Glaive
+    InkQuill.DisplayName: Ink Quill
+    InkSplash.DisplayName: Ink Splash
+    ManuscriptPage.DisplayName: Manuscript Page
+    BriarWhipProjectile.DisplayName: Briar Whip
+    ErratumProjectile.DisplayName: Erratum
+    GlowcapMinion.DisplayName: Glowcap
+    ChoristerMinion.DisplayName: Chorister
+    SonicNote.DisplayName: Sonic Note
+    ReverbShockwave.DisplayName: Shockwave
+    EchoArrow.DisplayName: Echo Arrow
+    LastWordGlyph.DisplayName: Last Word
+  }
+  Buffs:
+  {
+    SproutlingBuff:
+    {
+      DisplayName: Sproutling
+      Description: A sproutling is fighting for you
+    }
+    MirrorShardBuff:
+    {
+      DisplayName: Mirror Shard
+      Description: A mirror shard is fighting for you
+    }
+    MirrorWardCooldown:
+    {
+      DisplayName: Mirror Ward Recharging
+      Description: Your reflection is reforming
+    }
+    GlowcapBuff:
+    {
+      DisplayName: Glowcap
+      Description: A glowcap is fighting for you
+    }
+    ChoristerBuff:
+    {
+      DisplayName: Chorister
+      Description: A chorister is singing for you
+    }
+    BriarTag:
+    {
+      DisplayName: Briar Tagged
+      Description: ""
+    }
+    ErratumTag:
+    {
+      DisplayName: Erratum Tagged
+      Description: ""
+    }
+    Inscribed:
+    {
+      DisplayName: Inscribed
+      Description: ""
+    }
+    Echolocated:
+    {
+      DisplayName: Echolocated
+      Description: Revealed by a sound pulse
+    }
+    EcholocationBuff:
+    {
+      DisplayName: Echolocation
+      Description: Pulses reveal nearby enemies
+    }
+    QuakestepBuff:
+    {
+      DisplayName: Quakestep
+      Description: No fall damage; hard landings make shockwaves
+    }
+    SporeburstBuff:
+    {
+      DisplayName: Sporeburst
+      Description: Slain enemies burst into spores
+    }
+    MirrorglassBuff:
+    {
+      DisplayName: Mirrorglass
+      Description: You may deflect enemy projectiles
+    }
+    EncoreBuff:
+    {
+      DisplayName: Encore
+      Description: A fatal blow will not end the show
+    }
+    EncoreCooldown:
+    {
+      DisplayName: Encore Spent
+      Description: Your encore is used up for now
+    }
+  }
+  Tiles:
+  {
+    AltarOfReflection:
+    {
+      MapEntry: Altar of Reflection
+      NeedNight: The altar shows only your reflection. Come back at night.
+      NeedMoonLord: The altar is dull. Something greater must fall first.
+      NeedSigil: The altar needs a Mirror Sigil.
+    }
+  }
+  Bestiary:
+  {
+    Rootwarden: The forest's first guardian. It wakes for the sun and sleeps when it sets, and it has never let an intruder pass.
+    Mimesis: It watched every battle you fought and learned them all. It has never had a single original thought.
+    GloomcapSovereign: It grew from the first spore to drift into the glowing caves, and it considers every mushroom down there one of its subjects.
+    CantorOfTheDeep: Sailors who hear its song swear it is in their own voice. They are right.
+    Archivist: The Dungeon's librarian. It has copied every book ever written there, and it writes nothing of its own.
+  }
+  BossChecklist:
+  {
+    Rootwarden:
+    {
+      SpawnInfo: Use an [i:NotOriginal/AncientAcorn] on the forest surface during the day.
+      Despawn: The Rootwarden sinks back into the earth...
+    }
+    Mimesis:
+    {
+      SpawnInfo: After the Moon Lord, place an [i:NotOriginal/AltarOfReflectionItem] and right-click it at night while carrying a [i:NotOriginal/MirrorSigil].
+      Despawn: Mimesis forgets you.
+    }
+    GloomcapSovereign:
+    {
+      SpawnInfo: Use a [i:NotOriginal/LuminousSporeBulb] in a Glowing Mushroom biome.
+      Despawn: The Gloomcap Sovereign withdraws into the mycelium...
+    }
+    CantorOfTheDeep:
+    {
+      SpawnInfo: Use a [i:NotOriginal/SirenConch] at the ocean in Hardmode.
+      Despawn: The song fades beneath the waves...
+    }
+    Archivist:
+    {
+      SpawnInfo: After Plantera, use a [i:NotOriginal/ForbiddenIndex] in the Dungeon.
+      Despawn: The Archivist closes the book on you.
+    }
+  }
 }
