@@ -1684,6 +1684,616 @@ Items: {
 		DisplayName: Point of Origin
 		Tooltip: "Marks where you stood 5 seconds ago\nEach hit you land fires a beam from that point to the target"
 	}
+	Clawpick: {
+		DisplayName: Clawpick
+		Tooltip: "Doubles as a pickaxe\nSwings fling two pebbles"
+	}
+	Wickblade: {
+		DisplayName: Wickblade
+		Tooltip: Each swing releases a homing wisp
+	}
+	Mossmaul: {
+		DisplayName: Mossmaul
+		Tooltip: "Doubles as a hammer\nHits send shockwaves along the ground both ways"
+	}
+	Riposte: {
+		DisplayName: Riposte
+		Tooltip: If you're hit just after you start a swing, your next hit ripostes for triple damage
+	}
+	Gearsaw: {
+		DisplayName: Gearsaw
+		Tooltip: "Throws a grinding gear that comes back to you\nUp to two at once"
+	}
+	Petalstorm: {
+		DisplayName: Petalstorm
+		Tooltip: Swings scatter five homing petals
+	}
+	KhopeshOfKings: {
+		DisplayName: Khopesh of Kings
+		Tooltip: Swings throw a khopesh that circles you once, then flies at the cursor
+	}
+	UmbraEdge: {
+		DisplayName: Umbra Edge
+		Tooltip: Swings alternate between a sun disc and a crescent moon
+	}
+	Meridian: {
+		DisplayName: Meridian
+		Tooltip: Swings draw a line of starlight through the cursor, alternating across and down
+	}
+	Apotheosis: {
+		DisplayName: Apotheosis
+		Tooltip: "Swings call three holy spears down on the cursor\nEvery third swing calls a pillar of light"
+	}
+	ShamblersClub: {
+		DisplayName: Shambler's Club
+		Tooltip: Hits release a spore cloud
+	}
+	EchoKnightsBlade: {
+		DisplayName: Echo Knight's Blade
+		Tooltip: Hits echo for 40% damage
+	}
+	PebbleShotsling: {
+		DisplayName: Pebble Shotsling
+		Tooltip: "Flings four pebbles at once\nNeeds no ammo"
+	}
+	WispfireBow: {
+		DisplayName: Wispfire Bow
+		Tooltip: Arrows become homing wispfire
+	}
+	Thornspitter: {
+		DisplayName: Thornspitter
+		Tooltip: Bullets become seeds that sprout poisonous thorn bushes where they land
+	}
+	DuelistsLongbow: {
+		DisplayName: Duelist's Longbow
+		Tooltip: Every third arrow is a piercing steel arrow for double damage
+	}
+	Escapement: {
+		DisplayName: Escapement
+		Tooltip: "Shots fired on the beat deal double damage\nWatch for the ticking sparks"
+	}
+	PollenCannon: {
+		DisplayName: Pollen Cannon
+		Tooltip: "Lobs a pollen shell that bursts into six homing petals\nNeeds no ammo"
+	}
+	SunbargeBow: {
+		DisplayName: Sunbarge Bow
+		Tooltip: Arrows call a sunbeam down on whatever they hit
+	}
+	CoronaRifle: {
+		DisplayName: Corona Rifle
+		Tooltip: Bullets become eclipse rounds that leave a ring of light on hit
+	}
+	SextantGun: {
+		DisplayName: Sextant Gun
+		Tooltip: Bullets bounce on to the next nearest enemy, up to twice
+	}
+	LastRites: {
+		DisplayName: Last Rites
+		Tooltip: Bullets become holy shards that split into three when they land
+	}
+	JackalFangs: {
+		DisplayName: Jackal Fangs
+		Tooltip: "Throws three fangs\nNeeds no ammo"
+	}
+	HollowLongbow: {
+		DisplayName: Hollow Longbow
+		Tooltip: Each arrow is joined by two homing echo arrows
+	}
+	GeodeWand: {
+		DisplayName: Geode Wand
+		Tooltip: Fires a crystal that shatters into four homing shards
+	}
+	WispLantern: {
+		DisplayName: Wisp Lantern
+		Tooltip: Releases three homing wisps
+	}
+	WildgrowthTome: {
+		DisplayName: Wildgrowth Tome
+		Tooltip: Sends a creeping vine along the ground
+	}
+	FeintTome: {
+		DisplayName: Feint Tome
+		Tooltip: Bolts fly off in a random direction, then dart at the nearest enemy
+	}
+	ChronoSpark: {
+		DisplayName: Chrono Spark
+		Tooltip: Bolts rewind back along their path, able to hit everything again
+	}
+	BloomheartStaff: {
+		DisplayName: Bloomheart Staff
+		Tooltip: "Fires three homing petals\nEach petal heals you 1 life when it hits"
+	}
+	BookOfTheDead: {
+		DisplayName: Book of the Dead
+		Tooltip: Mummified hands burst from the ground under the cursor
+	}
+	DuskflareTome: {
+		DisplayName: Duskflare Tome
+		Tooltip: A flare that bursts into eclipse fire and three homing moths
+	}
+	AtlasOfElsewhere: {
+		DisplayName: Atlas of Elsewhere
+		Tooltip: Bolts vanish, then reappear behind the nearest enemy
+	}
+	ScriptureOfSilence: {
+		DisplayName: Scripture of Silence
+		Tooltip: Writes five rings of scripture around the cursor that go off one after another
+	}
+	TwigsnapWand: {
+		DisplayName: Twigsnap Wand
+		Tooltip: Fires a twig that snaps into two splinters
+	}
+	PhantomQuill: {
+		DisplayName: Phantom Quill
+		Tooltip: Quills pass through walls
+	}
+	Sunstaff: {
+		DisplayName: Sunstaff
+		Tooltip: Casts a slow sun that pulses light as it travels
+	}
+	BurrowlingStaff: {
+		DisplayName: Burrowling Staff
+		Tooltip: Summons a burrowling that bursts out of the ground under enemies
+	}
+	KeepersCenser: {
+		DisplayName: Keeper's Censer
+		Tooltip: Summons a floating lantern that fires homing wisps
+	}
+	MosslingStaff: {
+		DisplayName: Mossling Staff
+		Tooltip: Summons a mossling that rams and poisons enemies
+	}
+	SquiresBanner: {
+		DisplayName: Squire's Banner
+		Tooltip: Summons a squire that charges in with a lance
+	}
+	ClockworkSentryRod: {
+		DisplayName: Clockwork Sentry Rod
+		Tooltip: Summons a clockwork turret that fires on every beat
+	}
+	PodStaff: {
+		DisplayName: Pod Staff
+		Tooltip: Summons a pollen pod that spits homing petals
+	}
+	CanopicStaff: {
+		DisplayName: Canopic Staff
+		Tooltip: Summons a canopic jar that releases homing spirits
+	}
+	MothlightStaff: {
+		DisplayName: Mothlight Staff
+		Tooltip: Summons an eclipse moth that fires homing dust
+	}
+	CompassRoseStaff: {
+		DisplayName: Compass Rose Staff
+		Tooltip: Summons a compass that fires four needles of light
+	}
+	ChoirOfTheForsaken: {
+		DisplayName: Choir of the Forsaken
+		Tooltip: Summons a forsaken angel that sings rings of light at enemies
+	}
+	Wraithbell: {
+		DisplayName: Wraithbell
+		Tooltip: Summons a floating bell that tolls when enemies come close
+	}
+	DroneRemote: {
+		DisplayName: Drone Remote
+		Tooltip: Summons a drone that fires lasers
+	}
+	ShadeWhip: {
+		DisplayName: Shade Whip
+		Tooltip: "25 summon tag damage\nYour summons' hits on the target have a 25% chance to strike again for half"
+	}
+	HeartwoodSeed: {
+		DisplayName: Heartwood Seed
+		Tooltip: "+2 life regeneration on the surface during the day\nEvery 6th hit makes roots burst up under the target"
+	}
+	SporeSac: {
+		DisplayName: Spore Sac
+		Tooltip: Releases a spore cloud around you every 4 seconds
+	}
+	MatriarchsVeil: {
+		DisplayName: Matriarch's Veil
+		Tooltip: 12% chance to dodge a hit in a puff of sand
+	}
+	CrackedBell: {
+		DisplayName: Cracked Bell
+		Tooltip: Getting hurt sends out a ring of embers
+	}
+	SirensHeart: {
+		DisplayName: Siren's Heart
+		Tooltip: "Lets you breathe and swim freely underwater\n15% more damage while in water"
+	}
+	PrismCore: {
+		DisplayName: Prism Core
+		Tooltip: Every 5 seconds, fires a beam of light at the nearest enemy
+	}
+	FrozenHeart: {
+		DisplayName: Frozen Heart
+		Tooltip: "+6 defense\nEnemies that touch you are chilled"
+	}
+	AnnotatedCodex: {
+		DisplayName: Annotated Codex
+		Tooltip: Your magic and ranged shots sometimes fire an extra copy
+	}
+	HeraldsFeather: {
+		DisplayName: Herald's Feather
+		Tooltip: Jumping calls three falling stars down around you
+	}
+	HollowMirror: {
+		DisplayName: Hollow Mirror
+		Tooltip: 25% chance that a projectile hitting you fires a mirror shard back for twice the damage
+	}
+	FirstPage: {
+		DisplayName: First Page
+		Tooltip: Your first hit on each enemy deals triple damage
+	}
+	LoamHeart: {
+		DisplayName: Loam Heart
+		Tooltip: While you're on the ground, a tremor knocks nearby enemies back every 4 seconds
+	}
+	KeepersWick: {
+		DisplayName: Keeper's Wick
+		Tooltip: "You glow with wisp light\nEnemies close to you take 8% more damage from you"
+	}
+	ColossusBark: {
+		DisplayName: Colossus Bark
+		Tooltip: While standing still, you take 20% less damage and attackers take thorn damage
+	}
+	RiposteCharm: {
+		DisplayName: Riposte Charm
+		Tooltip: After you're hit, your next three hits are critical
+	}
+	Mainspring: {
+		DisplayName: Mainspring
+		Tooltip: Winds up every 10 seconds; your next shot fires twice
+	}
+	BloomSeed: {
+		DisplayName: Bloom Seed
+		Tooltip: "Below half life: +6 life regeneration, and a homing petal flies out every 2 seconds"
+	}
+	SovereignsCartouche: {
+		DisplayName: Sovereign's Cartouche
+		Tooltip: Every 6 seconds, if enemies are close, a sand burst erupts around you
+	}
+	EclipseScale: {
+		DisplayName: Eclipse Scale
+		Tooltip: "Turns every 8 seconds: day gives 12% more damage, night gives 12 defense"
+	}
+	CartographersCompass: {
+		DisplayName: Cartographer's Compass
+		Tooltip: Every 5 seconds, the map square under the cursor detonates
+	}
+	HaloOfTheForsaken: {
+		DisplayName: Halo of the Forsaken
+		Tooltip: "Once every 3 minutes, a fatal hit leaves you at 1 life instead\nYou're briefly invincible afterwards"
+	}
+	PyromancersKit: {
+		DisplayName: Pyromancer's Kit
+		Tooltip: "Tinder Box and Lamp Oil Flask in one\nYou deal 10% more damage to burning enemies"
+	}
+	LivingEcosystem: {
+		DisplayName: Living Ecosystem
+		Tooltip: "Seedling Pouch and Ant Colony Jar in one\n+1 minion slot"
+	}
+	CarillonOfRest: {
+		DisplayName: Carillon of Rest
+		Tooltip: "Tolling Charm and Siren's Lullaby in one\nSleeping enemies take 20% more damage"
+	}
+	CometStompers: {
+		DisplayName: Comet Stompers
+		Tooltip: "Bouncecap and Meteor Anklet in one\nHitting an enemy while falling onto it bursts into stars"
+	}
+	WardensChains: {
+		DisplayName: Warden's Chains
+		Tooltip: "Hunter's Snare and Chainlink Sash in one\nSnared enemies take 15% more damage"
+	}
+	ReapersLedger: {
+		DisplayName: Reaper's Ledger
+		Tooltip: "Execution Scroll and Grave Lantern in one\nExecutions heal you 10 life"
+	}
+	DuelistsThornguard: {
+		DisplayName: Duelist's Thornguard
+		Tooltip: "Duelist's Glove and Thornheart in one\n+4 defense, and attackers take thorn damage"
+	}
+	GlacialCore: {
+		DisplayName: Glacial Core
+		Tooltip: "Frozen Tear and Pressure Valve in one\nChilled enemies take 10% more damage"
+	}
+	VigilOfTwo: {
+		DisplayName: Vigil of Two
+		Tooltip: "Watcher's Eye and Twin Soul in one\n8% more damage"
+	}
+	GrandLedger: {
+		DisplayName: Grand Ledger
+		Tooltip: "Echo Ledger, Marginalia Bookmark and Celestial Abacus in one\n5% more critical strike chance"
+	}
+	BurrowlingPaw: {
+		DisplayName: Burrowling Paw
+		Tooltip: 25% faster mining
+	}
+	WispInAJar: {
+		DisplayName: Wisp in a Jar
+		Tooltip: You glow, and a wisp fires at nearby enemies
+	}
+	GearworkGauntlet: {
+		DisplayName: Gearwork Gauntlet
+		Tooltip: "8% faster melee\nEvery 6th melee hit fires a gear at another enemy"
+	}
+	MirageMirrorShard: {
+		DisplayName: Mirage Mirror Shard
+		Tooltip: 8% chance to dodge a hit
+	}
+	EchoKnightsCrest: {
+		DisplayName: Echo Knight's Crest
+		Tooltip: "+8 defense\nGetting hurt sends out four echo blades"
+	}
+	PollenSachet: {
+		DisplayName: Pollen Sachet
+		Tooltip: Kills heal you 2 life
+	}
+	SunDiskAmulet: {
+		DisplayName: Sun Disk Amulet
+		Tooltip: "10% more damage during the day\n5% more critical strike chance at night"
+	}
+	MothDustPouch: {
+		DisplayName: Moth Dust Pouch
+		Tooltip: Critical hits confuse enemies that aren't bosses
+	}
+	AtlasFragment: {
+		DisplayName: Atlas Fragment
+		Tooltip: "+1 minion slot and +1 sentry slot\n5% more damage"
+	}
+	KindredPotion: {
+		DisplayName: Kindred Potion
+		Tooltip: Every 15 hits from your summons heal you 2 life
+	}
+	StaticPotion: {
+		DisplayName: Static Potion
+		Tooltip: "Moving builds static charge\nWhen fully charged, your next hit releases a burst of lightning"
+	}
+	PinataPotion: {
+		DisplayName: Piñata Potion
+		Tooltip: Hitting enemies sometimes knocks loose a silver coin
+	}
+	LastBreathPotion: {
+		DisplayName: Last Breath Potion
+		Tooltip: When you die, you explode
+	}
+	GamblerPotion: {
+		DisplayName: Gambler's Potion
+		Tooltip: Each hit has a small chance to deal triple damage, and the same chance to deal a quarter
+	}
+	VampirePotion: {
+		DisplayName: Vampire Potion
+		Tooltip: Kills heal you 2 life (once a second)
+	}
+	ChillAuraPotion: {
+		DisplayName: Chill Aura Potion
+		Tooltip: Enemies near you are chilled
+	}
+	GuardPotion: {
+		DisplayName: Guard Potion
+		Tooltip: After 10 seconds without being hurt, the next hit you take is halved
+	}
+	HomingPotion: {
+		DisplayName: Homing Potion
+		Tooltip: Your ranged and magic projectiles gently home in on enemies
+	}
+	BloodlustPotion: {
+		DisplayName: Bloodlust Potion
+		Tooltip: "Kills send you into a 3 second frenzy\nDuring a frenzy, your hits throw blood sparks"
+	}
+	ProspectorPotion: {
+		DisplayName: Prospector Potion
+		Tooltip: Enemies you kill underground sometimes drop ore
+	}
+	LuminaPotion: {
+		DisplayName: Lumina Potion
+		Tooltip: Your projectiles light up their surroundings
+	}
+	StormcallPotion: {
+		DisplayName: Stormcall Potion
+		Tooltip: While it rains, lightning strikes the nearest enemy every 3 seconds
+	}
+	AnglersLuckPotion: {
+		DisplayName: Angler's Luck Potion
+		Tooltip: 25% chance to catch two fish at once
+	}
+	ReboundPotion: {
+		DisplayName: Rebound Potion
+		Tooltip: Enemies that touch you are knocked back hard
+	}
+	EchoPotion: {
+		DisplayName: Echo Potion
+		Tooltip: Every 6th hit echoes for half damage
+	}
+	QuickdrawPotion: {
+		DisplayName: Quickdraw Potion
+		Tooltip: Your first hit after switching weapons deals double damage
+	}
+	SpitePotion: {
+		DisplayName: Spite Potion
+		Tooltip: Getting hurt fires a homing spite bolt back for three times the damage
+	}
+	GalePotion: {
+		DisplayName: Gale Potion
+		Tooltip: Jumping releases a gust that blows nearby enemies away
+	}
+	FusePotion: {
+		DisplayName: Fuse Potion
+		Tooltip: Every 8th shot also leaves a delayed bomb at the cursor
+	}
+	Loamhide: {
+		DisplayName: Loamhide
+		Tooltip: Tough hide from the Burrowmother
+	}
+	WispWax: {
+		DisplayName: Wisp Wax
+		Tooltip: Still warm
+	}
+	Thornhide: {
+		DisplayName: Thornhide
+		Tooltip: Bark that grows thorns when touched
+	}
+	ValorShard: {
+		DisplayName: Valor Shard
+		Tooltip: A splinter of a duelist's resolve
+	}
+	CogAlloy: {
+		DisplayName: Cog Alloy
+		Tooltip: Ticks faintly
+	}
+	BloomCore: {
+		DisplayName: Bloom Core
+		Tooltip: It beats like a heart
+	}
+	PharaohsGilt: {
+		DisplayName: Pharaoh's Gilt
+		Tooltip: Gold from a sunken kingdom
+	}
+	PenumbralSilk: {
+		DisplayName: Penumbral Silk
+		Tooltip: Half of it is always in shadow
+	}
+	StarchartVellum: {
+		DisplayName: Starchart Vellum
+		Tooltip: Every star has been charted. Most of them wrong.
+	}
+	Godspark: {
+		DisplayName: Godspark
+		Tooltip: What was left when the god turned away
+	}
+	WrigglingLure: {
+		DisplayName: Wriggling Lure
+		Tooltip: "Summons the Burrowmother\nUse underground after King Slime"
+		WrongPlace: It needs to be used underground, after King Slime.
+	}
+	UnlitLantern: {
+		DisplayName: Unlit Lantern
+		Tooltip: "Summons the Lanternkeeper\nUse on the surface at night, after the Eater of Worlds or the Brain of Cthulhu"
+		WrongPlace: It needs to be lit on the surface at night, after the Eater of Worlds or the Brain of Cthulhu.
+	}
+	MossyEffigy: {
+		DisplayName: Mossy Effigy
+		Tooltip: "Summons the Verdant Colossus\nUse in the Jungle after Skeletron"
+		WrongPlace: It needs to be used in the Jungle, after Skeletron.
+	}
+	DuelistsGauntlet: {
+		DisplayName: Duelist's Gauntlet
+		Tooltip: "Challenges Ser Mirrin\nUse underground in Hardmode"
+		WrongPlace: Throw it down underground, in Hardmode.
+	}
+	WindingKey: {
+		DisplayName: Winding Key
+		Tooltip: "Summons Tick and Tock\nUse at night after a mechanical boss"
+		WrongPlace: It only turns at night, after a mechanical boss.
+	}
+	WitheredBloom: {
+		DisplayName: Withered Bloom
+		Tooltip: "Summons the Heartbloom\nUse in the Underground Jungle after Plantera"
+		WrongPlace: It needs the Underground Jungle, after Plantera.
+	}
+	CartoucheOfKings: {
+		DisplayName: Cartouche of Kings
+		Tooltip: "Summons the Dune Sovereign\nUse in the Desert by day, after Golem"
+		WrongPlace: It needs the Desert sun, after Golem.
+	}
+	SmokedGlass: {
+		DisplayName: Smoked Glass
+		Tooltip: "Summons Penumbra\nUse at night after the Lunatic Cultist"
+		WrongPlace: Look through it at night, after the Lunatic Cultist.
+	}
+	UnchartedMap: {
+		DisplayName: Uncharted Map
+		Tooltip: "Summons the Cartographer\nUse after the Celestial Pillars"
+		WrongPlace: The map stays blank until the Celestial Pillars fall.
+	}
+	UnansweredPrayer: {
+		DisplayName: Unanswered Prayer
+		Tooltip: "Calls down The Unwritten\nUse at night after The Original"
+		WrongPlace: Pray at night, after The Original has fallen.
+	}
+	BurrowmotherBag: {
+		DisplayName: Treasure Bag (Burrowmother)
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+	LanternkeeperBag: {
+		DisplayName: Treasure Bag (Lanternkeeper)
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+	ColossusBag: {
+		DisplayName: Treasure Bag (Verdant Colossus)
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+	MirrinBag: {
+		DisplayName: Treasure Bag (Ser Mirrin)
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+	ClockworkBag: {
+		DisplayName: Treasure Bag (Tick and Tock)
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+	HeartbloomBag: {
+		DisplayName: Treasure Bag (Heartbloom)
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+	SovereignBag: {
+		DisplayName: Treasure Bag (Dune Sovereign)
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+	PenumbraBag: {
+		DisplayName: Treasure Bag (Penumbra)
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+	CartographerBag: {
+		DisplayName: Treasure Bag (Cartographer)
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+	UnwrittenBag: {
+		DisplayName: Treasure Bag (The Unwritten)
+		Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+	}
+	BurrowmotherTrophyItem: {
+		DisplayName: Burrowmother Trophy
+		Tooltip: ""
+	}
+	LanternkeeperTrophyItem: {
+		DisplayName: Lanternkeeper Trophy
+		Tooltip: ""
+	}
+	ColossusTrophyItem: {
+		DisplayName: Verdant Colossus Trophy
+		Tooltip: ""
+	}
+	MirrinTrophyItem: {
+		DisplayName: Ser Mirrin Trophy
+		Tooltip: ""
+	}
+	ClockworkTrophyItem: {
+		DisplayName: Tick and Tock Trophy
+		Tooltip: ""
+	}
+	HeartbloomTrophyItem: {
+		DisplayName: Heartbloom Trophy
+		Tooltip: ""
+	}
+	SovereignTrophyItem: {
+		DisplayName: Dune Sovereign Trophy
+		Tooltip: ""
+	}
+	PenumbraTrophyItem: {
+		DisplayName: Penumbra Trophy
+		Tooltip: ""
+	}
+	CartographerTrophyItem: {
+		DisplayName: Cartographer Trophy
+		Tooltip: ""
+	}
+	UnwrittenTrophyItem: {
+		DisplayName: The Unwritten Trophy
+		Tooltip: ""
+	}
 }
 
 NPCs: {
@@ -1739,6 +2349,110 @@ NPCs: {
 			Death: ...Then you are the first. Make something of it.
 		}
 	}
+	Burrowmother.DisplayName: Burrowmother
+	Lanternkeeper: {
+		DisplayName: The Lanternkeeper
+
+		Dialogue: {
+			Spawn: Who walks the dark without a light?
+			Phase: The wick burns lower. So will you.
+			Death: The lantern goes out... keep it burning for me.
+		}
+	}
+	VerdantColossus.DisplayName: Verdant Colossus
+	SerMirrin: {
+		DisplayName: Ser Mirrin, the Echo Duelist
+
+		Dialogue: {
+			Spawn: Draw. I'll answer in kind.
+			Phase: Good. Now I'm taking you seriously.
+			Parry: Too eager!
+			Death: A fine duel... I yield.
+		}
+	}
+	ClockworkTick.DisplayName: Tick
+	ClockworkTock.DisplayName: Tock
+	Heartbloom.DisplayName: Heartbloom
+	PollenPod.DisplayName: Pollen Pod
+	DuneSovereign: {
+		DisplayName: The Dune Sovereign
+
+		Dialogue: {
+			Spawn: Kneel before the sand.
+			Phase: The sun itself serves me!
+			Death: My kingdom... was only ever sand.
+		}
+	}
+	Penumbra: {
+		DisplayName: Penumbra, the Eclipse Moth
+
+		Dialogue: {
+			Spawn: Day and night, both at once. Choose where to stand.
+			Phase: The eclipse deepens.
+			Death: The light... comes back...
+		}
+	}
+	Cartographer: {
+		DisplayName: The Cartographer
+
+		Dialogue: {
+			Spawn: I have mapped every step you will take.
+			Phase: You were not on my map.
+			Death: Then the world is bigger than I drew it.
+		}
+	}
+	TheUnwritten: {
+		DisplayName: The Unwritten
+
+		Dialogue: {
+			Spawn: You prayed, and kept praying. Very well. I have come down.
+			Abandon: I left this land once. I can leave it again.
+			Return: You are still here. Stubborn, like the ones who built my world.
+			LastPrayer: You built my creation and asked me to look. I am looking now.
+			Death: So this is what they made in my absence... Forgive me.
+		}
+	}
+	UnwrittenShade.DisplayName: Forsaken Shade
+	SaplingSprite.DisplayName: Sapling Sprite
+	MossbackBeetle.DisplayName: Mossback Beetle
+	Burrowling.DisplayName: Burrowling
+	CobbleCrawler.DisplayName: Cobble Crawler
+	GlowcapShambler.DisplayName: Glowcap Shambler
+	SporeBat.DisplayName: Spore Bat
+	LampWisp.DisplayName: Lamp Wisp
+	Candlewick.DisplayName: Candlewick
+	MirageJackal.DisplayName: Mirage Jackal
+	DuneSkipper.DisplayName: Dune Skipper
+	DustDevil.DisplayName: Dust Devil
+	ScarabSwarmer.DisplayName: Scarab Swarmer
+	BellWraith.DisplayName: Bell Wraith
+	CinderSlug.DisplayName: Cinder Slug
+	ThornbackToad.DisplayName: Thornback Toad
+	VineLurker.DisplayName: Vine Lurker
+	SirenEel.DisplayName: Siren Eel
+	PrismMoth.DisplayName: Prism Moth
+	EchoArcher.DisplayName: Echo Archer
+	CoralCrab.DisplayName: Coral Crab
+	FrostRevenant.DisplayName: Frost Revenant
+	RimeElemental.DisplayName: Rime Elemental
+	ClockworkDrone.DisplayName: Clockwork Drone
+	GearSpider.DisplayName: Gear Spider
+	InkPhantom.DisplayName: Ink Phantom
+	PaperGolem.DisplayName: Paper Golem
+	BloomMantis.DisplayName: Bloom Mantis
+	PollenDrifter.DisplayName: Pollen Drifter
+	SunPriest.DisplayName: Sun Priest
+	MummySentinel.DisplayName: Mummy Sentinel
+	StarHound.DisplayName: Star Hound
+	MeteorWisp.DisplayName: Meteor Wisp
+	EclipseMoth.DisplayName: Eclipse Moth
+	VoidWatcher.DisplayName: Void Watcher
+	CartographSentry.DisplayName: Cartograph Sentry
+	MirrorShade.DisplayName: Mirror Shade
+	ShatteredEcho.DisplayName: Shattered Echo
+	UnwrittenAcolyte.DisplayName: Unwritten Acolyte
+	FallenSeraph.DisplayName: Fallen Seraph
+	EchoKnight.DisplayName: Echo Knight
 }
 
 Projectiles: {
@@ -1930,6 +2644,40 @@ Projectiles: {
 	WatcherBolt.DisplayName: Watcher Bolt
 	TwinShadow.DisplayName: Twin Soul
 	Breadcrumb.DisplayName: Breadcrumb
+	HOrb.DisplayName: Bolt
+	HShard.DisplayName: Shard
+	HBeam.DisplayName: Beam
+	HZone.DisplayName: Mark
+	HRing.DisplayName: Shockwave
+	HFalling.DisplayName: Falling Shard
+	HWave.DisplayName: Tremor
+	FOrb.DisplayName: Bolt
+	FShard.DisplayName: Shard
+	FWave.DisplayName: Tremor
+	DelayedBurst.DisplayName: Scripture
+	ThornBush.DisplayName: Thorn Bush
+	SeedRound.DisplayName: Seed
+	GearsawProj.DisplayName: Gearsaw
+	OrbitingKhopesh.DisplayName: Khopesh of Kings
+	BurrowlingMinion.DisplayName: Burrowling
+	MosslingMinion.DisplayName: Mossling
+	SquireMinion.DisplayName: Squire
+	MothMinion.DisplayName: Eclipse Moth
+	ChoirAngel.DisplayName: Forsaken Angel
+	RemoteDrone.DisplayName: Drone
+	KeeperLantern.DisplayName: Keeper's Lantern
+	CompassSentry.DisplayName: Compass Rose
+	WraithbellSentry.DisplayName: Wraithbell
+	ClockSentry.DisplayName: Clockwork Sentry
+	PodSentry.DisplayName: Pollen Pod
+	CanopicJar.DisplayName: Canopic Jar
+	ShadeWhipProjectile.DisplayName: Shade Whip
+	SunArrow.DisplayName: Sun Arrow
+	CoronaRound.DisplayName: Corona Round
+	SextantRound.DisplayName: Sextant Round
+	HealPetal.DisplayName: Petal
+	Duskflare.DisplayName: Duskflare
+	PulsingSun.DisplayName: Sun
 }
 
 Buffs: {
@@ -2226,6 +2974,118 @@ Buffs: {
 		DisplayName: Encased
 		Description: Frozen solid, but nothing can hurt you
 	}
+	BurrowlingBuff: {
+		DisplayName: Burrowling
+		Description: A burrowling is fighting for you
+	}
+	MosslingBuff: {
+		DisplayName: Mossling
+		Description: A mossling is fighting for you
+	}
+	SquireBuff: {
+		DisplayName: Squire
+		Description: A squire is fighting for you
+	}
+	MothBuff: {
+		DisplayName: Eclipse Moth
+		Description: An eclipse moth is fighting for you
+	}
+	ChoirBuff: {
+		DisplayName: Forsaken Choir
+		Description: A forsaken angel sings for you
+	}
+	RemoteDroneBuff: {
+		DisplayName: Drone
+		Description: A drone is fighting for you
+	}
+	ShadeTag: {
+		DisplayName: Shade Tag
+		Description: Summon hits may strike twice
+	}
+	Umbral: {
+		DisplayName: Umbral
+		Description: The darkness is eating you. Find the light!
+	}
+	KindredBuff: {
+		DisplayName: Kindred
+		Description: Your summons' hits sometimes heal you
+	}
+	StaticBuff: {
+		DisplayName: Static
+		Description: Moving builds static charge
+	}
+	PinataBuff: {
+		DisplayName: Piñata
+		Description: Hits sometimes knock loose a coin
+	}
+	LastBreathBuff: {
+		DisplayName: Last Breath
+		Description: You'll explode when you die
+	}
+	GamblerBuff: {
+		DisplayName: Gambler
+		Description: Your hits are a gamble
+	}
+	VampireBuff: {
+		DisplayName: Vampire
+		Description: Kills heal you
+	}
+	ChillAuraBuff: {
+		DisplayName: Chill Aura
+		Description: Enemies near you are chilled
+	}
+	GuardBuff: {
+		DisplayName: Guard
+		Description: The first hit after a quiet moment is halved
+	}
+	HomingBuff: {
+		DisplayName: Homing
+		Description: Your shots home in on enemies
+	}
+	BloodlustBuff: {
+		DisplayName: Bloodlust
+		Description: Kills send you into a frenzy
+	}
+	ProspectorBuff: {
+		DisplayName: Prospector
+		Description: Enemies underground may drop ore
+	}
+	LuminaBuff: {
+		DisplayName: Lumina
+		Description: Your projectiles glow
+	}
+	StormcallBuff: {
+		DisplayName: Stormcall
+		Description: Lightning answers you in the rain
+	}
+	AnglersLuckBuff: {
+		DisplayName: Angler's Luck
+		Description: Fish sometimes come in pairs
+	}
+	ReboundBuff: {
+		DisplayName: Rebound
+		Description: Attackers are knocked back
+	}
+	EchoBuff: {
+		DisplayName: Echo
+		Description: Every 6th hit echoes
+	}
+	QuickdrawBuff: {
+		DisplayName: Quickdraw
+		Description: Your first hit after switching weapons is doubled
+	}
+	SpiteBuff: {
+		DisplayName: Spite
+		Description: Getting hurt fires back
+	}
+	GaleBuff: {
+		DisplayName: Gale
+		Description: Jumping makes a gust
+	}
+	FuseBuff: {
+		DisplayName: Fuse
+		Description: Every 8th shot leaves a bomb
+	}
 }
 
 Tiles: {
@@ -2249,6 +3109,57 @@ Bestiary: {
 	MirageMatriarch: She has shown so many travellers what they wanted to see that she has forgotten what she looks like herself.
 	Refractor: A prism that grew a will. Everything it shoots is only light, broken into colours, and it all still hurts.
 	TheOriginal: Every guardian, every echo, every reflection in this world was copied from it. It has been waiting a very long time for someone to notice.
+	Burrowmother: A mother mole the size of a cart. She tunnels under her prey and keeps her brood close.
+	Lanternkeeper: A ghost that still carries the lantern it was buried with, looking for someone to light the way for.
+	VerdantColossus: The jungle grew around an old stone giant until it could not tell where the stone ended.
+	SerMirrin: An echo of a knight who never lost a duel. He fights the way you fight.
+	ClockworkTick: Tick runs fast, so that Tock never has to.
+	ClockworkTock: Tock keeps the time. Every beat, the world shakes a little.
+	Heartbloom: A flower that took root in a fallen heart. Its pods keep it safe.
+	DuneSovereign: A pharaoh whose kingdom sank beneath the sand. He still holds court.
+	Penumbra: A moth that lives at the edge of an eclipse, where light and shadow meet.
+	Cartographer: It mapped the whole world, and then began to redraw it.
+	TheUnwritten: The god the old builders prayed to. It turned away from this land long ago.
+	SaplingSprite: A seedling that woke up before it learned to stand. It throws seeds at anything taller than it.
+	MossbackBeetle: Its shell is mostly moss by now. Hit it from behind; the front is far tougher than it looks.
+	Burrowling: A Burrowmother's pup. It hops out of the dirt to see who's walking on its roof.
+	CobbleCrawler: Loose stones that learned to walk. Break it and the pieces keep flying.
+	GlowcapShambler: A mushroom that grew legs and a grudge. It bursts into spores when it falls.
+	SporeBat: It roosts upside down in the glowing caves and dives at the first light it sees.
+	LampWisp: A little flame that slipped out of the Lanternkeeper's lantern and never went back.
+	Candlewick: Wax and wick, walking. Wherever it steps, something catches fire.
+	MirageJackal: Half of it is never quite there. The teeth are always real, though.
+	DuneSkipper: It skips across the sand like a stone on water.
+	DustDevil: A desert wind that got angry and stayed that way.
+	ScarabSwarmer: One scarab of many. Where there is one, the rest are already flying.
+	BellWraith: The ghost of a bell-ringer, still tolling for a service no one comes to.
+	CinderSlug: Slow, patient and always burning. It leaves a trail you shouldn't follow.
+	ThornbackToad: Its tongue is barbed. So is its back. So is its temper.
+	VineLurker: A plant that waits in the dark jungle and spits thorns at anything warm.
+	SirenEel: It sings under the waves. By the time you hear it, it has already found you.
+	PrismMoth: Drawn to light, and bending every bit of it into something sharp.
+	EchoArcher: An echo of an archer. It never stays in one place long enough to be hit.
+	CoralCrab: Its claws are coral and its shell is worse. Get behind it.
+	FrostRevenant: Someone who froze in the snow and refused to stay down.
+	RimeElemental: A shard of Rimeheart's cold that learned to think for itself.
+	ClockworkDrone: A scout for Tick and Tock. It keeps perfect time and perfect aim.
+	GearSpider: Eight legs, forty gears, no off switch.
+	InkPhantom: Spilled ink from the Archivist's books, given a shape and a hunger.
+	PaperGolem: Pages bound into a body. When it comes apart, every page is a blade.
+	BloomMantis: It hides among the flowers and leaps the moment you look away.
+	PollenDrifter: A cloud of pollen that drifts toward heartbeats.
+	SunPriest: A priest of the Dune Sovereign, still calling down the sun on intruders.
+	MummySentinel: It guarded the pharaoh's door for a thousand years. It still does.
+	StarHound: A hound that runs along the edge of space, chasing falling stars.
+	MeteorWisp: A meteor that never landed. It spits embers at the ground it missed.
+	EclipseMoth: One of Penumbra's brood. It only flies when the light is wrong.
+	VoidWatcher: An eye that opened in the empty sky. It does not blink.
+	CartographSentry: A marker the Cartographer left behind. It defends its square of the map.
+	MirrorShade: A reflection that walked out of the mirror and kept walking.
+	ShatteredEcho: Break it, and there are two. That is how echoes work.
+	UnwrittenAcolyte: One who still prays to the Unwritten, and expects an answer.
+	FallenSeraph: A servant of the god who abandoned this land. It fell when its god turned away.
+	EchoKnight: The echo of a knight who never stopped fighting. It lunges at anything that comes too close.
 }
 
 BossChecklist: {
@@ -2306,6 +3217,46 @@ BossChecklist: {
 		SpawnInfo: After Mimesis, use a [i:NotOriginal/BlankPage] at night.
 		Despawn: The Original turns the page.
 	}
+	Burrowmother: {
+		SpawnInfo: "Use a [i:NotOriginal/WrigglingLure] underground after King Slime."
+		Despawn: The Burrowmother digs back down.
+	}
+	Lanternkeeper: {
+		SpawnInfo: "Use an [i:NotOriginal/UnlitLantern] on the surface at night, after the Eater of Worlds or the Brain of Cthulhu."
+		Despawn: The lantern goes dark.
+	}
+	VerdantColossus: {
+		SpawnInfo: "Use a [i:NotOriginal/MossyEffigy] in the Jungle after Skeletron."
+		Despawn: The Colossus settles back into the moss.
+	}
+	SerMirrin: {
+		SpawnInfo: "Use a [i:NotOriginal/DuelistsGauntlet] underground in Hardmode."
+		Despawn: Ser Mirrin sheathes his blade.
+	}
+	Clockwork: {
+		SpawnInfo: "Use a [i:NotOriginal/WindingKey] at night after a mechanical boss."
+		Despawn: Tick and Tock wind down.
+	}
+	Heartbloom: {
+		SpawnInfo: "Use a [i:NotOriginal/WitheredBloom] in the Underground Jungle after Plantera."
+		Despawn: The Heartbloom closes its petals.
+	}
+	DuneSovereign: {
+		SpawnInfo: "Use a [i:NotOriginal/CartoucheOfKings] in the Desert by day, after Golem."
+		Despawn: The Sovereign returns to his tomb.
+	}
+	Penumbra: {
+		SpawnInfo: "Use [i:NotOriginal/SmokedGlass] at night after the Lunatic Cultist."
+		Despawn: Penumbra drifts back into the eclipse.
+	}
+	Cartographer: {
+		SpawnInfo: "Use an [i:NotOriginal/UnchartedMap] after the Celestial Pillars."
+		Despawn: The Cartographer rolls up the map.
+	}
+	TheUnwritten: {
+		SpawnInfo: "Use an [i:NotOriginal/UnansweredPrayer] at night after The Original."
+		Despawn: The Unwritten turns away again.
+	}
 }
 
 Misc: {
@@ -2313,4 +3264,21 @@ Misc: {
 	Forgiven: Forgiven
 	DeferredDeath: "{0}'s debt came due."
 	Parry: Parried!
+	Enraged: "{0} is enraged! Return to its home to calm it."
+	TrophyBonus: "Trophy bonus: 6% more damage and +4 defense"
+	Forsaken: Not yet.
+}
+
+
+Resonance: {
+	Label: "Resonance:"
+	Echo: hits echo for 30% damage
+	Ignite: hits set enemies ablaze
+	Frost: hits chill enemies
+	Shards: hits release seeking shards
+	Volley: every 4th shot fires an extra one
+	Vamp: hits heal 1 life
+	Crit: +10% critical strike chance
+	Haste: +12% attack speed
+	Slots: +1 minion slot while held
 }

@@ -14,7 +14,7 @@ namespace NotOriginal.Content.Projectiles.Friendly
 	/// <summary>Visual and debuff flavour shared by the wave 5 bursts and beams.</summary>
 	public enum W5Style
 	{
-		Fire, Ice, Ink, Star, Light, Void, Water, Electric, Music, Steel, Spore, Lunar, Bone, Sand
+		Fire, Ice, Ink, Star, Light, Void, Water, Electric, Music, Steel, Spore, Lunar, Bone, Sand, Petal, Brass, Leaf
 	}
 
 	public static class W5
@@ -66,6 +66,9 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			W5Style.Spore => new Color(90, 156, 255),
 			W5Style.Lunar => new Color(120, 255, 210),
 			W5Style.Bone => new Color(230, 225, 200),
+			W5Style.Petal => new Color(255, 140, 200),
+			W5Style.Brass => new Color(255, 190, 80),
+			W5Style.Leaf => new Color(130, 230, 90),
 			_ => new Color(230, 200, 130),
 		};
 
@@ -83,6 +86,9 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			W5Style.Spore => DustID.GlowingMushroom,
 			W5Style.Lunar => DustID.Vortex,
 			W5Style.Bone => DustID.Bone,
+			W5Style.Petal => DustID.PinkFairy,
+			W5Style.Brass => DustID.Copper,
+			W5Style.Leaf => DustID.JungleGrass,
 			_ => DustID.Sand,
 		};
 
