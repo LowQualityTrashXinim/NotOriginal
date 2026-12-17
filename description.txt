@@ -1,10 +1,11 @@
 Not Original: everything here is an echo of something older.
 
 Content:
-- 5 bosses: the Rootwarden (before King Slime), the Gloomcap Sovereign (after the Eye of Cthulhu), the Cantor of the Deep (early Hardmode), the Archivist (after Plantera) and Mimesis, the Hollow Reflection (after the Moon Lord)
-- 30 weapons across melee, ranged, magic and summoner, from the very start of the game to the very end
-- 6 armor sets, including class sets for magic, melee and summoner
-- 5 potions with unusual effects: echolocation, shockwave landings, spore bursts, projectile deflection and a second chance at life
+- 8 bosses: the Rootwarden, Gloomcap Sovereign, Cinderbell, Cantor of the Deep, Rimeheart, the Archivist, the Starfall Herald and Mimesis, the Hollow Reflection
+- 50 weapons across melee, ranged, magic and summoner, from the very start of the game to the very end
+- 9 armor sets, including class sets for every class
+- 10 potions with unusual effects, from echolocation and blinking to bounties and lightning
+- 10 accessories with mechanics of their own
 - Boss Checklist support
 
 How to start: craft an Ancient Acorn (5 Acorns, 20 Wood, 1 Daybloom at a Work Bench) and use it in the forest during the day.

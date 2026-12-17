@@ -210,3 +210,116 @@ New items are in **bold**. In total: 30 weapons (8 melee, 8 ranged, 7 magic, 7 s
 - **Archivist:** in phase two every attack replays about 1.25 s later. Ink Lines are the attack most likely to stack up, so watch them.
 - **Encore Potion:** it shouldn't trigger while the cooldown debuff is active, and it shouldn't stack with other revive effects.
 - **Multiplayer:** the Whirlpool pull runs on each client for its own player. Mirrorglass and Mirror Ward dodge effects only show on the dodging player's own screen.
+
+---
+
+# Wave 3
+
+## Updated boss order
+
+Rootwarden (pre-King Slime) → Gloomcap Sovereign (post-Eye) → **Cinderbell** (post-Skeletron) → Cantor of the Deep (early HM) → **Rimeheart** (post-mech) → The Archivist (post-Plantera) → **Starfall Herald** (post-Golem) → Mimesis (post-Moon Lord)
+
+## New bosses
+
+### Cinderbell (post-Skeletron, Underworld)
+- **Summon:** *Tarnished Clapper* (6 Hellstone Bar + 20 Bone at an anvil). Use it in the **Underworld** after Skeletron.
+- **Stats:** 6,000 HP, 14 defense, 35 contact damage. Material: **Ember Bronze**.
+- **Attacks:**
+  1. *Toll:* swings and rings, sending out an expanding ring of heat.
+  2. *Pendulum:* swings in an arc above you, shedding embers.
+  3. *Bell Drop:* rises, then slams down and bursts into embers.
+- **Phase 2 (below 50%), "Cracked Bell":** every toll also sprays embers, and *Resonance Cascade* adds three rings in quick succession.
+
+### Rimeheart (post-mech, Snow biome)
+- **Summon:** *Frigid Locket* (30 Ice Block + 5 Hallowed Bar + 3 Soul of Light + 3 Soul of Night at a Mythril/Orichalcum Anvil). Use it in the **Snow biome**.
+- **Stats:** 36,000 HP, 28 defense, 70 contact damage. Material: **Rime Shard**.
+- **Attacks:**
+  1. *Icicle Rain:* warning streaks, then icicles drop from above.
+  2. *Frost Beams:* three beams sweep slowly around the boss after a short telegraph.
+  3. *Shard Orbit:* a ring of shards forms, freezes in place, then launches at you one by one.
+- **Phase 2 (below 50%), "Refraction":** four beams turning in alternating directions, and denser icicles.
+
+### Starfall Herald (post-Golem, Space)
+- **Summon:** *Herald's Beacon* (15 Fallen Star + 10 Echo Crystal + 3 Beetle Husk at a Mythril/Orichalcum Anvil). Use it at **Space height** after Golem.
+- **Stats:** 70,000 HP, 45 defense, 100 contact damage. Material: **Starlit Plume**.
+- **Attacks:**
+  1. *Constellation:* star nodes appear around you, then the lines between them ignite.
+  2. *Star Lances:* three dashes that leave lingering stars behind.
+  3. *Meteor Shower:* meteors fall at an angle, each with a warning streak.
+- **Phase 2 (below 50%), "Supernova":** every attack ends with a ring of stars, and constellations get more nodes.
+- **Dialogue** at spawn, at the phase change and on death.
+
+## New weapons
+
+| Name | Class | Tier | Mechanic |
+|---|---|---|---|
+| Firefly Jar | Magic | Pre-King Slime | Releases fireflies that seek enemies |
+| Bramble Blowpipe | Ranged | Post-Gloomcap | Seeds and darts become bramble darts that stick and poison |
+| Lantern Moth Staff | Summon | Post-Gloomcap | A moth minion that circles you and dives at enemies |
+| Ember Rapier | Melee (shortsword) | Cinderbell | Ignites; every 5th hit bursts into embers |
+| Bellmouth Blunderbuss | Ranged | Cinderbell | Fires 4 pellets plus a molten slug |
+| Molten Chime | Magic | Cinderbell | Hangs a chime at the cursor that tolls 3 ember rings |
+| Cinder Chime Rod | Summon (sentry) | Cinderbell | A bell sentry that tolls damaging shockwaves |
+| Rhythm Blade | Melee | Post-Skeletron | Swing again right as the last swing ends to build up to 5 stacks of damage |
+| Rimecleaver | Melee | Rimeheart | Hits chill enemies; hitting a chilled enemy shatters it for bonus damage and shards |
+| Hailstorm Repeater | Ranged | Rimeheart | Arrows become icicles that split into shards on hit |
+| Shatterglass Wand | Magic | Rimeheart | Ice crystal: double damage on a direct hit, shatters into 5 shards on walls |
+| Frostling Staff | Summon | Rimeheart | An ice wisp that dashes at enemies and chills them |
+| Starsplitter | Melee | Starfall Herald | Swings call 3 falling stars at the cursor |
+| Astrolabe Rifle | Ranged | Starfall Herald | Bullet hits leave star points, and each new point links to the last with a damaging line |
+| Orrery Staff | Magic | Starfall Herald | A planet that orbits the cursor point, grinding enemies |
+| Starlace Whip | Summon (whip) | Starfall Herald | Tag: minion hits on the target call down small stars |
+| Coda | Melee | Post-Moon Lord | Swings release a wave of five notes |
+| Metronome | Ranged | Post-Moon Lord | Fires faster and faster the longer you hold it, up to 4x |
+| Requiem | Magic | Post-Moon Lord | Five notes in a staff line that converge on the cursor |
+| Grand Pendulum | Summon (sentry) | Post-Moon Lord | A huge pendulum that swings through enemies below it |
+
+## New armor sets
+
+| Set | Class | Tier | Set bonus |
+|---|---|---|---|
+| Ember Bronze | Melee | Post-Cinderbell | *Toll:* every 10th melee hit sends a shockwave out from you |
+| Rimeglass | Magic | Post-Rimeheart | *Shatter:* magic critical hits burst into 3 ice shards |
+| Starfall | Ranged | Post-Herald | *Starfall:* every 5th ranged hit calls a falling star onto the target |
+
+All three classes now have a class-specific set, and there are three general-purpose sets as well.
+
+## New potions (effects only)
+
+| Potion | Tier | Effect |
+|---|---|---|
+| Harvest Potion | Pre-HM | Kills have a 15% chance to drop a heart |
+| Blink Potion | Post-Cinderbell | Double-tap left or right to blink up to 10 tiles (1.5 s cooldown) |
+| Bounty Potion | Post-Cinderbell | A nearby enemy is marked; killing it drops bonus coins and moves the mark |
+| Ricochet Potion | Post-Rimeheart | Your ranged projectiles bounce off walls once |
+| Stormlink Potion | Post-Rimeheart | Critical hits arc lightning to another nearby enemy |
+
+## Accessories (10)
+
+Each one has a unique mechanic and is not an upgrade or downgrade of anything in vanilla or in this mod.
+
+| Accessory | Tier | Effect |
+|---|---|---|
+| Seedling Pouch | Pre-King Slime | Stand still for 1.5 s to plant a sapling turret that shoots seeds; it withers if you walk away |
+| Mycelial Locket | Post-Gloomcap | Kills release a spore that hunts down another enemy |
+| Tolling Charm | Post-Cinderbell | Every 8 s your next hit tolls: a shockwave plus a brief daze on non-boss enemies |
+| Siren's Lullaby | Post-Cantor | Every 15 s a song puts nearby non-boss enemies to sleep for 3 s; damage wakes them |
+| Resonant Tuning Fork | Post-mech | Every 5th consecutive hit on the same enemy resonates through all enemies near it |
+| Frostbite Spurs | Post-Rimeheart | Your footsteps leave frost that chills enemies walking over it |
+| Marginalia Bookmark | Post-Archivist | Every 4th weapon use is repeated a moment later at half damage |
+| Comet Tail | Post-Herald | While moving very fast, you leave stardust that damages enemies |
+| Deferred Hourglass | Post-Moon Lord | Half of each hit is postponed for 3 s; land 3 hits in that time and it is forgiven |
+| Fractured Self | Post-Mimesis | Your reflection, mirrored across the cursor, copies your shots at 30% damage |
+
+## Build log: wave 3 (v0.3)
+- Added 3 bosses (Cinderbell, Rimeheart, Starfall Herald), 20 weapons, 3 class armor sets (Ember Bronze for melee, Rimeglass for magic, Starfall for ranged), 5 potions and 10 accessories.
+- New code: potion effects are in `Common/Players/PotionPlayer.cs`; accessory effects are in `Common/Players/AccessoryPlayer.cs`; the Chilled, Dazed, Lulled, Bounty and Starlace debuffs are in `Content/Buffs/Wave3Debuffs.cs`; Ricochet is a `GlobalProjectile` in `AccessoryProjectiles.cs`.
+- Sprites are in `tools/sprites/generate_wave3.py`.
+
+### Playtest checklist (wave 3)
+- **Rimeheart's Frost Beams** last 150 ticks and turn 0.011 rad/tick, so a full sweep is about 95°. If they feel inescapable in phase 2, lower the turn speed.
+- **Starfall Herald's Constellation** links each node to the one two steps ahead, so watch for the star shape and step outside it.
+- **Siren's Lullaby and Tolling Charm** only affect non-boss enemies.
+- **Deferred Hourglass** halves every hit up front, and the other half arrives 3 s later unless you land 3 hits first. It can kill you when the debt comes due, which is intended.
+- **Marginalia Bookmark and Fractured Self** skip summons, channelled weapons and held-projectile weapons (spears, yoyos, rapiers, whips, boomerangs).
+- **Blink Potion** is disabled while a vanilla dash accessory (Tabi, Shield of Cthulhu) is equipped, so the double-taps don't clash.
