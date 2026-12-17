@@ -21,6 +21,15 @@ namespace NotOriginal.Common.Players
 		public bool sporeweaveSet;
 		public bool tidecallerSet;
 		public bool scrivenerSet;
+		public bool emberBronzeSet;
+		public bool rimeglassSet;
+		public bool starfallSet;
+
+		public const int TollHits = 10;
+		public const int StarfallHits = 5;
+		private int tollCounter;
+		private int starfallCounter;
+		private int shatterCooldown;
 
 		public const int UndertowHits = 6;
 		private int undertowCounter;
@@ -35,6 +44,9 @@ namespace NotOriginal.Common.Players
 			sporeweaveSet = false;
 			tidecallerSet = false;
 			scrivenerSet = false;
+			emberBronzeSet = false;
+			rimeglassSet = false;
+			starfallSet = false;
 		}
 
 		public override void PostUpdateEquips() {
@@ -43,6 +55,9 @@ namespace NotOriginal.Common.Players
 			}
 			if (sporeBloomCooldown > 0) {
 				sporeBloomCooldown--;
+			}
+			if (shatterCooldown > 0) {
+				shatterCooldown--;
 			}
 		}
 
@@ -60,7 +75,9 @@ namespace NotOriginal.Common.Players
 			// Set-bonus projectiles never feed the set bonuses again.
 			int wave = ModContent.ProjectileType<WaterWave>();
 			int cloud = ModContent.ProjectileType<FriendlySporeCloud>();
-			if (proj.type != wave && proj.type != cloud) {
+			bool fromSetBonus = proj.type == ModContent.ProjectileType<ReverbShockwave>() || proj.type == ModContent.ProjectileType<FriendlyIceShard>()
+				|| proj.type == ModContent.ProjectileType<FriendlyFallingStar>();
+			if (proj.type != wave && proj.type != cloud && !fromSetBonus) {
 				TryWaveSetBonuses(target, hit, proj.DamageType, proj.IsMinionOrSentryRelated);
 			}
 		}
@@ -88,6 +105,33 @@ namespace NotOriginal.Common.Players
 			}
 			if (scrivenerSet && fromMinion) {
 				target.AddBuff(ModContent.BuffType<Inscribed>(), 240);
+			}
+			TryWave3SetBonuses(target, hit, damageClass);
+		}
+
+		/// <summary>Ember Bronze (melee), Rimeglass (magic) and Starfall (ranged) set bonuses. Local player only.</summary>
+		private void TryWave3SetBonuses(NPC target, NPC.HitInfo hit, DamageClass damageClass) {
+			if (emberBronzeSet && damageClass.CountsAsClass(DamageClass.Melee) && ++tollCounter >= TollHits) {
+				tollCounter = 0;
+				int damage = (int)Player.GetTotalDamage(DamageClass.Melee).ApplyTo(40);
+				Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("Toll"), Player.Center, Vector2.Zero,
+					ModContent.ProjectileType<ReverbShockwave>(), damage, 5f, Player.whoAmI);
+				p.DamageType = DamageClass.Melee;
+				SoundEngine.PlaySound(SoundID.Item35 with { Pitch = -0.5f }, Player.Center);
+			}
+			if (rimeglassSet && hit.Crit && damageClass.CountsAsClass(DamageClass.Magic) && shatterCooldown <= 0) {
+				shatterCooldown = 10;
+				for (int i = 0; i < 3; i++) {
+					Vector2 vel = new Vector2(Main.rand.NextFloat(-4f, 4f), Main.rand.NextFloat(-6f, -2f));
+					Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("Shatter"), target.Center, vel,
+						ModContent.ProjectileType<FriendlyIceShard>(), System.Math.Max(1, (int)(hit.SourceDamage * 0.3f)), 0f, Player.whoAmI);
+					p.DamageType = DamageClass.Magic;
+				}
+			}
+			if (starfallSet && damageClass.CountsAsClass(DamageClass.Ranged) && ++starfallCounter >= StarfallHits) {
+				starfallCounter = 0;
+				int damage = (int)Player.GetTotalDamage(DamageClass.Ranged).ApplyTo(80);
+				FriendlyFallingStar.CallOn(Player.GetSource_FromThis("Starfall"), target.Center, damage, Player.whoAmI, DamageClass.Ranged);
 			}
 		}
 
