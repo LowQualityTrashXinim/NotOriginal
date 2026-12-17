@@ -103,7 +103,7 @@ namespace NotOriginal.Content.Projectiles.Friendly
 	/// <summary>Cinderspitter ember: falls, sticks to the ground and keeps burning.</summary>
 	public class StickyEmber : ModProjectile
 	{
-		public override string Texture => "NotOriginal/Content/Projectiles/Friendly/FriendlyEmber";
+		public override string Texture => "NotOriginal/Content/Projectiles/Hostile/HostileEmber";
 
 		public override void SetDefaults() {
 			Projectile.width = 10;

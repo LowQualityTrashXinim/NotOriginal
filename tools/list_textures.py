@@ -18,6 +18,10 @@ for f in glob.glob('**/*.cs', recursive=True):
                 continue
             end = classes[i + 1].start() if i + 1 < len(classes) else len(block)
             body = block[m.end():end]
+            tex = re.search(r'override string Texture\s*=>\s*"NotOriginal/([^"]+)"', body)
+            if tex:
+                need.append(tex.group(1))  # borrowed texture: check that path instead
+                continue
             if 'override string Texture' in body:
                 continue
             path = ns.replace('NotOriginal', '', 1).lstrip('.').replace('.', '/') + '/' + cls
@@ -26,6 +30,9 @@ for f in glob.glob('**/*.cs', recursive=True):
                 need.append(path + '_' + equip)
             if head:
                 need.append(path + '_Head_Boss')
+# Paths requested directly in code (ModContent.Request etc.)
+for f in glob.glob('**/*.cs', recursive=True):
+    need += re.findall(r'Request<\w+>\("NotOriginal/([^"]+)"', open(f).read())
 need = sorted(set(need))
 missing = [n for n in need if not os.path.exists(n + '.png')]
 print(len(need), 'textures needed;', len(missing), 'missing')
