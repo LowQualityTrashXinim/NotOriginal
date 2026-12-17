@@ -18,6 +18,13 @@ namespace NotOriginal.Common.Players
 		public bool heartwoodSet;
 		public bool resonantSet;
 		public bool mimeticSet;
+		public bool sporeweaveSet;
+		public bool tidecallerSet;
+		public bool scrivenerSet;
+
+		public const int UndertowHits = 6;
+		private int undertowCounter;
+		private int sporeBloomCooldown;
 
 		private int resonanceCooldown;
 
@@ -25,16 +32,23 @@ namespace NotOriginal.Common.Players
 			heartwoodSet = false;
 			resonantSet = false;
 			mimeticSet = false;
+			sporeweaveSet = false;
+			tidecallerSet = false;
+			scrivenerSet = false;
 		}
 
 		public override void PostUpdateEquips() {
 			if (resonanceCooldown > 0) {
 				resonanceCooldown--;
 			}
+			if (sporeBloomCooldown > 0) {
+				sporeBloomCooldown--;
+			}
 		}
 
 		public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone) {
 			TryResonance(target, hit);
+			TryWaveSetBonuses(target, hit, item.DamageType, false);
 		}
 
 		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
@@ -43,6 +57,38 @@ namespace NotOriginal.Common.Players
 				return;
 			}
 			TryResonance(target, hit);
+			// Set-bonus projectiles never feed the set bonuses again.
+			int wave = ModContent.ProjectileType<WaterWave>();
+			int cloud = ModContent.ProjectileType<FriendlySporeCloud>();
+			if (proj.type != wave && proj.type != cloud) {
+				TryWaveSetBonuses(target, hit, proj.DamageType, proj.IsMinionOrSentryRelated);
+			}
+		}
+
+		/// <summary>Sporeweave (magic), Tidecaller (melee) and Scrivener (summon) set bonuses. Local player only.</summary>
+		private void TryWaveSetBonuses(NPC target, NPC.HitInfo hit, DamageClass damageClass, bool fromMinion) {
+			if (Player.whoAmI != Main.myPlayer) {
+				return;
+			}
+			if (sporeweaveSet && damageClass.CountsAsClass(DamageClass.Magic) && sporeBloomCooldown <= 0 && Main.rand.NextBool(4)) {
+				sporeBloomCooldown = 20;
+				Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("SporeBloom"), target.Center, Vector2.Zero,
+					ModContent.ProjectileType<FriendlySporeCloud>(), System.Math.Max(1, (int)(hit.SourceDamage * 0.3f)), 0f, Player.whoAmI, 0.9f);
+				p.DamageType = DamageClass.Magic;
+			}
+			if (tidecallerSet && damageClass.CountsAsClass(DamageClass.Melee)) {
+				undertowCounter++;
+				if (undertowCounter >= UndertowHits) {
+					undertowCounter = 0;
+					Vector2 dir = new Vector2(Player.direction, 0f);
+					int damage = (int)Player.GetTotalDamage(DamageClass.Melee).ApplyTo(60);
+					Projectile.NewProjectile(Player.GetSource_FromThis("Undertow"), Player.Center, dir * 12f, ModContent.ProjectileType<WaterWave>(), damage, 6f, Player.whoAmI);
+					SoundEngine.PlaySound(SoundID.Item21, Player.Center);
+				}
+			}
+			if (scrivenerSet && fromMinion) {
+				target.AddBuff(ModContent.BuffType<Inscribed>(), 240);
+			}
 		}
 
 		private void TryResonance(NPC target, NPC.HitInfo hit) {
