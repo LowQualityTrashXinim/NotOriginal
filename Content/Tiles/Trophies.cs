@@ -23,4 +23,10 @@ namespace NotOriginal.Content.Tiles
 	public class RootwardenTrophy : TrophyTile { }
 
 	public class MimesisTrophy : TrophyTile { }
+
+	public class GloomcapTrophy : TrophyTile { }
+
+	public class CantorTrophy : TrophyTile { }
+
+	public class ArchivistTrophy : TrophyTile { }
 }

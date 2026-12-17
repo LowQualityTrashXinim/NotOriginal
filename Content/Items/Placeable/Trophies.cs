@@ -25,4 +25,37 @@ namespace NotOriginal.Content.Items.Placeable
 			Item.value = Item.buyPrice(gold: 1);
 		}
 	}
+
+	public class GloomcapTrophyItem : ModItem
+	{
+		public override void SetDefaults() {
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.GloomcapTrophy>());
+			Item.width = 32;
+			Item.height = 32;
+			Item.rare = ItemRarityID.Blue;
+			Item.value = Item.buyPrice(gold: 1);
+		}
+	}
+
+	public class CantorTrophyItem : ModItem
+	{
+		public override void SetDefaults() {
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.CantorTrophy>());
+			Item.width = 32;
+			Item.height = 32;
+			Item.rare = ItemRarityID.Blue;
+			Item.value = Item.buyPrice(gold: 1);
+		}
+	}
+
+	public class ArchivistTrophyItem : ModItem
+	{
+		public override void SetDefaults() {
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.ArchivistTrophy>());
+			Item.width = 32;
+			Item.height = 32;
+			Item.rare = ItemRarityID.Blue;
+			Item.value = Item.buyPrice(gold: 1);
+		}
+	}
 }

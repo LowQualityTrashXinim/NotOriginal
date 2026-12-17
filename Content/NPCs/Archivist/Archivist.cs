@@ -1,0 +1,252 @@
+using System;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
+using Terraria.ModLoader;
+using NotOriginal.Common.Systems;
+using NotOriginal.Common.Utilities;
+using NotOriginal.Content.Items.Consumables;
+using NotOriginal.Content.Items.Materials;
+using NotOriginal.Content.Items.Placeable;
+using NotOriginal.Content.Items.Weapons.Magic;
+using NotOriginal.Content.Items.Weapons.Melee;
+using NotOriginal.Content.Items.Weapons.Ranged;
+using NotOriginal.Content.Items.Weapons.Summon;
+using NotOriginal.Content.Projectiles.Hostile;
+
+namespace NotOriginal.Content.NPCs.Archivist
+{
+	/// <summary>
+	/// The Archivist: post-Plantera Dungeon boss. In phase two ("Recollection") every projectile it fires is recorded
+	/// and replayed as a purple echo <see cref="ReplayDelay"/> ticks later. See docs/DESIGN.md.
+	/// </summary>
+	[AutoloadBossHead]
+	public class Archivist : BossBase
+	{
+		private enum Attack { PageStorm, InkLines, Rewrite }
+
+		private const int PageDamage = 70;
+		private const int LineDamage = 85;
+		private const int GlyphDamage = 75;
+		private const int ReplayDelay = 75;
+
+		private struct Recorded
+		{
+			public int Tick;
+			public Vector2 Position;
+			public Vector2 Velocity;
+			public int Type;
+			public int Damage;
+			public float Ai0;
+			public float Ai1;
+		}
+
+		// Server-side only: the projectiles spawned replay themselves, so this never needs syncing.
+		private readonly List<Recorded> recording = new List<Recorded>();
+		private int aiTicks;
+
+		private Attack Current => (Attack)(int)StateRaw;
+		private bool PhaseTwo => Phase >= 1;
+		private static readonly Color TextColor = new Color(210, 180, 255);
+
+		public override void SetStaticDefaults() {
+			Main.npcFrameCount[Type] = 6;
+			NPCID.Sets.MPAllowedEnemies[Type] = true;
+			NPCID.Sets.BossBestiaryPriority.Add(Type);
+			NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;
+			NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Poisoned] = true;
+		}
+
+		public override void SetDefaults() {
+			NPC.width = 70;
+			NPC.height = 110;
+			NPC.damage = 85;
+			NPC.defense = 34;
+			NPC.lifeMax = 46000;
+			NPC.HitSound = SoundID.NPCHit54;
+			NPC.DeathSound = SoundID.NPCDeath52;
+			NPC.knockBackResist = 0f;
+			NPC.noGravity = true;
+			NPC.noTileCollide = true;
+			NPC.value = Item.buyPrice(gold: 15);
+			NPC.boss = true;
+			NPC.npcSlots = 12f;
+			NPC.aiStyle = -1;
+			if (!Main.dedServ) {
+				Music = MusicID.Plantera;
+			}
+		}
+
+		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {
+			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> {
+				BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheDungeon,
+				new FlavorTextBestiaryInfoElement("Mods.NotOriginal.Bestiary.Archivist"),
+			});
+		}
+
+		public override void ModifyNPCLoot(NPCLoot npcLoot) {
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<ArchivistTrophyItem>(), 10));
+			npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<ArchivistBag>()));
+			LeadingConditionRule notExpert = new LeadingConditionRule(new Conditions.NotExpert());
+			notExpert.OnSuccess(ItemDropRule.Common(ModContent.ItemType<ArchiveFragment>(), 1, 20, 28));
+			notExpert.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<LexiconGlaive>(), ModContent.ItemType<QuillRepeater>(),
+				ModContent.ItemType<UnfinishedManuscript>(), ModContent.ItemType<Erratum>()));
+			npcLoot.Add(notExpert);
+		}
+
+		public override void BossLoot(ref int potionType) {
+			potionType = ItemID.GreaterHealingPotion;
+		}
+
+		public override void OnKill() {
+			BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Death", TextColor);
+			NPC.SetEventFlagCleared(ref DownedBossSystem.downedArchivist, -1);
+		}
+
+		protected override int Shoot(Vector2 position, Vector2 velocity, int type, int normalDamage, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f) {
+			if (PhaseTwo && IsServer) {
+				recording.Add(new Recorded { Tick = aiTicks + ReplayDelay, Position = position, Velocity = velocity, Type = type, Damage = normalDamage, Ai0 = ai0, Ai1 = ai1 });
+			}
+			return base.Shoot(position, velocity, type, normalDamage, ai0, ai1, ai2);
+		}
+
+		private void ReplayDue() {
+			for (int i = recording.Count - 1; i >= 0; i--) {
+				Recorded r = recording[i];
+				if (r.Tick <= aiTicks) {
+					base.Shoot(r.Position, r.Velocity, r.Type, r.Damage, r.Ai0, r.Ai1, 1f); // ai2 = 1: echo
+					recording.RemoveAt(i);
+				}
+			}
+		}
+
+		private void Next() {
+			SetState(((int)Current + 1) % 3);
+		}
+
+		public override void AI() {
+			if (!UpdateTarget(out Player player)) {
+				NPC.alpha = 0;
+				return;
+			}
+			aiTicks++;
+			if (IsServer) {
+				ReplayDue();
+			}
+			if (Phase == 0 && NPC.life < NPC.lifeMax / 2 && IsServer) {
+				Phase = 1;
+				NPC.netUpdate = true;
+			}
+			if (NPC.localAI[0] == 0f) {
+				NPC.localAI[0] = 1f;
+				BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Spawn", TextColor);
+			}
+			if (PhaseTwo && NPC.localAI[1] == 0f) {
+				NPC.localAI[1] = 1f;
+				SoundEngine.PlaySound(SoundID.Item119, NPC.Center);
+				BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Phase2", TextColor);
+			}
+
+			Timer++;
+			switch (Current) {
+				case Attack.PageStorm:
+					HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 340 : -340, -100 + (float)Math.Sin(Timer * 0.05f) * 80f), 9f, 0.06f);
+					if (Timer % 32 == 0 && Counter < 4) {
+						SoundEngine.PlaySound(SoundID.Item8, NPC.Center);
+						Vector2 aim = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitX) * 11f;
+						for (int i = -2; i <= 2; i++) {
+							Shoot(NPC.Center, aim.RotatedBy(i * 0.22f), ModContent.ProjectileType<FlyingPage>(), PageDamage);
+						}
+						Counter++;
+					}
+					if (Timer >= 32 * 4 + 40) {
+						Next();
+					}
+					break;
+
+				case Attack.InkLines:
+					HoverTo(player.Center + new Vector2(0, -320), 8f, 0.05f);
+					if (Timer == 15) {
+						int lines = PhaseTwo ? 4 : 3;
+						float baseAngle = Main.rand.NextFloat(MathHelper.Pi);
+						for (int i = 0; i < lines; i++) {
+							float angle = baseAngle + i * MathHelper.Pi / lines;
+							Vector2 offset = Main.rand.NextVector2Circular(80f, 80f);
+							Shoot(player.Center + offset, Vector2.Zero, ModContent.ProjectileType<InkLine>(), LineDamage, angle);
+						}
+					}
+					if (Timer >= 15 + InkLine.Warning + 50) {
+						Next();
+					}
+					break;
+
+				case Attack.Rewrite:
+					DoRewrite(player);
+					break;
+			}
+			NPC.rotation = NPC.velocity.X * 0.02f;
+			Lighting.AddLight(NPC.Center, 0.4f, 0.3f, 0.55f);
+		}
+
+		/// <summary>Fade out, reappear beside the player, release a ring of glyphs. Three times.</summary>
+		private void DoRewrite(Player player) {
+			const int fade = 20;
+			NPC.velocity *= 0.85f;
+			if (Timer <= fade) {
+				NPC.alpha = (int)(255 * Timer / fade);
+				NPC.dontTakeDamage = true;
+			}
+			else if (Timer == fade + 1) {
+				if (IsServer) {
+					NPC.Center = player.Center + Main.rand.NextFloat(MathHelper.TwoPi).ToRotationVector2() * 320f;
+					NPC.velocity = Vector2.Zero;
+					NPC.netUpdate = true;
+				}
+			}
+			else if (Timer <= fade * 2 + 1) {
+				NPC.alpha = (int)(255 * (1f - (Timer - fade - 1) / fade));
+			}
+			else if (Timer == fade * 2 + 10) {
+				NPC.alpha = 0;
+				NPC.dontTakeDamage = false;
+				SoundEngine.PlaySound(SoundID.Item117, NPC.Center);
+				int count = PhaseTwo ? 20 : 16;
+				float offset = Main.rand.NextFloat(MathHelper.TwoPi);
+				for (int i = 0; i < count; i++) {
+					Vector2 vel = (offset + MathHelper.TwoPi * i / count).ToRotationVector2() * 2f;
+					Shoot(NPC.Center, vel, ModContent.ProjectileType<InkGlyph>(), GlyphDamage);
+				}
+			}
+			else if (Timer >= fade * 2 + 50) {
+				Timer = 0;
+				Counter++;
+				if (Counter >= 3) {
+					Next();
+				}
+			}
+		}
+
+		public override void FindFrame(int frameHeight) {
+			if (++NPC.frameCounter >= 7) {
+				NPC.frameCounter = 0;
+				NPC.frame.Y = (NPC.frame.Y + frameHeight) % (frameHeight * Main.npcFrameCount[Type]);
+			}
+		}
+
+		public override void HitEffect(NPC.HitInfo hit) {
+			if (Main.netMode == NetmodeID.Server) {
+				return;
+			}
+			int count = NPC.life <= 0 ? 60 : 3;
+			for (int i = 0; i < count; i++) {
+				Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Shadowflame, hit.HitDirection * 2f, -1f);
+			}
+		}
+
+		public override Color? GetAlpha(Color drawColor) => Color.Lerp(drawColor, Color.White, 0.3f) * NPC.Opacity;
+	}
+}
