@@ -66,6 +66,51 @@ namespace NotOriginal.Content.Buffs
 		protected override void Apply(PotionPlayer potions, Player player) => potions.stormlink = true;
 	}
 
+	public class SecondWindBuff : PotionBuff
+	{
+		protected override void Apply(PotionPlayer potions, Player player) => potions.secondWind = true;
+	}
+
+	public class EquilibriumBuff : PotionBuff
+	{
+		protected override void Apply(PotionPlayer potions, Player player) => potions.equilibrium = true;
+	}
+
+	public class UndertowBuff : PotionBuff
+	{
+		protected override void Apply(PotionPlayer potions, Player player) => potions.undertow = true;
+	}
+
+	public class RecoilBuff : PotionBuff
+	{
+		protected override void Apply(PotionPlayer potions, Player player) => potions.recoil = true;
+	}
+
+	public class AfterimageBuff : PotionBuff
+	{
+		protected override void Apply(PotionPlayer potions, Player player) => potions.afterimage = true;
+	}
+
+	/// <summary>The burst of regeneration from a Second Wind.</summary>
+	public class SecondWindRegen : ModBuff
+	{
+		public override void SetStaticDefaults() {
+			Main.buffNoSave[Type] = true;
+		}
+
+		public override void Update(Player player, ref int buffIndex) {
+			player.lifeRegen += 60;
+		}
+	}
+
+	public class SecondWindCooldown : ModBuff
+	{
+		public override void SetStaticDefaults() {
+			Main.debuff[Type] = true;
+			Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+		}
+	}
+
 	/// <summary>Shown after the Encore Potion saves you. It cannot save you again until this wears off.</summary>
 	public class EncoreCooldown : ModBuff
 	{

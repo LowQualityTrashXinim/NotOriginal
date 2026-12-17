@@ -26,6 +26,12 @@ namespace NotOriginal.Common.Players
 		public bool bounty;
 		public bool ricochet;
 		public bool stormlink;
+		public bool secondWind;
+		public bool equilibrium;
+		public bool undertow;
+		public bool recoil;
+		public bool afterimage;
+		private int afterimageCooldown;
 
 		private int blinkDir;
 		private int blinkCooldown;
@@ -47,6 +53,11 @@ namespace NotOriginal.Common.Players
 			bounty = false;
 			ricochet = false;
 			stormlink = false;
+			secondWind = false;
+			equilibrium = false;
+			undertow = false;
+			recoil = false;
+			afterimage = false;
 
 			// Double-tap detection, same approach as ExampleMod's dash. Only left/right.
 			if (Player.controlRight && Player.releaseRight && Player.doubleTapCardinalTimer[2] < 15 && Player.doubleTapCardinalTimer[3] == 0) {
@@ -102,6 +113,50 @@ namespace NotOriginal.Common.Players
 			if (stormCooldown > 0) {
 				stormCooldown--;
 			}
+			if (afterimageCooldown > 0) {
+				afterimageCooldown--;
+			}
+		}
+
+		// ---------------- Second Wind / Afterimage (on hurt) ----------------
+		public override void OnHurt(Player.HurtInfo info) {
+			if (Player.whoAmI != Main.myPlayer) {
+				return;
+			}
+			if (secondWind && Player.statLife < Player.statLifeMax2 / 4 && !Player.HasBuff(ModContent.BuffType<SecondWindCooldown>())) {
+				Player.AddBuff(ModContent.BuffType<SecondWindRegen>(), 120);
+				Player.AddBuff(ModContent.BuffType<SecondWindCooldown>(), 30 * 60);
+				SoundEngine.PlaySound(SoundID.Item4 with { Volume = 0.6f }, Player.Center);
+			}
+			if (afterimage && afterimageCooldown <= 0) {
+				afterimageCooldown = 60;
+				int damage = (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(30 + info.Damage * 2);
+				Projectile.NewProjectile(Player.GetSource_FromThis("Afterimage"), Player.Center, Vector2.Zero, ModContent.ProjectileType<AfterimageBlast>(), damage, 5f, Player.whoAmI);
+			}
+		}
+
+		// ---------------- Undertow ----------------
+		private void Undertow(NPC target, ref NPC.HitModifiers modifiers) {
+			if (undertow && !target.boss) {
+				modifiers.HitDirectionOverride = Player.Center.X < target.Center.X ? -1 : 1;
+			}
+		}
+
+		public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers) => Undertow(target, ref modifiers);
+
+		public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers) => Undertow(target, ref modifiers);
+
+		// ---------------- Recoil ----------------
+		public override bool Shoot(Item item, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			if (recoil && item.DamageType.CountsAsClass(DamageClass.Ranged) && !Player.mount.Active) {
+				Vector2 push = -velocity.SafeNormalize(Vector2.Zero) * MathHelper.Clamp(item.useTime / 6f, 1.5f, 5f);
+				Player.velocity += push;
+				if (Player.velocity.Y < -12f) {
+					Player.velocity.Y = -12f;
+				}
+				Player.fallStart = (int)(Player.position.Y / 16f);
+			}
+			return true;
 		}
 
 		// ---------------- Bounty ----------------

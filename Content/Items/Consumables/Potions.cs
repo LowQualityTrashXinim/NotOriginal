@@ -153,4 +153,85 @@ namespace NotOriginal.Content.Items.Consumables
 			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Waterleaf).AddIngredient(ItemID.SoulofFlight).AddIngredient<RimeShard>().AddTile(TileID.Bottles).Register();
 		}
 	}
+
+	public class SecondWindPotion : ModPotion
+	{
+		protected override int Buff => ModContent.BuffType<SecondWindBuff>();
+		protected override int Minutes => 8;
+		protected override int Rarity => ItemRarityID.Green;
+		protected override Color[] DrinkColors => new[] { new Color(200, 255, 210), new Color(120, 220, 150), new Color(60, 150, 90) };
+
+		public override void AddRecipes() {
+			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Daybloom).AddIngredient(ItemID.Cloud, 5).AddIngredient<MirageSilk>().AddTile(TileID.Bottles).Register();
+		}
+	}
+
+	public class EquilibriumPotion : ModPotion
+	{
+		protected override int Buff => ModContent.BuffType<EquilibriumBuff>();
+		protected override int Minutes => 8;
+		protected override int Rarity => ItemRarityID.Green;
+		protected override Color[] DrinkColors => new[] { new Color(255, 120, 160), new Color(120, 140, 255), new Color(200, 130, 220) };
+
+		public override void AddRecipes() {
+			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Moonglow).AddIngredient(ItemID.Daybloom).AddIngredient(ItemID.FallenStar).AddTile(TileID.Bottles).Register();
+		}
+	}
+
+	public class UndertowPotion : ModPotion
+	{
+		protected override int Buff => ModContent.BuffType<UndertowBuff>();
+		protected override int Minutes => 6;
+		protected override int Rarity => ItemRarityID.LightRed;
+		protected override Color[] DrinkColors => new[] { new Color(60, 140, 200), new Color(30, 90, 160), new Color(10, 50, 110) };
+
+		public override void AddRecipes() {
+			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Waterleaf).AddIngredient<SirenScale>().AddTile(TileID.Bottles).Register();
+		}
+	}
+
+	public class RecoilPotion : ModPotion
+	{
+		protected override int Buff => ModContent.BuffType<RecoilBuff>();
+		protected override int Minutes => 6;
+		protected override int Rarity => ItemRarityID.Orange;
+		protected override Color[] DrinkColors => new[] { new Color(255, 170, 80), new Color(220, 110, 40), new Color(150, 60, 20) };
+
+		public override void AddRecipes() {
+			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Fireblossom).AddIngredient(ItemID.ExplosivePowder).AddIngredient<EmberBronze>().AddTile(TileID.Bottles).Register();
+		}
+	}
+
+	public class AfterimagePotion : ModPotion
+	{
+		protected override int Buff => ModContent.BuffType<AfterimageBuff>();
+		protected override int Minutes => 6;
+		protected override int Rarity => ItemRarityID.LightRed;
+		protected override Color[] DrinkColors => new[] { new Color(240, 220, 255), new Color(190, 160, 240), new Color(120, 90, 190) };
+
+		public override void AddRecipes() {
+			CreateRecipe().AddIngredient(ItemID.BottledWater).AddIngredient(ItemID.Shiverthorn).AddIngredient<PrismShard>().AddTile(TileID.Bottles).Register();
+		}
+	}
+
+	/// <summary>Equilibrium Potion: hearts restore mana too, and mana stars heal.</summary>
+	public class EquilibriumGlobalItem : GlobalItem
+	{
+		public override bool OnPickup(Item item, Player player) {
+			if (!player.GetModPlayer<Common.Players.PotionPlayer>().equilibrium) {
+				return true;
+			}
+			if (item.type == ItemID.Heart || item.type == ItemID.CandyApple || item.type == ItemID.CandyCane) {
+				int mana = System.Math.Min(20, player.statManaMax2 - player.statMana);
+				player.statMana += mana;
+				if (mana > 0 && player.whoAmI == Main.myPlayer) {
+					player.ManaEffect(mana);
+				}
+			}
+			else if (item.type == ItemID.Star || item.type == ItemID.SoulCake || item.type == ItemID.SugarPlum) {
+				player.Heal(10);
+			}
+			return true;
+		}
+	}
 }
