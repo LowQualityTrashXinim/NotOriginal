@@ -186,4 +186,73 @@ namespace NotOriginal.Content.Items.Consumables
 				.Register();
 		}
 	}
+
+	public class ShimmeringScarab : BossSummonItem
+	{
+		protected override int BossType => ModContent.NPCType<NPCs.Matriarch.MirageMatriarch>();
+		protected override bool ValidSpot(Player player) => NPC.downedBoss2 && player.ZoneDesert;
+
+		public override void SetDefaults() {
+			base.SetDefaults();
+			Item.rare = ItemRarityID.Green;
+			Item.value = Item.sellPrice(silver: 30);
+		}
+
+		public override void AddRecipes() {
+			CreateRecipe()
+				.AddIngredient(ItemID.AntlionMandible, 3)
+				.AddIngredient(ItemID.SandBlock, 25)
+				.AddTile(TileID.Anvils)
+				.Register();
+		}
+	}
+
+	public class PrismaticLens : BossSummonItem
+	{
+		protected override int BossType => ModContent.NPCType<NPCs.Refractor.Refractor>();
+		protected override bool ValidSpot(Player player) => Main.hardMode && player.ZoneHallow;
+
+		public override void SetDefaults() {
+			base.SetDefaults();
+			Item.rare = ItemRarityID.LightRed;
+			Item.value = Item.sellPrice(gold: 1);
+		}
+
+		public override void AddRecipes() {
+			CreateRecipe()
+				.AddIngredient(ItemID.CrystalShard, 10)
+				.AddIngredient(ItemID.PixieDust, 10)
+				.AddIngredient(ItemID.SoulofLight, 5)
+				.AddTile(TileID.Anvils)
+				.Register();
+		}
+	}
+
+	public class BlankPage : BossSummonItem
+	{
+		protected override int BossType => ModContent.NPCType<NPCs.Original.TheOriginal>();
+		protected override bool ValidSpot(Player player) => Common.Systems.DownedBossSystem.downedMimesis && !Main.dayTime;
+
+		public override void SetDefaults() {
+			base.SetDefaults();
+			Item.rare = ItemRarityID.Purple;
+			Item.value = Item.sellPrice(gold: 10);
+		}
+
+		public override void AddRecipes() {
+			CreateRecipe()
+				.AddIngredient<Materials.MirrorEssence>(10)
+				.AddIngredient<Materials.Heartwood>()
+				.AddIngredient<Materials.GlowcapFiber>()
+				.AddIngredient<Materials.MirageSilk>()
+				.AddIngredient<Materials.EmberBronze>()
+				.AddIngredient<Materials.SirenScale>()
+				.AddIngredient<Materials.PrismShard>()
+				.AddIngredient<Materials.RimeShard>()
+				.AddIngredient<Materials.ArchiveFragment>()
+				.AddIngredient<Materials.StarlitPlume>()
+				.AddTile(TileID.LunarCraftingStation)
+				.Register();
+		}
+	}
 }

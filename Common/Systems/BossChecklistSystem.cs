@@ -8,6 +8,9 @@ using NotOriginal.Content.NPCs.Cantor;
 using NotOriginal.Content.NPCs.Gloomcap;
 using NotOriginal.Content.NPCs.Cinderbell;
 using NotOriginal.Content.NPCs.Herald;
+using NotOriginal.Content.NPCs.Matriarch;
+using NotOriginal.Content.NPCs.Original;
+using NotOriginal.Content.NPCs.Refractor;
 using NotOriginal.Content.NPCs.Rimeheart;
 using NotOriginal.Content.NPCs.Mimesis;
 using NotOriginal.Content.NPCs.Rootwarden;
@@ -58,6 +61,14 @@ namespace NotOriginal.Common.Systems
 				ModContent.ItemType<FrigidLocket>(), ModContent.ItemType<RimeheartTrophyItem>(), ModContent.ItemType<RimeheartBag>());
 			Log(bossChecklist, nameof(StarfallHerald), 12.5f, () => DownedBossSystem.downedHerald, ModContent.NPCType<StarfallHerald>(),
 				ModContent.ItemType<HeraldsBeacon>(), ModContent.ItemType<HeraldTrophyItem>(), ModContent.ItemType<HeraldBag>());
+
+			// Wave 4. Weights: Eater of Worlds/Brain 3, Queen Slime 7, Mimesis 18.5.
+			Log(bossChecklist, nameof(MirageMatriarch), 3.5f, () => DownedBossSystem.downedMatriarch, ModContent.NPCType<MirageMatriarch>(),
+				ModContent.ItemType<ShimmeringScarab>(), ModContent.ItemType<MatriarchTrophyItem>(), ModContent.ItemType<MatriarchBag>());
+			Log(bossChecklist, nameof(Refractor), 7.5f, () => DownedBossSystem.downedRefractor, ModContent.NPCType<Refractor>(),
+				ModContent.ItemType<PrismaticLens>(), ModContent.ItemType<RefractorTrophyItem>(), ModContent.ItemType<RefractorBag>());
+			Log(bossChecklist, nameof(TheOriginal), 19f, () => DownedBossSystem.downedOriginal, ModContent.NPCType<TheOriginal>(),
+				ModContent.ItemType<BlankPage>(), ModContent.ItemType<OriginalTrophyItem>(), ModContent.ItemType<OriginalBag>());
 		}
 
 		private void Log(Mod bossChecklist, string name, float weight, Func<bool> downed, int npcType, int spawnItem, int trophy, int bag) {

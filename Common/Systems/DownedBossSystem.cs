@@ -16,6 +16,9 @@ namespace NotOriginal.Common.Systems
 		public static bool downedCinderbell;
 		public static bool downedRimeheart;
 		public static bool downedHerald;
+		public static bool downedMatriarch;
+		public static bool downedRefractor;
+		public static bool downedOriginal;
 
 		public override void ClearWorld() {
 			downedRootwarden = false;
@@ -26,6 +29,9 @@ namespace NotOriginal.Common.Systems
 			downedCinderbell = false;
 			downedRimeheart = false;
 			downedHerald = false;
+			downedMatriarch = false;
+			downedRefractor = false;
+			downedOriginal = false;
 		}
 
 		public override void SaveWorldData(TagCompound tag) {
@@ -53,6 +59,15 @@ namespace NotOriginal.Common.Systems
 			if (downedHerald) {
 				tag["downedHerald"] = true;
 			}
+			if (downedMatriarch) {
+				tag["downedMatriarch"] = true;
+			}
+			if (downedRefractor) {
+				tag["downedRefractor"] = true;
+			}
+			if (downedOriginal) {
+				tag["downedOriginal"] = true;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag) {
@@ -64,6 +79,9 @@ namespace NotOriginal.Common.Systems
 			downedCinderbell = tag.ContainsKey("downedCinderbell");
 			downedRimeheart = tag.ContainsKey("downedRimeheart");
 			downedHerald = tag.ContainsKey("downedHerald");
+			downedMatriarch = tag.ContainsKey("downedMatriarch");
+			downedRefractor = tag.ContainsKey("downedRefractor");
+			downedOriginal = tag.ContainsKey("downedOriginal");
 		}
 
 		public override void NetSend(BinaryWriter writer) {
@@ -77,6 +95,11 @@ namespace NotOriginal.Common.Systems
 			flags[6] = downedRimeheart;
 			flags[7] = downedHerald;
 			writer.Write(flags);
+			BitsByte flags2 = new BitsByte();
+			flags2[0] = downedMatriarch;
+			flags2[1] = downedRefractor;
+			flags2[2] = downedOriginal;
+			writer.Write(flags2);
 		}
 
 		public override void NetReceive(BinaryReader reader) {
@@ -89,6 +112,10 @@ namespace NotOriginal.Common.Systems
 			downedCinderbell = flags[5];
 			downedRimeheart = flags[6];
 			downedHerald = flags[7];
+			BitsByte flags2 = reader.ReadByte();
+			downedMatriarch = flags2[0];
+			downedRefractor = flags2[1];
+			downedOriginal = flags2[2];
 		}
 	}
 }

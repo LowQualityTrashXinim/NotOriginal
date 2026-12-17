@@ -91,4 +91,37 @@ namespace NotOriginal.Content.Items.Placeable
 			Item.value = Item.buyPrice(gold: 1);
 		}
 	}
+
+	public class MatriarchTrophyItem : ModItem
+	{
+		public override void SetDefaults() {
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.MatriarchTrophy>());
+			Item.width = 32;
+			Item.height = 32;
+			Item.rare = ItemRarityID.Blue;
+			Item.value = Item.buyPrice(gold: 1);
+		}
+	}
+
+	public class RefractorTrophyItem : ModItem
+	{
+		public override void SetDefaults() {
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.RefractorTrophy>());
+			Item.width = 32;
+			Item.height = 32;
+			Item.rare = ItemRarityID.Blue;
+			Item.value = Item.buyPrice(gold: 1);
+		}
+	}
+
+	public class OriginalTrophyItem : ModItem
+	{
+		public override void SetDefaults() {
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.OriginalTrophy>());
+			Item.width = 32;
+			Item.height = 32;
+			Item.rare = ItemRarityID.Blue;
+			Item.value = Item.buyPrice(gold: 1);
+		}
+	}
 }

@@ -1,0 +1,264 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
+using Terraria.ModLoader;
+using NotOriginal.Common.Systems;
+using NotOriginal.Content.Items.Consumables;
+using NotOriginal.Content.Items.Materials;
+using NotOriginal.Content.Items.Placeable;
+using NotOriginal.Content.Items.Weapons.Magic;
+using NotOriginal.Content.Items.Weapons.Melee;
+using NotOriginal.Content.Items.Weapons.Ranged;
+using NotOriginal.Content.Items.Weapons.Summon;
+using NotOriginal.Content.Projectiles.Hostile;
+
+namespace NotOriginal.Content.NPCs.Matriarch
+{
+	/// <summary>
+	/// Mirage Matriarch: desert boss after the evil boss. The real Matriarch stands in one of several "slots" circling the
+	/// player; the other slots hold mirages that attack too but can't be hurt. Only the real one casts a shadow.
+	/// </summary>
+	[AutoloadBossHead]
+	public class MirageMatriarch : BossBase
+	{
+		private enum Attack { SandLances, Shuffle, DuneSweep, ScarabSwarm }
+
+		private const int LanceDamage = 22;
+		private const int PuffDamage = 18;
+		private const int ScarabDamage = 20;
+		private const float Radius = 320f;
+
+		private float baseAngle;
+		private int realSlot;
+
+		private Attack Current => (Attack)(int)StateRaw;
+		private bool PhaseTwo => Phase >= 1;
+		private int Slots => PhaseTwo ? 5 : 3;
+
+		public override void SetStaticDefaults() {
+			Main.npcFrameCount[Type] = 4;
+			NPCID.Sets.MPAllowedEnemies[Type] = true;
+			NPCID.Sets.BossBestiaryPriority.Add(Type);
+			NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;
+		}
+
+		public override void SetDefaults() {
+			NPC.width = 60;
+			NPC.height = 96;
+			NPC.damage = 28;
+			NPC.defense = 12;
+			NPC.lifeMax = 4500;
+			NPC.HitSound = SoundID.NPCHit23;
+			NPC.DeathSound = SoundID.NPCDeath39;
+			NPC.knockBackResist = 0f;
+			NPC.noGravity = true;
+			NPC.noTileCollide = true;
+			NPC.value = Item.buyPrice(gold: 4);
+			NPC.boss = true;
+			NPC.npcSlots = 10f;
+			NPC.aiStyle = -1;
+			if (!Main.dedServ) {
+				Music = MusicID.Boss2;
+			}
+		}
+
+		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {
+			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> {
+				BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Desert,
+				new FlavorTextBestiaryInfoElement("Mods.NotOriginal.Bestiary.MirageMatriarch"),
+			});
+		}
+
+		public override void ModifyNPCLoot(NPCLoot npcLoot) {
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<MatriarchTrophyItem>(), 10));
+			npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<MatriarchBag>()));
+			LeadingConditionRule notExpert = new LeadingConditionRule(new Conditions.NotExpert());
+			notExpert.OnSuccess(ItemDropRule.Common(ModContent.ItemType<MirageSilk>(), 1, 18, 26));
+			notExpert.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<MirageKhopesh>(), ModContent.ItemType<MirageLongbow>(),
+				ModContent.ItemType<DuneTome>(), ModContent.ItemType<ScarabStaff>()));
+			npcLoot.Add(notExpert);
+		}
+
+		public override void BossLoot(ref int potionType) {
+			potionType = ItemID.LesserHealingPotion;
+		}
+
+		public override void OnKill() {
+			NPC.SetEventFlagCleared(ref DownedBossSystem.downedMatriarch, -1);
+		}
+
+		public override void SendExtraAI(BinaryWriter writer) {
+			writer.Write(baseAngle);
+			writer.Write((byte)realSlot);
+		}
+
+		public override void ReceiveExtraAI(BinaryReader reader) {
+			baseAngle = reader.ReadSingle();
+			realSlot = reader.ReadByte();
+		}
+
+		private Vector2 SlotPosition(Player player, int slot) => player.Center + (baseAngle + slot * MathHelper.TwoPi / Slots).ToRotationVector2() * Radius;
+
+		private void Next() {
+			SetState(((int)Current + 1) % (PhaseTwo ? 4 : 3));
+		}
+
+		public override void AI() {
+			if (!UpdateTarget(out Player player)) {
+				NPC.alpha = 0;
+				return;
+			}
+			if (Phase == 0 && NPC.life < NPC.lifeMax / 2 && IsServer) {
+				Phase = 1;
+				NPC.netUpdate = true;
+			}
+			if (realSlot >= Slots) {
+				realSlot = 0;
+			}
+
+			Timer++;
+			if (Current != Attack.DuneSweep) {
+				baseAngle += 0.008f;
+			}
+			switch (Current) {
+				case Attack.SandLances:
+					HoverTo(SlotPosition(player, realSlot), 12f, 0.12f);
+					if (Timer % 40 == 0 && Counter < 3) {
+						SoundEngine.PlaySound(SoundID.Item19, NPC.Center);
+						for (int s = 0; s < Slots; s++) {
+							Vector2 from = s == realSlot ? NPC.Center : SlotPosition(player, s);
+							Vector2 aim = (player.Center - from).SafeNormalize(Vector2.UnitY) * 8.5f;
+							Shoot(from, aim, ModContent.ProjectileType<SandLance>(), LanceDamage);
+						}
+						Counter++;
+					}
+					if (Timer >= 40 * 3 + 40) {
+						Next();
+					}
+					break;
+
+				case Attack.Shuffle:
+					NPC.velocity *= 0.85f;
+					NPC.dontTakeDamage = true;
+					if (Timer <= 20) {
+						NPC.alpha = (int)(255 * Timer / 20f);
+					}
+					else if (Timer == 21 && IsServer) {
+						realSlot = Main.rand.Next(Slots);
+						baseAngle += Main.rand.NextFloat(0.5f, 2f);
+						NPC.Center = SlotPosition(player, realSlot);
+						NPC.netUpdate = true;
+					}
+					else if (Timer <= 41) {
+						NPC.alpha = (int)(255 * (1f - (Timer - 21) / 20f));
+					}
+					else {
+						NPC.alpha = 0;
+						NPC.dontTakeDamage = false;
+						Next();
+					}
+					break;
+
+				case Attack.DuneSweep:
+					DoSweep(player);
+					break;
+
+				case Attack.ScarabSwarm:
+					HoverTo(SlotPosition(player, realSlot), 10f, 0.1f);
+					if (Timer == 20 || Timer == 60) {
+						SoundEngine.PlaySound(SoundID.Item97, NPC.Center);
+						for (int s = 0; s < Slots; s += 2) {
+							Vector2 from = s == realSlot ? NPC.Center : SlotPosition(player, s);
+							for (int i = 0; i < 3; i++) {
+								Shoot(from, Main.rand.NextVector2CircularEdge(4f, 4f), ModContent.ProjectileType<HomingScarab>(), ScarabDamage, 0f, player.whoAmI);
+							}
+						}
+					}
+					if (Timer >= 140) {
+						Next();
+					}
+					break;
+			}
+			NPC.spriteDirection = NPC.direction = player.Center.X > NPC.Center.X ? 1 : -1;
+			NPC.rotation = NPC.velocity.X * 0.02f;
+		}
+
+		/// <summary>Counter: even = line up beside the player, odd = sweep across. Two sweeps.</summary>
+		private void DoSweep(Player player) {
+			if (Counter % 2 == 0) {
+				float side = Counter % 4 == 0 ? -1 : 1;
+				HoverTo(player.Center + new Vector2(side * 520f, -20f), 18f, 0.15f);
+				if (Timer >= 40) {
+					Timer = 0;
+					Counter++;
+					NPC.velocity = new Vector2(-side * 17f, 0f);
+					NPC.netUpdate = true;
+					SoundEngine.PlaySound(SoundID.Item45, NPC.Center);
+				}
+			}
+			else {
+				if (Timer % 4 == 0) {
+					Shoot(NPC.Center, new Vector2(0, Main.rand.NextFloat(-0.5f, 0.5f)), ModContent.ProjectileType<SandPuff>(), PuffDamage);
+				}
+				if (Timer >= 60) {
+					NPC.velocity *= 0.5f;
+					Timer = 0;
+					Counter++;
+					if (Counter >= 4) {
+						Next();
+					}
+				}
+			}
+		}
+
+		public override void FindFrame(int frameHeight) {
+			if (++NPC.frameCounter >= 8) {
+				NPC.frameCounter = 0;
+				NPC.frame.Y = (NPC.frame.Y + frameHeight) % (frameHeight * Main.npcFrameCount[Type]);
+			}
+		}
+
+		public override void HitEffect(NPC.HitInfo hit) {
+			if (Main.netMode == NetmodeID.Server) {
+				return;
+			}
+			int count = NPC.life <= 0 ? 60 : 4;
+			for (int i = 0; i < count; i++) {
+				Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Sand, hit.HitDirection * 2f, -1f);
+			}
+		}
+
+		public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
+			Texture2D tex = TextureAssets.Npc[Type].Value;
+			Vector2 origin = NPC.frame.Size() / 2f;
+			SpriteEffects fx = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+			Player player = NPC.target >= 0 && NPC.target < Main.maxPlayers ? Main.player[NPC.target] : null;
+
+			// The tell: only the real Matriarch casts a shadow.
+			Texture2D pixel = TextureAssets.MagicPixel.Value;
+			Main.EntitySpriteDraw(pixel, NPC.Bottom + new Vector2(0, 10) - screenPos, new Rectangle(0, 0, 1, 1), Color.Black * 0.35f * NPC.Opacity, 0f,
+				new Vector2(0.5f, 0.5f), new Vector2(44f, 8f), SpriteEffects.None, 0);
+
+			if (player != null && Current != Attack.DuneSweep) {
+				float shimmer = 0.75f + 0.1f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 6f);
+				for (int s = 0; s < Slots; s++) {
+					if (s == realSlot) {
+						continue;
+					}
+					Vector2 pos = SlotPosition(player, s);
+					spriteBatch.Draw(tex, pos - screenPos, NPC.frame, Color.Lerp(drawColor, Color.White, 0.3f) * shimmer * NPC.Opacity, NPC.rotation, origin, NPC.scale, fx, 0f);
+				}
+			}
+			spriteBatch.Draw(tex, NPC.Center - screenPos, NPC.frame, Color.Lerp(drawColor, Color.White, 0.3f) * NPC.Opacity, NPC.rotation, origin, NPC.scale, fx, 0f);
+			return false;
+		}
+	}
+}

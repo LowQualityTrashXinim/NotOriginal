@@ -281,7 +281,10 @@ namespace NotOriginal.Content.Projectiles.Hostile
 			float width = active ? 14f : 2f;
 			float alpha = active ? 1f - (Timer - Warning) / Active * 0.6f : 0.3f;
 			Vector2 scale = new Vector2(diff.Length() / tex.Width, width / tex.Height);
-			Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition, null, new Color(255, 230, 140, 0) * alpha, diff.ToRotation(),
+			// ai[2] == 1: the Refractor's prismatic laser (colour shifts along the beam); otherwise the Herald's gold.
+			Color color = Projectile.ai[2] == 1f ? Main.hslToRgb((Main.GlobalTimeWrappedHourly * 0.5f + Projectile.whoAmI * 0.13f) % 1f, 0.8f, 0.75f) : new Color(255, 230, 140);
+			color.A = 0;
+			Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition, null, color * alpha, diff.ToRotation(),
 				new Vector2(0, tex.Height / 2f), scale, SpriteEffects.None, 0);
 			return false;
 		}

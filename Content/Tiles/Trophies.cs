@@ -35,4 +35,10 @@ namespace NotOriginal.Content.Tiles
 	public class RimeheartTrophy : TrophyTile { }
 
 	public class HeraldTrophy : TrophyTile { }
+
+	public class MatriarchTrophy : TrophyTile { }
+
+	public class RefractorTrophy : TrophyTile { }
+
+	public class OriginalTrophy : TrophyTile { }
 }
