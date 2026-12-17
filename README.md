@@ -10,3 +10,5 @@ As for those actually can read up to 3 lines. Here are why :
 Maybe once a blue moon, idk, probably when I feel like it
 
 However this mod will not be put on the workshop for obvious reason and will simply remain that way.
+
+Btw this read me was written by a actual human
