@@ -1,5 +1,5 @@
-displayName = Un-originalModV9999
-author = Xinim and Claude
+displayName = Land of Original
+author = Claude
 version = 0.4
 homepage =
 hideCode = false
