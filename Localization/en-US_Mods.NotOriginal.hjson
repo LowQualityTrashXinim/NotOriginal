@@ -211,12 +211,11 @@ Items: {
 }
 
 NPCs: {
-	Rootwarden: {
-		DisplayName: The Rootwarden
-	}
+	Rootwarden.DisplayName: The Rootwarden
 
 	Mimesis: {
 		DisplayName: Mimesis, the Hollow Reflection
+
 		Dialogue: {
 			Spawn: You came all this way hoping to find something new?
 			Phase2: Everything you have, I have already seen.
