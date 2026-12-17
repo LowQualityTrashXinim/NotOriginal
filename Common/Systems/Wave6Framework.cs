@@ -205,7 +205,8 @@ namespace NotOriginal.Common.Systems
 		}
 
 		public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			if (Resonance.Active(player, item.type, ResonancePerk.Volley)) {
+			// Charged (channel) shots and right-click uses fire no extra volley shot.
+			if (!item.channel && player.altFunctionUse != 2 && Resonance.Active(player, item.type, ResonancePerk.Volley)) {
 				ResonancePlayer rp = player.GetModPlayer<ResonancePlayer>();
 				if (++rp.volleyCounter % 4 == 0) {
 					Projectile.NewProjectile(source, position, velocity.RotatedBy(Main.rand.NextBool() ? 0.14f : -0.14f), type, (int)(damage * 0.6f), knockback, player.whoAmI);

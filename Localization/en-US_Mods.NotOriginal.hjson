@@ -1686,99 +1686,99 @@ Items: {
 	}
 	Clawpick: {
 		DisplayName: Clawpick
-		Tooltip: "Doubles as a pickaxe\nSwings fling two pebbles"
+		Tooltip: "Doubles as a pickaxe\nSwings fling pebbles that ricochet off the ground\nEvery third swing hurls a rolling boulder"
 	}
 	Wickblade: {
 		DisplayName: Wickblade
-		Tooltip: Each swing releases a homing wisp
+		Tooltip: "Swings stoke up to three wisps that circle you\nRight-click to fling them at your enemies"
 	}
 	Mossmaul: {
 		DisplayName: Mossmaul
-		Tooltip: "Doubles as a hammer\nHits send shockwaves along the ground both ways"
+		Tooltip: "Doubles as a hammer\nHits send mossy shockwaves both ways, raising thorns as they go\nSwing while falling fast to slam: bigger waves, bigger thorns"
 	}
 	Riposte: {
 		DisplayName: Riposte
-		Tooltip: If you're hit just after you start a swing, your next hit ripostes for triple damage
+		Tooltip: "Right-click to parry for a third of a second\nA parried hit deals you no damage and is answered with a counter-slash\nYour next blade hit after a parry ripostes for triple damage"
 	}
 	Gearsaw: {
 		DisplayName: Gearsaw
-		Tooltip: "Throws a grinding gear that comes back to you\nUp to two at once"
+		Tooltip: "Throws a grinding gear that comes back to you, up to two at once\nRight-click to detonate every gear you have out into cog shrapnel"
 	}
 	Petalstorm: {
 		DisplayName: Petalstorm
-		Tooltip: Swings scatter five homing petals
+		Tooltip: "Swings scatter spiralling petals that seek enemies\nPetal hits build bloom; at full bloom, the next swing releases a petal vortex"
 	}
 	KhopeshOfKings: {
 		DisplayName: Khopesh of Kings
-		Tooltip: Swings throw a khopesh that circles you once, then flies at the cursor
+		Tooltip: "Swings summon spectral khopeshes that circle you, up to three\nRight-click to hurl them all at the cursor"
 	}
 	UmbraEdge: {
 		DisplayName: Umbra Edge
-		Tooltip: Swings alternate between a sun disc and a crescent moon
+		Tooltip: "Swings alternate between a slow sun disc and a fast crescent moon\nWhen a moon catches a sun, they merge into an eclipse"
 	}
 	Meridian: {
 		DisplayName: Meridian
-		Tooltip: Swings draw a line of starlight through the cursor, alternating across and down
+		Tooltip: "Swings draw a line of starlight through the cursor, alternating across and down\nWhere two lines cross, a star node bursts into eight shards"
 	}
 	Apotheosis: {
 		DisplayName: Apotheosis
-		Tooltip: "Swings call three holy spears down on the cursor\nEvery third swing calls a pillar of light"
+		Tooltip: "Swings call three holy spears down on the cursor\nSpear hits build Ascension\nAt full Ascension, right-click to call Judgment"
 	}
 	ShamblersClub: {
 		DisplayName: Shambler's Club
-		Tooltip: Hits release a spore cloud
+		Tooltip: "Hits plant glowing spores in enemies\nThe fourth spore in one enemy bursts them all"
 	}
 	EchoKnightsBlade: {
 		DisplayName: Echo Knight's Blade
-		Tooltip: Hits echo for 40% damage
+		Tooltip: "Hits in quick succession build a combo of up to five\nEach hit echoes, growing stronger with the combo"
 	}
 	PebbleShotsling: {
 		DisplayName: Pebble Shotsling
-		Tooltip: "Flings four pebbles at once\nNeeds no ammo"
+		Tooltip: "Hold to wind up, release to fling two to six pebbles\nA full wind-up adds a heavy stone that shatters into gravel\nNeeds no ammo"
 	}
 	WispfireBow: {
 		DisplayName: Wispfire Bow
-		Tooltip: Arrows become homing wispfire
+		Tooltip: "Arrows become wispfire arrows that brand enemies\nThe third brand on one enemy detonates and frees three wisp motes"
 	}
 	Thornspitter: {
 		DisplayName: Thornspitter
-		Tooltip: Bullets become seeds that sprout poisonous thorn bushes where they land
+		Tooltip: "Bullets become seeds that grow thorn bushes where they land\nBushes near each other lash vines between them"
 	}
 	DuelistsLongbow: {
 		DisplayName: Duelist's Longbow
-		Tooltip: Every third arrow is a piercing steel arrow for double damage
+		Tooltip: "Stand still to focus\nA focused shot fires a piercing duel arrow that always crits"
 	}
 	Escapement: {
 		DisplayName: Escapement
-		Tooltip: "Shots fired on the beat deal double damage\nWatch for the ticking sparks"
+		Tooltip: "Shots on the beat deal double damage and wind the spring\nFour on-beat shots in a row fire a ricocheting round that sheds gears\nWatch for the ticking sparks"
 	}
 	PollenCannon: {
 		DisplayName: Pollen Cannon
-		Tooltip: "Lobs a pollen shell that bursts into six homing petals\nNeeds no ammo"
+		Tooltip: "Lobs pollen shells that plant flowers, up to three\nFlowers shoot petals at nearby enemies\nRight-click to detonate them\nNeeds no ammo"
 	}
 	SunbargeBow: {
 		DisplayName: Sunbarge Bow
-		Tooltip: Arrows call a sunbeam down on whatever they hit
+		Tooltip: "Hold to draw\nA full draw looses a sun arrow that calls sunbeams down along its flight"
 	}
 	CoronaRifle: {
 		DisplayName: Corona Rifle
-		Tooltip: Bullets become eclipse rounds that leave a ring of light on hit
+		Tooltip: "Firing heats the rifle; hot rounds burn in a ring on hit\nAt full heat it overheats, bursting in a nova around you and locking for a moment"
 	}
 	SextantGun: {
 		DisplayName: Sextant Gun
-		Tooltip: Bullets bounce on to the next nearest enemy, up to twice
+		Tooltip: "Bullets bounce on to the next nearest enemy\nA bullet that strikes three enemies joins them in a triangle of starlight"
 	}
 	LastRites: {
 		DisplayName: Last Rites
-		Tooltip: Bullets become holy shards that split into three when they land
+		Tooltip: "Bullets become holy shards that split on impact\nEvery seventh shot is a bell of light that tolls three times"
 	}
 	JackalFangs: {
 		DisplayName: Jackal Fangs
-		Tooltip: "Throws three fangs\nNeeds no ammo"
+		Tooltip: "Throws three fangs that lodge in enemies\nRight-click to rip every lodged fang out for extra damage and bleeding\nNeeds no ammo"
 	}
 	HollowLongbow: {
 		DisplayName: Hollow Longbow
-		Tooltip: Each arrow is joined by two homing echo arrows
+		Tooltip: "Each shot is replayed twice by echo arrows from where you stood"
 	}
 	GeodeWand: {
 		DisplayName: Geode Wand
@@ -2656,9 +2656,7 @@ Projectiles: {
 	FWave.DisplayName: Tremor
 	DelayedBurst.DisplayName: Scripture
 	ThornBush.DisplayName: Thorn Bush
-	SeedRound.DisplayName: Seed
 	GearsawProj.DisplayName: Gearsaw
-	OrbitingKhopesh.DisplayName: Khopesh of Kings
 	BurrowlingMinion.DisplayName: Burrowling
 	MosslingMinion.DisplayName: Mossling
 	SquireMinion.DisplayName: Squire
@@ -2672,12 +2670,44 @@ Projectiles: {
 	PodSentry.DisplayName: Pollen Pod
 	CanopicJar.DisplayName: Canopic Jar
 	ShadeWhipProjectile.DisplayName: Shade Whip
-	SunArrow.DisplayName: Sun Arrow
-	CoronaRound.DisplayName: Corona Round
-	SextantRound.DisplayName: Sextant Round
 	HealPetal.DisplayName: Petal
 	Duskflare.DisplayName: Duskflare
 	PulsingSun.DisplayName: Sun
+	ClawPebble.DisplayName: Pebble
+	ClawBoulder.DisplayName: Boulder
+	WickWisp.DisplayName: Wick Wisp
+	MossWave.DisplayName: Moss Wave
+	MossSpike.DisplayName: Thorn
+	RiposteSlash.DisplayName: Riposte
+	CogShrapnel.DisplayName: Cog Shrapnel
+	StormPetal.DisplayName: Petal
+	PetalVortex.DisplayName: Petal Vortex
+	RoyalKhopesh.DisplayName: Royal Khopesh
+	UmbraSun.DisplayName: Sun Disc
+	UmbraMoon.DisplayName: Crescent Moon
+	EclipseBurst.DisplayName: Eclipse
+	StarNode.DisplayName: Star Node
+	MeridianShard.DisplayName: Star Shard
+	HolySpear.DisplayName: Holy Spear
+	StickySpore.DisplayName: Spore
+	EchoSlash.DisplayName: Echo
+	ShotslingCharge.DisplayName: Shotsling
+	SlingPebble.DisplayName: Pebble
+	WispArrow.DisplayName: Wispfire Arrow
+	WispMote.DisplayName: Wisp Mote
+	BushSeed.DisplayName: Seed
+	DuelArrow.DisplayName: Duel Arrow
+	EscapementRound.DisplayName: Brass Round
+	PollenShell.DisplayName: Pollen Shell
+	PollenFlower.DisplayName: Pollen Flower
+	SunbargeCharge.DisplayName: Sunbarge Bow
+	SunbargeArrow.DisplayName: Sun Arrow
+	CoronaBullet.DisplayName: Corona Round
+	SextantBullet.DisplayName: Sextant Round
+	RiteShard.DisplayName: Holy Shard
+	RiteBell.DisplayName: Bell of Rites
+	JackalFang.DisplayName: Jackal Fang
+	HollowEcho.DisplayName: Echo Arrow
 }
 
 Buffs: {

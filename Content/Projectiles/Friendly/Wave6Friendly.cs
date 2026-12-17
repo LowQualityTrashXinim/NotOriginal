@@ -227,33 +227,28 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			Projectile.DamageType = DamageClass.Ranged;
 			Projectile.penetrate = -1;
 			Projectile.tileCollide = false;
-			Projectile.timeLeft = 120;
+			Projectile.timeLeft = 240;
 			Projectile.usesLocalNPCImmunity = true;
 			Projectile.localNPCHitCooldown = 20;
 		}
 
 		public override void AI() {
 			Projectile.velocity = Vector2.Zero;
-			Projectile.Opacity = Math.Min(1f, Math.Min(Projectile.timeLeft, 120 - Projectile.timeLeft) / 10f);
+			Projectile.Opacity = Math.Min(1f, Math.Min(Projectile.timeLeft, 240 - Projectile.timeLeft) / 10f);
+			// Every half second, lash a vine to each nearby bush of the same owner (each pair once: lower index to higher).
+			if (Projectile.owner == Main.myPlayer && Projectile.timeLeft % 30 == 0) {
+				foreach (Projectile other in Main.ActiveProjectiles) {
+					if (other.type == Type && other.owner == Projectile.owner && other.whoAmI > Projectile.whoAmI
+						&& Vector2.Distance(other.Center, Projectile.Center) < 260f) {
+						W5.Beam(Projectile.GetSource_FromThis(), Projectile.Center, other.Center, Projectile.damage, Projectile.owner, W5Style.Leaf, DamageClass.Ranged, 12);
+					}
+				}
+			}
 		}
 
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => target.AddBuff(BuffID.Poisoned, 180);
 	}
 
-	/// <summary>Thornspitter's seed round. Plants a thorn bush where it lands.</summary>
-	public class SeedRound : FOrb
-	{
-		public override void OnKill(int timeLeft) {
-			base.OnKill(timeLeft);
-			if (Projectile.owner == Main.myPlayer) {
-				Vector2 spot = Projectile.Center;
-				if (WorldHelper.TryFindGround(spot.X, spot.Y, out float ground) && ground - spot.Y < 120f) {
-					spot.Y = ground - 13f;
-				}
-				Projectile.NewProjectile(Projectile.GetSource_FromThis(), spot, Vector2.Zero, ModContent.ProjectileType<ThornBush>(), Projectile.damage / 2, 0f, Projectile.owner);
-			}
-		}
-	}
 
 	/// <summary>Gearsaw: a thrown gear that grinds through enemies and comes back.</summary>
 	public class GearsawProj : ModProjectile
@@ -277,84 +272,10 @@ namespace NotOriginal.Content.Projectiles.Friendly
 		}
 	}
 
-	/// <summary>Khopesh of Kings: a khopesh that circles you once, then flies at the cursor.</summary>
-	public class OrbitingKhopesh : ModProjectile
-	{
-		public override string Texture => "NotOriginal/Content/Items/Weapons/Melee/KhopeshOfKings";
-
-		public override void SetDefaults() {
-			Projectile.width = 36;
-			Projectile.height = 36;
-			Projectile.friendly = true;
-			Projectile.DamageType = DamageClass.Melee;
-			Projectile.penetrate = -1;
-			Projectile.tileCollide = false;
-			Projectile.timeLeft = 90;
-			Projectile.usesLocalNPCImmunity = true;
-			Projectile.localNPCHitCooldown = 15;
-		}
-
-		public override void AI() {
-			Player owner = Main.player[Projectile.owner];
-			Projectile.localAI[0]++;
-			if (Projectile.localAI[0] <= 40) {
-				float a = Projectile.ai[0] + Projectile.localAI[0] / 40f * MathHelper.TwoPi;
-				Projectile.Center = owner.Center + a.ToRotationVector2() * 70f;
-				Projectile.velocity = Vector2.Zero;
-			}
-			else if (Projectile.localAI[0] == 41 && Projectile.owner == Main.myPlayer) {
-				Projectile.velocity = (Main.MouseWorld - Projectile.Center).SafeNormalize(Vector2.UnitX) * 18f;
-				Projectile.netUpdate = true;
-			}
-			Projectile.rotation += 0.45f;
-			Lighting.AddLight(Projectile.Center, 0.5f, 0.4f, 0.15f);
-		}
-	}
 
 
-	/// <summary>Sunbarge Bow arrow: calls a sunbeam down on whatever it hits.</summary>
-	public class SunArrow : FShard
-	{
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-			if (Projectile.owner == Main.myPlayer) {
-				W5.Beam(Projectile.GetSource_FromThis(), target.Center - new Vector2(0, 700f), target.Center + new Vector2(0, 100f), Projectile.damage / 2,
-					Projectile.owner, W5Style.Light, Projectile.DamageType, 18);
-			}
-		}
-	}
 
-	/// <summary>Corona Rifle round: leaves a ring of light on hit.</summary>
-	public class CoronaRound : FOrb
-	{
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-			if (Projectile.owner == Main.myPlayer) {
-				W5.Burst(Projectile.GetSource_FromThis(), target.Center, 60f, (int)(Projectile.damage * 0.4f), 1f, Projectile.owner, W5Style.Light, Projectile.DamageType, target.whoAmI);
-			}
-		}
-	}
 
-	/// <summary>Sextant Gun round: after a hit, bounces on to the next enemy. ai[2] = bounces left.</summary>
-	public class SextantRound : FShard
-	{
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-			if (Projectile.ai[2] <= 0 || Projectile.owner != Main.myPlayer) {
-				return;
-			}
-			NPC next = W5.ClosestExcept(target.Center, 600f, target.whoAmI);
-			if (next != null) {
-				Projectile.ai[2]--;
-				Projectile.penetrate++;
-				Projectile.velocity = (next.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * Math.Max(12f, Projectile.velocity.Length());
-				Projectile.netUpdate = true;
-			}
-		}
-
-		public override void OnKill(int timeLeft) {
-			for (int i = 0; i < 6; i++) {
-				Dust.NewDustPerfect(Projectile.Center, DustID.BlueTorch, Main.rand.NextVector2Circular(3f, 3f), 100, default, 0.9f).noGravity = true;
-			}
-		}
-	}
 
 	/// <summary>Bloomheart petal: heals its owner 1 life on hit.</summary>
 	public class HealPetal : FShard
