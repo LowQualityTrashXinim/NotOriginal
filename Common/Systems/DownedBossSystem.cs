@@ -10,10 +10,16 @@ namespace NotOriginal.Common.Systems
 	{
 		public static bool downedRootwarden;
 		public static bool downedMimesis;
+		public static bool downedGloomcap;
+		public static bool downedCantor;
+		public static bool downedArchivist;
 
 		public override void ClearWorld() {
 			downedRootwarden = false;
 			downedMimesis = false;
+			downedGloomcap = false;
+			downedCantor = false;
+			downedArchivist = false;
 		}
 
 		public override void SaveWorldData(TagCompound tag) {
@@ -23,17 +29,32 @@ namespace NotOriginal.Common.Systems
 			if (downedMimesis) {
 				tag["downedMimesis"] = true;
 			}
+			if (downedGloomcap) {
+				tag["downedGloomcap"] = true;
+			}
+			if (downedCantor) {
+				tag["downedCantor"] = true;
+			}
+			if (downedArchivist) {
+				tag["downedArchivist"] = true;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag) {
 			downedRootwarden = tag.ContainsKey("downedRootwarden");
 			downedMimesis = tag.ContainsKey("downedMimesis");
+			downedGloomcap = tag.ContainsKey("downedGloomcap");
+			downedCantor = tag.ContainsKey("downedCantor");
+			downedArchivist = tag.ContainsKey("downedArchivist");
 		}
 
 		public override void NetSend(BinaryWriter writer) {
 			BitsByte flags = new BitsByte();
 			flags[0] = downedRootwarden;
 			flags[1] = downedMimesis;
+			flags[2] = downedGloomcap;
+			flags[3] = downedCantor;
+			flags[4] = downedArchivist;
 			writer.Write(flags);
 		}
 
@@ -41,6 +62,9 @@ namespace NotOriginal.Common.Systems
 			BitsByte flags = reader.ReadByte();
 			downedRootwarden = flags[0];
 			downedMimesis = flags[1];
+			downedGloomcap = flags[2];
+			downedCantor = flags[3];
+			downedArchivist = flags[4];
 		}
 	}
 }
