@@ -94,6 +94,7 @@ namespace NotOriginal.Content.NPCs.Original
 		public override void ModifyNPCLoot(NPCLoot npcLoot) {
 			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<OriginalTrophyItem>(), 10));
 			npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<OriginalBag>()));
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Note>(), 4));
 			LeadingConditionRule notExpert = new LeadingConditionRule(new Conditions.NotExpert());
 			notExpert.OnSuccess(ItemDropRule.Common(ModContent.ItemType<OriginFragment>(), 1, 24, 32));
 			notExpert.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<TheFirstBlade>(), ModContent.ItemType<PrimordialBow>(),
