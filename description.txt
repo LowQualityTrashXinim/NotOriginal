@@ -1,11 +1,11 @@
 Not Original: everything here is an echo of something older.
 
 Content:
-- 8 bosses: the Rootwarden, Gloomcap Sovereign, Cinderbell, Cantor of the Deep, Rimeheart, the Archivist, the Starfall Herald and Mimesis, the Hollow Reflection
-- 50 weapons across melee, ranged, magic and summoner, from the very start of the game to the very end
-- 9 armor sets, including class sets for every class
-- 10 potions with unusual effects, from echolocation and blinking to bounties and lightning
-- 10 accessories with mechanics of their own
+- 11 bosses: the Rootwarden, Gloomcap Sovereign, Mirage Matriarch, Cinderbell, Cantor of the Deep, Refractor, Rimeheart, the Archivist, the Starfall Herald, Mimesis, and the final boss, the Original
+- 80 weapons, 20 for each class, from the very start of the game to the very end
+- 12 armor sets, including class sets for every class
+- 15 potions with unusual effects, from echolocation and blinking to bounties and rocket-jumping
+- 20 accessories with mechanics of their own
 - Boss Checklist support
 
 How to start: craft an Ancient Acorn (5 Acorns, 20 Wood, 1 Daybloom at a Work Bench) and use it in the forest during the day.

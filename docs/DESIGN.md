@@ -323,3 +323,121 @@ Each one has a unique mechanic and is not an upgrade or downgrade of anything in
 - **Deferred Hourglass** halves every hit up front, and the other half arrives 3 s later unless you land 3 hits first. It can kill you when the debt comes due, which is intended.
 - **Marginalia Bookmark and Fractured Self** skip summons, channelled weapons and held-projectile weapons (spears, yoyos, rapiers, whips, boomerangs).
 - **Blink Potion** is disabled while a vanilla dash accessory (Tabi, Shield of Cthulhu) is equipped, so the double-taps don't clash.
+
+---
+
+# Wave 4
+
+## Final boss order
+
+Rootwarden (pre-King Slime) → Gloomcap Sovereign (post-Eye) → **Mirage Matriarch** (post-evil boss) → Cinderbell (post-Skeletron) → Cantor of the Deep / **Refractor** (early HM) → Rimeheart (post-mech) → The Archivist (post-Plantera) → Starfall Herald (post-Golem) → Mimesis (post-Moon Lord) → **The Original** (post-Mimesis, final boss)
+
+## New bosses
+
+### Mirage Matriarch (post-Eater of Worlds / Brain of Cthulhu, Desert)
+- **Summon:** *Shimmering Scarab* (3 Antlion Mandible + 25 Sand Block at an anvil). Use it in the **Desert** after the evil boss.
+- **Stats:** 4,500 HP, 12 defense, 28 contact damage. Material: **Mirage Silk**.
+- **Mechanic:** two mirages (four in phase 2) circle you alongside the real Matriarch, and they all attack. Only the real one can be hurt, and it is the only one that casts a shadow.
+- **Attacks:**
+  1. *Sand Lances:* every copy throws lances at you.
+  2. *Shuffle:* all of them fade out and the real one swaps places with a mirage.
+  3. *Dune Sweep:* a horizontal dash that leaves lingering sand.
+  4. *Scarab Swarm (below 50%):* homing scarabs.
+
+### Refractor (early Hardmode, Hallow)
+- **Summon:** *Prismatic Lens* (10 Crystal Shard + 10 Pixie Dust + 5 Soul of Light at an anvil). Use it in the **Hallow**.
+- **Stats:** 28,000 HP, 24 defense, 60 contact damage. Material: **Prism Shard**.
+- **Attacks:**
+  1. *Refraction:* a warning line, then a laser that splits into two refracted lasers where it ends.
+  2. *Prism Spin:* rotating rings of coloured bolts.
+  3. *Rainbow Dash:* dashes that leave bolts behind.
+- **Phase 2 (below 50%):** more lasers, and every refraction splits into three.
+
+### The Original (post-Mimesis, final boss)
+- **Summon:** *Blank Page* (10 Mirror Essence plus one of each other boss material, at the Ancient Manipulator). It works anywhere, but only at night and only after Mimesis has been defeated.
+- **Stats:** 480,000 HP, 100 defense, 200 contact damage. Material: **Origin Fragment**.
+- **Mechanic:** every other boss in the mod was copied from this one, so it fights with the "originals" of their signature attacks: Root Eruption, Sonic Rings, Ink Lines, Frost Beams, Constellations and Mirror Walls.
+- **Phases:** below 50% it uses two originals at once. Below 15% comes *First Sin*: faster, with homing shards after every attack.
+- **Dialogue** at spawn, at each phase change and on death.
+
+## New weapons (30): 7 melee, 7 ranged, 8 magic, 8 summon
+
+| Name | Class | Tier | Mechanic |
+|---|---|---|---|
+| Sickle Pair | Melee | Pre-HM (Heartwood + Iron/Lead) | Every other swing throws a returning sickle |
+| Mirage Khopesh | Melee | Matriarch | Each swing leaves a sand crescent that appears and flies a moment later |
+| Prism Lance | Melee (spear) | Refractor | Hits split into three coloured bolts |
+| Reverberating Chakram | Melee | Post-mech | Bounces between up to 4 enemies, then returns |
+| Overgrowth | Melee | Post-Plantera | Hits make vines erupt from the ground under the target |
+| Epilogue | Melee | Post-Moon Lord | Hits write chapters; at 5, the next swing releases a giant wave |
+| The First Blade | Melee | The Original | Each swing fires the signature projectile of a random earlier mod sword |
+| Sap Flinger | Ranged | Pre-King Slime | Lobbed sap globs that slow enemies |
+| Mirage Longbow | Ranged | Matriarch | Arrows split into three mirages mid-flight |
+| Spectrum Repeater | Ranged | Refractor | Bullets cycle red/green/blue: burn, poison, chill |
+| Thunderhead Launcher | Ranged | Post-mech | Fires a storm cloud that rains lightning at the cursor |
+| Spiral Shot | Ranged | Post-Plantera | Fires two bullets that spiral around each other |
+| Crescendo | Ranged | Post-Moon Lord | Consecutive hits build up to +50% damage; a miss resets it |
+| Primordial Bow | Ranged | The Original | Fires a random earlier mod arrow every shot |
+| Morning Dew Wand | Magic | Pre-King Slime | Dewdrops sometimes heal you 1 life on hit |
+| Dune Tome | Magic | Matriarch | A sand tornado at the cursor that pulls in non-boss enemies |
+| Refraction Staff | Magic | Refractor | A fast beam that bounces off walls up to 3 times |
+| Soul Lantern | Magic | Post-Wall of Flesh | A lantern circles you, firing at enemies for 5 seconds |
+| Chain Codex | Magic | Post-mech | A bolt that chains between up to 5 enemies |
+| Bloom Sceptre | Magic | Post-Plantera | A bud at the cursor that blooms into homing petals |
+| Aria | Magic | Post-Moon Lord | Notes add verses to an enemy; the 4th verse detonates |
+| Codex of Firsts | Magic | The Original | Casts a random earlier mod spell |
+| Pinecone Sentry Staff | Summon (sentry) | Pre-King Slime | A small tree that lobs pinecones |
+| Scarab Staff | Summon | Matriarch | A scarab minion that rams enemies |
+| Prism Whip | Summon (whip) | Refractor | Tag: minion hits fire a prism bolt at another enemy |
+| Gyro Drone Staff | Summon | Post-mech | An orbiting drone that fires lasers |
+| Mandrake Staff | Summon (sentry) | Post-Plantera | Screams a shockwave that dazes non-boss enemies |
+| Sunfire Whip | Summon (whip) | Post-Golem | Tag: +15 minion damage, and minion hits set enemies ablaze |
+| Echo Legion Staff | Summon | Post-Moon Lord | Echo knights that dash at whatever you last hit |
+| First Summoning | Summon | The Original | A minion that cycles through the forms of earlier mod minions |
+
+## New armor sets
+
+| Set | Class | Tier | Set bonus |
+|---|---|---|---|
+| Mirage | Ranged | Post-Matriarch | *Mirage Shot:* every 6th ranged shot is fired twice |
+| Prism | Summon | Post-Refractor | *Prismatic:* every 4 s each minion fires a prism bolt |
+| Primordial | All classes | Post-Original | *Origin:* every 8 s, your next hit triggers a burst from all four classes (wave, volley, orb, strike) |
+
+## New potions (effects only)
+
+| Potion | Effect |
+|---|---|
+| Second Wind | Dropping below 25% life after a hit gives a burst of fast regeneration (30 s cooldown) |
+| Equilibrium | Hearts you pick up also restore 20 mana; mana stars also heal 10 life |
+| Undertow | Your hits pull non-boss enemies toward you instead of pushing them away |
+| Recoil | Ranged shots push you backward, so you can rocket-jump |
+| Afterimage | Getting hurt leaves an afterimage that explodes a second later |
+
+## New accessories (10)
+
+| Accessory | Tier | Effect |
+|---|---|---|
+| Ant Colony Jar | Pre-King Slime | Kills release two ants that bite nearby enemies |
+| Ambusher's Veil | Post-Matriarch | After 3 seconds without attacking, your next hit deals double damage |
+| Grave Lantern | Post-Skeletron | Kills near you add a soul (up to 5); every 2 s each soul fires a homing bolt |
+| Refracting Lens | Post-Refractor | Your projectile hits have a 10% chance to split into two prism bolts |
+| Appraiser's Monocle | Post-mech | Hover the cursor over an enemy for 1 s to mark it; you deal 15% more damage to the marked enemy |
+| Pressure Valve | Post-mech | Damage you take builds pressure; at 120 it vents as a steam explosion |
+| Thornheart | Post-Plantera | After you are hit, your next 3 hits poison and envenom |
+| Gyroscope | Post-Golem | Reversing direction at speed releases a spin slash (2 s cooldown) |
+| Echo Ledger | Post-Moon Lord | Every 5 s, 10% of the damage you dealt in that time strikes your last target again |
+| Polymath's Spark | Post-Original | Hitting with a different class than your last hit echoes the hit for 50% |
+
+## Build log: wave 4 (v0.4)
+- Added Mirage Matriarch, Refractor and The Original; 30 weapons (which brings every class to 20); the Mirage (ranged), Prism (summon) and Primordial (all classes) armor sets; 5 potions; 10 accessories.
+- New code: `Content/Buffs/Wave4Buffs.cs` (Sapped, Appraised, Prism/Sunfire tags, Aria verses); wave 4 accessory hooks are in `AccessoryPlayer.Wave4Tick`/`Wave4OnHit`; `Common/Utilities/WorldHelper.cs` holds the ground finder.
+- **Fix during review:** `NPC.NewNPC` overwrites `ai[]` after `SetDefaults`, so The Original now enters its intro on its first AI tick instead of in `SetDefaults`.
+- Sprites are in `tools/sprites/generate_wave4.py`.
+
+### Playtest checklist (wave 4)
+- **Mirage Matriarch:** the shadow under the real one is the only tell. If it's too hard to read, make the mirages more transparent in `PreDraw`.
+- **The Original** (480k HP) is meant to be the hardest fight in the mod. In phase 2 it combines attacks in pairs (Root+Frost, Sonic+Constellation, Ink+Walls), so watch the Ink+Walls pair in particular.
+- **Crescendo:** misses reset the stacks, so spraying at nothing resets it. That's intended.
+- **Undertow Potion** pulls enemies toward you on hit. It doesn't affect bosses or knockback-immune enemies.
+- **Ambusher's Veil:** the double-damage hit is used up by the next hit of any kind, including minion hits.
+- **Appraiser's Monocle:** only one enemy is marked at a time; marking a new one clears the old mark.
