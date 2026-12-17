@@ -1384,6 +1384,306 @@ Items: {
 		DisplayName: Polymath's Spark
 		Tooltip: Hitting with a different class than your last hit echoes it for 50% damage
 	}
+	HeartwoodSplitter: {
+		DisplayName: Heartwood Splitter
+		Tooltip: "The longer you wait between swings, the harder the next one hits\nUp to double damage after 2 seconds"
+	}
+	GlowcapMace: {
+		DisplayName: Glowcap Mace
+		Tooltip: Hits knock loose a glowing mushroom that bounces along the ground
+	}
+	SandstrideScimitar: {
+		DisplayName: Sandstride Scimitar
+		Tooltip: "Each swing lunges you forward\nHits during the lunge deal 30% more damage"
+	}
+	Forgebrand: {
+		DisplayName: Forgebrand
+		Tooltip: "Hits heat the blade\nAt full heat, the next swing hurls a molten arc"
+	}
+	RiptideTrident: {
+		DisplayName: Riptide Trident
+		Tooltip: Hits open a whirlpool that drags enemies in
+	}
+	GlimmerSaber: {
+		DisplayName: Glimmer Saber
+		Tooltip: "Each swing adds a pixie mote that circles you, up to 5\nWith 5 motes, the next swing launches them all at the cursor"
+	}
+	Hoarfrost: {
+		DisplayName: Hoarfrost
+		Tooltip: "Leaves icicles hanging in the air\nIcicles drop on enemies that pass beneath them"
+	}
+	ReturningRefrain: {
+		DisplayName: Returning Refrain
+		Tooltip: When it comes back, an echo of it flies the same throw again
+	}
+	Palimpsest: {
+		DisplayName: Palimpsest
+		Tooltip: "Kills ink the blade\nThe next 3 swings send out ink waves"
+	}
+	SkyfallMaul: {
+		DisplayName: Skyfall Maul
+		Tooltip: "Hurls the maul into the sky\nIt crashes down on the cursor like a meteor"
+	}
+	Eventide: {
+		DisplayName: Eventide
+		Tooltip: Fires sun discs by day and crescent moons by night
+	}
+	Mirrorpike: {
+		DisplayName: Mirrorpike
+		Tooltip: Every thrust is mirrored behind you
+	}
+	Genesis: {
+		DisplayName: Genesis
+		Tooltip: "Swings leave points of light at the cursor\nEvery third swing joins them into a burning triangle"
+	}
+	WoodpeckerRepeater: {
+		DisplayName: Woodpecker Repeater
+		Tooltip: "Fires 3-arrow bursts\nEach hit in a row on the same target deals 2 more damage, up to 10"
+	}
+	SporeMortar: {
+		DisplayName: Spore Mortar
+		Tooltip: "Lobs bouncing mushroom bombs that burst into spores\nNeeds no ammo"
+	}
+	Sidewinder: {
+		DisplayName: Sidewinder
+		Tooltip: Arrows become sand serpents that weave as they fly
+	}
+	Cinderspitter: {
+		DisplayName: Cinderspitter
+		Tooltip: "Uses gel for ammo\nSprays sticky embers that keep burning on the ground\n66% chance not to consume ammo"
+	}
+	LeviathanHarpoon: {
+		DisplayName: Leviathan Harpoon
+		Tooltip: "The harpoon sticks in an enemy, then rips back out for a second hit\nRipping it out drags the enemy toward you"
+	}
+	Kaleidoscope: {
+		DisplayName: Kaleidoscope
+		Tooltip: Fires three bullets in a turning triangle that meet at the cursor
+	}
+	FrostboreRifle: {
+		DisplayName: Frostbore Rifle
+		Tooltip: Bullets leave a frozen trail that chills enemies crossing it
+	}
+	EchoChamber: {
+		DisplayName: Echo Chamber
+		Tooltip: When a bullet kills, a copy of it bursts out toward the nearest enemy
+	}
+	Typesetter: {
+		DisplayName: Typesetter
+		Tooltip: "Arrows become letters\nEvery fifth shot is a heavy full stop that explodes"
+	}
+	CometCaller: {
+		DisplayName: Comet Caller
+		Tooltip: Arrows fly up out of sight and fall on the cursor as comets
+	}
+	Overture: {
+		DisplayName: Overture
+		Tooltip: After a short pause, your next shot is a huge piercing blast
+	}
+	SevenYears: {
+		DisplayName: Seven Years
+		Tooltip: Pellets that hit a wall shatter into shards that seek enemies
+	}
+	Firstlight: {
+		DisplayName: Firstlight
+		Tooltip: Arrows become light that grows faster, larger and stronger the farther it flies
+	}
+	DandelionWand: {
+		DisplayName: Dandelion Wand
+		Tooltip: "Casts a drifting dandelion puff\nIt bursts into seeds when an enemy comes near"
+	}
+	LumenLamp: {
+		DisplayName: Lumen Lamp
+		Tooltip: "Hold to shine a cone of light that burns enemies\nDrains mana while held"
+	}
+	HourglassOfSand: {
+		DisplayName: Hourglass of Sand
+		Tooltip: Pours a stream of sand down from above the cursor
+	}
+	KindlingTome: {
+		DisplayName: Kindling Tome
+		Tooltip: "Sets enemies on fire\nKilling a burning enemy makes it explode and spread the fire"
+	}
+	BubblePrison: {
+		DisplayName: Bubble Prison
+		Tooltip: "Traps enemies in bubbles that float them away\nThe bubble pops when it ends\nBosses can't be trapped"
+	}
+	StasisShard: {
+		DisplayName: Stasis Shard
+		Tooltip: "Creates a frozen zone at the cursor\nIt chills enemies inside and sends out ice shards"
+	}
+	RecallScepter: {
+		DisplayName: Recall Scepter
+		Tooltip: Each bolt is fired again a second later, from where you were standing
+	}
+	Inkwell: {
+		DisplayName: Inkwell
+		Tooltip: Throws a pot of ink that leaves a sticky, damaging puddle
+	}
+	NovaTome: {
+		DisplayName: Nova Tome
+		Tooltip: Casts a star that swells as it flies, then goes supernova
+	}
+	GravityWell: {
+		DisplayName: Gravity Well
+		Tooltip: Opens a black hole at the cursor that pulls in enemies and crushes them
+	}
+	ShardStorm: {
+		DisplayName: Shard Storm
+		Tooltip: Eight mirror shards ring the cursor, then collapse inward
+	}
+	ExNihilo: {
+		DisplayName: Ex Nihilo
+		Tooltip: "Opens a void at the cursor that swallows enemy projectiles\nIt explodes harder for each one it ate"
+	}
+	OwletStaff: {
+		DisplayName: Owlet Staff
+		Tooltip: Summons an owlet that swoops at enemies
+	}
+	MycelialLash: {
+		DisplayName: Mycelial Lash
+		Tooltip: "4 summon tag damage\nYour summons' hits on the target shed homing spores"
+	}
+	SunObeliskRod: {
+		DisplayName: Sun Obelisk Rod
+		Tooltip: Summons an obelisk that sweeps a beam of sunlight across enemies
+	}
+	EmberBatStaff: {
+		DisplayName: Ember Bat Staff
+		Tooltip: Summons an ember bat that sets enemies on fire
+	}
+	JellyfishStaff: {
+		DisplayName: Jellyfish Staff
+		Tooltip: Summons a jellyfish that zaps everything around it
+	}
+	ChorusLash: {
+		DisplayName: Chorus Lash
+		Tooltip: "8 summon tag damage\nYour summons' hits on the target also strike another enemy for half damage"
+	}
+	CryoTotemRod: {
+		DisplayName: Cryo Totem Rod
+		Tooltip: Summons a totem that sends out freezing pulses
+	}
+	PaperCraneStaff: {
+		DisplayName: Paper Crane Staff
+		Tooltip: Summons a paper crane that flies in formation and dives at enemies
+	}
+	StarlingStaff: {
+		DisplayName: Starling Staff
+		Tooltip: Summons a starling that leaves a trail of stardust
+	}
+	Fortissimo: {
+		DisplayName: Fortissimo
+		Tooltip: "18 summon tag damage\nYour summons' hits build notes on the target\nAt 8 notes, a crescendo blast goes off"
+	}
+	TwinMirrorStaff: {
+		DisplayName: Twin Mirror Staff
+		Tooltip: "Summons two mirror halves that strike from opposite sides at once\nThe pair uses one minion slot"
+	}
+	ProgenitorStaff: {
+		DisplayName: Progenitor Staff
+		Tooltip: "Summons a progenitor that grows every 10 seconds it stays out\nIt hits harder at each of its 4 stages"
+	}
+	BreadcrumbPotion: {
+		DisplayName: Breadcrumb Potion
+		Tooltip: "Drops a glowing breadcrumb every few steps\nCrumbs last 2 minutes, so you can find your way back"
+	}
+	ShroudPotion: {
+		DisplayName: Shroud Potion
+		Tooltip: "Standing still for a second fades you out\nEnemies lose track of you until you move or attack\nDoesn't work on bosses"
+	}
+	OverkillPotion: {
+		DisplayName: Overkill Potion
+		Tooltip: Damage beyond what it takes to kill an enemy is added to your next hit
+	}
+	RipplePotion: {
+		DisplayName: Ripple Potion
+		Tooltip: Your hits splash 15% of their damage to enemies near the target
+	}
+	RewindPotion: {
+		DisplayName: Rewind Potion
+		Tooltip: "A hit that leaves you under 30% life rewinds you to where you were 3 seconds ago\n45 second cooldown"
+	}
+	TinderBox: {
+		DisplayName: Tinder Box
+		Tooltip: Your first hit on each enemy sets it on fire
+	}
+	MagpieFeather: {
+		DisplayName: Magpie Feather
+		Tooltip: "Picking up coins flings coin shards at nearby enemies\nBetter coins throw more shards"
+	}
+	Bouncecap: {
+		DisplayName: Bouncecap
+		Tooltip: "Land on an enemy while falling to stomp it and bounce back up\nHold jump to bounce higher"
+	}
+	HuntersSnare: {
+		DisplayName: Hunter's Snare
+		Tooltip: "Every 10 seconds, the next enemy that hurts you is snared in place for 2 seconds\nDoesn't work on bosses"
+	}
+	ChainlinkSash: {
+		DisplayName: Chainlink Sash
+		Tooltip: "Your last two targets are linked\nWhen you hit one, the other takes 20% of the damage"
+	}
+	ExecutionScroll: {
+		DisplayName: Execution Scroll
+		Tooltip: "Hitting an enemy below 8% life finishes it off\nDoesn't work on bosses"
+	}
+	BoneRattle: {
+		DisplayName: Bone Rattle
+		Tooltip: Kills raise a skeletal hand that punches up under the nearest enemy
+	}
+	DuelistsGlove: {
+		DisplayName: Duelist's Glove
+		Tooltip: "Getting touched by an enemy just as you start an attack parries it and counters\n4 second cooldown"
+	}
+	LampOilFlask: {
+		DisplayName: Lamp Oil Flask
+		Tooltip: Hitting a burning enemy makes the fire flare up in a small burst
+	}
+	FrozenTear: {
+		DisplayName: Frozen Tear
+		Tooltip: "Taking a big hit freezes you solid for a second\nWhile frozen you can't move or be hurt, and you burst into ice shards\n20 second cooldown"
+	}
+	RetributionCoil: {
+		DisplayName: Retribution Coil
+		Tooltip: "Damage you take is stored\nYour next hit within 3 seconds deals twice that as bonus damage"
+	}
+	PuppeteersStrings: {
+		DisplayName: Puppeteer's Strings
+		Tooltip: Enemies you kill sometimes rise as a ghostly puppet that fights for you for 5 seconds
+	}
+	ErrataSlip: {
+		DisplayName: Errata Slip
+		Tooltip: Your shots that run out without hitting anything are fired again at the nearest enemy
+	}
+	MeteorAnklet: {
+		DisplayName: Meteor Anklet
+		Tooltip: "Hitting an enemy from above slams it into the ground\nDoesn't work on bosses"
+	}
+	WatchersEye: {
+		DisplayName: Watcher's Eye
+		Tooltip: An eye circles you and shoots the enemy nearest the cursor while you're not attacking
+	}
+	CelestialAbacus: {
+		DisplayName: Celestial Abacus
+		Tooltip: Every 100th hit calls a pillar of lunar light down on the target
+	}
+	EventHorizon: {
+		DisplayName: Event Horizon
+		Tooltip: Enemy projectiles near you slow to a crawl
+	}
+	TwinSoul: {
+		DisplayName: Twin Soul
+		Tooltip: "A shadow of you retraces your steps 1.5 seconds behind\nIt hurts enemies it passes through"
+	}
+	MimicsMask: {
+		DisplayName: Mimic's Mask
+		Tooltip: Debuffs enemies give you are given back to them
+	}
+	PointOfOrigin: {
+		DisplayName: Point of Origin
+		Tooltip: "Marks where you stood 5 seconds ago\nEach hit you land fires a beam from that point to the target"
+	}
 }
 
 NPCs: {
@@ -1569,6 +1869,67 @@ Projectiles: {
 	OriginMinion.DisplayName: First Familiar
 	FriendlyAnt.DisplayName: Ant
 	AfterimageBlast.DisplayName: Afterimage
+	W5Burst.DisplayName: Burst
+	W5Beam.DisplayName: Beam
+	BouncingCap.DisplayName: Bouncing Cap
+	MoltenArc.DisplayName: Molten Arc
+	RiptideTridentProjectile.DisplayName: Riptide Trident
+	Whirlpool.DisplayName: Whirlpool
+	PixieMote.DisplayName: Pixie Mote
+	HoarfrostYoyo.DisplayName: Hoarfrost
+	HangingIcicle.DisplayName: Icicle
+	RefrainBoomerang.DisplayName: Returning Refrain
+	InkWave.DisplayName: Ink Wave
+	MeteorMaul.DisplayName: Skyfall Maul
+	SunDisc.DisplayName: Sun Disc
+	CrescentMoon.DisplayName: Crescent Moon
+	MirrorpikeProjectile.DisplayName: Mirrorpike
+	GenesisPoint.DisplayName: Point of Light
+	MushroomBomb.DisplayName: Mushroom Bomb
+	SandSerpent.DisplayName: Sand Serpent
+	StickyEmber.DisplayName: Ember
+	LeviathanHarpoonProj.DisplayName: Harpoon
+	FrostTrail.DisplayName: Frost
+	TypeGlyph.DisplayName: Glyph
+	FullStop.DisplayName: Full Stop
+	CometShot.DisplayName: Comet
+	OvertureBlast.DisplayName: Overture
+	SeekerShard.DisplayName: Mirror Shard
+	FirstlightArrow.DisplayName: Firstlight
+	DandelionPuff.DisplayName: Dandelion Puff
+	DandelionSeed.DisplayName: Dandelion Seed
+	LumenBeam.DisplayName: Lumen
+	SandGrain.DisplayName: Sand
+	KindlingBolt.DisplayName: Kindling
+	PrisonBubble.DisplayName: Bubble
+	StasisZone.DisplayName: Stasis
+	RecallBolt.DisplayName: Recall Bolt
+	InkPot.DisplayName: Inkwell
+	InkPuddle.DisplayName: Ink Puddle
+	NovaStar.DisplayName: Nova
+	BlackHole.DisplayName: Black Hole
+	StormShard.DisplayName: Mirror Shard
+	NihilVoid.DisplayName: Void
+	OwletMinion.DisplayName: Owlet
+	MycelialLashProjectile.DisplayName: Mycelial Lash
+	ChorusLashProjectile.DisplayName: Chorus Lash
+	FortissimoProjectile.DisplayName: Fortissimo
+	SunObelisk.DisplayName: Sun Obelisk
+	CryoTotem.DisplayName: Cryo Totem
+	EmberBat.DisplayName: Ember Bat
+	JellyfishMinion.DisplayName: Jellyfish
+	PaperCrane.DisplayName: Paper Crane
+	StarlingMinion.DisplayName: Starling
+	MirrorHalf.DisplayName: Mirror Half
+	ProgenitorMinion.DisplayName: Progenitor
+	CoinShard.DisplayName: Coin Shard
+	BoneHand.DisplayName: Bone Hand
+	SlamTracker.DisplayName: Slam
+	PuppetGhost.DisplayName: Puppet
+	WatcherEye.DisplayName: Watcher's Eye
+	WatcherBolt.DisplayName: Watcher Bolt
+	TwinShadow.DisplayName: Twin Soul
+	Breadcrumb.DisplayName: Breadcrumb
 }
 
 Buffs: {
@@ -1781,6 +2142,90 @@ Buffs: {
 		DisplayName: Winded
 		Description: Your second wind needs time to come back
 	}
+	Inked: {
+		DisplayName: Inked
+		Description: Covered in sticky ink
+	}
+	Snared: {
+		DisplayName: Snared
+		Description: Caught in a snare
+	}
+	Bubbled: {
+		DisplayName: Bubbled
+		Description: Trapped in a bubble
+	}
+	Slammed: {
+		DisplayName: Slammed
+		Description: Falling hard
+	}
+	MycelialTag: {
+		DisplayName: Mycelial Tag
+		Description: Summon hits shed spores
+	}
+	ChorusTag: {
+		DisplayName: Chorus Tag
+		Description: Summon hits echo to another enemy
+	}
+	FortissimoTag: {
+		DisplayName: Fortissimo Tag
+		Description: Summon hits build toward a crescendo
+	}
+	OwletBuff: {
+		DisplayName: Owlet
+		Description: An owlet is fighting for you
+	}
+	EmberBatBuff: {
+		DisplayName: Ember Bat
+		Description: An ember bat is fighting for you
+	}
+	JellyfishBuff: {
+		DisplayName: Jellyfish
+		Description: A jellyfish is fighting for you
+	}
+	PaperCraneBuff: {
+		DisplayName: Paper Crane
+		Description: A paper crane is fighting for you
+	}
+	StarlingBuff: {
+		DisplayName: Starling
+		Description: A starling is fighting for you
+	}
+	TwinMirrorBuff: {
+		DisplayName: Twin Mirror
+		Description: Two mirror halves are fighting for you
+	}
+	ProgenitorBuff: {
+		DisplayName: Progenitor
+		Description: The progenitor grows stronger the longer it fights
+	}
+	BreadcrumbBuff: {
+		DisplayName: Breadcrumb
+		Description: Leaving a trail of glowing crumbs
+	}
+	ShroudBuff: {
+		DisplayName: Shroud
+		Description: Stand still to fade from enemies' sight
+	}
+	OverkillBuff: {
+		DisplayName: Overkill
+		Description: Extra damage from kills carries into your next hit
+	}
+	RippleBuff: {
+		DisplayName: Ripple
+		Description: Your hits splash onto nearby enemies
+	}
+	RewindBuff: {
+		DisplayName: Rewind
+		Description: A near-fatal hit rewinds you 3 seconds
+	}
+	RewindCooldown: {
+		DisplayName: Rewound
+		Description: You can't rewind again yet
+	}
+	Encased: {
+		DisplayName: Encased
+		Description: Frozen solid, but nothing can hurt you
+	}
 }
 
 Tiles: {
@@ -1867,4 +2312,5 @@ Misc: {
 	BountyClaimed: Bounty claimed!
 	Forgiven: Forgiven
 	DeferredDeath: "{0}'s debt came due."
+	Parry: Parried!
 }
