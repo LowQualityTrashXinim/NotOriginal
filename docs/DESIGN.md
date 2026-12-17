@@ -441,3 +441,149 @@ Rootwarden (pre-King Slime) → Gloomcap Sovereign (post-Eye) → **Mirage Matri
 - **Undertow Potion** pulls enemies toward you on hit. It doesn't affect bosses or knockback-immune enemies.
 - **Ambusher's Veil:** the double-damage hit is used up by the next hit of any kind, including minion hits.
 - **Appraiser's Monocle:** only one enemy is marked at a time; marking a new one clears the old mark.
+
+---
+
+# Wave 5
+
+No new bosses this wave. Instead, every stage of the mod's progression gets new gear: 50 weapons, 5 potions and 20 accessories.
+
+## Tiers used in this wave
+
+| Tier | Gate | Material |
+|---|---|---|
+| T0 | Pre-King Slime | Heartwood |
+| T1 | Post-Eye of Cthulhu | Glowcap Fiber |
+| T2 | Post-evil boss | Mirage Silk |
+| T3 | Post-Skeletron | Ember Bronze |
+| T4 | Early Hardmode | Siren Scale / Prism Shard |
+| T5 | Post-mech | Echo Crystal / Rime Shard |
+| T6 | Post-Plantera | Archive Fragment |
+| T7 | Post-Golem | Starlit Plume |
+| T8 | Post-Moon Lord | Luminite + lunar fragments |
+| T9 | Post-Mimesis | Mirror Essence |
+| T10 | Post-Original | Origin Fragment |
+
+## New weapons (50): 13 melee, 13 ranged, 12 magic, 12 summon
+
+### Melee
+| Name | Tier | Mechanic |
+|---|---|---|
+| Heartwood Splitter | T0 | The longer you wait between swings (up to 2 s), the harder the next one hits, up to double damage |
+| Glowcap Mace | T1 | Hits knock loose a glowing mushroom that bounces along the ground three times |
+| Sandstride Scimitar | T2 | Each swing lunges you forward; hits during the lunge deal 30% more |
+| Forgebrand | T3 | Hits heat the blade; at 6 heat the next swing hurls a molten arc |
+| Riptide Trident | T4 | Spear; hits open a small whirlpool that drags non-boss enemies in and grinds them |
+| Glimmer Saber | T4 | Each swing adds a pixie mote that circles you (up to 5); with 5 motes, the next swing launches them all at the cursor |
+| Hoarfrost | T5 | Yoyo; leaves icicles hanging in the air that drop on enemies passing beneath |
+| Returning Refrain | T5 | Boomerang; when it comes back, an echo of it flies the same path again |
+| Palimpsest | T6 | Kills ink the blade: the next 3 swings send out ink waves |
+| Skyfall Maul | T7 | Hurls the maul high into the air; it crashes down like a meteor and explodes |
+| Eventide | T8 | Fires sun discs by day and crescent moons by night |
+| Mirrorpike | T9 | Spear; every thrust is mirrored behind you |
+| Genesis | T10 | Swings place points of light at the cursor; every third swing joins the three points into a burning triangle |
+
+### Ranged
+| Name | Tier | Mechanic |
+|---|---|---|
+| Woodpecker Repeater | T0 | Fires 3-arrow bursts; each consecutive hit on the same target adds +2 damage (up to +10) |
+| Spore Mortar | T1 | No ammo; lobs bouncing mushroom bombs that burst into spore clouds |
+| Sidewinder | T2 | Arrows become sand serpents that weave as they fly and pierce twice |
+| Cinderspitter | T3 | Uses gel; sprays sticky embers that cling to the ground and keep burning |
+| Leviathan Harpoon | T4 | Fires a harpoon that sticks in an enemy, then rips back out a second later for a second hit, dragging non-boss enemies toward you |
+| Kaleidoscope | T4 | Each shot fires three bullets in a turning triangle that meets at the cursor |
+| Frostbore Rifle | T5 | Bullets leave a frozen trail that damages and chills enemies crossing it |
+| Echo Chamber | T5 | When a bullet kills, a copy of it bursts out of the body toward the nearest enemy |
+| Typesetter | T6 | Fires a sentence of glyphs; every fifth shot is a heavy full stop that explodes |
+| Comet Caller | T7 | Arrows fly up out of sight and fall as comets on the cursor |
+| Overture | T8 | After a 1 s pause, the next shot is a huge piercing blast |
+| Seven Years | T9 | Shotgun; pellets that strike a wall shatter into shards that seek enemies |
+| Firstlight | T10 | Arrows become light that grows faster, larger and stronger the farther it travels |
+
+### Magic
+| Name | Tier | Mechanic |
+|---|---|---|
+| Dandelion Wand | T0 | A drifting dandelion puff that bursts into seeds when an enemy comes near |
+| Lumen Lamp | T1 | Hold to shine a cone of light that burns enemies inside it |
+| Hourglass of Sand | T2 | Pours a stream of sand down from above the cursor |
+| Kindling Tome | T3 | Ignites enemies; enemies killed while burning explode and spread the fire |
+| Bubble Prison | T4 | Bubbles trap non-boss enemies and float them upward; popping hurts |
+| Stasis Shard | T5 | A frozen zone at the cursor that chills non-boss enemies and pulses ice shards |
+| Recall Scepter | T5 | Each bolt is fired again a second later from wherever you were standing |
+| Inkwell | T6 | Throws a pot of ink that leaves a sticky, damaging puddle |
+| Nova Tome | T7 | A star that swells as it flies, then goes supernova |
+| Gravity Well | T8 | A black hole at the cursor that pulls in non-boss enemies and crushes them |
+| Shard Storm | T9 | Eight mirror shards ring the cursor, then collapse inward |
+| Ex Nihilo | T10 | A void at the cursor swallows enemy projectiles, then explodes harder for each one it ate |
+
+### Summon
+| Name | Tier | Mechanic |
+|---|---|---|
+| Owlet Staff | T0 | An owl that swoops at enemies in arcs |
+| Mycelial Lash | T1 | Whip; tag: minion hits on the target shed homing spores |
+| Sun Obelisk Rod | T2 | Sentry; sweeps a beam of sunlight back and forth |
+| Ember Bat Staff | T3 | Bats that flit around enemies and set them on fire |
+| Jellyfish Staff | T4 | A jellyfish that drifts near enemies and zaps everything around it |
+| Chorus Lash | T5 | Whip; tag: minion hits on the target also strike another nearby enemy for half damage |
+| Cryo Totem Rod | T5 | Sentry; sends out freezing pulses that chill non-boss enemies |
+| Paper Crane Staff | T6 | Origami cranes that fly in formation, then dive |
+| Starling Staff | T7 | A star bird that leaves a damaging trail of stardust |
+| Fortissimo | T8 | Whip; tag: minion hits build notes on the target; at 8, a crescendo blast goes off |
+| Twin Mirror Staff | T9 | Two mirror halves (one slot) that strike from opposite sides at the same time |
+| Progenitor Staff | T10 | A minion that grows every 10 s it stays out (4 stages), hitting harder at each stage |
+
+## New potions (effects only)
+
+| Potion | Tier | Effect |
+|---|---|---|
+| Breadcrumb Potion | T0 | You drop a glowing breadcrumb every few tiles; crumbs last 2 minutes, so you can find your way back |
+| Shroud Potion | T2 | Standing still for 1 s fades you out: non-boss enemies lose track of you until you act |
+| Overkill Potion | T3 | Damage beyond what it takes to kill an enemy is stored, and added to your next hit |
+| Ripple Potion | T4 | Your hits splash 15% of their damage to enemies near the target |
+| Rewind Potion | T6 | A hit that leaves you under 30% life rewinds you to where you were 3 s ago (45 s cooldown) |
+
+## New accessories (20)
+
+Each one has its own mechanic and isn't an upgrade or downgrade of anything in vanilla or in the mod.
+
+| Accessory | Tier | Effect |
+|---|---|---|
+| Tinder Box | T0 | Your first hit on each enemy sets it on fire |
+| Magpie Feather | T0 | Picking up coins flings coin shards at nearby enemies |
+| Bouncecap | T1 | Landing on an enemy while falling stomps it and bounces you back up |
+| Hunter's Snare | T1 | Every 10 s, the next non-boss enemy to touch you is snared in place for 2 s |
+| Chainlink Sash | T2 | Your last two targets are linked: when you hit one, the other takes 20% |
+| Execution Scroll | T3 | Hitting a non-boss enemy below 8% life finishes it off |
+| Bone Rattle | T3 | Kills raise a skeletal hand that punches up under the nearest enemy |
+| Duelist's Glove | T4 | A contact hit taken just as you start an attack is parried and countered (4 s cooldown) |
+| Lamp Oil Flask | T4 | Hitting a burning enemy makes the fire flare up in a small burst |
+| Frozen Tear | T5 | Big hits freeze you solid for a second: you can't move, can't be hurt, and burst into ice shards |
+| Retribution Coil | T5 | Damage you take is stored; your next hit within 3 s deals twice that as bonus damage |
+| Puppeteer's Strings | T6 | Non-boss enemies you kill sometimes rise as a ghostly puppet that fights for you for 5 s |
+| Errata Slip | T6 | Your projectiles that run out without hitting anything are rewritten: they fire again at the nearest enemy |
+| Meteor Anklet | T7 | Hitting a non-boss enemy while you're above it slams it into the ground |
+| Watcher's Eye | T7 | An eye orbits you and shoots at the enemy nearest the cursor while you're not attacking |
+| Celestial Abacus | T8 | Every 100th hit calls a pillar of lunar light down on the target |
+| Event Horizon | T8 | Enemy projectiles that come near you slow to a crawl |
+| Twin Soul | T9 | A shadow of you retraces your steps 1.5 s behind, hurting enemies it passes through |
+| Mimic's Mask | T9 | Any debuff an enemy gives you is given back to that enemy |
+| Point of Origin | T10 | Marks where you stood 5 s ago; each hit you land fires a beam from that point to the target |
+
+## Build log: wave 5 (v0.5)
+- Added 50 weapons (13 melee, 13 ranged, 12 magic, 12 summon), 5 potions and 20 accessories, spread across every tier from pre-King Slime to post-Original. Every class now has 33 or 32 weapons.
+- New code:
+  - `Common/Players/Wave5Player.cs`: weapon state, potion and accessory effects, and a 5-second position history (used by Rewind, Twin Soul and Point of Origin).
+  - `Content/Buffs/Wave5Buffs.cs`: the Inked, Snared, Bubbled and Slammed debuffs, three whip tags, minion and potion buffs, and `Wave5NPC`.
+  - `Content/Projectiles/Friendly/Wave5Shared.cs`: `W5Burst` (circular burst) and `W5Beam` (line hit), shared by many effects, plus the `W5Spear` base.
+  - `Wave5GlobalProjectile` (in `Wave5Ranged.cs`): Woodpecker, Frostbore, Echo Chamber, Seven Years and Errata Slip, which keep your ammo but add an effect.
+- Enemy pulls (Riptide Trident, Gravity Well) move enemies on the server only, so they stay in sync in multiplayer.
+- Sprites are in `tools/sprites/generate_wave5.py`.
+
+### Playtest checklist (wave 5)
+- **Errata Slip** re-fires shots that time out without hitting anything. It skips stationary effects, minions, held weapons, whips, yoyos and boomerangs. Watch for odd interactions with weapons from other mods.
+- **Event Horizon** slows enemy projectiles on your own screen only. In multiplayer, the server may snap them forward again; that's expected.
+- **Shroud Potion** uses the same "don't target this enemy type" mechanism as the Royal Gel. Bosses ignore it.
+- **Execution Scroll** combined with high-damage weapons can make mid-size enemies very quick to finish; that's the point, but check that it doesn't feel automatic.
+- **Bouncecap** stomps count as contact, so you take no damage from the enemy you land on.
+- **Mimic's Mask** returns debuffs to the enemy that last hit you, or else to the nearest enemy. Many player-only debuffs (such as Darkness) do nothing to enemies.
+- **Leviathan Harpoon** and **Bubble Prison** don't drag or trap bosses or knockback-immune enemies.
