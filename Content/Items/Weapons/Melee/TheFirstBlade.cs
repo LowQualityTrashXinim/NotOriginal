@@ -8,6 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Utilities;
+using Terraria.GameContent;
 using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.Items.Weapons.Melee
@@ -83,16 +84,15 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 	}
 
 	/// <summary>
-	/// The First Blade's swing arc. It follows the player and the blade's actual angle for the whole swing, remembers the angles it
-	/// swept, and draws them as a fading rainbow crescent. ai[0] = direction, ai[1] = swing length, ai[2] = item scale.
-	/// Hits everything inside the swept crescent once.
+	/// The First Blade's swing crescent, drawn like the Terra Blade and True Excalibur swings: one crescent sprite that pivots on
+	/// the hand (where the sword is held), is as long as the blade, follows the blade's real angle and trails behind its edge.
+	/// It hits everything the blade has swept through in the last few ticks, once. Fades out when the swing ends.
 	/// </summary>
 	public class FirstArc : ModProjectile
 	{
-		private const float Inner = 40f;
-		private readonly List<float> swept = new();
-
-		public override string Texture => "NotOriginal/Content/Projectiles/HOrb";
+		private const float Span = 1.9f;   // how far (radians) the crescent trails behind the blade
+		private float lastAngle;
+		private float fade = 1f;
 
 		public override void SetDefaults() {
 			Projectile.width = 16;
@@ -107,44 +107,47 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			Projectile.localNPCHitCooldown = -1;
 		}
 
-		private float Outer => 150f * Math.Max(1f, Projectile.ai[2]);
-
-		/// <summary>The direction the blade points this tick (sword sprites point up-right; flipped when facing left).</summary>
+		/// <summary>Where the blade points: sword sprites point up-right and are mirrored when the player faces left.</summary>
 		private static float BladeAngle(Player p) =>
 			p.direction == 1 ? p.itemRotation - MathHelper.PiOver4 : p.itemRotation + MathHelper.Pi + MathHelper.PiOver4;
+
+		private float BladeLength(Player p) {
+			Main.instance.LoadItem(p.HeldItem.type);
+			return TextureAssets.Item[p.HeldItem.type].Value.Size().Length() * p.GetAdjustedItemScale(p.HeldItem) * 0.95f;
+		}
+
+		private bool Swinging(Player p) => p.itemAnimation > 0 && !p.dead && p.HeldItem.type == ModContent.ItemType<TheFirstBlade>();
 
 		public override bool ShouldUpdatePosition() => false;
 
 		public override void AI() {
 			Player owner = Main.player[Projectile.owner];
-			if (Projectile.localAI[0]++ == 0) {
-				Projectile.timeLeft = (int)Math.Max(8, Projectile.ai[1]) + 10;
-			}
-			Projectile.Center = owner.MountedCenter;
-			if (owner.itemAnimation > 0 && !owner.dead) {
-				swept.Add(BladeAngle(owner));
-				if (swept.Count > 24) {
-					swept.RemoveAt(0);
+			if (Swinging(owner)) {
+				Projectile.Center = owner.itemLocation;
+				lastAngle = BladeAngle(owner);
+				Projectile.timeLeft = 8;
+				fade = 1f;
+				Vector2 tip = Projectile.Center + lastAngle.ToRotationVector2() * BladeLength(owner);
+				Lighting.AddLight(tip, 0.5f, 0.5f, 0.6f);
+				if (Main.rand.NextBool(2)) {
+					Dust.NewDustPerfect(tip, DustID.RainbowMk2, Main.rand.NextVector2Circular(1.5f, 1.5f), 100, Main.hslToRgb(Main.rand.NextFloat(), 0.8f, 0.8f), 1f).noGravity = true;
 				}
 			}
-			else if (swept.Count > 0 && Main.GameUpdateCount % 2 == 0) {
-				swept.RemoveAt(0);
-			}
-			if (swept.Count > 0) {
-				Vector2 tip = Projectile.Center + swept[^1].ToRotationVector2() * Outer;
-				Dust.NewDustPerfect(tip, DustID.RainbowMk2, Main.rand.NextVector2Circular(2f, 2f), 100, Main.hslToRgb(Main.rand.NextFloat(), 0.8f, 0.8f), 1.2f).noGravity = true;
-				Lighting.AddLight(tip, 0.6f, 0.6f, 0.7f);
+			else {
+				fade = Projectile.timeLeft / 8f;
 			}
 		}
 
-		public override bool? CanDamage() => swept.Count > 1 && Main.player[Projectile.owner].itemAnimation > 0 ? null : false;
+		public override bool? CanDamage() => Swinging(Main.player[Projectile.owner]) ? null : false;
 
 		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
+			Player owner = Main.player[Projectile.owner];
+			float len = BladeLength(owner);
 			float point = 0f;
-			int from = Math.Max(0, swept.Count - 6);
-			for (int i = from; i < swept.Count; i++) {
-				Vector2 d = swept[i].ToRotationVector2();
-				if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), Projectile.Center + d * Inner, Projectile.Center + d * Outer, 26f, ref point)) {
+			int back = -owner.direction * (int)owner.gravDir;
+			for (int k = 0; k <= 4; k++) {
+				Vector2 d = (lastAngle + back * Span * 0.6f * k / 4f).ToRotationVector2();
+				if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), Projectile.Center + d * 20f, Projectile.Center + d * len, 24f, ref point)) {
 					return true;
 				}
 			}
@@ -158,24 +161,16 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override bool PreDraw(ref Color lightColor) {
-			if (swept.Count < 2) {
-				return false;
-			}
-			float hue = Main.GlobalTimeWrappedHourly * 0.6f;
-			for (int i = 1; i < swept.Count; i++) {
-				float age = i / (float)(swept.Count - 1);
-				float a0 = swept[i - 1];
-				float a1 = swept[i];
-				float diff = MathHelper.WrapAngle(a1 - a0);
-				for (int k = 0; k < 8; k++) {
-					float a = a0 + diff * k / 8f;
-					Vector2 d = a.ToRotationVector2();
-					Color c = Main.hslToRgb((hue + age * 0.5f + k * 0.01f) % 1f, 0.85f, 0.65f) * (age * 0.8f);
-					c.A = 0;
-					W5.DrawLine(Projectile.Center + d * Inner, Projectile.Center + d * Outer, c, 4f);
-					W5.DrawLine(Projectile.Center + d * (Outer - 14f), Projectile.Center + d * Outer, new Color(255, 255, 255, 0) * age, 3f);
-				}
-			}
+			Player owner = Main.player[Projectile.owner];
+			Texture2D tex = TextureAssets.Projectile[Type].Value;
+			Vector2 pos = Projectile.Center - Main.screenPosition;
+			float scale = BladeLength(owner) / 78f;
+			// Facing right the swing turns clockwise, so the crescent trails at smaller angles (as drawn); facing left it's mirrored.
+			SpriteEffects flip = owner.direction * owner.gravDir < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+			Color tint = Main.hslToRgb(Main.GlobalTimeWrappedHourly * 0.5f % 1f, 0.75f, 0.7f) * 0.85f * fade;
+			tint.A = 0;
+			Main.EntitySpriteDraw(tex, pos, null, tint, lastAngle, tex.Size() / 2f, scale, flip, 0);
+			Main.EntitySpriteDraw(tex, pos, null, new Color(255, 255, 255, 0) * 0.45f * fade, lastAngle, tex.Size() / 2f, scale * 0.97f, flip, 0);
 			return false;
 		}
 	}
