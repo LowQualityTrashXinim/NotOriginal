@@ -4271,9 +4271,3 @@ Resonance: {
 	Haste: +12% attack speed
 	Slots: +1 minion slot while held
 }
-
-AltarOfReflection: {
-	NeedNight: Mods.NotOriginal.AltarOfReflection.NeedNight
-	NeedMoonLord: Mods.NotOriginal.AltarOfReflection.NeedMoonLord
-	NeedSigil: Mods.NotOriginal.AltarOfReflection.NeedSigil
-}
