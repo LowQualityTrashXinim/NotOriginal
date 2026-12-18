@@ -3144,6 +3144,232 @@ Items: {
 		DisplayName: The Unwritten Trophy
 		Tooltip: ""
 	}
+
+	Pebblebreaker: {
+		DisplayName: Pebblebreaker
+		Tooltip:
+			'''
+			Hits crack enemies for 3 seconds
+			The third crack shatters them in a burst of pebbles
+			'Rock beats everything, if you swing it hard enough'
+			'''
+	}
+
+	GaleSaber: {
+		DisplayName: Gale Saber
+		Tooltip:
+			'''
+			Swings send out a gust that pushes enemies away
+			Each hit gives a stack of Tailwind, up to 5: 5% faster melee and 6% faster movement per stack
+			Getting hurt loses all Tailwind
+			'''
+	}
+
+	TremorCleaver: {
+		DisplayName: Tremor Cleaver
+		Tooltip:
+			'''
+			Hits send tremors along the ground both ways from the target
+			Tremors throw light enemies into the air
+			'''
+	}
+
+	Slimesplitter: {
+		DisplayName: Slimesplitter
+		Tooltip:
+			'''
+			Hits have a 50% chance to split off a slime glob that hops to another enemy
+			Kills split off two
+			'''
+	}
+
+	Bramblespin: {
+		DisplayName: Bramblespin
+		Tooltip:
+			'''
+			A yoyo that scatters thorn caltrops as it spins
+			Up to 6 caltrops lie on the ground at once
+			'''
+	}
+
+	Cratermaker: {
+		DisplayName: Cratermaker
+		Tooltip:
+			'''
+			Hits deal up to double damage while you are falling, scaling with your speed
+			Right-click in midair to dive; landing blasts out a crater
+			You take no fall damage while diving
+			'''
+	}
+
+	WaxwickDirk: {
+		DisplayName: Waxwick Dirk
+		Tooltip:
+			'''
+			Hits light a wick on the enemy
+			The third wick sets it ablaze and sends four wisp flames at other enemies
+			'''
+	}
+
+	BrimstoneDisc: {
+		DisplayName: Brimstone Disc
+		Tooltip:
+			'''
+			Throws a returning disc that heats up with every enemy it cuts
+			Each hit makes it 15% stronger; the fifth hit makes it erupt and come back
+			'''
+	}
+
+	OssuaryPike: {
+		DisplayName: Ossuary Pike
+		Tooltip:
+			'''
+			Hits have a 25% chance to make a bone hand burst up under another enemy
+			Kills raise three
+			'''
+	}
+
+	Barkbiter: {
+		DisplayName: Barkbiter
+		Tooltip:
+			'''
+			Hits grow bark on you: +2 defense per layer, up to 5 layers
+			With 5 layers, your next swing sheds them as a spray of bark shards
+			'''
+	}
+
+	Undertow: {
+		DisplayName: Undertow
+		Tooltip:
+			'''
+			Swings send out a wave that drags enemies back toward you as it returns
+			Enemies caught in the undertow take 25% more damage from the blade for 2 seconds
+			'''
+	}
+
+	CoralHalberd: {
+		DisplayName: Coral Halberd
+		Tooltip: Thrusts make a coral spike burst up out of the ground under the target
+	}
+
+	SpectrumKatana: {
+		DisplayName: Spectrum Katana
+		Tooltip:
+			'''
+			Each swing cycles red, green and blue
+			Hit an enemy with all three colours within 2 seconds to cut a prismatic star through it for double damage
+			'''
+	}
+
+	ClockhandBlade: {
+		DisplayName: Clockhand Blade
+		Tooltip:
+			'''
+			Swings alternate: a quick tick, then a heavy tock for 150% damage
+			A tock hit right after a tick hit winds the blade: 6% faster melee per wind, up to 4
+			At 4 winds, the next tock hit springs out eight cog shards
+			'''
+	}
+
+	PenitentBlade: {
+		DisplayName: Penitent Blade
+		Tooltip:
+			'''
+			Hits pass judgment on an enemy for 2 seconds
+			When the judgment ends, a blade of light falls on it for 30% of all the damage you dealt it in that time
+			'''
+	}
+
+	GlacierMaul: {
+		DisplayName: Glacier Maul
+		Tooltip:
+			'''
+			Hits build frost; the fourth freezes the enemy solid for 2 seconds
+			Hitting a frozen enemy shatters the ice for double damage around it
+			Bosses can't be frozen and take a frost burst instead
+			'''
+	}
+
+	MossheartClaymore: {
+		DisplayName: Mossheart Claymore
+		Tooltip:
+			'''
+			Swings toss two moss seeds that root where they land
+			Rooted seeds grow into thorny brambles for 4 seconds, up to 6 at once
+			'''
+	}
+
+	Footnote: {
+		DisplayName: Footnote
+		Tooltip:
+			'''
+			Hits write a footnote on the enemy, up to 5
+			Right-click to cite every footnote on screen: each enemy bursts in ink for 40% damage per footnote
+			'''
+	}
+
+	ThornbloomScythe: {
+		DisplayName: Thornbloom Scythe
+		Tooltip:
+			'''
+			Hold to spin the scythe around you, faster the longer you hold
+			At full speed, it throws petals with every turn
+			'''
+	}
+
+	WraithReaver: {
+		DisplayName: Wraith Reaver
+		Tooltip:
+			'''
+			Hits reap a soul that circles you, up to 5
+			Right-click to release every soul as a homing spirit
+			'''
+	}
+
+	Sunspear: {
+		DisplayName: Sunspear
+		Tooltip:
+			'''
+			By day, each thrust fires a ray of sunlight
+			By night, each thrust throws three moon shards
+			'''
+	}
+
+	LihzahrdCrusher: {
+		DisplayName: Lihzahrd Crusher
+		Tooltip: Hits shake loose three temple spike balls around the target
+	}
+
+	CoronalEdge: {
+		DisplayName: Coronal Edge
+		Tooltip:
+			'''
+			Hits build heat; at full heat, swings fire solar crescents
+			Right-click with at least 40% heat to vent it as a solar flare around you
+			The flare grows with the heat you vent
+			'''
+	}
+
+	EclipseRend: {
+		DisplayName: Eclipse Rend
+		Tooltip:
+			'''
+			Swings alternate between dark and light
+			Dark hits leave an eclipse mark, up to 3
+			Light hits on a marked enemy break the marks for 80% damage per mark
+			'''
+	}
+
+	UnwrittenVerdict: {
+		DisplayName: Unwritten Verdict
+		Tooltip:
+			'''
+			Every swing writes the next word of a sentence
+			'Thou' cuts a line of light toward the cursor
+			'Shalt' bursts a ring of stars at the cursor
+			'Not' freezes nearby enemies in place and brings down five pillars of judgment
+			'''
+	}
 }
 
 NPCs: {
@@ -3609,6 +3835,26 @@ Projectiles: {
 	ShadeBurst.DisplayName: Shade Burst
 	HTelegraph.DisplayName: Warning
 	SapPuddle.DisplayName: Sap Puddle
+	PebbleChip.DisplayName: Pebble
+	GaleGust.DisplayName: Gust
+	QuakeRipple.DisplayName: Tremor
+	SlimeGlob.DisplayName: Slime Glob
+	BramblespinYoyo.DisplayName: Bramblespin
+	ThornCaltrop.DisplayName: Caltrop
+	BrimstoneDiscProj.DisplayName: Brimstone Disc
+	OssuaryPikeProj.DisplayName: Ossuary Pike
+	BarkShard.DisplayName: Bark Shard
+	UndertowWave.DisplayName: Undertow
+	CoralHalberdProj.DisplayName: Coral Halberd
+	CoralSpike.DisplayName: Coral Spike
+	JudgmentBlade.DisplayName: Judgment
+	MossSeed.DisplayName: Moss Seed
+	MossBramble.DisplayName: Bramble
+	ThornbloomSpin.DisplayName: Thornbloom Scythe
+	ReaverSoul.DisplayName: Soul
+	SunspearProj.DisplayName: Sunspear
+	TempleSpikeBall.DisplayName: Spike Ball
+	SolarCrescent.DisplayName: Solar Crescent
 }
 
 Buffs: {
@@ -4257,6 +4503,9 @@ Misc: {
 	Enraged: "{0} is enraged! Return to its home to calm it."
 	TrophyBonus: Trophy bonus: 6% more damage and +4 defense
 	Forsaken: Not yet.
+	Verdict0: Thou
+	Verdict1: Shalt
+	Verdict2: Not
 }
 
 Resonance: {

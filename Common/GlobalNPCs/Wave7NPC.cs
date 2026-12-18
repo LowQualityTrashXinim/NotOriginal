@@ -1,0 +1,104 @@
+using System;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+using NotOriginal.Common.GlobalNPCs;
+using NotOriginal.Common.Players;
+using NotOriginal.Common.Templates;
+using NotOriginal.Common.Utilities;
+using NotOriginal.Content.Buffs;
+using NotOriginal.Content.Items.Materials;
+using NotOriginal.Content.Projectiles;
+
+namespace NotOriginal.Common.GlobalNPCs
+{
+	/// <summary>Per-NPC marks for wave 7 weapons. Marks are set and read on the attacking player's client.</summary>
+	public class Wave7NPC : GlobalNPC
+	{
+		public override bool InstancePerEntity => true;
+
+		public int fracture;
+		public int fractureTime;
+		public int wicks;
+		public int frost;
+		public int frostTime;
+		public int frozen;
+		public int footnotes;
+		public int colors;
+		public int colorTime;
+		public int judgment;
+		public int judgmentOwner = -1;
+		public int judgmentDamage;
+		public int eclipse;
+		public int undertow;
+
+		public override bool PreAI(NPC npc) {
+			if (frozen > 0) {
+				frozen--;
+				if (!npc.boss) {
+					npc.velocity = Vector2.Zero;
+					if (Main.rand.NextBool(6)) {
+						Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.IceTorch, 0, 0, 100, default, 1f).noGravity = true;
+					}
+					return false;
+				}
+			}
+			return true;
+		}
+
+		public override void PostAI(NPC npc) {
+			if (fractureTime > 0 && --fractureTime == 0) {
+				fracture = 0;
+			}
+			if (frostTime > 0 && --frostTime == 0) {
+				frost = 0;
+			}
+			if (colorTime > 0 && --colorTime == 0) {
+				colors = 0;
+			}
+			if (undertow > 0) {
+				undertow--;
+			}
+			if (judgment > 0 && --judgment == 0 && judgmentOwner == Main.myPlayer) {
+				int dmg = Math.Clamp((int)(judgmentDamage * 0.3f), 1, 4000);
+				Player p = Main.player[judgmentOwner];
+				Projectile.NewProjectile(p.GetSource_FromThis("Judgment"), npc.Center - new Vector2(0, 420), new Vector2(0, 24f),
+					ModContent.ProjectileType<Content.Items.Weapons.Melee.JudgmentBlade>(), dmg, 4f, judgmentOwner, npc.whoAmI);
+				judgmentDamage = 0;
+				judgmentOwner = -1;
+			}
+		}
+
+		public override void OnHitByItem(NPC npc, Player player, Item item, NPC.HitInfo hit, int damageDone) => Judge(player.whoAmI, damageDone);
+
+		public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone) {
+			if (projectile.friendly && projectile.owner >= 0 && projectile.owner < Main.maxPlayers
+				&& projectile.type != ModContent.ProjectileType<Content.Items.Weapons.Melee.JudgmentBlade>()) {
+				Judge(projectile.owner, damageDone);
+			}
+		}
+
+		private void Judge(int player, int damage) {
+			if (judgment > 0 && player == judgmentOwner) {
+				judgmentDamage += damage;
+			}
+		}
+
+		public override void DrawEffects(NPC npc, ref Color drawColor) {
+			if (frozen > 0 && !npc.boss) {
+				drawColor = Color.Lerp(drawColor, new Color(150, 220, 255), 0.6f);
+			}
+		}
+
+		/// <summary>Bump a counter mark, returning the new count.</summary>
+		public static Wave7NPC Of(NPC npc) => npc.GetGlobalNPC<Wave7NPC>();
+	}
+}

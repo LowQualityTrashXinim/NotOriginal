@@ -1116,3 +1116,42 @@ Telegraphs added to old attacks: Cantor's Siren Dash and Refractor's Rainbow Das
 - Split the 153 wave files into 675 files in ExampleMod's layout (see "File layout" near the top). No behaviour changed: same 970 classes, same class names, and the sprites regenerate pixel-identical.
 - Single-use projectiles and buffs merged into their weapon's, item's or boss's file; shared ones moved to `Content/Projectiles` and `Content/Buffs`.
 - Hook classes, templates and helpers moved to `Common/`.
+
+# Wave 7 (v0.7)
+
+100 weapons (25 per class) and 60 accessories, spread from the first day to after the Unwritten.
+- Half the weapons (50) and half the accessories (30) are made from vanilla materials only; the rest use this mod's boss materials where they fit.
+- Accessories are not upgrades of each other: each has its own mechanic.
+- Shared state lives in `Common/Players/Wave7Player.cs` (per player) and `Common/GlobalNPCs/Wave7NPC.cs` (per-enemy marks, kept on the attacker's client).
+- Sprites: `tools/sprites/gen7_*.py`.
+
+## Melee (25)
+V = vanilla materials only.
+
+| Weapon | Tier | Recipe | Mechanic |
+|---|---|---|---|
+| Pebblebreaker | Start | V: stone, wood | Three hits crack an enemy; the third shatters it (150% burst and five bouncing pebbles) |
+| Gale Saber | Pre-boss | V: copper or tin, feathers | Swings throw a gust that shoves enemies; hits stack Tailwind (5% melee speed, 6% move speed, up to 5; lost when hurt) |
+| Slimesplitter | Pre-boss | V: gel, silver or tungsten | Hits may split off a slime glob that hops to another enemy; kills split two |
+| Tremor Cleaver | Post-Burrowmother | Loamhide | Hits send ground tremors both ways that follow the terrain and toss enemies up |
+| Waxwick Dirk | Post-Lanternkeeper | Wisp Wax | Three hits light an enemy's wicks: it ignites and four homing wisp flames fly out |
+| Cratermaker | Post-evil boss | V: meteorite | Hits scale up to double while falling; right-click midair to dive and blast a crater on landing |
+| Ossuary Pike | Post-Skeletron | V: bone, iron | Spear; hits may burst a bone hand under another enemy, kills burst three |
+| Brimstone Disc | Post-Skeletron | V: hellstone | Returning disc that gets 15% stronger per hit; the fifth hit makes it erupt and return |
+| Bramblespin | Post-Verdant Colossus | Thornhide | Yoyo that drops thorn caltrops (up to 6) |
+| Barkbiter | Post-Verdant Colossus | Thornhide | Hits grow bark (+2 defense each, up to 5); at 5 the next swing sheds six bark shards |
+| Undertow | Early Hardmode | V: cobalt or palladium, shark fins | A wave flies out and drags enemies back to you; caught enemies take 25% more from the blade |
+| Coral Halberd | Post-Cantor | Siren Scale | Spear; hits raise a coral spike from the ground under the target |
+| Spectrum Katana | Post-Refractor | Prism Shard | Swings cycle red, green, blue; all three colours on one enemy within 2 s cut a prismatic star through it |
+| Penitent Blade | Post-mech | V: hallowed, souls of light | Hits start a 2 s judgment; then a light blade falls for 30% of all damage you dealt that enemy meanwhile |
+| Clockhand Blade | Post-Tick & Tock | Cog Alloy | Alternating quick tick and heavy tock (150%); tick→tock hits wind it (6% melee speed each, up to 4); the fourth wind springs eight cogs |
+| Glacier Maul | Post-Rimeheart | Rime Shard | Four hits freeze an enemy for 2 s; hitting a frozen enemy shatters it (200% burst and ice shards); bosses take the burst instead |
+| Mossheart Claymore | Post-Plantera | V: chlorophyte | Swings lob two seeds that grow into brambles (up to 6) |
+| Footnote | Post-Archivist | Archive Fragment | Hits add footnotes (up to 5); right-click bursts every footnoted enemy for 40% per note |
+| Thornbloom Scythe | Post-Heartbloom | Bloom Core | Hold to spin; speeds up over 2 s and throws petals at full speed |
+| Wraith Reaver | Post-Plantera | V: ectoplasm, souls of night | Hits reap orbiting souls (up to 5); right-click sends them as homing spirits |
+| Sunspear | Post-Dune Sovereign | Pharaoh's Gilt | Spear; thrusts fire a sun ray by day or three moon shards by night |
+| Lihzahrd Crusher | Post-Golem | V: lihzahrd bricks, beetle husks | Hits drop three bouncing temple spike balls around the target |
+| Eclipse Rend | Post-Penumbra | Penumbral Silk | Alternating dark and light swings; dark hits mark (up to 3), light hits burst the marks for 80% each |
+| Coronal Edge | Post-Moon Lord | V: luminite, solar fragments | Hits build heat; full heat fires solar crescents; right-click (40%+) vents a flare that grows with the heat |
+| Unwritten Verdict | Post-Unwritten | Godspark, luminite | Swings write "Thou" (beam), "Shalt" (star burst) and "Not" (freezes enemies and drops five judgment pillars) |
