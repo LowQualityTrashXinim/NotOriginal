@@ -3,6 +3,15 @@ import re, glob, os, sys
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 os.chdir(root)
 need = []
+# First pass: classes that set Texture themselves, so subclasses that inherit it are known too (e.g. SwordSlash).
+texture_owner = set()
+for f in glob.glob('**/*.cs', recursive=True):
+    s = open(f).read()
+    for m in re.finditer(r'public (?:abstract )?class (\w+)', s):
+        nxt = re.search(r'\n\t(?:public|internal) (?:abstract )?class ', s[m.end():])
+        body = s[m.end(): m.end() + nxt.start()] if nxt else s[m.end():]
+        if 'override string Texture' in body:
+            texture_owner.add(m.group(1))
 for f in glob.glob('**/*.cs', recursive=True):
     s = open(f).read()
     # split into namespace blocks
@@ -22,7 +31,7 @@ for f in glob.glob('**/*.cs', recursive=True):
             if tex:
                 need.append(tex.group(1))  # borrowed texture: check that path instead
                 continue
-            if 'override string Texture' in body:
+            if 'override string Texture' in body or base in texture_owner:
                 continue
             path = ns.replace('NotOriginal', '', 1).lstrip('.').replace('.', '/') + '/' + cls
             need.append(path)

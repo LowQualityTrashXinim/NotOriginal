@@ -7,6 +7,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
 using Terraria.GameContent;
 using NotOriginal.Content.Projectiles;
@@ -14,7 +15,7 @@ using NotOriginal.Content.Projectiles;
 namespace NotOriginal.Content.Items.Weapons.Melee
 {
 	/// <summary>
-	/// Every swing draws a rainbow arc that follows the blade (it hits everything it sweeps through), and fires 2 to 5 of the
+	/// Every swing makes a rainbow Terra Blade style slash (it hits everything it sweeps through), and fires 2 to 5 of the
 	/// signature attacks of the swords that came after it, each picked at random.
 	/// </summary>
 	public class TheFirstBlade : ModItem
@@ -39,8 +40,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			Projectile.NewProjectile(source, player.MountedCenter, Vector2.Zero, ModContent.ProjectileType<FirstArc>(), damage, knockback, player.whoAmI,
-				player.direction * player.gravDir, player.itemAnimationMax, player.GetAdjustedItemScale(Item));
+			SwordSlash.Spawn(source, player, Item, ModContent.ProjectileType<FirstArc>(), damage, knockback);
 			SoundEngine.PlaySound(SoundID.Item60 with { Volume = 0.6f, Pitch = 0.2f }, player.Center);
 			int part = (int)(damage * 0.4f);
 			int count = Main.rand.Next(2, 6);
@@ -84,94 +84,18 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 	}
 
 	/// <summary>
-	/// The First Blade's swing crescent, drawn like the Terra Blade and True Excalibur swings: one crescent sprite that pivots on
-	/// the hand (where the sword is held), is as long as the blade, follows the blade's real angle and trails behind its edge.
-	/// It hits everything the blade has swept through in the last few ticks, once. Fades out when the swing ends.
+	/// The First Blade's slash: the shared Terra Blade style slash (<see cref="SwordSlash"/>), at True Excalibur size, in colours
+	/// that slowly cycle through the rainbow like The Original's halo. Hits every enemy it sweeps through.
 	/// </summary>
-	public class FirstArc : ModProjectile
+	public class FirstArc : SwordSlash
 	{
-		private const float Span = 1.9f;   // how far (radians) the crescent trails behind the blade
-		private float lastAngle;
-		private float fade = 1f;
+		private float Hue => (Main.GlobalTimeWrappedHourly * 0.35f + Projectile.whoAmI * 0.13f) % 1f;
 
-		public override void SetDefaults() {
-			Projectile.width = 16;
-			Projectile.height = 16;
-			Projectile.friendly = true;
-			Projectile.DamageType = DamageClass.Melee;
-			Projectile.penetrate = -1;
-			Projectile.tileCollide = false;
-			Projectile.ownerHitCheck = true;
-			Projectile.timeLeft = 60;
-			Projectile.usesLocalNPCImmunity = true;
-			Projectile.localNPCHitCooldown = -1;
-		}
-
-		/// <summary>Where the blade points: sword sprites point up-right and are mirrored when the player faces left.</summary>
-		private static float BladeAngle(Player p) =>
-			p.direction == 1 ? p.itemRotation - MathHelper.PiOver4 : p.itemRotation + MathHelper.Pi + MathHelper.PiOver4;
-
-		private float BladeLength(Player p) {
-			Main.instance.LoadItem(p.HeldItem.type);
-			return TextureAssets.Item[p.HeldItem.type].Value.Size().Length() * p.GetAdjustedItemScale(p.HeldItem) * 0.95f;
-		}
-
-		private bool Swinging(Player p) => p.itemAnimation > 0 && !p.dead && p.HeldItem.type == ModContent.ItemType<TheFirstBlade>();
-
-		public override bool ShouldUpdatePosition() => false;
-
-		public override void AI() {
-			Player owner = Main.player[Projectile.owner];
-			if (Swinging(owner)) {
-				Projectile.Center = owner.itemLocation;
-				lastAngle = BladeAngle(owner);
-				Projectile.timeLeft = 8;
-				fade = 1f;
-				Vector2 tip = Projectile.Center + lastAngle.ToRotationVector2() * BladeLength(owner);
-				Lighting.AddLight(tip, 0.5f, 0.5f, 0.6f);
-				if (Main.rand.NextBool(2)) {
-					Dust.NewDustPerfect(tip, DustID.RainbowMk2, Main.rand.NextVector2Circular(1.5f, 1.5f), 100, Main.hslToRgb(Main.rand.NextFloat(), 0.8f, 0.8f), 1f).noGravity = true;
-				}
-			}
-			else {
-				fade = Projectile.timeLeft / 8f;
-			}
-		}
-
-		public override bool? CanDamage() => Swinging(Main.player[Projectile.owner]) ? null : false;
-
-		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
-			Player owner = Main.player[Projectile.owner];
-			float len = BladeLength(owner);
-			float point = 0f;
-			int back = -owner.direction * (int)owner.gravDir;
-			for (int k = 0; k <= 4; k++) {
-				Vector2 d = (lastAngle + back * Span * 0.6f * k / 4f).ToRotationVector2();
-				if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), Projectile.Center + d * 20f, Projectile.Center + d * len, 24f, ref point)) {
-					return true;
-				}
-			}
-			return false;
-		}
-
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-			for (int i = 0; i < 6; i++) {
-				Dust.NewDustPerfect(target.Center, DustID.RainbowMk2, Main.rand.NextVector2Circular(5f, 5f), 100, Main.hslToRgb(Main.rand.NextFloat(), 0.8f, 0.8f), 1.3f).noGravity = true;
-			}
-		}
-
-		public override bool PreDraw(ref Color lightColor) {
-			Player owner = Main.player[Projectile.owner];
-			Texture2D tex = TextureAssets.Projectile[Type].Value;
-			Vector2 pos = Projectile.Center - Main.screenPosition;
-			float scale = BladeLength(owner) / 78f;
-			// Facing right the swing turns clockwise, so the crescent trails at smaller angles (as drawn); facing left it's mirrored.
-			SpriteEffects flip = owner.direction * owner.gravDir < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
-			Color tint = Main.hslToRgb(Main.GlobalTimeWrappedHourly * 0.5f % 1f, 0.75f, 0.7f) * 0.85f * fade;
-			tint.A = 0;
-			Main.EntitySpriteDraw(tex, pos, null, tint, lastAngle, tex.Size() / 2f, scale, flip, 0);
-			Main.EntitySpriteDraw(tex, pos, null, new Color(255, 255, 255, 0) * 0.45f * fade, lastAngle, tex.Size() / 2f, scale * 0.97f, flip, 0);
-			return false;
-		}
+		protected override Color BackColor => Main.hslToRgb(Hue, 0.75f, 0.35f);
+		protected override Color MiddleColor => Main.hslToRgb((Hue + 0.08f) % 1f, 0.9f, 0.6f);
+		protected override Color FrontColor => Main.hslToRgb((Hue + 0.16f) % 1f, 0.8f, 0.82f);
+		protected override float ScaleMulti => 1f;
+		protected override float ScaleAdder => 1.2f;
+		protected override int MaxHits => -1;
 	}
 }

@@ -310,30 +310,6 @@ def slime_glob():
     return img
 
 
-def first_arc():
-    """The First Blade's swing crescent. Pivot at the centre (80, 80); it covers -110..0 degrees (0 = +x, the blade's leading edge),
-    brightest at the leading edge and the outer rim. White, so the game can tint it."""
-    from PIL import Image
-    size, c = 160, 80
-    img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    px = img.load()
-    for y in range(size):
-        for x in range(size):
-            dx, dy = x - c, y - c
-            r = math.hypot(dx, dy)
-            a = math.degrees(math.atan2(dy, dx))
-            if not (-110 <= a <= 0) or r < 30 or r > 78:
-                continue
-            along = (a + 110) / 110            # 0 at the trailing end, 1 at the blade
-            rim = (r - 30) / 48                 # 0 inside, 1 at the outer rim
-            alpha = (along ** 1.6) * (0.25 + 0.75 * rim ** 1.5)
-            if r > 74:
-                alpha *= (78 - r) / 4
-            v = int(200 + 55 * rim)
-            px[x, y] = (v, v, v, int(255 * min(1, alpha)))
-    return img
-
-
 def main():
     items = {
         'Pebblebreaker': pebblebreaker(), 'GaleSaber': gale_saber(), 'TremorCleaver': tremor_cleaver(), 'Slimesplitter': slimesplitter(),
@@ -348,7 +324,6 @@ def main():
         img = fn()
         items[spear] = img
         items[spear + 'Proj'] = spear_proj(img, 64)
-    items['FirstArc'] = first_arc()
     for name, img in items.items():
         save(img, D + name)
 
