@@ -37,6 +37,7 @@ namespace NotOriginal.Content.NPCs.Mimesis
 			MoonRings,
 			ShatterWalls,
 			PhaseShift,
+			ProbeBarrage,
 		}
 
 		// Normal-mode damage values; halved when spawning hostile projectiles because the game scales them up again.
@@ -171,6 +172,9 @@ namespace NotOriginal.Content.NPCs.Mimesis
 				case State.PhaseShift:
 					DoPhaseShift(player);
 					break;
+				case State.ProbeBarrage:
+					DoProbeBarrage(player);
+					break;
 			}
 
 			if (CurrentState != State.EyeDash) {
@@ -219,6 +223,18 @@ namespace NotOriginal.Content.NPCs.Mimesis
 			}
 		}
 
+		/// <summary>Picks the attack after <paramref name="current"/> at random from the echoes (never the same one twice in a row). Server only; synced.</summary>
+		// Probe Barrage: each probe's spot and aim, locked when its warning appears (only the server's copy is used to fire).
+		private readonly Vector2[] probeSpots = new Vector2[12];
+		private readonly float[] probeAngles = new float[12];
+
+		private int RollNext(int current) {
+			if (!IsServer) {
+				return nextAttack;
+			}
+			return BossKit.Pick(current, (int)State.EyeDash, (int)State.TwinsOrbit, (int)State.MoonRings, (int)State.ShatterWalls, (int)State.ProbeBarrage);
+		}
+
 		private void StartState(State state) {
 			CurrentState = state;
 			Timer = 0;
@@ -240,10 +256,7 @@ namespace NotOriginal.Content.NPCs.Mimesis
 				return;
 			}
 			State next = (State)nextAttack;
-			nextAttack++;
-			if (nextAttack > (int)State.ShatterWalls) {
-				nextAttack = (int)State.EyeDash;
-			}
+			nextAttack = RollNext((int)next);
 			StartState(next);
 		}
 
@@ -287,11 +300,46 @@ namespace NotOriginal.Content.NPCs.Mimesis
 			}
 			if (Timer >= 110) {
 				NPC.dontTakeDamage = false;
-				StartState((State)nextAttack);
-				nextAttack++;
-				if (nextAttack > (int)State.ShatterWalls) {
-					nextAttack = (int)State.EyeDash;
+				State next = (State)nextAttack;
+				nextAttack = RollNext((int)next);
+				StartState(next);
+			}
+		}
+
+		/// <summary>
+		/// Echo of the Destroyer: probes blink in round the player one by one; each warns with a line, then fires a bolt.
+		/// Once the reflection is active, every bolt also comes from the mirrored side.
+		/// </summary>
+		private void DoProbeBarrage(Player player) {
+			HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 380 : -380, -260), 8f, 0.05f);
+			int spacing = (int)(10 / Speed);
+			const int Probes = 12;
+			const int Warn = 22;
+			if (Timer == 1 && IsServer) {
+				dashTarget = new Vector2(Main.rand.NextFloat(MathHelper.TwoPi), 0f); // reused here as the barrage's starting angle
+				NPC.netUpdate = true;
+			}
+			for (int k = 0; k < Probes; k++) {
+				int at = 20 + k * spacing;
+				if (Timer == at) {
+					// Lock where this probe is and where it aims: the bolt follows its warning line exactly.
+					Vector2 probe = player.Center + (dashTarget.X + k * 2.4f).ToRotationVector2() * 400f;
+					probeSpots[k] = probe;
+					probeAngles[k] = (player.Center - probe).ToRotation();
+					BossKit.Telegraph(NPC, probe, probeAngles[k], Warn, HColor.Steel, 420f);
+					if (Main.netMode != NetmodeID.Server) {
+						for (int i = 0; i < 8; i++) {
+							Dust.NewDustPerfect(probe, DustID.GemDiamond, Main.rand.NextVector2Circular(2f, 2f), 0, default, 1.1f).noGravity = true;
+						}
+					}
 				}
+				if (Timer == at + Warn) {
+					SoundEngine.PlaySound(SoundID.Item12 with { Volume = 0.5f }, probeSpots[k]);
+					Fire(player, probeSpots[k], probeAngles[k].ToRotationVector2() * 11f, ModContent.ProjectileType<MirrorBolt>(), BoltDamage);
+				}
+			}
+			if (Timer >= 20 + (Probes - 1) * spacing + Warn + 50) {
+				EndAttack(player);
 			}
 		}
 

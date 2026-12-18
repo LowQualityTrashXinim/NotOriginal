@@ -1008,7 +1008,11 @@ Items: {
 
 	SicklePair: {
 		DisplayName: Sickle Pair
-		Tooltip: Every other swing throws a sickle that comes back to you
+		Tooltip:
+			'''
+			Every other swing throws a sickle that comes back to you
+			Every third throw, with both sickles in hand, sends them out together in a crossing X
+			'''
 	}
 
 	MirageKhopesh: {
@@ -1017,22 +1021,35 @@ Items: {
 			'''
 			Each swing leaves a sand crescent behind
 			The crescent appears a moment later and flies forward
+			Swinging while moving fast leaves a row of three crescents along your path
 			'''
 	}
 
 	PrismLance: {
 		DisplayName: Prism Lance
-		Tooltip: Hits split into three coloured bolts
+		Tooltip:
+			'''
+			Hits split into three coloured bolts
+			Every fourth thrust also fires a long prism ray
+			'''
 	}
 
 	ReverberatingChakram: {
 		DisplayName: Reverberating Chakram
-		Tooltip: Bounces between up to four enemies, then returns to you
+		Tooltip:
+			'''
+			Bounces between up to four enemies, then returns to you
+			Right-click while the chakram is out to make it reverberate: a ring of sound bursts from it, once per throw
+			'''
 	}
 
 	Overgrowth: {
 		DisplayName: Overgrowth
-		Tooltip: Hits make vines erupt from the ground under the target
+		Tooltip:
+			'''
+			Hits make vines erupt from the ground under the target
+			Three vines on one enemy within 2 seconds snare it in place
+			'''
 	}
 
 	Epilogue: {
@@ -1059,6 +1076,7 @@ Items: {
 			'''
 			Lobs sticky sap that slows enemies
 			No ammo needed
+			Globs that land leave a sticky puddle that slows enemies, up to three
 			'''
 	}
 
@@ -1073,17 +1091,27 @@ Items: {
 			'''
 			Bullets cycle through red, green and blue
 			Red burns, green poisons, blue chills
+			Hit one enemy with all three colours within 2 seconds for a burst of white light
 			'''
 	}
 
 	ThunderheadLauncher: {
 		DisplayName: Thunderhead Launcher
-		Tooltip: Fires a storm cloud that drifts above your cursor and rains lightning
+		Tooltip:
+			'''
+			Fires a storm cloud that drifts above your cursor and rains lightning
+			Right-click to conduct: every cloud you have out strikes the enemy nearest the cursor at once, then fades
+			'''
 	}
 
 	SpiralShot: {
 		DisplayName: Spiral Shot
-		Tooltip: Fires two bullets that spiral around each other
+		Tooltip:
+			'''
+			Fires two bullets that spiral around each other
+			Firing without a pause widens the helix, up to three times
+			Each widening adds 15% damage
+			'''
 	}
 
 	Crescendo: {
@@ -1112,27 +1140,47 @@ Items: {
 
 	DuneTome: {
 		DisplayName: Dune Tome
-		Tooltip: Raises a sand tornado at your cursor that pulls in enemies
+		Tooltip:
+			'''
+			Raises a sand tornado at your cursor that pulls in enemies
+			Tornadoes grow with every new enemy they grind: wider, stronger and pulling from further
+			'''
 	}
 
 	RefractionStaff: {
 		DisplayName: Refraction Staff
-		Tooltip: Fires a beam that bounces off walls up to three times
+		Tooltip:
+			'''
+			Fires a beam that bounces off walls up to three times
+			Each wall bounce adds 25% damage and fires a prism bolt at the nearest enemy
+			'''
 	}
 
 	SoulLantern: {
 		DisplayName: Soul Lantern
-		Tooltip: Sets a lantern circling you that fires soul bolts at enemies for 5 seconds
+		Tooltip:
+			'''
+			Sets a lantern circling you that fires soul bolts at enemies for 5 seconds
+			Enemies you kill while the lantern circles you feed it: one more second and a burst of soul bolts
+			'''
 	}
 
 	ChainCodex: {
 		DisplayName: Chain Codex
-		Tooltip: Casts a bolt that chains between up to five enemies
+		Tooltip:
+			'''
+			Casts a bolt that chains between up to five enemies
+			The last link of a chain bursts; the longer the chain, the bigger the burst
+			'''
 	}
 
 	BloomSceptre: {
 		DisplayName: Bloom Sceptre
-		Tooltip: Plants a bud at your cursor that bursts into homing petals
+		Tooltip:
+			'''
+			Plants a bud at your cursor that bursts into homing petals
+			Casting on one of your buds feeds it instead, up to twice: four more petals each time
+			'''
 	}
 
 	Aria: {
@@ -1151,7 +1199,11 @@ Items: {
 
 	PineconeSentryStaff: {
 		DisplayName: Pinecone Sentry Staff
-		Tooltip: Plants a little pine that lobs pinecones at enemies
+		Tooltip:
+			'''
+			Plants a little pine that lobs pinecones at enemies
+			Every fifth pinecone is a cluster that bursts into four
+			'''
 	}
 
 	ScarabStaff: {
@@ -3088,6 +3140,7 @@ NPCs: {
 		Dialogue: {
 			Spawn: I carry word from the stars. You will not like it.
 			Phase2: Then let the sky itself repeat the message.
+			Desperate: Then hear the last of it. Every star I have left is falling for you.
 			Death: ...The message... was always yours to write.
 		}
 	}
@@ -3508,6 +3561,7 @@ Projectiles: {
 	CanopicSpirit.DisplayName: Canopic Spirit
 	ShadeBurst.DisplayName: Shade Burst
 	HTelegraph.DisplayName: Warning
+	SapPuddle.DisplayName: Sap Puddle
 }
 
 Buffs: {

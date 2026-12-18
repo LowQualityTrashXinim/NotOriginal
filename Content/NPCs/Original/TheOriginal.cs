@@ -32,7 +32,12 @@ namespace NotOriginal.Content.NPCs.Original
 	[AutoloadBossHead]
 	public class TheOriginal : BossBase
 	{
-		private enum Original { RootEruption, SonicRings, InkLines, FrostBeams, Constellation, MirrorWalls, Count }
+		private enum Original {
+			RootEruption, SonicRings, InkLines, FrostBeams, Constellation, MirrorWalls,
+			// The originals of the attacks the other bosses gained in the rework.
+			FairyRing, MirageBeams, ChimeCross, PrismCage,
+			Count,
+		}
 
 		private const int StateIntro = 100;
 		private const int StatePhaseShift = 101;
@@ -183,10 +188,21 @@ namespace NotOriginal.Content.NPCs.Original
 			}
 		}
 
+		/// <summary>Starts the queued attack and queues the next one at random (never the same twice in a row). Server only; synced.</summary>
 		private void StartNextAttack() {
+			if (!IsServer) {
+				return;
+			}
 			SetState(nextAttack);
-			nextAttack = (nextAttack + 1) % (int)Original.Count;
+			int[] all = new int[(int)Original.Count];
+			for (int i = 0; i < all.Length; i++) {
+				all[i] = i;
+			}
+			nextAttack = BossKit.Pick(nextAttack, all);
 		}
+
+		/// <summary>The Fairy Ring's gap (server only: only the server spawns the zones).</summary>
+		private float ringGap;
 
 		private static int Duration(Original attack) => attack switch {
 			Original.RootEruption => 180,
@@ -194,6 +210,10 @@ namespace NotOriginal.Content.NPCs.Original
 			Original.InkLines => 190,
 			Original.FrostBeams => 225,
 			Original.Constellation => 130,
+			Original.FairyRing => 190,
+			Original.MirageBeams => 175,
+			Original.ChimeCross => 200,
+			Original.PrismCage => 150,
 			_ => 210,
 		};
 
@@ -219,8 +239,10 @@ namespace NotOriginal.Content.NPCs.Original
 			}
 			if (t >= duration) {
 				if (Phase >= 2) {
-					// First Sin: homing shards after every attack.
-					SoundEngine.PlaySound(SoundID.Item101, NPC.Center);
+					// First Sin: homing shards after every attack. (Clients wait here for the server's next state, so play the sound once.)
+					if (t == duration) {
+						SoundEngine.PlaySound(SoundID.Item101, NPC.Center);
+					}
 					for (int i = 0; i < 10; i++) {
 						Shoot(NPC.Center, (MathHelper.TwoPi * i / 10f).ToRotationVector2() * 6f, ModContent.ProjectileType<HomingShard>(), ShardDamage, 0f, player.whoAmI);
 					}
@@ -292,6 +314,68 @@ namespace NotOriginal.Content.NPCs.Original
 						for (int i = 0; i < nodes; i++) {
 							Vector2 b = points[(i + 3) % nodes];
 							Shoot(points[i], Vector2.Zero, ModContent.ProjectileType<StarLink>(), LinkDamage, b.X, b.Y);
+						}
+					}
+					break;
+
+				case Original.FairyRing:
+					// Gloomcap's original: two rings of zones close on the player, each with one gap, the second gap opposite the first.
+					if ((t == 20 || t == 80) && IsServer) {
+						bool inner = t == 80;
+						if (!inner) {
+							ringGap = Main.rand.NextFloat(MathHelper.TwoPi);
+						}
+						int count = inner ? 10 : 16;
+						float radius = inner ? 160f : 300f;
+						float gap = inner ? ringGap + MathHelper.Pi : ringGap;
+						for (int i = 0; i < count; i++) {
+							float a = gap + MathHelper.TwoPi * (i + 1) / (count + 1);
+							BossKit.Zone(NPC, player.Center + a.ToRotationVector2() * radius, 55f, 60, SpikeDamage, HColor.Ice);
+						}
+					}
+					if (t == 20 || t == 80) {
+						SoundEngine.PlaySound(SoundID.Item76, player.Center);
+					}
+					break;
+
+				case Original.MirageBeams:
+					// The Matriarch's original: five beams converge on the player, then five more from between them.
+					if (t == 20 || t == 70) {
+						SoundEngine.PlaySound(SoundID.Item19 with { Pitch = -0.3f }, player.Center);
+						float turn = t == 70 ? MathHelper.Pi / 5f : 0f;
+						for (int i = 0; i < 5; i++) {
+							Vector2 from = player.Center + (turn + i * MathHelper.TwoPi / 5f).ToRotationVector2() * 360f;
+							BossKit.Beam(NPC, from, (player.Center - from).ToRotation(), BeamDamage, HColor.Sand, 0f, false, 720f);
+						}
+					}
+					break;
+
+				case Original.ChimeCross:
+					// Cinderbell's original: a turning cross of beams, then a second turning the other way.
+					if (t == 25 || t == 100) {
+						SoundEngine.PlaySound(SoundID.Item35 with { Pitch = 0.2f }, NPC.Center);
+						bool second = t == 100;
+						float start = (player.Center - NPC.Center).ToRotation() + (second ? 0f : MathHelper.PiOver4);
+						for (int i = 0; i < 4; i++) {
+							BossKit.Beam(NPC, NPC.Center, start + i * MathHelper.PiOver2, RingDamage, HColor.Brass, second ? -0.01f : 0.01f, true, 1000f);
+						}
+					}
+					break;
+
+				case Original.PrismCage:
+					// Refractor's original: a box of light round the player while prism bolts pour in.
+					if (t == 15) {
+						SoundEngine.PlaySound(SoundID.Item29 with { Pitch = 0.4f }, player.Center);
+						const float half = 240f;
+						BossKit.LineThrough(NPC, player.Center + new Vector2(0, -half), 0f, LinkDamage, HColor.Holy, 600f);
+						BossKit.LineThrough(NPC, player.Center + new Vector2(0, half), 0f, LinkDamage, HColor.Holy, 600f);
+						BossKit.LineThrough(NPC, player.Center + new Vector2(-half, 0), MathHelper.PiOver2, LinkDamage, HColor.Holy, 600f);
+						BossKit.LineThrough(NPC, player.Center + new Vector2(half, 0), MathHelper.PiOver2, LinkDamage, HColor.Holy, 600f);
+					}
+					if (t > 25 && t < 15 + HBeam.Warning + HBeam.Active && t % 12 == 0) {
+						Vector2 aim = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitY);
+						for (int i = -1; i <= 1; i++) {
+							Shoot(NPC.Center, aim.RotatedBy(i * 0.25f) * 7f, ModContent.ProjectileType<PrismBolt>(), ShardDamage, 0f, (t / 12 + i + 3) % 3);
 						}
 					}
 					break;

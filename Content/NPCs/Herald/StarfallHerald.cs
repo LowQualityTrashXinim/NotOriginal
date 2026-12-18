@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -26,7 +27,7 @@ namespace NotOriginal.Content.NPCs.Herald
 	[AutoloadBossHead]
 	public class StarfallHerald : BossBase
 	{
-		private enum Attack { Constellation, StarLances, MeteorShower }
+		private enum Attack { Constellation, StarLances, MeteorShower, Starfall, Supernova, LastLight }
 
 		private const int LinkDamage = 95;
 		private const int StarDamage = 85;
@@ -35,6 +36,21 @@ namespace NotOriginal.Content.NPCs.Herald
 
 		private Attack Current => (Attack)(int)StateRaw;
 		private bool PhaseTwo => Phase >= 1;
+		private bool Desperate => Phase >= 2;
+
+		/// <summary>Star Lance dash direction and Starfall's centre (the server picks them; synced).</summary>
+		private float dashAngle;
+		private Vector2 fallOrigin;
+
+		public override void SendExtraAI(BinaryWriter writer) {
+			writer.Write(dashAngle);
+			writer.WriteVector2(fallOrigin);
+		}
+
+		public override void ReceiveExtraAI(BinaryReader reader) {
+			dashAngle = reader.ReadSingle();
+			fallOrigin = reader.ReadVector2();
+		}
 
 		public override void SetStaticDefaults() {
 			Main.npcFrameCount[Type] = 6;
@@ -92,14 +108,25 @@ namespace NotOriginal.Content.NPCs.Herald
 		}
 
 		/// <summary>Phase two: every attack ends in a ring of stars.</summary>
+		/// <summary>When Next() last ran here; clients call it every tick until the server's new state arrives, so the sound plays once.</summary>
+		private uint lastNextTick;
+
 		private void Next() {
-			if (PhaseTwo) {
+			bool fresh = Main.GameUpdateCount - lastNextTick > 20;
+			lastNextTick = Main.GameUpdateCount;
+			if (PhaseTwo && fresh) {
 				SoundEngine.PlaySound(SoundID.Item29, NPC.Center);
 				for (int i = 0; i < 16; i++) {
 					Shoot(NPC.Center, (MathHelper.TwoPi * i / 16f).ToRotationVector2() * 5f, ModContent.ProjectileType<HeraldStar>(), StarDamage, 1f);
 				}
 			}
-			SetState(((int)Current + 1) % 3);
+			if (!IsServer) {
+				return; // the server picks the next attack (at random, never the same twice in a row) and syncs it
+			}
+			int[] pool = PhaseTwo
+				? new[] { (int)Attack.Constellation, (int)Attack.StarLances, (int)Attack.MeteorShower, (int)Attack.Starfall, (int)Attack.Supernova }
+				: new[] { (int)Attack.Constellation, (int)Attack.StarLances, (int)Attack.MeteorShower, (int)Attack.Starfall };
+			SetState(BossKit.Pick((int)Current, pool));
 		}
 
 		public override void AI() {
@@ -120,8 +147,27 @@ namespace NotOriginal.Content.NPCs.Herald
 				BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Phase2", TextColor);
 			}
 
+			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
+				Phase = 2;
+				SetState((int)Attack.LastLight);
+			}
+			if (Desperate && NPC.localAI[2] == 0f) {
+				NPC.localAI[2] = 1f;
+				SoundEngine.PlaySound(SoundID.Item119 with { Pitch = -0.4f }, NPC.Center);
+				BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Desperate", TextColor);
+			}
+
 			Timer++;
 			switch (Current) {
+				case Attack.Starfall:
+					DoStarfall(player);
+					break;
+				case Attack.Supernova:
+					DoSupernova(player);
+					break;
+				case Attack.LastLight:
+					DoLastLight(player);
+					break;
 				case Attack.Constellation:
 					HoverTo(player.Center + new Vector2(0, -380), 8f, 0.05f);
 					if (Timer == 15 && IsServer) {
@@ -171,10 +217,16 @@ namespace NotOriginal.Content.NPCs.Herald
 			if (Counter % 2 == 0) {
 				HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 420 : -420, -100), 18f, 0.12f);
 				NPC.rotation = (player.Center - NPC.Center).ToRotation() - MathHelper.PiOver2;
-				if (Timer >= (PhaseTwo ? 26 : 34)) {
+				int aim = PhaseTwo ? 26 : 34;
+				if (Timer == aim - 18 && IsServer) {
+					dashAngle = (player.Center - NPC.Center).ToRotation();
+					NPC.netUpdate = true;
+					BossKit.Telegraph(NPC, NPC.Center, dashAngle, 18, HColor.Star, 1000f, true);
+				}
+				if (Timer >= aim) {
 					Timer = 0;
 					Counter++;
-					NPC.velocity = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitX) * 27f;
+					NPC.velocity = dashAngle.ToRotationVector2() * 27f;
 					NPC.netUpdate = true;
 					SoundEngine.PlaySound(SoundID.Item9, NPC.Center);
 				}
@@ -194,6 +246,74 @@ namespace NotOriginal.Content.NPCs.Herald
 						Next();
 					}
 				}
+			}
+		}
+
+		/// <summary>Columns of starlight fall from the sky across the player's area, from the outside in, the last one on the player.</summary>
+		private void DoStarfall(Player player) {
+			HoverTo(player.Center + new Vector2(0, -400), 8f, 0.05f);
+			if (Timer == 1 && IsServer) {
+				fallOrigin = player.Center;
+				NPC.netUpdate = true;
+			}
+			int pairs = PhaseTwo ? 4 : 3;
+			for (int k = 0; k <= pairs; k++) {
+				if (Timer == 15 + k * 14) {
+					float d = (pairs - k) * 170f;
+					SoundEngine.PlaySound(SoundID.Item9 with { Volume = 0.5f, Pitch = 0.1f * k }, fallOrigin);
+					BossKit.LineThrough(NPC, fallOrigin + new Vector2(-d, 0), MathHelper.PiOver2, LinkDamage, HColor.Star);
+					if (d > 0f) {
+						BossKit.LineThrough(NPC, fallOrigin + new Vector2(d, 0), MathHelper.PiOver2, LinkDamage, HColor.Star);
+					}
+				}
+			}
+			if (Timer >= 15 + pairs * 14 + HBeam.Warning + HBeam.Active + 30) {
+				Next();
+			}
+		}
+
+		/// <summary>Phase two: the Herald gathers light above the player, then lets it go as three shock rings and a burst of stars.</summary>
+		private void DoSupernova(Player player) {
+			HoverTo(player.Center + new Vector2(0, -260), 7f, 0.06f);
+			if (Timer < 60 && Main.netMode != NetmodeID.Server) {
+				Vector2 from = NPC.Center + Main.rand.NextVector2CircularEdge(140f, 140f) * (1f - Timer / 60f);
+				Dust.NewDustPerfect(from, DustID.YellowStarDust, (NPC.Center - from) * 0.06f, 100, default, 1.3f).noGravity = true;
+			}
+			if (Timer == 60 || Timer == 80 || Timer == 100) {
+				SoundEngine.PlaySound(SoundID.Item122 with { Pitch = -0.3f + (Timer - 60) / 100f }, NPC.Center);
+				BossKit.Ring(NPC, NPC.Center, 7f, 900f, StarDamage, HColor.Star);
+			}
+			if (Timer == 60) {
+				for (int i = 0; i < 20; i++) {
+					Shoot(NPC.Center, (MathHelper.TwoPi * i / 20f).ToRotationVector2() * 6f, ModContent.ProjectileType<HeraldStar>(), StarDamage, 1f);
+				}
+			}
+			if (Timer >= 200) {
+				Next();
+			}
+		}
+
+		/// <summary>Desperation (once, at 20%): the last light. Meteors rain the whole time while constellations form round the player three times.</summary>
+		private void DoLastLight(Player player) {
+			HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 340 : -340, -320), 8f, 0.05f);
+			if (Timer > 20 && Timer < 320 && Timer % 7 == 0) {
+				Vector2 start = new Vector2(player.Center.X + Main.rand.NextFloat(-500f, 800f), player.Center.Y - 760f);
+				Shoot(start, new Vector2(-6f, 14f).SafeNormalize(Vector2.UnitY) * 17f, ModContent.ProjectileType<HeraldMeteor>(), MeteorDamage);
+			}
+			if ((Timer == 40 || Timer == 140 || Timer == 240) && IsServer) {
+				const int nodes = 6;
+				float offset = Main.rand.NextFloat(MathHelper.TwoPi);
+				List<Vector2> points = new List<Vector2>();
+				for (int i = 0; i < nodes; i++) {
+					points.Add(player.Center + (offset + MathHelper.TwoPi * i / nodes).ToRotationVector2() * Main.rand.NextFloat(240f, 360f));
+				}
+				for (int i = 0; i < nodes; i++) {
+					Vector2 b = points[(i + 2) % nodes];
+					Shoot(points[i], Vector2.Zero, ModContent.ProjectileType<StarLink>(), LinkDamage, b.X, b.Y);
+				}
+			}
+			if (Timer >= 360) {
+				Next();
 			}
 		}
 
