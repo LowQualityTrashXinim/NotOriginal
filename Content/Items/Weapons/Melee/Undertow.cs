@@ -87,4 +87,14 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			}
 		}
 	}
+
+	/// <summary>Undertow's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class UndertowSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Undertow>();
+
+		protected override Color BackColor => new Color(20, 80, 120);
+		protected override Color MiddleColor => new Color(60, 170, 220);
+		protected override Color FrontColor => new Color(180, 240, 255);
+	}
 }

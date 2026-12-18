@@ -4,6 +4,8 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Players;
+using NotOriginal.Common.Templates;
 using NotOriginal.Content.Items.Materials;
 
 namespace NotOriginal.Content.Items.Weapons.Melee
@@ -65,5 +67,18 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<EmberBronze>(10).AddIngredient(ItemID.Bone, 20).AddTile(TileID.Anvils).Register();
 		}
+	}
+
+	/// <summary>RhythmBlade's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class RhythmBladeSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<RhythmBlade>();
+
+		protected override Color BackColor => new Color(150, 50, 110);
+		protected override Color MiddleColor => new Color(255, 120, 200);
+		protected override Color FrontColor => new Color(255, 200, 240);
+		protected override float ScaleAdder => 0.85f;
+		protected override float ScaleMulti => 0.4f;
+		protected override int MaxHits => 3;
 	}
 }

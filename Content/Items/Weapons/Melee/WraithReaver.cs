@@ -101,4 +101,14 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			return false;
 		}
 	}
+
+	/// <summary>WraithReaver's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class WraithReaverSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<WraithReaver>();
+
+		protected override Color BackColor => new Color(30, 70, 120);
+		protected override Color MiddleColor => new Color(110, 190, 255);
+		protected override Color FrontColor => new Color(210, 240, 255);
+	}
 }

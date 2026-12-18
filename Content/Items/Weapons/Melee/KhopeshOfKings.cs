@@ -8,6 +8,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Players;
 using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Materials;
@@ -112,5 +113,16 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			DrawHelper.DrawTrailAndSelf(Projectile, new Color(255, 230, 150, 180), Projectile.ai[1] == 1 ? 0.6f : 0.3f, 0.04f);
 			return false;
 		}
+	}
+
+	/// <summary>KhopeshOfKings's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class KhopeshOfKingsSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<KhopeshOfKings>();
+
+		protected override Color BackColor => new Color(130, 90, 20);
+		protected override Color MiddleColor => new Color(245, 200, 70);
+		protected override Color FrontColor => new Color(255, 245, 180);
+		protected override int MaxHits => 5;
 	}
 }

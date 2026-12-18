@@ -91,4 +91,14 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			return false;
 		}
 	}
+
+	/// <summary>Petalstorm's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class PetalstormSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Petalstorm>();
+
+		protected override Color BackColor => new Color(150, 40, 90);
+		protected override Color MiddleColor => new Color(250, 120, 180);
+		protected override Color FrontColor => new Color(255, 210, 235);
+	}
 }

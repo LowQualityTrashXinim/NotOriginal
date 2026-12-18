@@ -5,6 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Players;
+using NotOriginal.Common.Templates;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles;
 
@@ -54,5 +55,15 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			}
 			return true;
 		}
+	}
+
+	/// <summary>Tidebreaker's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class TidebreakerSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Tidebreaker>();
+
+		protected override Color BackColor => new Color(10, 60, 110);
+		protected override Color MiddleColor => new Color(40, 140, 220);
+		protected override Color FrontColor => new Color(160, 220, 255);
 	}
 }

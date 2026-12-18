@@ -2,6 +2,8 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Players;
+using NotOriginal.Common.Templates;
 using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.Items.Weapons.Melee
@@ -42,5 +44,18 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override Color? GetAlpha(Color lightColor) => Color.Lerp(lightColor, Color.White, 0.4f);
+	}
+
+	/// <summary>Mirrorbreaker's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class MirrorbreakerSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Mirrorbreaker>();
+
+		protected override Color BackColor => new Color(90, 100, 140);
+		protected override Color MiddleColor => new Color(200, 215, 255);
+		protected override Color FrontColor => new Color(255, 255, 255);
+		protected override float ScaleAdder => 1.2f;
+		protected override float ScaleMulti => 1f;
+		protected override int MaxHits => 6;
 	}
 }

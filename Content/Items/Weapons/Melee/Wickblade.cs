@@ -8,6 +8,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Players;
 using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Materials;
@@ -119,5 +120,18 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			DrawHelper.DrawTrailAndSelf(Projectile, new Color(180, 255, 235, 120), Projectile.ai[1] == 1 ? 0.6f : 0.15f, 0.08f);
 			return false;
 		}
+	}
+
+	/// <summary>Wickblade's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class WickbladeSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Wickblade>();
+
+		protected override Color BackColor => new Color(20, 90, 80);
+		protected override Color MiddleColor => new Color(80, 230, 200);
+		protected override Color FrontColor => new Color(190, 255, 240);
+		protected override float ScaleAdder => 0.85f;
+		protected override float ScaleMulti => 0.4f;
+		protected override int MaxHits => 3;
 	}
 }

@@ -60,4 +60,17 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			CreateRecipe().AddIngredient<PrismShard>(12).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
+
+	/// <summary>SpectrumKatana's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class SpectrumKatanaSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<SpectrumKatana>();
+
+		private static readonly Color[] tints = { new Color(255, 70, 70), new Color(80, 255, 110), new Color(80, 140, 255) };
+		private Color Tint => tints[Main.player[Projectile.owner].GetModPlayer<Wave7Player>().spectrum % 3];
+
+		protected override Color BackColor => Tint * 0.6f;
+		protected override Color MiddleColor => Tint;
+		protected override Color FrontColor => Color.Lerp(Tint, Color.White, 0.6f);
+	}
 }

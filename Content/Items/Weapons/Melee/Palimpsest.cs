@@ -74,4 +74,14 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 
 		public override Color? GetAlpha(Color lightColor) => Color.Lerp(lightColor, Color.White, 0.3f) * Projectile.Opacity;
 	}
+
+	/// <summary>Palimpsest's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class PalimpsestSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Palimpsest>();
+
+		protected override Color BackColor => new Color(60, 40, 30);
+		protected override Color MiddleColor => new Color(200, 170, 120);
+		protected override Color FrontColor => new Color(255, 245, 210);
+	}
 }

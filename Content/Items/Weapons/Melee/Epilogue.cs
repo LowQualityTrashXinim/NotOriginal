@@ -7,6 +7,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Players;
+using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Materials;
 
@@ -92,5 +93,18 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			DrawHelper.DrawTrailAndSelf(Projectile, new Color(255, 240, 220, 120), 0.35f, 0.02f);
 			return false;
 		}
+	}
+
+	/// <summary>Epilogue's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class EpilogueSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Epilogue>();
+
+		protected override Color BackColor => new Color(120, 100, 70);
+		protected override Color MiddleColor => new Color(240, 220, 170);
+		protected override Color FrontColor => new Color(255, 255, 235);
+		protected override float ScaleAdder => 1.2f;
+		protected override float ScaleMulti => 1f;
+		protected override int MaxHits => 6;
 	}
 }

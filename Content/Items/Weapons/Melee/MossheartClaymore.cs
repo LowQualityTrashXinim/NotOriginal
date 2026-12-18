@@ -90,4 +90,15 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 
 		public override Color? GetAlpha(Color lightColor) => lightColor.MultiplyRGB(new Color(170, 255, 150)) * Projectile.Opacity;
 	}
+
+	/// <summary>MossheartClaymore's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class MossheartClaymoreSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<MossheartClaymore>();
+
+		protected override Color BackColor => new Color(30, 100, 30);
+		protected override Color MiddleColor => new Color(110, 220, 70);
+		protected override Color FrontColor => new Color(210, 255, 170);
+		protected override float ScaleAdder => 1.05f;
+	}
 }

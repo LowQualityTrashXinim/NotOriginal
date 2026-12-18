@@ -116,4 +116,17 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			return false;
 		}
 	}
+
+	/// <summary>Meridian's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class MeridianSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Meridian>();
+
+		protected override Color BackColor => new Color(20, 60, 120);
+		protected override Color MiddleColor => new Color(100, 160, 240);
+		protected override Color FrontColor => new Color(210, 235, 255);
+		protected override float ScaleAdder => 1.1f;
+		protected override float ScaleMulti => 0.8f;
+		protected override int MaxHits => 6;
+	}
 }

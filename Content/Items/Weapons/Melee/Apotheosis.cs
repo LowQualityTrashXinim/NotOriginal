@@ -130,4 +130,17 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			return false;
 		}
 	}
+
+	/// <summary>Apotheosis's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class ApotheosisSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Apotheosis>();
+
+		protected override Color BackColor => new Color(170, 120, 30);
+		protected override Color MiddleColor => new Color(255, 210, 90);
+		protected override Color FrontColor => new Color(255, 250, 220);
+		protected override float ScaleAdder => 1.2f;
+		protected override float ScaleMulti => 1f;
+		protected override int MaxHits => -1;
+	}
 }

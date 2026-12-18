@@ -9,6 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.GlobalNPCs;
+using NotOriginal.Common.Players;
 using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Materials;
@@ -115,5 +116,15 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 				}
 			}
 		}
+	}
+
+	/// <summary>Overgrowth's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class OvergrowthSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Overgrowth>();
+
+		protected override Color BackColor => new Color(40, 90, 30);
+		protected override Color MiddleColor => new Color(140, 210, 60);
+		protected override Color FrontColor => new Color(220, 255, 170);
 	}
 }

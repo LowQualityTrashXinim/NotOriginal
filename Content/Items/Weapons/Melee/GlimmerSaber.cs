@@ -5,6 +5,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Players;
 using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Materials;
@@ -110,5 +111,15 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			DrawHelper.DrawTrailAndSelf(Projectile, new Color(255, 220, 255, 100), 0.4f, 0.1f);
 			return false;
 		}
+	}
+
+	/// <summary>GlimmerSaber's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class GlimmerSaberSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<GlimmerSaber>();
+
+		protected override Color BackColor => new Color(150, 60, 150);
+		protected override Color MiddleColor => new Color(255, 140, 255);
+		protected override Color FrontColor => new Color(255, 220, 255);
 	}
 }

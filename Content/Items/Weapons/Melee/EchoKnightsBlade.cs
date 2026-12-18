@@ -73,4 +73,14 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			return false;
 		}
 	}
+
+	/// <summary>EchoKnightsBlade's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class EchoKnightsBladeSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<EchoKnightsBlade>();
+
+		protected override Color BackColor => new Color(50, 60, 120);
+		protected override Color MiddleColor => new Color(140, 150, 230);
+		protected override Color FrontColor => new Color(220, 225, 255);
+	}
 }

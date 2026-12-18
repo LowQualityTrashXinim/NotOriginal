@@ -68,4 +68,17 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			CreateRecipe().AddIngredient<Godspark>(10).AddIngredient(ItemID.LunarBar, 5).AddTile(TileID.LunarCraftingStation).Register();
 		}
 	}
+
+	/// <summary>UnwrittenVerdict's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class UnwrittenVerdictSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<UnwrittenVerdict>();
+
+		protected override Color BackColor => new Color(150, 130, 80);
+		protected override Color MiddleColor => new Color(255, 240, 190);
+		protected override Color FrontColor => new Color(255, 255, 255);
+		protected override float ScaleAdder => 1.2f;
+		protected override float ScaleMulti => 1f;
+		protected override int MaxHits => -1;
+	}
 }

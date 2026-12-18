@@ -40,7 +40,6 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			SwordSlash.Spawn(source, player, Item, ModContent.ProjectileType<FirstArc>(), damage, knockback);
 			SoundEngine.PlaySound(SoundID.Item60 with { Volume = 0.6f, Pitch = 0.2f }, player.Center);
 			int part = (int)(damage * 0.4f);
 			int count = Main.rand.Next(2, 6);
@@ -89,6 +88,8 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 	/// </summary>
 	public class FirstArc : SwordSlash
 	{
+		public override int Sword => ModContent.ItemType<TheFirstBlade>();
+
 		private float Hue => (Main.GlobalTimeWrappedHourly * 0.35f + Projectile.whoAmI * 0.13f) % 1f;
 
 		protected override Color BackColor => Main.hslToRgb(Hue, 0.75f, 0.35f);

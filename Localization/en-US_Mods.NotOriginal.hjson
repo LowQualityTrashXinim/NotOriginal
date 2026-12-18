@@ -4938,6 +4938,39 @@ Projectiles: {
 	LatticeBolt.DisplayName: Lattice Bolt
 	FirstArc.DisplayName: The First Blade
 	CodexCopy.DisplayName: Spectral Copy
+	GlimmerSaberSlash.DisplayName: Glimmer Saber
+	EclipseRendSlash.DisplayName: Eclipse Rend
+	SpectrumKatanaSlash.DisplayName: Spectrum Katana
+	RimecleaverSlash.DisplayName: Rimecleaver
+	WraithReaverSlash.DisplayName: Wraith Reaver
+	RhythmBladeSlash.DisplayName: Rhythm Blade
+	OvergrowthSlash.DisplayName: Overgrowth
+	BarkbiterSlash.DisplayName: Barkbiter
+	KhopeshOfKingsSlash.DisplayName: Khopesh of Kings
+	FootnoteSlash.DisplayName: Footnote
+	PenitentBladeSlash.DisplayName: Penitent Blade
+	UnwrittenVerdictSlash.DisplayName: Unwritten Verdict
+	EchoCleaverSlash.DisplayName: Echo Cleaver
+	ForgebrandSlash.DisplayName: Forgebrand
+	CodaSlash.DisplayName: Coda
+	EventideSlash.DisplayName: Eventide
+	MirrorbreakerSlash.DisplayName: Mirrorbreaker
+	SandstrideScimitarSlash.DisplayName: Sandstride Scimitar
+	PetalstormSlash.DisplayName: Petalstorm
+	WickbladeSlash.DisplayName: Wickblade
+	EpilogueSlash.DisplayName: Epilogue
+	PalimpsestSlash.DisplayName: Palimpsest
+	MeridianSlash.DisplayName: Meridian
+	GenesisSlash.DisplayName: Genesis
+	CoronalEdgeSlash.DisplayName: Coronal Edge
+	ApotheosisSlash.DisplayName: Apotheosis
+	StarsplitterSlash.DisplayName: Starsplitter
+	EchoKnightsBladeSlash.DisplayName: Echo Knight's Blade
+	UndertowSlash.DisplayName: Undertow
+	TidebreakerSlash.DisplayName: Tidebreaker
+	MossheartClaymoreSlash.DisplayName: Mossheart Claymore
+	UmbraEdgeSlash.DisplayName: Umbra Edge
+	ClockhandBladeSlash.DisplayName: Clockhand Blade
 }
 
 Buffs: {

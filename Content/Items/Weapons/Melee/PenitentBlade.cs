@@ -90,4 +90,14 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			return false;
 		}
 	}
+
+	/// <summary>PenitentBlade's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class PenitentBladeSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<PenitentBlade>();
+
+		protected override Color BackColor => new Color(150, 120, 40);
+		protected override Color MiddleColor => new Color(255, 220, 120);
+		protected override Color FrontColor => new Color(255, 250, 220);
+	}
 }

@@ -74,4 +74,16 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			CreateRecipe().AddIngredient<ArchiveFragment>(12).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
+
+	/// <summary>Footnote's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class FootnoteSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Footnote>();
+
+		protected override Color BackColor => new Color(40, 25, 80);
+		protected override Color MiddleColor => new Color(130, 100, 210);
+		protected override Color FrontColor => new Color(210, 190, 255);
+		protected override float ScaleAdder => 0.95f;
+		protected override float ScaleMulti => 0.5f;
+	}
 }

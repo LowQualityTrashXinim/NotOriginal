@@ -94,4 +94,19 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 
 		public override Color? GetAlpha(Color lightColor) => new Color(255, 170, 70, 120);
 	}
+
+	/// <summary>CoronalEdge's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class CoronalEdgeSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<CoronalEdge>();
+
+		private float Heat => Main.player[Projectile.owner].GetModPlayer<Wave7Player>().heat / 100f;
+
+		protected override Color BackColor => new Color(160, 50, 10);
+		protected override Color MiddleColor => Color.Lerp(new Color(255, 120, 30), new Color(255, 230, 150), Heat);
+		protected override Color FrontColor => Color.Lerp(new Color(255, 200, 120), Color.White, Heat);
+		protected override float ScaleAdder => 1.2f;
+		protected override float ScaleMulti => 1f;
+		protected override int MaxHits => 6;
+	}
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -13,13 +14,25 @@ namespace NotOriginal.Common.Templates
 	/// <summary>
 	/// Terra Blade / Excalibur style energy slash that follows a sword swing. Code and sprite (Content/Projectiles/SwordSlash.png)
 	/// by the mod's author, from the Everlasting/Roguelike mod's SlashProjectile, which follows vanilla's Main.DrawProj_Excalibur.
-	/// Made into a template so any sword can use it: override the colours, size and hit count.
-	/// Spawn it with <see cref="Spawn"/> from the item's Shoot.
+	/// Made into a template so any sword can use it: a subclass names its sword (<see cref="Sword"/>) and sets the colours, size
+	/// and hit count. <see cref="Common.GlobalItems.SwordSlashGlobalItem"/> then spawns it at the start of every normal swing
+	/// (not right-click specials). A slash hit runs the sword's own ModifyHitNPC/OnHitNPC, so on-hit mechanics keep working:
+	/// the slash shares the owner's melee hit cooldown (like vanilla's), so it can take the blade's hit.
 	/// ai[0] = direction (times gravity), ai[1] = swing length in ticks, ai[2] = item scale; localAI[0] = ticks alive.
 	/// </summary>
 	public abstract class SwordSlash : ModProjectile
 	{
 		public override string Texture => "NotOriginal/Content/Projectiles/SwordSlash";
+
+		private static readonly Dictionary<int, int> slashOf = new();
+
+		/// <summary>The sword that makes this slash.</summary>
+		public abstract int Sword { get; }
+
+		/// <summary>The slash projectile type for a sword, or 0 if it has none.</summary>
+		public static int For(int itemType) => slashOf.TryGetValue(itemType, out int t) ? t : 0;
+
+		public override void Unload() => slashOf.Clear();
 
 		protected virtual Color BackColor => new Color(160, 60, 180);
 		protected virtual Color MiddleColor => new Color(255, 80, 255);
@@ -46,6 +59,7 @@ namespace NotOriginal.Common.Templates
 		}
 
 		public override void SetStaticDefaults() {
+			slashOf[Sword] = Type;
 			ProjectileID.Sets.AllowsContactDamageFromJellyfish[Type] = true;
 			Main.projFrames[Type] = 4;
 		}
@@ -129,7 +143,17 @@ namespace NotOriginal.Common.Templates
 			Utils.PlotTileLine(Projectile.Center + starting, Projectile.Center + ending, 60f * Projectile.scale, DelegateMethods.CutTiles);
 		}
 
+		private ModItem SwordItem {
+			get {
+				Item held = Main.player[Projectile.owner].HeldItem;
+				return held.type == Sword ? held.ModItem : null;
+			}
+		}
+
+		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) => SwordItem?.ModifyHitNPC(Main.player[Projectile.owner], target, ref modifiers);
+
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+			SwordItem?.OnHitNPC(Main.player[Projectile.owner], target, hit, damageDone);
 			ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, HitParticle,
 				new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) }, Projectile.owner);
 			hit.HitDirection = Main.player[Projectile.owner].Center.X < target.Center.X ? 1 : -1;

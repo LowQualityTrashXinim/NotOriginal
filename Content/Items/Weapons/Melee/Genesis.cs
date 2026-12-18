@@ -71,4 +71,17 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 
 		public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 120);
 	}
+
+	/// <summary>Genesis's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class GenesisSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Genesis>();
+
+		protected override Color BackColor => new Color(140, 140, 160);
+		protected override Color MiddleColor => new Color(230, 230, 245);
+		protected override Color FrontColor => new Color(255, 255, 255);
+		protected override float ScaleAdder => 1.2f;
+		protected override float ScaleMulti => 1f;
+		protected override int MaxHits => -1;
+	}
 }

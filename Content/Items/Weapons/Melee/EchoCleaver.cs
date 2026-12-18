@@ -1,6 +1,9 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Players;
+using NotOriginal.Common.Templates;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles;
 
@@ -47,5 +50,15 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 				.AddTile(TileID.MythrilAnvil)
 				.Register();
 		}
+	}
+
+	/// <summary>EchoCleaver's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class EchoCleaverSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<EchoCleaver>();
+
+		protected override Color BackColor => new Color(70, 40, 140);
+		protected override Color MiddleColor => new Color(150, 110, 255);
+		protected override Color FrontColor => new Color(220, 200, 255);
 	}
 }

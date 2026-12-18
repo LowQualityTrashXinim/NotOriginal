@@ -55,4 +55,19 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			CreateRecipe().AddIngredient<PenumbralSilk>(14).AddTile(TileID.LunarCraftingStation).Register();
 		}
 	}
+
+	/// <summary>EclipseRend's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class EclipseRendSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<EclipseRend>();
+
+		private bool Light => Main.player[Projectile.owner].GetModPlayer<Wave7Player>().eclipseLight;
+
+		protected override Color BackColor => Light ? new Color(160, 120, 40) : new Color(60, 20, 110);
+		protected override Color MiddleColor => Light ? new Color(255, 220, 110) : new Color(170, 90, 255);
+		protected override Color FrontColor => Light ? new Color(255, 250, 220) : new Color(230, 190, 255);
+		protected override float ScaleAdder => 1.05f;
+		protected override float ScaleMulti => 0.7f;
+		protected override int MaxHits => 5;
+	}
 }

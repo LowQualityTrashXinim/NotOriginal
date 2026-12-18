@@ -5,6 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Players;
+using NotOriginal.Common.Templates;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles;
 
@@ -55,5 +56,18 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			CreateRecipe().AddIngredient(ItemID.LunarBar, 12).AddIngredient(ItemID.FragmentSolar, 10).AddIngredient<StarlitPlume>(10)
 				.AddTile(TileID.LunarCraftingStation).Register();
 		}
+	}
+
+	/// <summary>Coda's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class CodaSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Coda>();
+
+		protected override Color BackColor => new Color(60, 40, 120);
+		protected override Color MiddleColor => new Color(200, 120, 255);
+		protected override Color FrontColor => new Color(255, 220, 255);
+		protected override float ScaleAdder => 1.2f;
+		protected override float ScaleMulti => 1f;
+		protected override int MaxHits => 6;
 	}
 }

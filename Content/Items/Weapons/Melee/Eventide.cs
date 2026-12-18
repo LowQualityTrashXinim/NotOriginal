@@ -5,6 +5,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Players;
 using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Buffs;
@@ -93,5 +94,18 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			DrawHelper.DrawTrailAndSelf(Projectile, new Color(200, 220, 255, 140), 0.5f, 0.06f);
 			return false;
 		}
+	}
+
+	/// <summary>Eventide's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class EventideSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Eventide>();
+
+		protected override Color BackColor => Main.dayTime ? new Color(170, 90, 20) : new Color(40, 50, 110);
+		protected override Color MiddleColor => Main.dayTime ? new Color(255, 190, 70) : new Color(150, 170, 255);
+		protected override Color FrontColor => Main.dayTime ? new Color(255, 240, 180) : new Color(225, 235, 255);
+		protected override float ScaleAdder => 1.05f;
+		protected override float ScaleMulti => 0.7f;
+		protected override int MaxHits => 5;
 	}
 }

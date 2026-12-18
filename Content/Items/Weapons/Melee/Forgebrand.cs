@@ -78,4 +78,17 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 
 		public override Color? GetAlpha(Color lightColor) => new Color(255, 220, 160, 120) * Projectile.Opacity;
 	}
+
+	/// <summary>Forgebrand's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class ForgebrandSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Forgebrand>();
+
+		protected override Color BackColor => new Color(150, 50, 10);
+		protected override Color MiddleColor => new Color(255, 130, 40);
+		protected override Color FrontColor => new Color(255, 210, 140);
+		protected override float ScaleAdder => 0.85f;
+		protected override float ScaleMulti => 0.4f;
+		protected override int MaxHits => 3;
+	}
 }

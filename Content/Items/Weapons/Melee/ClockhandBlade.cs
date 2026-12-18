@@ -71,4 +71,14 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			CreateRecipe().AddIngredient<CogAlloy>(12).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
+
+	/// <summary>ClockhandBlade's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class ClockhandBladeSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<ClockhandBlade>();
+
+		protected override Color BackColor => new Color(120, 80, 20);
+		protected override Color MiddleColor => new Color(240, 180, 70);
+		protected override Color FrontColor => new Color(255, 235, 170);
+	}
 }

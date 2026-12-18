@@ -40,4 +40,17 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			CreateRecipe().AddIngredient<MirageSilk>(12).AddTile(TileID.Anvils).Register();
 		}
 	}
+
+	/// <summary>SandstrideScimitar's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class SandstrideScimitarSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<SandstrideScimitar>();
+
+		protected override Color BackColor => new Color(150, 110, 50);
+		protected override Color MiddleColor => new Color(230, 190, 110);
+		protected override Color FrontColor => new Color(255, 240, 190);
+		protected override float ScaleAdder => 0.85f;
+		protected override float ScaleMulti => 0.4f;
+		protected override int MaxHits => 3;
+	}
 }

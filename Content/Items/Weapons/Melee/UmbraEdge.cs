@@ -152,4 +152,17 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			return false;
 		}
 	}
+
+	/// <summary>UmbraEdge's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class UmbraEdgeSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<UmbraEdge>();
+
+		protected override Color BackColor => new Color(80, 30, 130);
+		protected override Color MiddleColor => new Color(200, 120, 255);
+		protected override Color FrontColor => new Color(255, 230, 160);
+		protected override float ScaleAdder => 1.05f;
+		protected override float ScaleMulti => 0.7f;
+		protected override int MaxHits => 5;
+	}
 }

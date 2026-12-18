@@ -5,6 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Players;
+using NotOriginal.Common.Templates;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles;
 
@@ -50,5 +51,16 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<StarlitPlume>(14).AddTile(TileID.MythrilAnvil).Register();
 		}
+	}
+
+	/// <summary>Starsplitter's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class StarsplitterSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Starsplitter>();
+
+		protected override Color BackColor => new Color(120, 90, 30);
+		protected override Color MiddleColor => new Color(255, 220, 110);
+		protected override Color FrontColor => new Color(255, 250, 220);
+		protected override int MaxHits => 5;
 	}
 }

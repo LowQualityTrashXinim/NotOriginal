@@ -85,4 +85,17 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			}
 		}
 	}
+
+	/// <summary>Barkbiter's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class BarkbiterSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Barkbiter>();
+
+		protected override Color BackColor => new Color(70, 50, 20);
+		protected override Color MiddleColor => new Color(120, 190, 70);
+		protected override Color FrontColor => new Color(210, 250, 160);
+		protected override float ScaleAdder => 0.9f;
+		protected override float ScaleMulti => 0.45f;
+		protected override int MaxHits => 3;
+	}
 }

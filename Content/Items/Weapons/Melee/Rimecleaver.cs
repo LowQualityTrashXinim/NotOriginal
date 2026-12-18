@@ -4,6 +4,8 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Players;
+using NotOriginal.Common.Templates;
 using NotOriginal.Content.Buffs;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles;
@@ -64,5 +66,15 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<RimeShard>(14).AddTile(TileID.MythrilAnvil).Register();
 		}
+	}
+
+	/// <summary>Rimecleaver's Terra Blade style slash (see <see cref="SwordSlash"/>).</summary>
+	public class RimecleaverSlash : SwordSlash
+	{
+		public override int Sword => ModContent.ItemType<Rimecleaver>();
+
+		protected override Color BackColor => new Color(40, 110, 170);
+		protected override Color MiddleColor => new Color(130, 210, 255);
+		protected override Color FrontColor => new Color(230, 250, 255);
 	}
 }
