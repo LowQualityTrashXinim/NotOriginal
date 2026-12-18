@@ -23,13 +23,14 @@ namespace NotOriginal.Content.NPCs.Cinderbell
 	[AutoloadBossHead]
 	public class Cinderbell : BossBase
 	{
-		private enum Attack { Toll, Pendulum, BellDrop, ResonanceCascade }
+		private enum Attack { Toll, Pendulum, BellDrop, ResonanceCascade, EmberRain, ChimeCross, DeathKnell }
 
 		private const int RingDamage = 30;
 		private const int EmberDamage = 26;
 
 		private Attack Current => (Attack)(int)StateRaw;
 		private bool PhaseTwo => Phase >= 1;
+		private bool Desperate => Phase >= 2;
 
 		public override void SetStaticDefaults() {
 			Main.npcFrameCount[Type] = 4;
@@ -87,7 +88,13 @@ namespace NotOriginal.Content.NPCs.Cinderbell
 		}
 
 		private void Next() {
-			SetState(((int)Current + 1) % (PhaseTwo ? 4 : 3));
+			if (!IsServer) {
+				return; // the server picks the next attack and syncs it
+			}
+			int[] pool = PhaseTwo
+				? new[] { (int)Attack.Toll, (int)Attack.Pendulum, (int)Attack.BellDrop, (int)Attack.ResonanceCascade, (int)Attack.EmberRain, (int)Attack.ChimeCross }
+				: new[] { (int)Attack.Toll, (int)Attack.Pendulum, (int)Attack.BellDrop, (int)Attack.EmberRain };
+			SetState(BossKit.Pick((int)Current, pool));
 		}
 
 		private void TollRing() {
@@ -117,9 +124,32 @@ namespace NotOriginal.Content.NPCs.Cinderbell
 				}
 			}
 
+			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
+				Phase = 2;
+				SetState((int)Attack.DeathKnell);
+			}
+			if (Desperate && NPC.localAI[1] == 0f) {
+				NPC.localAI[1] = 1f;
+				SoundEngine.PlaySound(SoundID.Item119 with { Pitch = -0.6f }, NPC.Center);
+			}
+
 			Timer++;
 			float swing = 0f;
 			switch (Current) {
+				case Attack.EmberRain:
+					DoEmberRain(player);
+					break;
+
+				case Attack.ChimeCross:
+					DoChimeCross(player);
+					swing = (float)Math.Sin(Timer * 0.3f) * 0.2f;
+					break;
+
+				case Attack.DeathKnell:
+					DoDeathKnell(player);
+					swing = (float)Math.Sin(Timer * 0.45f) * 0.35f;
+					break;
+
 				case Attack.Toll:
 					HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 280 : -280, -220), 7f, 0.05f);
 					swing = (float)Math.Sin(Timer * 0.2f) * 0.25f;
@@ -175,6 +205,9 @@ namespace NotOriginal.Content.NPCs.Cinderbell
 					NPC.velocity *= 0.8f;
 					NPC.position.X += Main.rand.NextFloat(-2f, 2f);
 				}
+				if (Timer == 35) {
+					BossKit.Telegraph(NPC, NPC.Center, MathHelper.PiOver2, (PhaseTwo ? 55 : 65) - 35, HColor.Brass, 520f, true);
+				}
 				if (Timer >= (PhaseTwo ? 55 : 65)) {
 					Timer = 0;
 					Counter++;
@@ -196,6 +229,58 @@ namespace NotOriginal.Content.NPCs.Cinderbell
 				if (Counter >= drops * 2) {
 					Next();
 				}
+			}
+		}
+
+		/// <summary>Molten droplets fall around the player from above (each warned by a line), with a toll halfway through.</summary>
+		private void DoEmberRain(Player player) {
+			HoverTo(player.Center + new Vector2(0, -400f), 7f, 0.06f);
+			if (Timer >= 20 && Timer <= 150 && Timer % (PhaseTwo ? 9 : 12) == 0) {
+				BossKit.Falling(NPC, new Vector2(player.Center.X + Main.rand.NextFloat(-480f, 480f), player.Center.Y - 460f), 40, EmberDamage, HColor.Brass);
+			}
+			if (Timer == 90) {
+				TollRing();
+			}
+			if (Timer >= 210) {
+				Next();
+			}
+		}
+
+		/// <summary>Phase two: the bell rings out a turning cross of fire beams, then a second cross turning the other way.</summary>
+		private void DoChimeCross(Player player) {
+			if (Timer < 20) {
+				HoverTo(player.Center + new Vector2(0, -260f), 10f, 0.1f);
+			}
+			else {
+				NPC.velocity *= 0.85f;
+			}
+			if (Timer == 25 || Timer == 95) {
+				SoundEngine.PlaySound(SoundID.Item35 with { Pitch = 0.2f }, NPC.Center);
+				bool second = Timer == 95;
+				float start = (player.Center - NPC.Center).ToRotation() + (second ? 0f : MathHelper.PiOver4);
+				for (int i = 0; i < 4; i++) {
+					BossKit.Beam(NPC, NPC.Center, start + i * MathHelper.PiOver2, RingDamage, HColor.Brass, second ? -0.01f : 0.01f, true, 900f);
+				}
+			}
+			if (Timer >= 95 + HBeam.Warning + HBeam.Active + 30) {
+				Next();
+			}
+		}
+
+		/// <summary>Desperation (once, at 20%): the death knell. Eight tolls in quick succession while embers spiral out.</summary>
+		private void DoDeathKnell(Player player) {
+			HoverTo(player.Center + new Vector2(0, -280f), 4f, 0.05f);
+			if (Timer >= 30 && Timer <= 30 + 7 * 32 && (Timer - 30) % 32 == 0) {
+				TollRing();
+			}
+			if (Timer > 30 && Timer < 30 + 8 * 32 && Timer % 5 == 0) {
+				for (int arm = 0; arm < 2; arm++) {
+					float a = Timer * 0.07f + arm * MathHelper.Pi;
+					BossKit.Shoot(NPC, NPC.Center, a.ToRotationVector2() * 6f, ModContent.ProjectileType<HostileEmber>(), EmberDamage);
+				}
+			}
+			if (Timer >= 30 + 8 * 32 + 40) {
+				Next();
 			}
 		}
 

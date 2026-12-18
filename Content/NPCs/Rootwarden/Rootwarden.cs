@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -34,12 +35,17 @@ namespace NotOriginal.Content.NPCs.Rootwarden
 			BarkCharge,
 			RootEruption,
 			LeafStorm,
+			ThornLattice,
+			CanopySlam,
+			Overgrowth,
 		}
 
 		// Normal-mode damage of each projectile. Hostile projectile damage gets scaled by difficulty, so we halve it when spawning.
 		private const int SeedDamage = 12;
 		private const int SpikeDamage = 18;
 		private const int LeafDamage = 10;
+		private const int BeamDamage = 16;
+		private const int WaveDamage = 16;
 
 		private Attack CurrentAttack {
 			get => (Attack)(int)NPC.ai[0];
@@ -47,10 +53,19 @@ namespace NotOriginal.Content.NPCs.Rootwarden
 		}
 		private ref float Timer => ref NPC.ai[1];
 		private ref float Counter => ref NPC.ai[2];
+		/// <summary>ai[3]: 0 = phase one, 1 = phase two (below 50%), 2 = desperate (below 20%, after the one-time Overgrowth).</summary>
 		private bool PhaseTwo {
-			get => NPC.ai[3] == 1f;
-			set => NPC.ai[3] = value ? 1f : 0f;
+			get => NPC.ai[3] >= 1f;
+			set => NPC.ai[3] = value ? Math.Max(1f, NPC.ai[3]) : 0f;
 		}
+		private bool Desperate => NPC.ai[3] >= 2f;
+
+		/// <summary>The Bark Charge direction, locked when its warning line appears (the server picks it; synced).</summary>
+		private float dashAngle;
+
+		public override void SendExtraAI(BinaryWriter writer) => writer.Write(dashAngle);
+
+		public override void ReceiveExtraAI(BinaryReader reader) => dashAngle = reader.ReadSingle();
 
 		/// <summary>0..1, how strongly the eyes glow (charge telegraph). Visual only.</summary>
 		private float glow;
@@ -146,6 +161,18 @@ namespace NotOriginal.Content.NPCs.Rootwarden
 				}
 			}
 
+			if (!Desperate && NPC.life < NPC.lifeMax / 5 && Main.netMode != NetmodeID.MultiplayerClient) {
+				NPC.ai[3] = 2f;
+				CurrentAttack = Attack.Overgrowth;
+				Timer = 0;
+				Counter = 0;
+				NPC.netUpdate = true;
+			}
+			if (Desperate && NPC.localAI[1] == 0f) {
+				NPC.localAI[1] = 1f;
+				SoundEngine.PlaySound(SoundID.Roar with { Pitch = -0.3f }, NPC.Center);
+			}
+
 			Timer++;
 			glow = Math.Max(0f, glow - 0.05f);
 			switch (CurrentAttack) {
@@ -161,6 +188,15 @@ namespace NotOriginal.Content.NPCs.Rootwarden
 				case Attack.LeafStorm:
 					DoLeafStorm(player);
 					break;
+				case Attack.ThornLattice:
+					DoThornLattice(player);
+					break;
+				case Attack.CanopySlam:
+					DoCanopySlam(player);
+					break;
+				case Attack.Overgrowth:
+					DoOvergrowth(player);
+					break;
 			}
 
 			if (CurrentAttack != Attack.BarkCharge || Counter % 2 == 0) {
@@ -170,15 +206,17 @@ namespace NotOriginal.Content.NPCs.Rootwarden
 			Lighting.AddLight(NPC.Center, 0.2f, 0.45f + glow * 0.3f, 0.15f);
 		}
 
+		/// <summary>The server picks the next attack at random (never the same one twice in a row) and syncs it.</summary>
 		private void NextAttack() {
+			if (Main.netMode == NetmodeID.MultiplayerClient) {
+				return;
+			}
+			int[] pool = PhaseTwo
+				? new[] { (int)Attack.SeedVolley, (int)Attack.BarkCharge, (int)Attack.RootEruption, (int)Attack.ThornLattice, (int)Attack.LeafStorm, (int)Attack.CanopySlam }
+				: new[] { (int)Attack.SeedVolley, (int)Attack.BarkCharge, (int)Attack.RootEruption, (int)Attack.ThornLattice };
+			CurrentAttack = (Attack)BossKit.Pick((int)CurrentAttack, pool);
 			Timer = 0;
 			Counter = 0;
-			Attack next = CurrentAttack + 1;
-			int count = PhaseTwo ? 4 : 3;
-			if ((int)next >= count) {
-				next = Attack.SeedVolley;
-			}
-			CurrentAttack = next;
 			NPC.netUpdate = true;
 		}
 
@@ -224,6 +262,13 @@ namespace NotOriginal.Content.NPCs.Rootwarden
 				Vector2 away = NPC.Center + (NPC.Center - player.Center).SafeNormalize(Vector2.UnitY) * 40f;
 				HoverTo(away, 3f, 0.1f);
 				glow = Math.Min(1f, Timer / (float)telegraph);
+				if (Timer == 1 && Main.netMode != NetmodeID.MultiplayerClient) {
+					// Lock the dash direction now and show it. In phase two it leads the player a little.
+					Vector2 aimAt = player.Center + (PhaseTwo ? player.velocity * 12f : Vector2.Zero);
+					dashAngle = (aimAt - NPC.Center).ToRotation();
+					NPC.netUpdate = true;
+					BossKit.Telegraph(NPC, NPC.Center, dashAngle, telegraph, HColor.Leaf, 520f, true);
+				}
 				if (Main.netMode != NetmodeID.Server && Main.rand.NextBool(2)) {
 					Dust d = Dust.NewDustPerfect(NPC.Center + Main.rand.NextVector2CircularEdge(50, 50), DustID.GreenTorch, Vector2.Zero, 0, default, 1.5f);
 					d.velocity = (NPC.Center - d.position) * 0.08f;
@@ -233,7 +278,7 @@ namespace NotOriginal.Content.NPCs.Rootwarden
 					Timer = 0;
 					Counter++;
 					if (Main.netMode != NetmodeID.MultiplayerClient) {
-						NPC.velocity = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitY) * (PhaseTwo ? 13.5f : 11f);
+						NPC.velocity = dashAngle.ToRotationVector2() * (PhaseTwo ? 13.5f : 11f);
 						NPC.netUpdate = true;
 					}
 					SoundEngine.PlaySound(SoundID.Item74 with { Pitch = -0.3f }, NPC.Center);
@@ -308,6 +353,96 @@ namespace NotOriginal.Content.NPCs.Rootwarden
 					ModContent.ProjectileType<FallingLeaf>(), LeafDamage / 2, 0f, Main.myPlayer, 0f, Main.rand.NextFloat(0f, 6.28f));
 			}
 			if (Timer >= 240) {
+				NextAttack();
+			}
+		}
+
+		/// <summary>Three thorn lines cross where the player stands (two volleys in phase two, the second rotated).</summary>
+		private void DoThornLattice(Player player) {
+			HoverTo(player.Center + new Vector2(0, -300f), 6f, 0.05f);
+			int volleys = PhaseTwo ? 2 : 1;
+			for (int v = 0; v < volleys; v++) {
+				if (Timer == 20 + v * 55) {
+					SoundEngine.PlaySound(SoundID.Item8 with { Pitch = -0.2f }, NPC.Center);
+					float offset = v * MathHelper.Pi / 6f;
+					for (int i = 0; i < 3; i++) {
+						BossKit.LineThrough(NPC, player.Center, MathHelper.PiOver2 + offset + i * MathHelper.Pi / 3f, BeamDamage, HColor.Leaf);
+					}
+				}
+			}
+			if (Timer >= 20 + (volleys - 1) * 55 + HBeam.Warning + HBeam.Active + 30) {
+				NextAttack();
+			}
+		}
+
+		/// <summary>Phase two: rises over the player, warns, then slams into the ground, sending shockwaves both ways and seeds upward.</summary>
+		private void DoCanopySlam(Player player) {
+			const int Rise = 50;
+			if (Counter == 0) {
+				HoverTo(player.Center + new Vector2(0, -340f), 14f, 0.12f);
+				if (Timer == 10) {
+					BossKit.Telegraph(NPC, NPC.Center, MathHelper.PiOver2, Rise - 10, HColor.Leaf, 600f, true);
+				}
+				if (Timer >= Rise) {
+					Timer = 0;
+					Counter = 1;
+					NPC.velocity = new Vector2(0f, 4f);
+				}
+				return;
+			}
+			if (Counter == 1) {
+				NPC.velocity.Y = Math.Min(NPC.velocity.Y + 1.2f, 18f);
+				NPC.velocity.X *= 0.9f;
+				bool grounded = BossKit.Ground(NPC.Center.X, NPC.Center.Y, out float ground) && NPC.Bottom.Y >= ground;
+				if (grounded || Timer >= 50) {
+					NPC.velocity = Vector2.Zero;
+					SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
+					Vector2 foot = new Vector2(NPC.Center.X, grounded ? ground - 20f : NPC.Bottom.Y - 20f);
+					BossKit.GroundWave(NPC, foot + new Vector2(-30f, 0), -7f, WaveDamage, HColor.Leaf);
+					BossKit.GroundWave(NPC, foot + new Vector2(30f, 0), 7f, WaveDamage, HColor.Leaf);
+					for (int i = 0; i < 6; i++) {
+						float a = -MathHelper.PiOver2 + (i - 2.5f) * 0.3f;
+						BossKit.Shoot(NPC, NPC.Center, a.ToRotationVector2() * 9f, ModContent.ProjectileType<RootThorn>(), SeedDamage);
+					}
+					for (int i = 0; i < 30; i++) {
+						Dust.NewDustDirect(NPC.BottomLeft - new Vector2(0, 10), NPC.width, 10, DustID.Dirt, Main.rand.NextFloat(-5, 5), -3f);
+					}
+					Timer = 0;
+					Counter = 2;
+				}
+				return;
+			}
+			NPC.velocity *= 0.9f;
+			if (Timer >= 45) {
+				NextAttack();
+			}
+		}
+
+		/// <summary>
+		/// Desperation (once, at 20%): walls of roots erupt from both sides and close in on the player,
+		/// while seed rings burst from the Rootwarden. Jump the last pair or slip out to the side.
+		/// </summary>
+		private void DoOvergrowth(Player player) {
+			HoverTo(player.Center + new Vector2(0, -360f), 7f, 0.05f);
+			glow = 1f;
+			if (Timer >= 30 && Timer <= 30 + 9 * 12 && (Timer - 30) % 12 == 0) {
+				int k = (int)(Timer - 30) / 12;
+				float dist = 900f - k * 100f;
+				for (int side = -1; side <= 1; side += 2) {
+					float x = player.Center.X + side * dist;
+					if (BossKit.Ground(x, player.Bottom.Y, out float g)) {
+						BossKit.Shoot(NPC, new Vector2(x, g - 56f), Vector2.Zero, ModContent.ProjectileType<RootSpike>(), SpikeDamage);
+					}
+				}
+			}
+			if (Timer % 40 == 0) {
+				SoundEngine.PlaySound(SoundID.Item17, NPC.Center);
+				for (int i = 0; i < 10; i++) {
+					float a = i * MathHelper.TwoPi / 10f + Timer * 0.05f;
+					BossKit.Shoot(NPC, NPC.Center, a.ToRotationVector2() * 5f, ModContent.ProjectileType<RootThorn>(), SeedDamage);
+				}
+			}
+			if (Timer >= 30 + 9 * 12 + RootSpike.Warning + 60) {
 				NextAttack();
 			}
 		}

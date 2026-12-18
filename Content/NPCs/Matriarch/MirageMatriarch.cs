@@ -29,7 +29,7 @@ namespace NotOriginal.Content.NPCs.Matriarch
 	[AutoloadBossHead]
 	public class MirageMatriarch : BossBase
 	{
-		private enum Attack { SandLances, Shuffle, DuneSweep, ScarabSwarm }
+		private enum Attack { SandLances, Shuffle, DuneSweep, ScarabSwarm, Quicksand, MirageBeams, Sandstorm }
 
 		private const int LanceDamage = 22;
 		private const int PuffDamage = 18;
@@ -41,6 +41,7 @@ namespace NotOriginal.Content.NPCs.Matriarch
 
 		private Attack Current => (Attack)(int)StateRaw;
 		private bool PhaseTwo => Phase >= 1;
+		private bool Desperate => Phase >= 2;
 		private int Slots => PhaseTwo ? 5 : 3;
 
 		public override void SetStaticDefaults() {
@@ -107,8 +108,15 @@ namespace NotOriginal.Content.NPCs.Matriarch
 
 		private Vector2 SlotPosition(Player player, int slot) => player.Center + (baseAngle + slot * MathHelper.TwoPi / Slots).ToRotationVector2() * Radius;
 
+		/// <summary>The server picks the next attack at random (never the same one twice in a row).</summary>
 		private void Next() {
-			SetState(((int)Current + 1) % (PhaseTwo ? 4 : 3));
+			if (!IsServer) {
+				return;
+			}
+			int[] pool = PhaseTwo
+				? new[] { (int)Attack.SandLances, (int)Attack.Shuffle, (int)Attack.DuneSweep, (int)Attack.ScarabSwarm, (int)Attack.Quicksand, (int)Attack.MirageBeams }
+				: new[] { (int)Attack.SandLances, (int)Attack.Shuffle, (int)Attack.DuneSweep, (int)Attack.Quicksand };
+			SetState(BossKit.Pick((int)Current, pool));
 		}
 
 		public override void AI() {
@@ -122,6 +130,16 @@ namespace NotOriginal.Content.NPCs.Matriarch
 			}
 			if (realSlot >= Slots) {
 				realSlot = 0;
+			}
+			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
+				Phase = 2;
+				NPC.alpha = 0;
+				NPC.dontTakeDamage = false;
+				SetState((int)Attack.Sandstorm);
+			}
+			if (Desperate && NPC.localAI[1] == 0f) {
+				NPC.localAI[1] = 1f;
+				SoundEngine.PlaySound(SoundID.Roar with { Pitch = 0.5f }, NPC.Center);
 			}
 
 			Timer++;
@@ -171,6 +189,18 @@ namespace NotOriginal.Content.NPCs.Matriarch
 					DoSweep(player);
 					break;
 
+				case Attack.Quicksand:
+					DoQuicksand(player);
+					break;
+
+				case Attack.MirageBeams:
+					DoMirageBeams(player);
+					break;
+
+				case Attack.Sandstorm:
+					DoSandstorm(player);
+					break;
+
 				case Attack.ScarabSwarm:
 					HoverTo(SlotPosition(player, realSlot), 10f, 0.1f);
 					if (Timer == 20 || Timer == 60) {
@@ -196,6 +226,10 @@ namespace NotOriginal.Content.NPCs.Matriarch
 			if (Counter % 2 == 0) {
 				float side = Counter % 4 == 0 ? -1 : 1;
 				HoverTo(player.Center + new Vector2(side * 520f, -20f), 18f, 0.15f);
+				if (Timer == 1) {
+					// Warn along the path she is about to sweep.
+					BossKit.Telegraph(NPC, NPC.Center, side < 0 ? 0f : MathHelper.Pi, 40, HColor.Sand, 1040f, true);
+				}
 				if (Timer >= 40) {
 					Timer = 0;
 					Counter++;
@@ -216,6 +250,61 @@ namespace NotOriginal.Content.NPCs.Matriarch
 						Next();
 					}
 				}
+			}
+		}
+
+		/// <summary>Quicksand pits open under the player, each one leading where they're heading.</summary>
+		private void DoQuicksand(Player player) {
+			HoverTo(SlotPosition(player, realSlot), 10f, 0.1f);
+			if (Timer >= 20 && Timer <= 20 + 25 * (PhaseTwo ? 4 : 3) && (Timer - 20) % 25 == 0) {
+				SoundEngine.PlaySound(SoundID.Item45 with { Pitch = -0.5f, Volume = 0.6f }, player.Center);
+				BossKit.Zone(NPC, player.Center + player.velocity * 20f, 72f, 45, LanceDamage, HColor.Sand);
+			}
+			if (Timer >= 20 + 25 * 4 + 70) {
+				Next();
+			}
+		}
+
+		/// <summary>Phase two: every mirage (and the Matriarch herself) aims a beam at the player; a second volley follows from rotated spots.</summary>
+		private void DoMirageBeams(Player player) {
+			HoverTo(SlotPosition(player, realSlot), 10f, 0.1f);
+			if (Timer == 20 || Timer == 75) {
+				SoundEngine.PlaySound(SoundID.Item19 with { Pitch = -0.3f }, NPC.Center);
+				float turn = Timer == 75 ? MathHelper.Pi / Slots : 0f;
+				for (int s = 0; s < Slots; s++) {
+					Vector2 from = player.Center + (baseAngle + turn + s * MathHelper.TwoPi / Slots).ToRotationVector2() * Radius;
+					BossKit.Beam(NPC, from, (player.Center - from).ToRotation(), LanceDamage, HColor.Sand, 0f, false, Radius * 2f);
+				}
+			}
+			if (Timer >= 75 + HBeam.Warning + HBeam.Active + 30) {
+				Next();
+			}
+		}
+
+		/// <summary>Desperation (once, at 20%): a sandstorm. Sand falls around the player, lines sweep across them, and scarabs rise.</summary>
+		private void DoSandstorm(Player player) {
+			NPC.alpha = 0;
+			NPC.dontTakeDamage = false;
+			HoverTo(SlotPosition(player, realSlot), 9f, 0.08f);
+			if (Timer > 20 && Timer < 320) {
+				if (Timer % 10 == 0) {
+					BossKit.Falling(NPC, new Vector2(player.Center.X + Main.rand.NextFloat(-500f, 500f), player.Center.Y - 450f), 45, PuffDamage, HColor.Sand);
+				}
+				if (Timer % 80 == 40) {
+					SoundEngine.PlaySound(SoundID.Item45, player.Center);
+					BossKit.LineThrough(NPC, player.Center + new Vector2(0, Main.rand.NextFloat(-40f, 40f)), 0f, LanceDamage, HColor.Sand);
+				}
+				if (Timer % 100 == 50) {
+					for (int i = 0; i < 3; i++) {
+						BossKit.Shoot(NPC, NPC.Center, Main.rand.NextVector2CircularEdge(4f, 4f), ModContent.ProjectileType<HomingScarab>(), ScarabDamage, 0f, player.whoAmI);
+					}
+				}
+				if (Main.netMode != NetmodeID.Server && Main.rand.NextBool(2)) {
+					Dust.NewDustPerfect(player.Center + new Vector2(Main.rand.NextFloat(-900, 900), Main.rand.NextFloat(-500, 500)), DustID.Sand, new Vector2(-9f, 1f), 100, default, 1.2f).noGravity = true;
+				}
+			}
+			if (Timer >= 360) {
+				Next();
 			}
 		}
 

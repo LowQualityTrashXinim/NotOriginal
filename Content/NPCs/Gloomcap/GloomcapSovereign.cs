@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -23,7 +24,7 @@ namespace NotOriginal.Content.NPCs.Gloomcap
 	[AutoloadBossHead]
 	public class GloomcapSovereign : BossBase
 	{
-		private enum Attack { SporeRain, CapSlam, MyceliumBolts, Bloom }
+		private enum Attack { SporeRain, CapSlam, MyceliumBolts, Bloom, FairyRing, MyceliumSpread, SporeBloom }
 
 		private const int CloudDamage = 16;
 		private const int SporeDamage = 18;
@@ -31,6 +32,14 @@ namespace NotOriginal.Content.NPCs.Gloomcap
 
 		private Attack Current => (Attack)(int)StateRaw;
 		private bool PhaseTwo => Phase >= 1;
+		private bool Desperate => Phase >= 2;
+
+		/// <summary>Where the Fairy Ring's gap is (the server picks it; synced).</summary>
+		private float gapAngle;
+
+		public override void SendExtraAI(BinaryWriter writer) => writer.Write(gapAngle);
+
+		public override void ReceiveExtraAI(BinaryReader reader) => gapAngle = reader.ReadSingle();
 
 		public override void SetStaticDefaults() {
 			Main.npcFrameCount[Type] = 6;
@@ -85,9 +94,15 @@ namespace NotOriginal.Content.NPCs.Gloomcap
 			NPC.SetEventFlagCleared(ref DownedBossSystem.downedGloomcap, -1);
 		}
 
+		/// <summary>The server picks the next attack at random (never the same one twice in a row).</summary>
 		private void Next() {
-			int count = PhaseTwo ? 4 : 3;
-			SetState(((int)Current + 1) % count);
+			if (!IsServer) {
+				return;
+			}
+			int[] pool = PhaseTwo
+				? new[] { (int)Attack.SporeRain, (int)Attack.CapSlam, (int)Attack.MyceliumBolts, (int)Attack.Bloom, (int)Attack.FairyRing, (int)Attack.MyceliumSpread }
+				: new[] { (int)Attack.SporeRain, (int)Attack.CapSlam, (int)Attack.MyceliumBolts, (int)Attack.FairyRing };
+			SetState(BossKit.Pick((int)Current, pool));
 		}
 
 		public override void AI() {
@@ -106,8 +121,26 @@ namespace NotOriginal.Content.NPCs.Gloomcap
 				}
 			}
 
+			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
+				Phase = 2;
+				SetState((int)Attack.SporeBloom);
+			}
+			if (Desperate && NPC.localAI[1] == 0f) {
+				NPC.localAI[1] = 1f;
+				SoundEngine.PlaySound(SoundID.Roar with { Pitch = 0.3f }, NPC.Center);
+			}
+
 			Timer++;
 			switch (Current) {
+				case Attack.FairyRing:
+					DoFairyRing(player);
+					break;
+				case Attack.MyceliumSpread:
+					DoMyceliumSpread(player);
+					break;
+				case Attack.SporeBloom:
+					DoSporeBloom(player);
+					break;
 				case Attack.SporeRain:
 					HoverTo(player.Center + new Vector2((float)Math.Sin(Timer * 0.03f) * 220f, -260f), 6f, 0.05f);
 					if (Timer % (PhaseTwo ? 14 : 20) == 0) {
@@ -171,6 +204,9 @@ namespace NotOriginal.Content.NPCs.Gloomcap
 					NPC.velocity *= 0.8f;
 					NPC.position.X += Main.rand.NextFloat(-2f, 2f);
 				}
+				if (Timer == rise) {
+					BossKit.Telegraph(NPC, NPC.Center, MathHelper.PiOver2, shake, HColor.Ice, 520f, true);
+				}
 				if (Timer >= rise + shake) {
 					Timer = 0;
 					Counter++;
@@ -195,6 +231,72 @@ namespace NotOriginal.Content.NPCs.Gloomcap
 						Next();
 					}
 				}
+			}
+		}
+
+		/// <summary>A ring of spore mines closes on the player with one gap; then a tighter ring with its gap on the far side.</summary>
+		private void DoFairyRing(Player player) {
+			HoverTo(player.Center + new Vector2(0, -320f), 6f, 0.05f);
+			int delay = PhaseTwo ? 55 : 70;
+			if ((Timer == 20 || Timer == 80) && IsServer) {
+				bool inner = Timer == 80;
+				int count = inner ? 9 : 14;
+				float radius = inner ? 150f : 290f;
+				if (!inner) {
+					gapAngle = Main.rand.NextFloat(MathHelper.TwoPi);
+					NPC.netUpdate = true;
+				}
+				float gap = inner ? gapAngle + MathHelper.Pi : gapAngle;
+				for (int i = 0; i < count; i++) {
+					float a = gap + MathHelper.TwoPi * (i + 1) / (count + 1); // leaves one empty slot at the gap
+					BossKit.Zone(NPC, player.Center + a.ToRotationVector2() * radius, 52f, delay, SporeDamage, HColor.Ice);
+				}
+			}
+			if (Timer == 20 || Timer == 80) {
+				SoundEngine.PlaySound(SoundID.Item76, NPC.Center);
+			}
+			if (Timer >= 80 + delay + 40) {
+				Next();
+			}
+		}
+
+		/// <summary>Phase two: shockwaves crawl in from both sides along the ground while glowing spores fall where you stand.</summary>
+		private void DoMyceliumSpread(Player player) {
+			HoverTo(player.Center + new Vector2(0, -280f), 6f, 0.05f);
+			if (Timer == 25 || Timer == 85) {
+				SoundEngine.PlaySound(SoundID.Item70 with { Pitch = 0.4f }, player.Center);
+				for (int side = -1; side <= 1; side += 2) {
+					float x = player.Center.X + side * 520f;
+					if (BossKit.Ground(x, player.Bottom.Y, out float g)) {
+						BossKit.GroundWave(NPC, new Vector2(x, g - 20f), -side * 6f, SporeDamage, HColor.Ice);
+					}
+				}
+			}
+			if (Timer >= 20 && Timer <= 110 && Timer % 30 == 20) {
+				for (int i = -2; i <= 2; i++) {
+					BossKit.Falling(NPC, new Vector2(player.Center.X + i * 110f + player.velocity.X * 15f, player.Center.Y - 420f), 50, SporeDamage, HColor.Ice);
+				}
+			}
+			if (Timer >= 190) {
+				Next();
+			}
+		}
+
+		/// <summary>Desperation (once, at 20%): the Sovereign plants itself and blooms, spinning two arms of spores for four seconds.</summary>
+		private void DoSporeBloom(Player player) {
+			HoverTo(player.Center + new Vector2(0, -240f), 3f, 0.04f);
+			if (Timer > 30 && Timer < 270 && Timer % 6 == 0) {
+				for (int arm = 0; arm < 3; arm++) {
+					float a = Timer * 0.045f + arm * MathHelper.TwoPi / 3f;
+					BossKit.Shoot(NPC, NPC.Center, a.ToRotationVector2() * 5f, ModContent.ProjectileType<SporeBullet>(), SporeDamage);
+				}
+			}
+			if (Timer > 30 && Timer < 270 && Timer % 60 == 0) {
+				SoundEngine.PlaySound(SoundID.Item34 with { Pitch = -0.6f }, NPC.Center);
+				BossKit.Ring(NPC, NPC.Center, 5f, 420f, CloudDamage, HColor.Ice);
+			}
+			if (Timer >= 310) {
+				Next();
 			}
 		}
 
