@@ -99,6 +99,21 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			Projectile.WhipSettings.Segments = 14;
 			Projectile.WhipSettings.RangeMultiplier = 0.85f;
 		}
+
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+			base.OnHitNPC(target, hit, damageDone);
+			if (Projectile.owner != Main.myPlayer) {
+				return;
+			}
+			// The briar sheds two splinters at the nearest other enemies.
+			for (int i = 0; i < 2; i++) {
+				NPC next = W5.ClosestExcept(target.Center, 400f, target.whoAmI);
+				Vector2 dir = next != null ? (next.Center - target.Center).SafeNormalize(Vector2.UnitY) : Main.rand.NextVector2CircularEdge(1f, 1f);
+				Projectile s = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), target.Center, dir.RotatedByRandom(0.3f) * 9f, ModContent.ProjectileType<Splinter>(),
+					System.Math.Max(1, damageDone / 3), 0f, Projectile.owner);
+				s.DamageType = DamageClass.Summon;
+			}
+		}
 	}
 
 	public class ErratumProjectile : WhipProjectile

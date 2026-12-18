@@ -176,6 +176,16 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			for (int i = 0; i < 3; i++) {
 				FriendlyFallingStar.CallOn(source, Main.MouseWorld + new Vector2(Main.rand.NextFloat(-60f, 60f), 0f), (int)(damage * 0.5f), player.whoAmI, DamageClass.Melee);
 			}
+			// Every fourth swing calls a star down on every enemy near the cursor (up to eight).
+			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+			if (++w.starSwings % 4 == 0) {
+				int called = 0;
+				foreach (NPC npc in Main.ActiveNPCs) {
+					if (npc.CanBeChasedBy() && Vector2.Distance(npc.Center, Main.MouseWorld) < 400f && called++ < 8) {
+						FriendlyFallingStar.CallOn(source, npc.Center, (int)(damage * 0.6f), player.whoAmI, DamageClass.Melee);
+					}
+				}
+			}
 			return false;
 		}
 
@@ -206,9 +216,21 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			for (int i = -2; i <= 2; i++) {
-				Projectile p = Projectile.NewProjectileDirect(source, position, velocity.RotatedBy(i * 0.12f), type, (int)(damage * 0.4f), knockback * 0.5f, player.whoAmI);
+			// Four swings without a break build to the finale: nine piercing notes.
+			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+			w.codaChain++;
+			w.codaTime = Item.useAnimation + 20;
+			bool finale = w.codaChain % 4 == 0;
+			int half = finale ? 4 : 2;
+			for (int i = -half; i <= half; i++) {
+				Projectile p = Projectile.NewProjectileDirect(source, position, velocity.RotatedBy(i * (finale ? 0.09f : 0.12f)), type, (int)(damage * 0.4f), knockback * 0.5f, player.whoAmI);
 				p.DamageType = DamageClass.Melee;
+				if (finale) {
+					p.penetrate = 3;
+				}
+			}
+			if (finale) {
+				SoundEngine.PlaySound(SoundID.Item29 with { Pitch = 0.2f }, position);
 			}
 			return false;
 		}
@@ -275,10 +297,13 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		}
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			// Point blank: every pellet and slug deals 50% more to enemies within 140 px of where it was fired.
 			for (int i = 0; i < 4; i++) {
-				Projectile.NewProjectile(source, position, velocity.RotatedByRandom(0.22f) * Main.rand.NextFloat(0.85f, 1.1f), type, damage, knockback, player.whoAmI);
+				Projectile b = Projectile.NewProjectileDirect(source, position, velocity.RotatedByRandom(0.22f) * Main.rand.NextFloat(0.85f, 1.1f), type, damage, knockback, player.whoAmI);
+				b.GetGlobalProjectile<Wave5GlobalProjectile>().pointBlankFrom = position;
 			}
-			Projectile.NewProjectile(source, position, velocity * 0.85f, ModContent.ProjectileType<MoltenSlug>(), (int)(damage * 1.5f), knockback, player.whoAmI);
+			Projectile slug = Projectile.NewProjectileDirect(source, position, velocity * 0.85f, ModContent.ProjectileType<MoltenSlug>(), (int)(damage * 1.5f), knockback, player.whoAmI);
+			slug.GetGlobalProjectile<Wave5GlobalProjectile>().pointBlankFrom = position;
 			return false;
 		}
 
@@ -312,6 +337,21 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 
 		public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback) {
 			type = ModContent.ProjectileType<HailArrow>();
+		}
+
+		/// <summary>Every sixth arrow also calls a column of hail down on the cursor.</summary>
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+			if (++w.hailShots % 6 == 0) {
+				Vector2 at = Main.MouseWorld;
+				for (int i = 0; i < 6; i++) {
+					Vector2 from = at + new Vector2(Main.rand.NextFloat(-50f, 50f), -520f - i * 40f);
+					Projectile s = Projectile.NewProjectileDirect(source, from, new Vector2(0, 14f), ModContent.ProjectileType<FriendlyIceShard>(), damage / 2, 1f, player.whoAmI);
+					s.DamageType = DamageClass.Ranged;
+				}
+				SoundEngine.PlaySound(SoundID.Item120 with { Volume = 0.5f }, at);
+			}
+			return true;
 		}
 
 		public override void AddRecipes() {

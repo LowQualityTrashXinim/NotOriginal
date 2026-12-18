@@ -562,12 +562,17 @@ namespace NotOriginal.Content.Projectiles.Friendly
 
 		public bool frostBoost;
 		public int kaleidoVolley;
+		/// <summary>Bellmouth Blunderbuss: where this pellet was fired (zero if not from the blunderbuss).</summary>
+		public Vector2 pointBlankFrom;
 
 		private int trailTimer;
 
 		public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers) {
 			if (frostBoost) {
 				modifiers.SourceDamage *= 1.35f;
+			}
+			if (pointBlankFrom != Vector2.Zero && Vector2.Distance(pointBlankFrom, target.Hitbox.ClosestPointInRect(pointBlankFrom)) < 140f) {
+				modifiers.SourceDamage *= 1.5f;
 			}
 			if (!woodpecker) {
 				return;

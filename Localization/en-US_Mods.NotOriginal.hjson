@@ -81,12 +81,20 @@ Items: {
 
 	Thornlash: {
 		DisplayName: Thornlash
-		Tooltip: Each swing flings a thorn seed
+		Tooltip:
+			'''
+			Each swing flings a thorn seed
+			Seeds that land take root, then burst into thorns a moment later
+			'''
 	}
 
 	Barkbow: {
 		DisplayName: Barkbow
-		Tooltip: Turns wooden arrows into splinter arrows that burst on impact
+		Tooltip:
+			'''
+			Turns wooden arrows into splinter arrows that burst on impact
+			Every fifth shot is a heavy log arrow: double damage, pierces, and bursts into seven splinters
+			'''
 	}
 
 	SproutlingStaff: {
@@ -300,7 +308,11 @@ Items: {
 
 	Thornpike: {
 		DisplayName: Thornpike
-		Tooltip: Poisons enemies it pierces
+		Tooltip:
+			'''
+			Poisons enemies it pierces
+			Tipper: hits near the full reach of the thrust deal 50% more
+			'''
 	}
 
 	AcornSlingshot: {
@@ -309,12 +321,17 @@ Items: {
 			'''
 			Fires acorns that bounce twice
 			No ammo needed
+			Trick shots: each bounce before the hit adds 40% damage
 			'''
 	}
 
 	VerdantWand: {
 		DisplayName: Verdant Wand
-		Tooltip: Casts leaves that drift toward enemies
+		Tooltip:
+			'''
+			Casts leaves that drift toward enemies
+			Four leaves on one enemy within 3 seconds make it bloom: a burst of leaves, and 2 life for you
+			'''
 	}
 
 	BriarWhip: {
@@ -323,6 +340,7 @@ Items: {
 			'''
 			{$CommonItemTooltip.Whips}
 			Your summons deal 3 extra damage to struck enemies
+			Hits shed two splinters at nearby enemies
 			'''
 	}
 
@@ -333,12 +351,20 @@ Items: {
 
 	Shroomshot: {
 		DisplayName: Shroomshot
-		Tooltip: Turns Musket Balls into spore rounds that burst into three spores
+		Tooltip:
+			'''
+			Turns Musket Balls into spore rounds that burst into three spores
+			Every eighth round is a giant spore round that leaves a spore cloud
+			'''
 	}
 
 	SporeWand: {
 		DisplayName: Spore Wand
-		Tooltip: Grows a lingering spore cloud at your cursor
+		Tooltip:
+			'''
+			Grows a lingering spore cloud at your cursor
+			Casting while standing in your own spore cloud consumes it: five seeking spores burst out
+			'''
 	}
 
 	GlowcapStaff: {
@@ -348,7 +374,11 @@ Items: {
 
 	Tidebreaker: {
 		DisplayName: Tidebreaker
-		Tooltip: Swings send out a piercing wave of water
+		Tooltip:
+			'''
+			Swings send out a piercing wave of water
+			Every third swing is a tidal crash: three waves fan out instead of one
+			'''
 	}
 
 	SirensCall: {
@@ -645,7 +675,11 @@ Items: {
 
 	Starsplitter: {
 		DisplayName: Starsplitter
-		Tooltip: Each swing calls three stars down at your cursor
+		Tooltip:
+			'''
+			Each swing calls three stars down at your cursor
+			Every fourth swing calls a star down on every enemy near the cursor
+			'''
 	}
 
 	Coda: {
@@ -653,6 +687,7 @@ Items: {
 		Tooltip:
 			'''
 			Each swing releases a fan of five notes
+			Four swings without a break build to the finale: nine piercing notes
 			'The last movement'
 			'''
 	}
@@ -668,12 +703,20 @@ Items: {
 
 	BellmouthBlunderbuss: {
 		DisplayName: Bellmouth Blunderbuss
-		Tooltip: Fires a spread of four bullets and a molten slug
+		Tooltip:
+			'''
+			Fires a spread of four bullets and a molten slug
+			Point blank: pellets deal 50% more to enemies close to the muzzle
+			'''
 	}
 
 	HailstormRepeater: {
 		DisplayName: Hailstorm Repeater
-		Tooltip: Turns arrows into icicles that split into ice shards on hit
+		Tooltip:
+			'''
+			Turns arrows into icicles that split into ice shards on hit
+			Every sixth arrow also calls a column of hail down on the cursor
+			'''
 	}
 
 	AstrolabeRifle: {

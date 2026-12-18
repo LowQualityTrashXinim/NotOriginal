@@ -74,6 +74,14 @@ namespace NotOriginal.Content.Items.Weapons
 		public int lanceThrusts;
 		public int spiralWiden;
 		public int spiralIdle;
+		// Waves 1-3 deepening (rework batch 5)
+		public int barkShots;
+		public int shroomShots;
+		public int tideSwings;
+		public int starSwings;
+		public int codaChain;
+		public int codaTime;
+		public int hailShots;
 		// Old fields kept so nothing else breaks
 		public int bowCount;
 		public int geodeCount;
@@ -135,6 +143,9 @@ namespace NotOriginal.Content.Items.Weapons
 			}
 			if (spiralIdle > 0 && --spiralIdle == 0) {
 				spiralWiden = 0;
+			}
+			if (codaTime > 0 && --codaTime == 0) {
+				codaChain = 0;
 			}
 			if (droneMarkTime > 0) {
 				droneMarkTime--;

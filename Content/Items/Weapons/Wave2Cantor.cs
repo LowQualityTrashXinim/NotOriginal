@@ -1,5 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
+using NotOriginal.Content.Items.Weapons;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -39,6 +41,18 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<SirenScale>(14).AddTile(TileID.Anvils).Register();
+		}
+
+		/// <summary>Every third swing is a tidal crash: two more waves fan out with the first.</summary>
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+			if (++w.tideSwings % 3 == 0) {
+				for (int k = -1; k <= 1; k += 2) {
+					Projectile.NewProjectile(source, position, velocity.RotatedBy(k * 0.3f), type, damage, knockback, player.whoAmI);
+				}
+				SoundEngine.PlaySound(SoundID.Item84 with { Volume = 0.5f }, position);
+			}
+			return true;
 		}
 	}
 }

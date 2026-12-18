@@ -38,6 +38,17 @@ namespace NotOriginal.Content.Projectiles.Friendly
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
 			target.AddBuff(BuffID.Poisoned, 180);
 		}
+
+		/// <summary>Tipper: hits near the full reach of the thrust deal 50% more.</summary>
+		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) {
+			Player player = Main.player[Projectile.owner];
+			if (Vector2.Distance(player.MountedCenter, target.Hitbox.ClosestPointInRect(player.MountedCenter)) > 60f) {
+				modifiers.SourceDamage *= 1.5f;
+				for (int i = 0; i < 6; i++) {
+					Dust.NewDustPerfect(target.Hitbox.ClosestPointInRect(player.MountedCenter), DustID.GreenFairy, Main.rand.NextVector2Circular(3f, 3f), 100, default, 1.1f).noGravity = true;
+				}
+			}
+		}
 	}
 
 	/// <summary>Acorn from the slingshot. Bounces twice.</summary>
@@ -71,6 +82,9 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			}
 			return false;
 		}
+
+		/// <summary>Trick shots: each bounce before the hit adds 40% damage.</summary>
+		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) => modifiers.SourceDamage *= 1f + 0.4f * Projectile.ai[0];
 	}
 
 	/// <summary>Verdant Wand leaf: weak homing.</summary>
@@ -98,6 +112,22 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2 + (float)System.Math.Sin(Projectile.ai[0] * 0.3f) * 0.3f;
 			if (Main.rand.NextBool(4)) {
 				Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades, 0, 0, 100, default, 0.8f).noGravity = true;
+			}
+		}
+
+		/// <summary>Four leaves on one enemy within 3 seconds make it bloom: a burst of leaves, and 2 life for you.</summary>
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+			if (Projectile.owner != Main.myPlayer || target.lifeMax <= 5 || target.friendly) {
+				return;
+			}
+			ReworkNPC r = target.GetGlobalNPC<ReworkNPC>();
+			r.leafHits++;
+			r.leafTime = 180;
+			if (r.leafHits >= 4) {
+				r.leafHits = 0;
+				Player owner = Main.player[Projectile.owner];
+				owner.Heal(2);
+				W5.Burst(Projectile.GetSource_FromThis(), target.Center, 50f, Projectile.damage, 1f, Projectile.owner, W5Style.Leaf, DamageClass.Magic);
 			}
 		}
 	}
@@ -222,7 +252,13 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			if (Projectile.owner != Main.myPlayer) {
 				return;
 			}
-			for (int i = 0; i < 3; i++) {
+			bool giant = Projectile.scale > 1.3f; // the Shroomshot's every-eighth giant round
+			if (giant) {
+				Projectile cloud = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FriendlySporeCloud>(),
+					Projectile.damage / 2, 0f, Projectile.owner, 1.3f);
+				cloud.DamageType = DamageClass.Ranged;
+			}
+			for (int i = 0; i < (giant ? 7 : 3); i++) {
 				Vector2 vel = Main.rand.NextVector2CircularEdge(5f, 5f);
 				Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Projectile.oldVelocity * 0.5f, vel,
 					ModContent.ProjectileType<FriendlySpore>(), (int)(Projectile.damage * 0.35f), 0f, Projectile.owner);

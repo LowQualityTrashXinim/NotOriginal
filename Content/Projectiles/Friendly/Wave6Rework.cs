@@ -1608,6 +1608,8 @@ namespace NotOriginal.Content.Projectiles.Friendly
 		public int vineTime;
 		public int spectrumMask;
 		public int spectrumTime;
+		public int leafHits;
+		public int leafTime;
 
 		public override void ResetEffects(NPC npc) {
 			if (wispBrandTime > 0) {
@@ -1633,6 +1635,9 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			}
 			if (spectrumTime > 0 && --spectrumTime == 0) {
 				spectrumMask = 0;
+			}
+			if (leafTime > 0 && --leafTime == 0) {
+				leafHits = 0;
 			}
 		}
 

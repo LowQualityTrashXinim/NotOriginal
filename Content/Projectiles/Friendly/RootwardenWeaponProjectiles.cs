@@ -29,7 +29,16 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			}
 		}
 
+		private bool hitNPC;
+
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => hitNPC = true;
+
 		public override void OnKill(int timeLeft) {
+			if (!hitNPC && timeLeft > 0 && Projectile.owner == Main.myPlayer) {
+				Projectile root = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center - Projectile.oldVelocity.SafeNormalize(Vector2.Zero) * 4f, Vector2.Zero,
+					ModContent.ProjectileType<DelayedBurst>(), Projectile.damage, 2f, Projectile.owner, 40, 48f, (int)W5Style.Leaf);
+				root.DamageType = DamageClass.Melee;
+			}
 			SoundEngine.PlaySound(SoundID.Dig with { Volume = 0.5f }, Projectile.position);
 			for (int i = 0; i < 6; i++) {
 				Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Grass);
@@ -56,8 +65,9 @@ namespace NotOriginal.Content.Projectiles.Friendly
 				return;
 			}
 			Vector2 baseVel = Projectile.oldVelocity.SafeNormalize(Vector2.UnitX) * 6f;
-			for (int i = -1; i <= 1; i++) {
-				Vector2 vel = baseVel.RotatedBy(MathHelper.ToRadians(25 * i)) * Main.rand.NextFloat(0.85f, 1.1f);
+			int side = Projectile.scale > 1.2f ? 3 : 1; // the Barkbow's heavy log arrow bursts into seven
+			for (int i = -side; i <= side; i++) {
+				Vector2 vel = baseVel.RotatedBy(MathHelper.ToRadians(25 * i / (float)side)) * Main.rand.NextFloat(0.85f, 1.1f);
 				Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - Projectile.oldVelocity, vel,
 					ModContent.ProjectileType<Splinter>(), (int)(Projectile.damage * 0.4f), 0f, Projectile.owner);
 			}

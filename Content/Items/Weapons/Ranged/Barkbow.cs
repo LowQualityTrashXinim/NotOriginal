@@ -1,5 +1,8 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using NotOriginal.Content.Items.Weapons;
+using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Content.Items.Materials;
@@ -32,6 +35,19 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 			if (type == ProjectileID.WoodenArrowFriendly) {
 				type = ModContent.ProjectileType<SplinterArrow>();
 			}
+		}
+
+		/// <summary>Every fifth shot is a heavy log arrow: double damage, pierces, and bursts into six splinters.</summary>
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+			if (++w.barkShots % 5 != 0) {
+				return true;
+			}
+			Projectile log = Projectile.NewProjectileDirect(source, position, velocity * 1.1f, ModContent.ProjectileType<SplinterArrow>(), damage * 2, knockback * 2f, player.whoAmI);
+			log.scale = 1.5f;
+			log.penetrate = 3;
+			SoundEngine.PlaySound(SoundID.Item5 with { Pitch = -0.4f }, position);
+			return false;
 		}
 
 		public override Vector2? HoldoutOffset() => new Vector2(-2f, 0f);
