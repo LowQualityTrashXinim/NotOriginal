@@ -6,9 +6,11 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.GlobalNPCs;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Buffs;
-using NotOriginal.Content.Projectiles.Friendly;
+using NotOriginal.Content.Items.Weapons.Melee;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Common.Players
 {
@@ -527,17 +529,6 @@ namespace NotOriginal.Common.Players
 				}
 				SoundEngine.PlaySound(SoundID.Item6, Player.Center);
 			}
-		}
-	}
-
-	/// <summary>Magpie Feather hook: coin pickups.</summary>
-	public class Wave5GlobalItem : GlobalItem
-	{
-		public override bool OnPickup(Item item, Player player) {
-			if (item.IsACoin) {
-				player.GetModPlayer<Wave5Player>().PickedUpCoins(item.type);
-			}
-			return true;
 		}
 	}
 }

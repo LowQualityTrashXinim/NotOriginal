@@ -10,6 +10,8 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Systems;
+using NotOriginal.Common.Templates;
+using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Consumables;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Items.Placeable;
@@ -17,7 +19,7 @@ using NotOriginal.Content.Items.Weapons.Magic;
 using NotOriginal.Content.Items.Weapons.Melee;
 using NotOriginal.Content.Items.Weapons.Ranged;
 using NotOriginal.Content.Items.Weapons.Summon;
-using NotOriginal.Content.Projectiles.Hostile;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.NPCs.Refractor
 {

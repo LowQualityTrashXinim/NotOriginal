@@ -2,13 +2,14 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Content.Items.Materials;
+using NotOriginal.Content.Tiles;
 
 namespace NotOriginal.Content.Items.Placeable
 {
 	public class AltarOfReflectionItem : ModItem
 	{
 		public override void SetDefaults() {
-			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.AltarOfReflection>());
+			Item.DefaultToPlaceableTile(ModContent.TileType<AltarOfReflection>());
 			Item.width = 32;
 			Item.height = 22;
 			Item.rare = ItemRarityID.Red;

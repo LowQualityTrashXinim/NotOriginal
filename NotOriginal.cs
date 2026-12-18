@@ -2,6 +2,7 @@ using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Content.Tiles;
 
 namespace NotOriginal
 {
@@ -21,7 +22,7 @@ namespace NotOriginal
 					int y = reader.ReadInt32();
 					int player = reader.ReadByte();
 					if (Main.netMode == NetmodeID.Server) {
-						Content.Tiles.AltarOfReflection.SpawnMimesis(x, y, player);
+						AltarOfReflection.SpawnMimesis(x, y, player);
 					}
 					break;
 			}

@@ -6,8 +6,11 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Buffs;
-using NotOriginal.Content.Projectiles.Friendly;
+using NotOriginal.Content.Items.Weapons.Magic;
+using NotOriginal.Content.Items.Weapons.Summon;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Common.Players
 {
@@ -147,7 +150,7 @@ namespace NotOriginal.Common.Players
 			}
 			if (souls.Count > 0 && ++soulTimer >= 120) {
 				soulTimer = 0;
-				NPC target = Utilities.TargetingHelper.ClosestTarget(Player.Center, 700f);
+				NPC target = TargetingHelper.ClosestTarget(Player.Center, 700f);
 				if (target != null) {
 					int damage = (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(20);
 					for (int i = 0; i < souls.Count; i++) {

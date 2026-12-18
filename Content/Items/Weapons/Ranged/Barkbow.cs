@@ -1,12 +1,12 @@
 using Microsoft.Xna.Framework;
 using Terraria;
-using NotOriginal.Content.Items.Weapons;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Players;
 using NotOriginal.Content.Items.Materials;
-using NotOriginal.Content.Projectiles.Friendly;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.Items.Weapons.Ranged
 {

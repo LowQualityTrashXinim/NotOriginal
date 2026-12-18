@@ -1,10 +1,11 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Materials;
-using NotOriginal.Content.Projectiles.Friendly;
 
 namespace NotOriginal.Content.Items.Weapons.Ranged
 {
@@ -47,6 +48,45 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 				.AddIngredient(ItemID.HallowedBar, 10)
 				.AddTile(TileID.MythrilAnvil)
 				.Register();
+		}
+	}
+
+	/// <summary>Twin Refrain's translucent echo bullet. Gently homes after a short delay.</summary>
+	public class EchoBullet : ModProjectile
+	{
+		public override void SetStaticDefaults() {
+			ProjectileID.Sets.TrailCacheLength[Type] = 6;
+			ProjectileID.Sets.TrailingMode[Type] = 0;
+		}
+
+		public override void SetDefaults() {
+			Projectile.width = 8;
+			Projectile.height = 8;
+			Projectile.friendly = true;
+			Projectile.DamageType = DamageClass.Ranged;
+			Projectile.penetrate = 1;
+			Projectile.timeLeft = 180;
+			Projectile.extraUpdates = 1;
+			Projectile.alpha = 80;
+		}
+
+		public override void AI() {
+			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+			Projectile.ai[0]++;
+			if (Projectile.ai[0] > 12) {
+				NPC target = TargetingHelper.ClosestTarget(Projectile.Center, 350f, true);
+				if (target != null) {
+					float speed = Projectile.velocity.Length();
+					Vector2 desired = (target.Center - Projectile.Center).SafeNormalize(Vector2.Zero) * speed;
+					Projectile.velocity = Vector2.Lerp(Projectile.velocity, desired, 0.06f).SafeNormalize(Vector2.UnitX) * speed;
+				}
+			}
+			Lighting.AddLight(Projectile.Center, 0.3f, 0.25f, 0.5f);
+		}
+
+		public override bool PreDraw(ref Color lightColor) {
+			DrawHelper.DrawTrailAndSelf(Projectile, new Color(200, 170, 255, 60), 0.5f, 0.1f);
+			return false;
 		}
 	}
 }

@@ -11,13 +11,14 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Systems;
+using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Consumables;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Items.Placeable;
 using NotOriginal.Content.Items.Weapons.Melee;
 using NotOriginal.Content.Items.Weapons.Ranged;
 using NotOriginal.Content.Items.Weapons.Summon;
-using NotOriginal.Content.Projectiles.Hostile;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.NPCs.Rootwarden
 {
@@ -482,6 +483,58 @@ namespace NotOriginal.Content.NPCs.Rootwarden
 				}
 			}
 			return true;
+		}
+	}
+
+	/// <summary>Seed fired in fans by the Rootwarden.</summary>
+	public class RootThorn : ModProjectile
+	{
+		public override void SetDefaults() {
+			Projectile.width = 12;
+			Projectile.height = 12;
+			Projectile.hostile = true;
+			Projectile.penetrate = 1;
+			Projectile.timeLeft = 240;
+			Projectile.tileCollide = true;
+		}
+
+		public override void AI() {
+			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+			if (Main.rand.NextBool(6)) {
+				Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Grass, 0, 0, 100, default, 0.7f).noGravity = true;
+			}
+		}
+
+		public override void OnKill(int timeLeft) {
+			for (int i = 0; i < 4; i++) {
+				Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Grass);
+			}
+		}
+	}
+
+	/// <summary>Sharp leaf that sways down during Leaf Storm.</summary>
+	public class FallingLeaf : ModProjectile
+	{
+		public override void SetStaticDefaults() {
+			Main.projFrames[Type] = 2;
+		}
+
+		public override void SetDefaults() {
+			Projectile.width = 14;
+			Projectile.height = 14;
+			Projectile.hostile = true;
+			Projectile.penetrate = 1;
+			Projectile.timeLeft = 300;
+			Projectile.tileCollide = false;
+		}
+
+		public override void AI() {
+			Projectile.ai[0]++;
+			Projectile.velocity.X = (float)System.Math.Sin(Projectile.ai[0] * 0.06f + Projectile.ai[1]) * 2.2f;
+			Projectile.rotation = Projectile.velocity.X * 0.3f;
+			Projectile.frame = Projectile.ai[1] > 3f ? 1 : 0;
+			// Only start colliding with tiles once well below the spawn height.
+			Projectile.tileCollide = Projectile.ai[0] > 90;
 		}
 	}
 }

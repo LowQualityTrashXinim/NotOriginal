@@ -1,11 +1,12 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NotOriginal.Content.Buffs;
+using NotOriginal.Common.Templates;
 using NotOriginal.Content.Items.Materials;
-using NotOriginal.Content.Projectiles.Friendly;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.Items.Weapons.Summon
 {
@@ -52,6 +53,71 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 				.AddIngredient<Heartwood>(14)
 				.AddTile(TileID.WorkBenches)
 				.Register();
+		}
+	}
+
+	public class SproutlingBuff : MinionBuff
+	{
+		protected override int MinionType => ModContent.ProjectileType<SproutlingMinion>();
+	}
+
+	/// <summary>Sproutling Staff minion: a little sapling that floats behind you and spits seeds.</summary>
+	public class SproutlingMinion : FloatingMinion
+	{
+		protected override int BuffType => ModContent.BuffType<SproutlingBuff>();
+		private ref float ShootTimer => ref Projectile.ai[0];
+
+		public override void SetStaticDefaults() {
+			base.SetStaticDefaults();
+			Main.projFrames[Type] = 4;
+		}
+
+		public override void SetDefaults() {
+			base.SetDefaults();
+			Projectile.width = 22;
+			Projectile.height = 26;
+		}
+
+		public override bool MinionContactDamage() => false;
+
+		public override void AI() {
+			Player owner = Main.player[Projectile.owner];
+			if (!CheckActive(owner)) {
+				return;
+			}
+			Vector2 idle = IdlePosition(owner);
+			KeepTidy(owner, idle);
+			NPC target = FindTarget(owner, 600f);
+
+			if (target != null) {
+				// Hover a little above and to the side of the target and shoot at it.
+				Vector2 spot = target.Center + new Vector2(Projectile.Center.X < target.Center.X ? -160 : 160, -90);
+				MoveTowards(spot, 7f, 20f);
+				ShootTimer++;
+				if (ShootTimer >= 45) {
+					ShootTimer = 0;
+					if (Main.myPlayer == Projectile.owner) {
+						Vector2 vel = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * 10f;
+						Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel,
+							ModContent.ProjectileType<SproutSeed>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+					}
+					SoundEngine.PlaySound(SoundID.Item17 with { Volume = 0.5f }, Projectile.Center);
+				}
+				Projectile.spriteDirection = target.Center.X > Projectile.Center.X ? 1 : -1;
+			}
+			else {
+				ShootTimer = 0;
+				float dist = Vector2.Distance(idle, Projectile.Center);
+				MoveTowards(idle, dist > 600 ? 12f : 5f, dist > 600 ? 40f : 25f);
+				Projectile.spriteDirection = owner.direction;
+			}
+
+			Projectile.rotation = Projectile.velocity.X * 0.04f;
+			if (++Projectile.frameCounter >= 8) {
+				Projectile.frameCounter = 0;
+				Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
+			}
+			Lighting.AddLight(Projectile.Center, 0.1f, 0.25f, 0.08f);
 		}
 	}
 }

@@ -17,7 +17,7 @@ using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Items.Placeable;
 using NotOriginal.Content.Items.Weapons.Melee;
 using NotOriginal.Content.Items.Weapons.Summon;
-using NotOriginal.Content.Projectiles.Hostile;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.NPCs.Mimesis
 {
@@ -120,7 +120,7 @@ namespace NotOriginal.Content.NPCs.Mimesis
 		}
 
 		public override void OnKill() {
-			BossText.Say("Mods.NotOriginal.NPCs.Mimesis.Dialogue.Death", TextColor);
+			BossText.Say("Mods.Mimesis.Dialogue.Death", TextColor);
 			NPC.SetEventFlagCleared(ref DownedBossSystem.downedMimesis, -1);
 		}
 
@@ -268,7 +268,7 @@ namespace NotOriginal.Content.NPCs.Mimesis
 			NPC.alpha = (int)MathHelper.Lerp(255, 0, Math.Min(1f, Timer / 60f));
 			if (Timer == 1) {
 				SoundEngine.PlaySound(SoundID.Item119, NPC.Center);
-				BossText.Say("Mods.NotOriginal.NPCs.Mimesis.Dialogue.Spawn", TextColor);
+				BossText.Say("Mods.Mimesis.Dialogue.Spawn", TextColor);
 			}
 			if (Timer >= 120) {
 				NPC.alpha = 0;
@@ -282,7 +282,7 @@ namespace NotOriginal.Content.NPCs.Mimesis
 			NPC.velocity *= 0.9f;
 			if (Timer == 1) {
 				SoundEngine.PlaySound(SoundID.Item122, NPC.Center);
-				BossText.Say(Phase >= 2 ? "Mods.NotOriginal.NPCs.Mimesis.Dialogue.Phase3" : "Mods.NotOriginal.NPCs.Mimesis.Dialogue.Phase2", TextColor);
+				BossText.Say(Phase >= 2 ? "Mods.Mimesis.Dialogue.Phase3" : "Mods.Mimesis.Dialogue.Phase2", TextColor);
 			}
 			if (Main.netMode != NetmodeID.Server && Timer % 3 == 0) {
 				Vector2 mirror = MirroredPoint(player, NPC.Center);
@@ -505,5 +505,95 @@ namespace NotOriginal.Content.NPCs.Mimesis
 			spriteBatch.Draw(tex, NPC.Center - screenPos, NPC.frame, body, NPC.rotation, origin, NPC.scale, SpriteEffects.None, 0f);
 			return false;
 		}
+	}
+
+	/// <summary>Fast bolt for Echo of the Twins.</summary>
+	public class MirrorBolt : ModProjectile
+	{
+		public override void SetStaticDefaults() {
+			ProjectileID.Sets.TrailCacheLength[Type] = 8;
+			ProjectileID.Sets.TrailingMode[Type] = 0;
+		}
+
+		public override void SetDefaults() {
+			Projectile.width = 10;
+			Projectile.height = 10;
+			Projectile.hostile = true;
+			Projectile.penetrate = 1;
+			Projectile.timeLeft = 200;
+			Projectile.tileCollide = false;
+		}
+
+		public override void AI() {
+			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+			Lighting.AddLight(Projectile.Center, 0.5f, 0.3f, 0.6f);
+		}
+
+		public override bool PreDraw(ref Color lightColor) {
+			DrawHelper.DrawTrailAndSelf(Projectile, new Color(255, 180, 255, 60), 0.6f, 0.08f);
+			return false;
+		}
+	}
+
+	/// <summary>Accelerating orb for Echo of the Moon.</summary>
+	public class PhantasmOrb : ModProjectile
+	{
+		public override void SetStaticDefaults() {
+			ProjectileID.Sets.TrailCacheLength[Type] = 6;
+			ProjectileID.Sets.TrailingMode[Type] = 0;
+		}
+
+		public override void SetDefaults() {
+			Projectile.width = 18;
+			Projectile.height = 18;
+			Projectile.hostile = true;
+			Projectile.penetrate = 1;
+			Projectile.timeLeft = 300;
+			Projectile.tileCollide = false;
+		}
+
+		public override void AI() {
+			if (Projectile.velocity.Length() < 13f) {
+				Projectile.velocity *= 1.03f;
+			}
+			Projectile.rotation += 0.1f;
+			Lighting.AddLight(Projectile.Center, 0.3f, 0.6f, 0.6f);
+		}
+
+		public override bool PreDraw(ref Color lightColor) {
+			DrawHelper.DrawTrailAndSelf(Projectile, new Color(160, 255, 240, 60), 0.4f, 0.1f);
+			return false;
+		}
+	}
+
+	/// <summary>
+	/// Invisible hitbox that follows Mimesis' reflection (the point mirrored across the target player) during dashes.
+	/// ai[0] = Mimesis NPC index, ai[1] = target player index.
+	/// </summary>
+	public class ReflectionHitbox : ModProjectile
+	{
+		public override string Texture => "NotOriginal/Content/Projectiles/WallShard";
+
+		public override void SetDefaults() {
+			Projectile.width = 80;
+			Projectile.height = 80;
+			Projectile.hostile = true;
+			Projectile.penetrate = -1;
+			Projectile.tileCollide = false;
+			Projectile.timeLeft = 30;
+			Projectile.hide = true;
+		}
+
+		public override void AI() {
+			int npcIndex = (int)Projectile.ai[0];
+			int playerIndex = (int)Projectile.ai[1];
+			if (npcIndex < 0 || npcIndex >= Main.maxNPCs || !Main.npc[npcIndex].active || playerIndex < 0 || playerIndex >= Main.maxPlayers) {
+				Projectile.Kill();
+				return;
+			}
+			Projectile.Center = 2f * Main.player[playerIndex].Center - Main.npc[npcIndex].Center;
+		}
+
+		public override bool PreDraw(ref Color lightColor) => false;
 	}
 }

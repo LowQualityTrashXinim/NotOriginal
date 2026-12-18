@@ -5,14 +5,14 @@ using NotOriginal.Content.Items.Consumables;
 using NotOriginal.Content.Items.Placeable;
 using NotOriginal.Content.NPCs.Archivist;
 using NotOriginal.Content.NPCs.Cantor;
-using NotOriginal.Content.NPCs.Gloomcap;
 using NotOriginal.Content.NPCs.Cinderbell;
+using NotOriginal.Content.NPCs.Gloomcap;
 using NotOriginal.Content.NPCs.Herald;
 using NotOriginal.Content.NPCs.Matriarch;
+using NotOriginal.Content.NPCs.Mimesis;
 using NotOriginal.Content.NPCs.Original;
 using NotOriginal.Content.NPCs.Refractor;
 using NotOriginal.Content.NPCs.Rimeheart;
-using NotOriginal.Content.NPCs.Mimesis;
 using NotOriginal.Content.NPCs.Rootwarden;
 
 namespace NotOriginal.Common.Systems

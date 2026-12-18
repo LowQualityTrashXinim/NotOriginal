@@ -2,13 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Systems;
+using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Consumables;
 using NotOriginal.Content.Items.Materials;
@@ -17,7 +20,7 @@ using NotOriginal.Content.Items.Weapons.Magic;
 using NotOriginal.Content.Items.Weapons.Melee;
 using NotOriginal.Content.Items.Weapons.Ranged;
 using NotOriginal.Content.Items.Weapons.Summon;
-using NotOriginal.Content.Projectiles.Hostile;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.NPCs.Archivist
 {
@@ -112,7 +115,7 @@ namespace NotOriginal.Content.NPCs.Archivist
 		}
 
 		public override void OnKill() {
-			BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Death", TextColor);
+			BossText.Say("Mods.Archivist.Dialogue.Death", TextColor);
 			NPC.SetEventFlagCleared(ref DownedBossSystem.downedArchivist, -1);
 		}
 
@@ -159,12 +162,12 @@ namespace NotOriginal.Content.NPCs.Archivist
 			}
 			if (NPC.localAI[0] == 0f) {
 				NPC.localAI[0] = 1f;
-				BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Spawn", TextColor);
+				BossText.Say("Mods.Archivist.Dialogue.Spawn", TextColor);
 			}
 			if (PhaseTwo && NPC.localAI[1] == 0f) {
 				NPC.localAI[1] = 1f;
 				SoundEngine.PlaySound(SoundID.Item119, NPC.Center);
-				BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Phase2", TextColor);
+				BossText.Say("Mods.Archivist.Dialogue.Phase2", TextColor);
 			}
 
 			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
@@ -176,7 +179,7 @@ namespace NotOriginal.Content.NPCs.Archivist
 			if (Desperate && NPC.localAI[2] == 0f) {
 				NPC.localAI[2] = 1f;
 				SoundEngine.PlaySound(SoundID.Item119 with { Pitch = -0.4f }, NPC.Center);
-				BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Desperate", TextColor);
+				BossText.Say("Mods.Archivist.Dialogue.Desperate", TextColor);
 			}
 
 			Timer++;
@@ -351,5 +354,56 @@ namespace NotOriginal.Content.NPCs.Archivist
 		}
 
 		public override Color? GetAlpha(Color drawColor) => Color.Lerp(drawColor, Color.White, 0.3f) * NPC.Opacity;
+	}
+
+	/// <summary>A fast, straight page.</summary>
+	public class FlyingPage : ArchivistProjectile
+	{
+		public override void SetStaticDefaults() {
+			ProjectileID.Sets.TrailCacheLength[Type] = 5;
+			ProjectileID.Sets.TrailingMode[Type] = 0;
+		}
+
+		public override void SetDefaults() {
+			Projectile.width = 16;
+			Projectile.height = 16;
+			Projectile.hostile = true;
+			Projectile.penetrate = 1;
+			Projectile.tileCollide = false;
+			Projectile.timeLeft = 200;
+		}
+
+		public override void AI() {
+			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+		}
+
+		public override bool PreDraw(ref Color lightColor) {
+			DrawHelper.DrawTrailAndSelf(Projectile, Tint(Color.Lerp(lightColor, Color.White, 0.5f)), 0.35f, 0.08f);
+			return false;
+		}
+	}
+
+	/// <summary>Glyph from Rewrite: drifts out slowly, then accelerates.</summary>
+	public class InkGlyph : ArchivistProjectile
+	{
+		public override void SetDefaults() {
+			Projectile.width = 18;
+			Projectile.height = 18;
+			Projectile.hostile = true;
+			Projectile.penetrate = 1;
+			Projectile.tileCollide = false;
+			Projectile.timeLeft = 240;
+		}
+
+		public override void AI() {
+			Projectile.localAI[0]++;
+			if (Projectile.localAI[0] > 30 && Projectile.velocity.Length() < 12f) {
+				Projectile.velocity *= 1.05f;
+			}
+			Projectile.rotation += 0.08f;
+			Lighting.AddLight(Projectile.Center, 0.3f, 0.2f, 0.4f);
+		}
+
+		public override Color? GetAlpha(Color lightColor) => Tint(Color.White);
 	}
 }

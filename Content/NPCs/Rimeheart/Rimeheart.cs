@@ -2,13 +2,18 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Systems;
+using NotOriginal.Common.Templates;
+using NotOriginal.Common.Utilities;
+using NotOriginal.Content.Buffs;
 using NotOriginal.Content.Items.Consumables;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Items.Placeable;
@@ -16,7 +21,7 @@ using NotOriginal.Content.Items.Weapons.Magic;
 using NotOriginal.Content.Items.Weapons.Melee;
 using NotOriginal.Content.Items.Weapons.Ranged;
 using NotOriginal.Content.Items.Weapons.Summon;
-using NotOriginal.Content.Projectiles.Hostile;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.NPCs.Rimeheart
 {
@@ -278,5 +283,108 @@ namespace NotOriginal.Content.NPCs.Rimeheart
 		}
 
 		public override Color? GetAlpha(Color drawColor) => Color.Lerp(drawColor, Color.White, 0.45f);
+	}
+
+	/// <summary>Icicle: hangs with a warning streak for <see cref="Warning"/> ticks, then drops.</summary>
+	public class FallingIcicle : ModProjectile
+	{
+		public const int Warning = 36;
+
+		public override void SetDefaults() {
+			Projectile.width = 12;
+			Projectile.height = 12;
+			Projectile.hostile = true;
+			Projectile.penetrate = 1;
+			Projectile.timeLeft = Warning + 120;
+			Projectile.tileCollide = false;
+		}
+
+		public override void AI() {
+			Projectile.ai[0]++;
+			if (Projectile.ai[0] < Warning) {
+				Projectile.velocity = Vector2.Zero;
+				Projectile.Opacity = Projectile.ai[0] / Warning;
+				if (Main.netMode != NetmodeID.Server && Main.rand.NextBool(3)) {
+					Dust d = Dust.NewDustPerfect(Projectile.Center + new Vector2(0, Main.rand.NextFloat(0, 500)), DustID.IceTorch, Vector2.Zero, 150, default, 0.8f);
+					d.noGravity = true;
+				}
+			}
+			else if (Projectile.ai[0] == Warning) {
+				Projectile.velocity = new Vector2(0, 15f);
+			}
+			else if (Projectile.ai[0] > Warning + 40) {
+				Projectile.tileCollide = true;
+			}
+			Projectile.rotation = 0f;
+		}
+
+		public override bool CanHitPlayer(Player target) => Projectile.ai[0] >= Warning;
+
+		public override void OnHitPlayer(Player target, Player.HurtInfo info) {
+			target.AddBuff(BuffID.Frostburn, 120);
+		}
+
+		public override void OnKill(int timeLeft) {
+			SoundEngine.PlaySound(SoundID.Item27 with { Volume = 0.4f }, Projectile.Center);
+			for (int i = 0; i < 4; i++) {
+				Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Ice);
+			}
+		}
+	}
+
+	/// <summary>
+	/// Shard that orbits Rimeheart (ai[0] = NPC index, ai[1] = slot 0..11), freezes in place, then launches at the nearest player.
+	/// </summary>
+	public class OrbitShard : ModProjectile
+	{
+		public const int OrbitTime = 70;
+		public const int HoldTime = 20;
+		public const int LaunchSpacing = 6;
+		private ref float Timer => ref Projectile.localAI[0];
+
+		public override void SetStaticDefaults() {
+			ProjectileID.Sets.TrailCacheLength[Type] = 5;
+			ProjectileID.Sets.TrailingMode[Type] = 2;
+		}
+
+		public override void SetDefaults() {
+			Projectile.width = 14;
+			Projectile.height = 14;
+			Projectile.hostile = true;
+			Projectile.penetrate = 1;
+			Projectile.tileCollide = false;
+			Projectile.timeLeft = 400;
+		}
+
+		public override void AI() {
+			Timer++;
+			int npc = (int)Projectile.ai[0];
+			int launchAt = OrbitTime + HoldTime + (int)Projectile.ai[1] * LaunchSpacing;
+			if (Timer < OrbitTime) {
+				if (npc < 0 || npc >= Main.maxNPCs || !Main.npc[npc].active) {
+					Projectile.Kill();
+					return;
+				}
+				float angle = Projectile.ai[1] / 12f * MathHelper.TwoPi + Timer * 0.05f;
+				Projectile.Center = Main.npc[npc].Center + angle.ToRotationVector2() * 150f;
+				Projectile.rotation = angle + MathHelper.PiOver2;
+				Projectile.velocity = Vector2.Zero;
+			}
+			else if (Timer == launchAt) {
+				Player target = Main.player[Player.FindClosest(Projectile.position, Projectile.width, Projectile.height)];
+				Projectile.velocity = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitY) * 13f;
+				Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+				SoundEngine.PlaySound(SoundID.Item28 with { Volume = 0.3f }, Projectile.Center);
+				Projectile.netUpdate = true;
+			}
+			Lighting.AddLight(Projectile.Center, 0.2f, 0.35f, 0.45f);
+		}
+
+		public override bool CanHitPlayer(Player target) => Timer < OrbitTime || Projectile.velocity != Vector2.Zero;
+
+		public override bool PreDraw(ref Color lightColor) {
+			DrawHelper.DrawTrailAndSelf(Projectile, new Color(200, 240, 255, 150), Projectile.velocity == Vector2.Zero ? 0f : 0.5f, 0.1f);
+			return false;
+		}
 	}
 }

@@ -12,6 +12,7 @@ using Terraria.Graphics.CameraModifiers;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Systems;
+using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Consumables;
 using NotOriginal.Content.Items.Materials;
@@ -20,7 +21,7 @@ using NotOriginal.Content.Items.Weapons.Magic;
 using NotOriginal.Content.Items.Weapons.Melee;
 using NotOriginal.Content.Items.Weapons.Ranged;
 using NotOriginal.Content.Items.Weapons.Summon;
-using NotOriginal.Content.Projectiles.Hostile;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.NPCs.Original
 {
@@ -112,7 +113,7 @@ namespace NotOriginal.Content.NPCs.Original
 		}
 
 		public override void OnKill() {
-			BossText.Say("Mods.NotOriginal.NPCs.TheOriginal.Dialogue.Death", TextColor);
+			BossText.Say("Mods.TheOriginal.Dialogue.Death", TextColor);
 			NPC.SetEventFlagCleared(ref DownedBossSystem.downedOriginal, -1);
 		}
 
@@ -160,7 +161,7 @@ namespace NotOriginal.Content.NPCs.Original
 			HoverTo(player.Center + new Vector2(0, -340), 6f, 0.05f);
 			if (Timer == 1) {
 				SoundEngine.PlaySound(SoundID.Item119, NPC.Center);
-				BossText.Say("Mods.NotOriginal.NPCs.TheOriginal.Dialogue.Spawn", TextColor);
+				BossText.Say("Mods.TheOriginal.Dialogue.Spawn", TextColor);
 			}
 			if (Timer >= 150) {
 				NPC.alpha = 0;
@@ -174,7 +175,7 @@ namespace NotOriginal.Content.NPCs.Original
 			NPC.velocity *= 0.9f;
 			if (Timer == 1) {
 				SoundEngine.PlaySound(SoundID.Item122, NPC.Center);
-				BossText.Say(Phase >= 2 ? "Mods.NotOriginal.NPCs.TheOriginal.Dialogue.Phase3" : "Mods.NotOriginal.NPCs.TheOriginal.Dialogue.Phase2", TextColor);
+				BossText.Say(Phase >= 2 ? "Mods.TheOriginal.Dialogue.Phase3" : "Mods.TheOriginal.Dialogue.Phase2", TextColor);
 			}
 			if (Timer == 90 && Main.netMode != NetmodeID.Server) {
 				Main.instance.CameraModifiers.Add(new PunchCameraModifier(NPC.Center, Vector2.UnitX, 14f, 8f, 30, 2000f, "TheOriginal"));

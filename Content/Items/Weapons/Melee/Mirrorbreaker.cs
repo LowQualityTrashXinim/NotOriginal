@@ -2,7 +2,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NotOriginal.Content.Projectiles.Friendly;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.Items.Weapons.Melee
 {

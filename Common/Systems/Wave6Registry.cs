@@ -4,14 +4,36 @@ using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NotOriginal.Content.Items.Accessories;
+using G = NotOriginal.Content.Items.Weapons.Magic;
+using M = NotOriginal.Content.Items.Weapons.Melee;
+using NotOriginal.Common.GlobalNPCs;
 using NotOriginal.Content.Items.Consumables;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Items.Placeable;
-using NotOriginal.Content.NPCs.Wave6;
-using M = NotOriginal.Content.Items.Weapons.Melee;
+using NotOriginal.Content.Items.Weapons.Magic;
+using NotOriginal.Content.Items.Weapons.Melee;
+using NotOriginal.Content.Items.Weapons.Ranged;
+using NotOriginal.Content.Items.Weapons.Summon;
+using NotOriginal.Content.NPCs.Archivist;
+using NotOriginal.Content.NPCs.Burrowmother;
+using NotOriginal.Content.NPCs.Cantor;
+using NotOriginal.Content.NPCs.Cartographer;
+using NotOriginal.Content.NPCs.Cinderbell;
+using NotOriginal.Content.NPCs.Clockwork;
+using NotOriginal.Content.NPCs.DuneSovereign;
+using NotOriginal.Content.NPCs.Gloomcap;
+using NotOriginal.Content.NPCs.Heartbloom;
+using NotOriginal.Content.NPCs.Herald;
+using NotOriginal.Content.NPCs.Lanternkeeper;
+using NotOriginal.Content.NPCs.Matriarch;
+using NotOriginal.Content.NPCs.Penumbra;
+using NotOriginal.Content.NPCs.Refractor;
+using NotOriginal.Content.NPCs.Rimeheart;
+using NotOriginal.Content.NPCs.Rootwarden;
+using NotOriginal.Content.NPCs.SerMirrin;
+using NotOriginal.Content.NPCs.Unwritten;
+using NotOriginal.Content.NPCs.VerdantColossus;
 using R = NotOriginal.Content.Items.Weapons.Ranged;
-using G = NotOriginal.Content.Items.Weapons.Magic;
 using S = NotOriginal.Content.Items.Weapons.Summon;
 using static NotOriginal.Common.Systems.ResonancePerk;
 
@@ -39,15 +61,15 @@ namespace NotOriginal.Common.Systems
 			static bool Underground(Player p) => p.ZoneDirtLayerHeight || p.ZoneRockLayerHeight || p.ZoneUnderworldHeight;
 
 			// Earlier bosses.
-			A<Content.NPCs.Rootwarden.Rootwarden>(p => p.ZoneOverworldHeight);
-			A<Content.NPCs.Gloomcap.GloomcapSovereign>(p => p.ZoneGlowshroom);
-			A<Content.NPCs.Matriarch.MirageMatriarch>(p => p.ZoneDesert || p.ZoneUndergroundDesert);
-			A<Content.NPCs.Cinderbell.Cinderbell>(p => p.ZoneUnderworldHeight);
-			A<Content.NPCs.Cantor.CantorOfTheDeep>(p => p.ZoneBeach);
-			A<Content.NPCs.Refractor.Refractor>(p => p.ZoneHallow);
-			A<Content.NPCs.Rimeheart.Rimeheart>(p => p.ZoneSnow);
-			A<Content.NPCs.Archivist.Archivist>(p => p.ZoneDungeon);
-			A<Content.NPCs.Herald.StarfallHerald>(p => p.ZoneSkyHeight || p.ZoneOverworldHeight);
+			A<Rootwarden>(p => p.ZoneOverworldHeight);
+			A<GloomcapSovereign>(p => p.ZoneGlowshroom);
+			A<MirageMatriarch>(p => p.ZoneDesert || p.ZoneUndergroundDesert);
+			A<Cinderbell>(p => p.ZoneUnderworldHeight);
+			A<CantorOfTheDeep>(p => p.ZoneBeach);
+			A<Refractor>(p => p.ZoneHallow);
+			A<Rimeheart>(p => p.ZoneSnow);
+			A<Archivist>(p => p.ZoneDungeon);
+			A<StarfallHerald>(p => p.ZoneSkyHeight || p.ZoneOverworldHeight);
 			// Wave 6 bosses.
 			A<Burrowmother>(Underground);
 			A<Lanternkeeper>(p => p.ZoneOverworldHeight);
@@ -147,31 +169,6 @@ namespace NotOriginal.Common.Systems
 			Log(nameof(Penumbra), 14f, W6Boss.Penumbra, ModContent.NPCType<Penumbra>(), T<SmokedGlass>(), T<PenumbraTrophyItem>(), T<PenumbraBag>());
 			Log(nameof(Cartographer), 17.5f, W6Boss.Cartographer, ModContent.NPCType<Cartographer>(), T<UnchartedMap>(), T<CartographerTrophyItem>(), T<CartographerBag>());
 			Log(nameof(TheUnwritten), 20f, W6Boss.Unwritten, ModContent.NPCType<TheUnwritten>(), T<UnansweredPrayer>(), T<UnwrittenTrophyItem>(), T<UnwrittenBag>());
-		}
-	}
-
-	/// <summary>Adds the Expert accessories to the treasure bags of the eleven earlier bosses.</summary>
-	public class OldBossBagAccessories : GlobalItem
-	{
-		private static Dictionary<int, int> map;
-
-		public override void ModifyItemLoot(Item item, ItemLoot itemLoot) {
-			map ??= new Dictionary<int, int> {
-				[ModContent.ItemType<RootwardenBag>()] = ModContent.ItemType<HeartwoodSeed>(),
-				[ModContent.ItemType<GloomcapBag>()] = ModContent.ItemType<SporeSac>(),
-				[ModContent.ItemType<MatriarchBag>()] = ModContent.ItemType<MatriarchsVeil>(),
-				[ModContent.ItemType<CinderbellBag>()] = ModContent.ItemType<CrackedBell>(),
-				[ModContent.ItemType<CantorBag>()] = ModContent.ItemType<SirensHeart>(),
-				[ModContent.ItemType<RefractorBag>()] = ModContent.ItemType<PrismCore>(),
-				[ModContent.ItemType<RimeheartBag>()] = ModContent.ItemType<FrozenHeart>(),
-				[ModContent.ItemType<ArchivistBag>()] = ModContent.ItemType<AnnotatedCodex>(),
-				[ModContent.ItemType<HeraldBag>()] = ModContent.ItemType<HeraldsFeather>(),
-				[ModContent.ItemType<MimesisBag>()] = ModContent.ItemType<HollowMirror>(),
-				[ModContent.ItemType<OriginalBag>()] = ModContent.ItemType<FirstPage>(),
-			};
-			if (map.TryGetValue(item.type, out int accessory)) {
-				itemLoot.Add(ItemDropRule.Common(accessory));
-			}
 		}
 	}
 }

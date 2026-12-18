@@ -11,6 +11,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Systems;
+using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Consumables;
 using NotOriginal.Content.Items.Materials;
@@ -19,7 +20,7 @@ using NotOriginal.Content.Items.Weapons.Magic;
 using NotOriginal.Content.Items.Weapons.Melee;
 using NotOriginal.Content.Items.Weapons.Ranged;
 using NotOriginal.Content.Items.Weapons.Summon;
-using NotOriginal.Content.Projectiles.Hostile;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.NPCs.Herald
 {
@@ -103,7 +104,7 @@ namespace NotOriginal.Content.NPCs.Herald
 		}
 
 		public override void OnKill() {
-			BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Death", TextColor);
+			BossText.Say("Mods.StarfallHerald.Dialogue.Death", TextColor);
 			NPC.SetEventFlagCleared(ref DownedBossSystem.downedHerald, -1);
 		}
 
@@ -135,7 +136,7 @@ namespace NotOriginal.Content.NPCs.Herald
 			}
 			if (NPC.localAI[0] == 0f) {
 				NPC.localAI[0] = 1f;
-				BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Spawn", TextColor);
+				BossText.Say("Mods.StarfallHerald.Dialogue.Spawn", TextColor);
 			}
 			if (Phase == 0 && NPC.life < NPC.lifeMax / 2 && IsServer) {
 				Phase = 1;
@@ -144,7 +145,7 @@ namespace NotOriginal.Content.NPCs.Herald
 			if (PhaseTwo && NPC.localAI[1] == 0f) {
 				NPC.localAI[1] = 1f;
 				SoundEngine.PlaySound(SoundID.Item119, NPC.Center);
-				BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Phase2", TextColor);
+				BossText.Say("Mods.StarfallHerald.Dialogue.Phase2", TextColor);
 			}
 
 			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
@@ -154,7 +155,7 @@ namespace NotOriginal.Content.NPCs.Herald
 			if (Desperate && NPC.localAI[2] == 0f) {
 				NPC.localAI[2] = 1f;
 				SoundEngine.PlaySound(SoundID.Item119 with { Pitch = -0.4f }, NPC.Center);
-				BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Desperate", TextColor);
+				BossText.Say("Mods.StarfallHerald.Dialogue.Desperate", TextColor);
 			}
 
 			Timer++;
@@ -347,5 +348,73 @@ namespace NotOriginal.Content.NPCs.Herald
 		}
 
 		public override Color? GetAlpha(Color drawColor) => Color.Lerp(drawColor, Color.White, 0.6f);
+	}
+
+	/// <summary>Herald star. ai[0] == 0: slows down and lingers. ai[0] == 1: flies straight.</summary>
+	public class HeraldStar : ModProjectile
+	{
+		public override void SetDefaults() {
+			Projectile.width = 16;
+			Projectile.height = 16;
+			Projectile.hostile = true;
+			Projectile.penetrate = 1;
+			Projectile.tileCollide = false;
+			Projectile.timeLeft = 150;
+		}
+
+		public override void AI() {
+			if (Projectile.ai[0] == 0f) {
+				Projectile.velocity *= 0.94f;
+			}
+			Projectile.rotation += 0.12f;
+			if (Projectile.timeLeft < 20) {
+				Projectile.Opacity = Projectile.timeLeft / 20f;
+			}
+			Lighting.AddLight(Projectile.Center, 0.5f, 0.45f, 0.2f);
+		}
+
+		public override Color? GetAlpha(Color lightColor) => Color.White * Projectile.Opacity;
+	}
+
+	/// <summary>Meteor: shows a warning streak along its path for <see cref="Warning"/> ticks, then falls fast.</summary>
+	public class HeraldMeteor : ModProjectile
+	{
+		public const int Warning = 30;
+
+		public override void SetStaticDefaults() {
+			ProjectileID.Sets.TrailCacheLength[Type] = 8;
+			ProjectileID.Sets.TrailingMode[Type] = 0;
+		}
+
+		public override void SetDefaults() {
+			Projectile.width = 22;
+			Projectile.height = 22;
+			Projectile.hostile = true;
+			Projectile.penetrate = 1;
+			Projectile.tileCollide = false;
+			Projectile.timeLeft = Warning + 120;
+		}
+
+		public override bool ShouldUpdatePosition() => Projectile.ai[0] >= Warning;
+
+		public override void AI() {
+			Projectile.ai[0]++;
+			Projectile.rotation += 0.15f;
+			if (Projectile.ai[0] < Warning && Main.netMode != NetmodeID.Server && Main.rand.NextBool(2)) {
+				Vector2 along = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * Main.rand.NextFloat(0, 900);
+				Dust.NewDustPerfect(along, DustID.YellowTorch, Vector2.Zero, 150, default, 0.8f).noGravity = true;
+			}
+			Lighting.AddLight(Projectile.Center, 0.6f, 0.4f, 0.15f);
+		}
+
+		public override bool CanHitPlayer(Player target) => Projectile.ai[0] >= Warning;
+
+		public override bool PreDraw(ref Color lightColor) {
+			if (Projectile.ai[0] < Warning) {
+				return false;
+			}
+			DrawHelper.DrawTrailAndSelf(Projectile, Color.White, 0.5f, 0.05f);
+			return false;
+		}
 	}
 }

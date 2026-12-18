@@ -1,13 +1,17 @@
 using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Systems;
+using NotOriginal.Common.Templates;
+using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Consumables;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Items.Placeable;
@@ -15,7 +19,7 @@ using NotOriginal.Content.Items.Weapons.Magic;
 using NotOriginal.Content.Items.Weapons.Melee;
 using NotOriginal.Content.Items.Weapons.Ranged;
 using NotOriginal.Content.Items.Weapons.Summon;
-using NotOriginal.Content.Projectiles.Hostile;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.NPCs.Cinderbell
 {
@@ -302,5 +306,33 @@ namespace NotOriginal.Content.NPCs.Cinderbell
 		}
 
 		public override Color? GetAlpha(Color drawColor) => Color.Lerp(drawColor, Color.White, 0.5f);
+	}
+
+	/// <summary>Falling ember from Cinderbell. Arcs with gravity.</summary>
+	public class HostileEmber : ModProjectile
+	{
+		public override void SetDefaults() {
+			Projectile.width = 10;
+			Projectile.height = 10;
+			Projectile.hostile = true;
+			Projectile.penetrate = 1;
+			Projectile.timeLeft = 240;
+			Projectile.tileCollide = true;
+		}
+
+		public override void AI() {
+			Projectile.velocity.Y = System.Math.Min(Projectile.velocity.Y + 0.16f, 11f);
+			Projectile.rotation += 0.2f;
+			Lighting.AddLight(Projectile.Center, 0.5f, 0.25f, 0.05f);
+			if (Main.rand.NextBool(3)) {
+				Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0, 0, 100, default, 1f).noGravity = true;
+			}
+		}
+
+		public override void OnHitPlayer(Player target, Player.HurtInfo info) {
+			target.AddBuff(BuffID.OnFire, 120);
+		}
+
+		public override Color? GetAlpha(Color lightColor) => Color.White;
 	}
 }

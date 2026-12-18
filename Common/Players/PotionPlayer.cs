@@ -6,7 +6,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Buffs;
-using NotOriginal.Content.Projectiles.Friendly;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Common.Players
 {

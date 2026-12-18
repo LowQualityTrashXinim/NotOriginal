@@ -3,8 +3,9 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Buffs;
-using NotOriginal.Content.Projectiles.Friendly;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Common.Players
 {
@@ -85,7 +86,7 @@ namespace NotOriginal.Common.Players
 					if (minion.owner != Player.whoAmI || !minion.minion) {
 						continue;
 					}
-					NPC target = Common.Utilities.TargetingHelper.ClosestTarget(minion.Center, 600f);
+					NPC target = TargetingHelper.ClosestTarget(minion.Center, 600f);
 					if (target != null) {
 						Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("Prism"), minion.Center,
 							(target.Center - minion.Center).SafeNormalize(Vector2.UnitX) * 12f, ModContent.ProjectileType<FriendlyPrismBolt>(),
