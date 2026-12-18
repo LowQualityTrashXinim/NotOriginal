@@ -51,8 +51,21 @@ namespace NotOriginal.Common.GlobalNPCs
 		public int annotated;
 		public int nectar;
 		public int sand;
+		public int bubbled;
+		public int erased;
+		public int erasedTime;
 
 		public override bool PreAI(NPC npc) {
+			if (bubbled > 0) {
+				bubbled--;
+				if (!npc.boss) {
+					npc.velocity = new Vector2(0, -1.5f);
+					if (Main.rand.NextBool(4)) {
+						Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.BubbleBurst_Blue, 0, -1f, 100, default, 1f).noGravity = true;
+					}
+					return false;
+				}
+			}
 			if (frozen > 0) {
 				frozen--;
 				if (!npc.boss) {
@@ -88,6 +101,9 @@ namespace NotOriginal.Common.GlobalNPCs
 			if (nectar > 0) {
 				nectar--;
 			}
+			if (erasedTime > 0 && --erasedTime == 0) {
+				erased = 0;
+			}
 			if (seedTime > 0 && --seedTime == 0 && seedOwner == Main.myPlayer && seeds > 0) {
 				Player sp = Main.player[seedOwner];
 				W5.Burst(sp.GetSource_FromThis("Overgrowth"), npc.Center, 50f + seeds * 6f, Math.Max(1, seedDamage), 3f, seedOwner, W5Style.Leaf, DamageClass.Ranged);
@@ -111,10 +127,29 @@ namespace NotOriginal.Common.GlobalNPCs
 
 		public override void OnHitByItem(NPC npc, Player player, Item item, NPC.HitInfo hit, int damageDone) => Judge(player.whoAmI, damageDone);
 
+		public override void ModifyHitByItem(NPC npc, Player player, Item item, ref NPC.HitModifiers modifiers) => modifiers.ArmorPenetration += erased;
+
+		public override void ModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers) {
+			modifiers.ArmorPenetration += erased;
+			if (bubbled > 0 && projectile.CountsAsClass(DamageClass.Magic)) {
+				modifiers.SourceDamage *= 1.2f;
+			}
+			if (nectar > 0 && projectile.CountsAsClass(DamageClass.Ranged)) {
+				modifiers.SourceDamage *= 1.15f;
+			}
+		}
+
 		public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone) {
 			if (projectile.friendly && projectile.owner >= 0 && projectile.owner < Main.maxPlayers
 				&& projectile.type != ModContent.ProjectileType<Content.Items.Weapons.Melee.JudgmentBlade>()) {
 				Judge(projectile.owner, damageDone);
+				Player owner = Main.player[projectile.owner];
+				if (npc.life <= 0 && projectile.owner == Main.myPlayer && projectile.CountsAsClass(DamageClass.Magic)
+					&& owner.HeldItem.type == ModContent.ItemType<Content.Items.Weapons.Magic.SeanceTome>()
+					&& projectile.type != ModContent.ProjectileType<Content.Items.Weapons.Magic.SeanceBolt>()) {
+					Projectile.NewProjectile(owner.GetSource_FromThis("Seance"), npc.Center, new Vector2(0, -6f),
+						ModContent.ProjectileType<Content.Items.Weapons.Magic.SeanceBolt>(), owner.GetWeaponDamage(owner.HeldItem), 2f, projectile.owner, 1f);
+				}
 			}
 		}
 

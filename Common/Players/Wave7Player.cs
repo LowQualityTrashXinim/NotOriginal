@@ -53,6 +53,10 @@ namespace NotOriginal.Common.Players
 		public readonly List<Vector2> longitudePoints = new();
 		public uint longitudeTime;
 
+		// ---- magic
+		public bool duality;
+		public readonly List<Vector2> hymn = new();
+
 		public override void ResetEffects() {
 			if (diving && Player.HeldItem.ModItem is not Content.Items.Weapons.Melee.Cratermaker) {
 				diving = false;

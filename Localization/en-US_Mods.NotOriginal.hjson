@@ -3594,6 +3594,226 @@ Items: {
 			The fourth point joins them all with burning lines of latitude for 150% damage
 			'''
 	}
+
+	Tinderwand: {
+		DisplayName: Tinderwand
+		Tooltip:
+			'''
+			Flicks bouncing sparks that set enemies on fire
+			Burning enemies take 15% more damage from the sparks
+			Enemies that die while burning scatter three more sparks
+			'''
+	}
+
+	GlassWand: {
+		DisplayName: Glass Wand
+		Tooltip: Fires a glass bolt that shatters into four shards when it hits anything
+	}
+
+	Loamcaller: {
+		DisplayName: Loamcaller
+		Tooltip:
+			'''
+			Raises a pillar of earth from the ground under the cursor
+			The pillar throws light enemies into the air
+			'''
+	}
+
+	WishingWand: {
+		DisplayName: Wishing Wand
+		Tooltip:
+			'''
+			Makes a wish star that circles the cursor, up to 5
+			Right-click to send every star after the nearest enemies
+			'''
+	}
+
+	CandlelightCodex: {
+		DisplayName: Candlelight Codex
+		Tooltip:
+			'''
+			Hold to pour out a stream of wisp fire toward the cursor
+			The stream grows longer the longer you hold it, up to 30 tiles
+			'''
+	}
+
+	SiphonRod: {
+		DisplayName: Siphon Rod
+		Tooltip:
+			'''
+			Hold to latch a draining tether onto the enemy nearest the cursor
+			The drain grows from half to double damage over 3 seconds
+			Heals you 1 life every half second while latched
+			'''
+	}
+
+	HeatshimmerTome: {
+		DisplayName: Heatshimmer Tome
+		Tooltip:
+			'''
+			Fires a searing bolt and leaves a heat mirage of you behind
+			Half a second later the mirage casts the same bolt again from where it stands
+			'''
+	}
+
+	CarillonStaff: {
+		DisplayName: Carillon Staff
+		Tooltip:
+			'''
+			Hangs a bell in the air at the cursor, up to 4
+			Every new bell rings all the others, each sending out a shockwave
+			'''
+	}
+
+	NecromancersPrimer: {
+		DisplayName: Necromancer's Primer
+		Tooltip:
+			'''
+			Casts a rattling skull that bounces off walls
+			Enemies killed by the skulls rise as a skull of your own that hunts for 3 seconds
+			'''
+	}
+
+	BrimfireCenser: {
+		DisplayName: Brimfire Censer
+		Tooltip:
+			'''
+			Swings out a cloud of brimfire that lingers for 3 seconds
+			Clouds that overlap burn hotter: 50% more damage for each cloud touching them
+			'''
+	}
+
+	TwilightDuality: {
+		DisplayName: Twilight Duality
+		Tooltip:
+			'''
+			Casts alternate between light and dark orbs
+			When a light orb touches a dark orb, they fuse in an explosion for triple damage
+			'''
+	}
+
+	AbyssalConch: {
+		DisplayName: Abyssal Conch
+		Tooltip:
+			'''
+			Blows a bubble that traps light enemies and floats them up for 2 seconds
+			Trapped enemies take 20% more damage from your magic
+			Against bosses, the bubble bursts for 150% damage instead
+			'''
+	}
+
+	SpectralLattice: {
+		DisplayName: Spectral Lattice
+		Tooltip:
+			'''
+			Fires a bolt of light that jumps between enemies three times
+			Each jump shifts its colour: red burns, green poisons, blue chills
+			'''
+	}
+
+	GeomancersPrism: {
+		DisplayName: Geomancer's Prism
+		Tooltip:
+			'''
+			Plants a crystal where you aim, up to 3
+			Crystals fire shards at nearby enemies for 5 seconds
+			'''
+	}
+
+	FairyRingStaff: {
+		DisplayName: Fairy Ring Staff
+		Tooltip:
+			'''
+			Conjures a fairy ring at the cursor that shrinks over 3 seconds
+			Enemies inside take damage, more as the ring closes in
+			'''
+	}
+
+	RepeatingHymn: {
+		DisplayName: Repeating Hymn
+		Tooltip: Each cast echoes your last three casts again at half damage, in the same directions
+	}
+
+	BlizzardCodex: {
+		DisplayName: Blizzard Codex
+		Tooltip:
+			'''
+			Hold to call a blizzard at the cursor
+			The storm grows wider the longer you hold it and chills everything inside
+			'''
+	}
+
+	PhotosynthesisTome: {
+		DisplayName: Photosynthesis Tome
+		Tooltip:
+			'''
+			Fires leaves whose damage follows the light around you
+			70% damage in darkness, up to 140% in full sunlight
+			'''
+	}
+
+	Erasure: {
+		DisplayName: Erasure
+		Tooltip:
+			'''
+			Hold to sweep an erasing beam toward the cursor
+			Enemies in the beam have their defense rubbed out, up to 30, while it lasts
+			'''
+	}
+
+	SeanceTome: {
+		DisplayName: Séance Tome
+		Tooltip:
+			'''
+			Casts spectral bolts that pass through walls
+			Enemies slain by your magic while you hold the tome release a vengeful spirit that hunts another
+			'''
+	}
+
+	SunDiscScepter: {
+		DisplayName: Sun Disc Scepter
+		Tooltip:
+			'''
+			Hold to raise a sun at the cursor; it grows for up to 2 seconds
+			Release to drop it: the bigger the sun, the bigger the blast
+			'''
+	}
+
+	MothLanternTome: {
+		DisplayName: Moth Lantern Tome
+		Tooltip:
+			'''
+			Hangs a lantern at the cursor for 4 seconds
+			Five moths swarm around the lantern and dive at enemies that come near it
+			'''
+	}
+
+	NebulaCradle: {
+		DisplayName: Nebula Cradle
+		Tooltip:
+			'''
+			Opens a small galaxy at the cursor that drags light enemies in and grinds them for 3 seconds
+			The galaxy collapses in a blast at the end
+			'''
+	}
+
+	CartographersQuill: {
+		DisplayName: Cartographer's Quill
+		Tooltip:
+			'''
+			Hold to draw a line with the cursor
+			Release to ink it: the whole line burns for 150% damage
+			'''
+	}
+
+	Amen: {
+		DisplayName: Amen
+		Tooltip:
+			'''
+			Speaks a verse that drifts toward the cursor
+			The verse rings out three waves of light, then ends in a final word for triple damage
+			'''
+	}
 }
 
 NPCs: {
@@ -4091,6 +4311,31 @@ Projectiles: {
 	NectarSpray.DisplayName: Nectar
 	NectarPuddle.DisplayName: Nectar Puddle
 	SporeMote.DisplayName: Spore
+	TinderSpark.DisplayName: Spark
+	GlassBolt.DisplayName: Glass Bolt
+	EarthPillar.DisplayName: Earth Pillar
+	WishStar.DisplayName: Wish Star
+	WispStream.DisplayName: Wisp Stream
+	SiphonTether.DisplayName: Siphon
+	ShimmerBolt.DisplayName: Searing Bolt
+	HeatMirage.DisplayName: Mirage
+	HangingBell.DisplayName: Bell
+	RattleSkull.DisplayName: Skull
+	BrimfireCloud.DisplayName: Brimfire
+	DualityOrb.DisplayName: Duality Orb
+	TrapBubble.DisplayName: Bubble
+	GeoCrystal.DisplayName: Crystal
+	FairyRing.DisplayName: Fairy Ring
+	HymnEcho.DisplayName: Hymn Note
+	HeldBlizzard.DisplayName: Blizzard
+	ErasureBeam.DisplayName: Erasure
+	SeanceBolt.DisplayName: Spectral Bolt
+	RisingSun.DisplayName: Rising Sun
+	MothLantern.DisplayName: Lantern
+	LanternMothSwarm.DisplayName: Moth
+	CradleGalaxy.DisplayName: Galaxy
+	QuillLine.DisplayName: Ink Line
+	AmenVerse.DisplayName: Verse
 }
 
 Buffs: {

@@ -1186,3 +1186,34 @@ Weapons that fire real ammo hook into the bullets and arrows they shoot through 
 | Mycelial Sniper | Post-Plantera | V: shroomite | Bullets leave a 2 s spore trail that bursts on contact |
 | Longitude | Post-Cartographer | Starchart Vellum | Hits plot points; the 4th joins all four with beams (150%) |
 | Vortex Cascade | Post-Moon Lord | V: luminite, vortex fragments | Hits split into two seeking shards, which split again when they break |
+
+## Magic (25)
+Held (channelled) spells share `W7.Channel` and `W7.Cursor` (`Common/Utilities/W7.cs`): they drain mana while held and sync the cursor in multiplayer.
+
+| Weapon | Tier | Recipe | Mechanic |
+|---|---|---|---|
+| Tinderwand | Start | V: wood, torches | Bouncing sparks ignite; +15% vs burning; burning kills scatter three sparks |
+| Glass Wand | Start | V: glass, fallen star | Glass bolt shatters into four shards on any impact |
+| Wishing Wand | Post-Eye of Cthulhu | V: fallen stars, gold or platinum | Stars circle the cursor (up to 5); right-click launches them as homing stars |
+| Loamcaller | Post-Burrowmother | Loamhide | An earth pillar rises under the cursor and throws enemies up |
+| Candlelight Codex | Post-Lanternkeeper | Wisp Wax | Held wisp-fire stream that lengthens from 6 to 30 tiles over 2 s |
+| Siphon Rod | Post-evil boss | V: demonite or crimtane, shadow scales or tissue | Held tether to the enemy near the cursor; ramps 50%→200% over 3 s; heals 1 life every half second |
+| Heatshimmer Tome | Post-Matriarch | Mirage Silk | Each cast leaves a mirage that recasts the bolt half a second later |
+| Necromancer's Primer | Post-Skeletron | V: bones, book | Bouncing skulls; kills raise a homing skull |
+| Brimfire Censer | Post-Skeletron | V: hellstone | Lingering fire clouds; +50% per overlapping cloud |
+| Carillon Staff | Post-Cinderbell | Ember Bronze | Bells hang where cast (up to 4); each new bell rings the others for shockwaves |
+| Twilight Duality | Early Hardmode | V: spell tome, souls of light and night | Alternating light and dark orbs; when opposites touch they fuse for 300% |
+| Abyssal Conch | Post-Cantor | Siren Scale | Bubbles trap light enemies and float them up (2 s, +20% magic damage); bosses take 150% |
+| Spectral Lattice | Post-Refractor | Prism Shard | Bolt jumps three times, cycling burn, poison and chill |
+| Geomancer's Prism | Early Hardmode | V: crystal shards, mythril or orichalcum | Plants crystals (up to 3) that shoot shards for 5 s |
+| Fairy Ring Staff | Post-mech | V: hallowed, pixie dust | A ring that shrinks over 3 s; damage rises from 60% to 200% as it closes |
+| Repeating Hymn | Post-mech | Echo Crystal | Each cast also re-fires your last three casts at 50% |
+| Blizzard Codex | Post-Rimeheart | Rime Shard | Held blizzard at the cursor that widens over 3 s and chills |
+| Photosynthesis Tome | Post-Plantera | V: chlorophyte, spell tome | Three leaves; damage follows the light around you (70%–140%) |
+| Erasure | Post-Archivist | Archive Fragment | Held beam that erases up to 30 defense (as armor penetration for all your hits) |
+| Séance Tome | Post-Plantera | V: ectoplasm, spell tome | Wall-passing bolts; magic kills while held release a hunting spirit |
+| Sun Disc Scepter | Post-Dune Sovereign | Pharaoh's Gilt | Hold to grow a sun at the cursor (up to 3x); release to drop it (up to 300%) |
+| Moth Lantern Tome | Post-Penumbra | Penumbral Silk | A lantern with five moths that dive at enemies near it |
+| Cartographer's Quill | Post-Cartographer | Starchart Vellum | Hold to draw a line with the cursor; release to burn it (150%) |
+| Nebula Cradle | Post-Moon Lord | V: luminite, nebula fragments | A galaxy that pulls enemies in for 3 s, then collapses (250%) |
+| Amen | Post-Unwritten | Godspark, luminite | A verse drifts to the cursor, rings three light waves, then detonates (300%) |
