@@ -1314,3 +1314,11 @@ Accessories set a flag on `Wave7AccessoryPlayer` (`Common/Players`), which holds
 | Looking Glass | Purple | MirrorEssence | Every 6 seconds, your next hit lands twice as hard |
 | Primordial Ember | Purple | OriginFragment | 10% more damage; Your hits have a 20% chance to inflict a random debuff |
 | Godspark Locket | Purple | Godspark | 12% more damage and 8% more critical strike chance; Every 10th hit calls down a godspark for triple damage |
+
+# v0.7.1: fixes and Original-tier reworks
+- **Beam fix (all beam attacks):** `W5Beam` limited its damage to "the first few ticks" by counting every collision check instead of every tick, so with several enemies, critters or many beams around, most of its hits were dropped. It now counts ticks.
+- **Cartographer's Quill:** didn't deal damage. The drawn line itself is now the damaging projectile: on release it burns for 20 ticks, hits every enemy along it once (150%) and electrifies them.
+- **The First Blade:** every swing sweeps a rainbow arc that follows the blade and cuts everything it passes through (like the Terra Blade and True Excalibur swings), and fires 2 to 5 random signature attacks of the later swords.
+- **Primordial Bow:** 3 to 5 random mod arrows per shot; each of those that hits calls two more arrows down from the sky onto the target.
+- **Codex of Firsts:** after the "Nature Selection" bow template in the author's Everlasting mod. Each cast (now slower, 36 ticks) calls 3 or 4 spectral copies of the mod's other tomes and staves. Each copy appears near you, aims at the cursor, casts its own spell twice (35%), then hurls itself at the cursor and breaks into a ring of four of that spell (20%).
+- **First Summoning:** now a small copy of The Original running the boss's attack loop against enemies: all ten attacks (Root Eruption, Sonic Rings, Ink Lines, Frost Beams, Constellation, Fairy Ring, Mirage Beams, Chime Cross, Prism Cage, Mirror Walls), always two at once like phase two, with First Sin's homing shards after each. Idles beside you when no enemy is near. Uses two minion slots.

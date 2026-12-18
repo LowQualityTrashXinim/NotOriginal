@@ -1108,7 +1108,8 @@ Items: {
 		DisplayName: The First Blade
 		Tooltip:
 			'''
-			Each swing fires the signature attack of a random sword that came after it
+			Every swing sweeps a rainbow arc that cuts everything it passes through
+			Each swing also fires 2 to 5 signature attacks of the swords that came after it
 			'Every other blade is a copy of this one'
 			'''
 	}
@@ -1169,7 +1170,11 @@ Items: {
 
 	PrimordialBow: {
 		DisplayName: Primordial Bow
-		Tooltip: Every shot becomes a random arrow from the bows that came after it
+		Tooltip:
+			'''
+			Each shot looses 3 to 5 random arrows from the bows that came after it
+			Every one of those arrows that hits calls two more arrows down from the sky
+			'''
 	}
 
 	MorningDewWand: {
@@ -1237,7 +1242,11 @@ Items: {
 
 	CodexOfFirsts: {
 		DisplayName: Codex of Firsts
-		Tooltip: Casts a random spell from the tomes and staves that came after it
+		Tooltip:
+			'''
+			Calls spectral copies of the tomes and staves that came after it, three or four at a time
+			Each copy casts its own spell at the cursor twice, then hurls itself after it and breaks into a ring of that spell
+			'''
 	}
 
 	PineconeSentryStaff: {
@@ -1295,8 +1304,9 @@ Items: {
 		DisplayName: First Summoning
 		Tooltip:
 			'''
-			Summons a familiar that changes form every few seconds
-			It fights like each of the minions that came after it
+			Summons a small copy of The Original that fights your enemies with the boss's own attacks
+			It uses two attacks at once and throws homing shards after each
+			Uses two minion slots
 			'''
 	}
 
@@ -3802,7 +3812,7 @@ Items: {
 		Tooltip:
 			'''
 			Hold to draw a line with the cursor
-			Release to ink it: the whole line burns for 150% damage
+			Release to ink it: the whole line burns for 150% damage and electrifies what it touches
 			'''
 	}
 
@@ -4926,6 +4936,8 @@ Projectiles: {
 	PrimeSeed.DisplayName: Prime Seed
 	PhoenixFlame.DisplayName: Phoenix Flame
 	LatticeBolt.DisplayName: Lattice Bolt
+	FirstArc.DisplayName: The First Blade
+	CodexCopy.DisplayName: Spectral Copy
 }
 
 Buffs: {

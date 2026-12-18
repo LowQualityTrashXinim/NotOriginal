@@ -46,11 +46,12 @@ namespace NotOriginal.Content.Projectiles
 					d.noGravity = true;
 				}
 			}
+			Projectile.localAI[1]++;
 		}
 
 		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
-			if (Projectile.localAI[1]++ > 3) {
-				return false; // only the first few ticks deal damage; the rest is the fading line
+			if (Projectile.localAI[1] > 4) {
+				return false; // only the first four ticks deal damage; the rest is the fading line (counted in AI, once per tick)
 			}
 			float _ = 0f;
 			return Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), Projectile.Center, Projectile.Center + Projectile.velocity, 14f, ref _);

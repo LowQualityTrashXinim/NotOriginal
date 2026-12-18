@@ -994,7 +994,7 @@ def main():
     save(frames(gyro_drone, 2), P + 'Friendly/GyroDrone')
     save(mandrake(), P + 'Friendly/MandrakeSentry')
     save(echo_knight(), P + 'Friendly/EchoKnight')
-    save(origin_minion(), P + 'Friendly/OriginMinion')
+    # The First Summoning minion draws The Original's own sprite since v0.7.1; origin_minion() now only makes its buff icon.
     save(frames(ant, 2), P + 'Friendly/FriendlyAnt')
     save(afterimage(), P + 'Friendly/AfterimageBlast')
 
