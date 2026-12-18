@@ -690,36 +690,36 @@ Boss weapons are crafted from their boss's material, and each one resonates with
 ### Magic
 | Weapon | Effect |
 |---|---|
-| Geode Wand | Fires a crystal that shatters into four homing shards |
-| Wisp Lantern | Releases three homing wisps |
-| Wildgrowth Tome | Sends a creeping vine along the ground |
-| Feint Tome | Bolts fly off in a random direction, then dart at the nearest enemy |
-| Chrono Spark | Bolts rewind back along their path, able to hit everything again |
-| Bloomheart Staff | Fires three homing petals; Each petal heals you 1 life when it hits |
-| Book of the Dead | Mummified hands burst from the ground under the cursor |
-| Duskflare Tome | A flare that bursts into eclipse fire and three homing moths |
-| Atlas of Elsewhere | Bolts vanish, then reappear behind the nearest enemy |
-| Scripture of Silence | Writes five rings of scripture around the cursor that go off one after another |
-| Twigsnap Wand | Fires a twig that snaps into two splinters |
-| Phantom Quill | Quills pass through walls |
-| Sunstaff | Casts a slow sun that pulses light as it travels |
+| Geode Wand | Crystals shatter into seeking shards when they hit an enemy; On walls they embed as clusters that shoot shards for 5 seconds |
+| Wisp Lantern | Hold to gather up to five wisps around the cursor, costing mana for each; Release to send them hunting |
+| Wildgrowth Tome | A vine crawls along the ground toward the cursor; It plants three blooms that burst when enemies come near |
+| Feint Tome | Casts gather blades around the cursor, up to six; Right-click to launch them all at the enemy nearest the cursor; Each blade in the volley adds 10% damage |
+| Chrono Spark | Bolts fly out, then rewind back along their path; On the way back they hit again for double damage and slow |
+| Bloomheart Staff | Petals heal you 1 life when they hit; At full life they store overgrowth instead; Right-click to release it as a bloom burst |
+| Book of the Dead | Bandaged hands burst from the ground under the cursor; Enemies they kill rise as mummies that fight for you, up to three |
+| Duskflare Tome | Casts alternate between dawn and dusk flares; An enemy struck by both within 2 seconds is eclipsed for a heavy hit |
+| Atlas of Elsewhere | Right-click to open a portal at the cursor, up to two; Bolts that enter one portal leave the other, aimed at an enemy and 60% stronger |
+| Scripture of Silence | Writes a sigil at the cursor; Casting on a sigil adds a verse instead, up to five; It goes off 1.5 seconds after its last verse, stronger with each |
+| Twigsnap Wand | Twigs snap in two when they hit an enemy; On the ground they become snares that snap at whatever crosses them |
+| Phantom Quill | Quills pass through walls; Half a second after a quill ends, the line it wrote strikes along its whole length |
+| Sunstaff | Hold to grow a sun at the staff's tip; mana drains while it grows; Release to fling it: bigger suns hit harder and wider |
 
 ### Summon
 | Weapon | Effect |
 |---|---|
-| Burrowling Staff | Summons a burrowling that bursts out of the ground under enemies |
-| Keeper's Censer | Summons a floating lantern that fires homing wisps |
-| Mossling Staff | Summons a mossling that rams and poisons enemies |
-| Squire's Banner | Summons a squire that charges in with a lance |
-| Clockwork Sentry Rod | Summons a clockwork turret that fires on every beat |
-| Pod Staff | Summons a pollen pod that spits homing petals |
-| Canopic Staff | Summons a canopic jar that releases homing spirits |
-| Mothlight Staff | Summons an eclipse moth that fires homing dust |
-| Compass Rose Staff | Summons a compass that fires four needles of light |
-| Choir of the Forsaken | Summons a forsaken angel that sings rings of light at enemies |
-| Wraithbell | Summons a floating bell that tolls when enemies come close |
-| Drone Remote | Summons a drone that fires lasers |
-| Shade Whip | 25 summon tag damage; Your summons' hits on the target have a 25% chance to strike again for half |
+| Burrowling Staff | Summons a burrowling that bursts up beneath enemies; Each eruption flings dirt clods |
+| Keeper's Censer | Places a lantern that shoots homing flames; Its glow sets nearby enemies alight |
+| Mossling Staff | Summons a poisonous mossling; Every fourth bite spits a moss glob that roots its target |
+| Squire's Banner | Summons a squire that charges with a lance; When you hit an enemy yourself, your squires rally and all charge it at once, harder |
+| Clockwork Sentry Rod | Places a clockwork sentry that fires brass bolts; On every fourth beat, all your clock sentries fire a synchronized volley |
+| Pod Staff | Places a pod sentry that stockpiles seed pods while nothing is near, up to six; It fires the whole stock as a salvo at the first enemy |
+| Canopic Staff | Places a canopic jar that lobs seeking curse orbs; Enemies that die near it fill it with souls; at four, it releases a homing spirit |
+| Mothlight Staff | Summons a moth that changes form every few seconds; Sun moths shed burning scales; eclipse moths dive through enemies |
+| Compass Rose Staff | Places a compass that fires four needles of light; The needles swing round to converge on its target |
+| Choir of the Forsaken | Summons an angel that sings notes at enemies; Every 3 seconds your angels sing together: a hymn ring that grows with the choir |
+| Wraithbell | Places a bell that tolls when enemies come close; Each toll adds a knell; the third knell dooms an enemy for a heavy hit |
+| Drone Remote | Summons a drone that fires lasers; Right-click to mark the enemy nearest the cursor; Drones focus a marked enemy and fire joined beams at it |
+| Shade Whip | Hits add a shade to the enemy; The third hit within 2 seconds tears the shades loose in a burst |
 
 ## New enemies (40)
 
@@ -850,11 +850,11 @@ Inspired by the synergy idea in LowQualityTrashXinim's Roguelike-Mod and rebuilt
 Goal: every weapon gets its own projectile (no more shared bolts) and a mechanic beyond "on swing, also shoot X": combos, charge-ups, right-click alt-fire, meters and stacking effects. It's done in batches, with a playtest between each:
 
 1. Wave 6 melee and ranged (24): done in v0.6.1
-2. Wave 6 magic and summon (26)
+2. Wave 6 magic and summon (26): done in v0.6.2
 3. Wave 5 (~45)
 4. Wave 4 (~30)
 5. Waves 1–3 (~45)
-6. The 11 original bosses' attack patterns
+6. The 11 original bosses' attack patterns: first four (pre-Hardmode) done in v0.6.2
 
 ## Shared tools (in `Wave6Rework.cs`)
 - `ChargeHeld`: hold to charge, release to fire. The item sets `channel` and spawns it with the ammo type in ai[0].
@@ -903,3 +903,73 @@ Removed (replaced by the above): SeedRound, OrbitingKhopesh, SunArrow, CoronaRou
 - [ ] Corona Rifle overheat timing: is the lockout too punishing?
 - [ ] Jackal Fangs and Shambler's Club: lodged projectiles follow the enemy and pop or rip correctly.
 - [ ] Multiplayer: a second player sees the orbiting wisps and khopeshes, charge aim, and lodged fangs in the right places.
+
+## Batch 2: wave 6 magic and summon
+| Weapon | Mechanic type | New projectiles |
+|---|---|---|
+| Geode Wand | shatter / wall clusters | GeodeCrystal, GeodeShard |
+| Wisp Lantern | channel: gather, release | LanternChannel, LanternWisp |
+| Wildgrowth Tome | ground crawler + proximity mines | GrowthVine, VineBloom |
+| Feint Tome | build-up + right-click volley | FeintBlade |
+| Chrono Spark | rewind along its path | ChronoBolt |
+| Bloomheart Staff | heal / overgrowth meter + right-click | HeartPetal, BloomBurst |
+| Book of the Dead | kills raise allies | TombHand, RisenMummy |
+| Duskflare Tome | alternating marks, combo proc | DuskFlare, DuskMoth |
+| Atlas of Elsewhere | right-click portals | AtlasPortal, AtlasBolt |
+| Scripture of Silence | stack verses on one sigil | ScriptureSigil |
+| Twigsnap Wand | split / ground snares | SnapTwig |
+| Phantom Quill | delayed line strike | PhantomQuillBolt, DelayedLine |
+| Sunstaff | channel: grow, fling | HeldSun |
+| Burrowling Staff | eruption debris | DirtClod |
+| Keeper's Censer | homing flames + burning aura | KeeperFlame |
+| Mossling Staff | every 4th bite roots | MossGlob |
+| Squire's Banner | your hits rally the squires | SquireLance |
+| Clockwork Sentry Rod | synchronized volleys on the beat | ClockBolt |
+| Pod Staff | stockpile, then salvo | PodSeed |
+| Canopic Staff | soul collection → spirit | CanopicCurse, CanopicSpirit |
+| Mothlight Staff | form swap: shooter / diver | MothScale |
+| Compass Rose Staff | converging sweep needles | CompassNeedle |
+| Choir of the Forsaken | choir-size hymn | ChoirNote, HymnRing |
+| Wraithbell | knell stacks → doom | KnellRing |
+| Drone Remote | right-click focus mark | RemoteLaser |
+| Shade Whip | 3-hit shade burst | ShadeBurst |
+
+Removed (replaced by the above): HealPetal, Duskflare, PulsingSun. The minion and sentry classes moved from `Wave6Friendly.cs` to `Wave6Rework2.cs` with the same names, so summoned minions and placed sentries carry over. Sprites: `tools/sprites/generate_rework2.py`.
+
+### Playtest checklist (rework batch 2)
+- [ ] Wisp Lantern and Sunstaff: holding drains mana sensibly; swapping items mid-hold doesn't leave stuck wisps or suns.
+- [ ] Feint Tome, Atlas portals, Bloomheart and Drone Remote: each right-click does its job and nothing else (no stray cast or summon).
+- [ ] Book of the Dead: mummies rise only from kills and walk over small steps.
+- [ ] Chrono Spark: the rewind looks right in multiplayer.
+- [ ] Squire's Banner: whip, melee and ranged hits rally the squires; minion hits don't.
+- [ ] Canopic Staff: kills near a jar fill it (four motes, then a spirit).
+- [ ] Choir hymn and Wraithbell knells: ring sizes look right.
+
+# Boss rework
+
+The original bosses ran a fixed attack cycle with one phase change. Reworked bosses:
+- **Random order:** the server picks each attack at random from the phase's pool, never repeating the last one.
+- **New attacks:** two each, one from the start and one in phase two.
+- **Desperation:** at 20% health they use a one-time signature attack (ai[3] / `Phase` = 2).
+- **Fair telegraphs:** dashes and slams show a warning line first (`HTelegraph`, harmless). Rootwarden's dash direction is now locked when the line appears.
+
+Shared tools live in `Content/NPCs/BossKit.cs` (server-side spawns, telegraphs, line beams, zones, rings, ground waves, falling hazards, `Pick`).
+
+## Batch 1: pre-Hardmode bosses
+| Boss | New attack | New phase-two attack | Desperation (20%) |
+|---|---|---|---|
+| Rootwarden | Thorn Lattice: three thorn beams cross where you stand | Canopy Slam: drops into the ground, shockwaves both ways | Overgrowth: root walls close in from both sides under seed rings |
+| Gloomcap Sovereign | Fairy Ring: two rings of spore mines, each with one gap | Mycelium Spread: crawling ground waves and falling spores | Spore Bloom: three spinning spore arms and pulse rings |
+| Mirage Matriarch | Quicksand: pits open where you're heading | Mirage Beams: every mirage aims a beam at you | Sandstorm: falling sand, sweeping lines, scarabs |
+| Cinderbell | Ember Rain: warned droplets fall around you | Chime Cross: a turning cross of fire beams, twice | Death Knell: eight tolls with ember spirals |
+
+Telegraphs added to old attacks: Rootwarden's Bark Charge, Gloomcap's Cap Slam, the Matriarch's Dune Sweep and Cinderbell's Bell Drop.
+
+### Playtest checklist (boss rework batch 1)
+- [ ] Each boss's desperation triggers once, at 20%, and the fight continues afterwards.
+- [ ] Fairy Ring gaps are wide enough to walk through, and the inner gap is on the far side.
+- [ ] Rootwarden's Canopy Slam lands on the ground (not inside it) on uneven terrain.
+- [ ] The Matriarch's Mirage Beams: is the second volley too dense with five mirages?
+- [ ] Cinderbell's Chime Cross: can you outrun the turning beams?
+- [ ] Multiplayer: attacks are the same for everyone, and warning lines appear for all players.
+- [ ] Difficulty: these bosses are now harder; check the fights still suit their place in progression (Rootwarden comes before King Slime).
