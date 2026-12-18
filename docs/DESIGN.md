@@ -1248,3 +1248,69 @@ Minions use `W7Minion` (`Common/Templates`), a shared follow/target/attack loop 
 | Surveyor Sentry Staff | Post-Cartographer | Starchart Vellum | Drone sentry beams enemies and pins them (+15% summon damage taken) |
 | Constellation Staff | Post-Moon Lord | V: luminite, stardust fragments | Star minions shoot star shards and are linked by burning constellation lines |
 | Prime Seed Staff | Post-Original | Origin Fragment | Cycles every 5 s between dashing, shooting and bursting at enemies |
+
+## Accessories (60)
+Accessories set a flag on `Wave7AccessoryPlayer` (`Common/Players`), which holds all their effects; each accessory is its own small file (base class `W7Accessory`).
+
+| Accessory | Rarity | Recipe | Effect |
+|---|---|---|---|
+| Lucky Pebble | White | V | 3% chance for any hit to deal double damage |
+| Feather Anklet | Blue | V | Hold Up while falling to glide down slowly; You take no fall damage while gliding |
+| Static Coil | Blue | V | Running builds a static charge over 3 seconds; Your next hit at full charge arcs lightning to another enemy |
+| Bandolier | Blue | V | 15% chance not to consume ammo |
+| Mana Thimble | Blue | V | Your first spell after 3 seconds without casting costs no mana |
+| Hunter's Whistle | Blue | V | Whip hits make your summons deal 10% more damage for 3 seconds |
+| Mushroom Charm | White | V | +3 life regeneration while standing still |
+| Sandbag Belt | White | V | Immune to knockback; 5% slower movement |
+| Firefly Locket | Blue | V | Critical hits release a firefly that seeks out another enemy |
+| Bone Dice | Green | V | Every hit rolls a die: a six deals 50% more damage, a one deals 20% less |
+| Heartbeat Drum | Blue | V | Every 15th hit heals you 5 life |
+| Obsidian Heart | Orange | V | Enemies that touch you catch fire; Getting hurt gives you 10% more damage for 2 seconds |
+| Granite Core | Blue | V | After 5 seconds without attacking, your next hit is a critical hit for 50% more damage |
+| Cactus Shell | White | V | Enemies that touch you are pricked: you deal 8% more damage to them for 4 seconds |
+| Gold Tooth | Blue | V | Enemies you kill drop 25% more coins |
+| Marble Laurel | Blue | V | 1% more damage for every 5% of life you're missing, up to 15% |
+| Rooted Sandals | White | Heartwood | While standing on grass: +2 life regeneration and +4 defense |
+| Acorn Locket | White | Heartwood | Kills have a 10% chance to drop a heart |
+| Quake Boots | Green | Loamhide | Landing after a fall of more than 10 tiles sends out a quake; The longer the fall, the bigger the quake |
+| Mycelial Network | Green | GlowcapFiber | Your hits plant spores in enemies, up to 5; Each spore deals 3 damage per second |
+| Wisp Ward | Green | WispWax | A wisp circles you and burns away one enemy projectile every 10 seconds |
+| Mirage Cloak | Green | MirageSilk | After you're hurt, enemies lose track of you for 2 seconds |
+| Ember Pouch | Orange | EmberBronze | Burning enemies that die spread hellfire to the enemies around them |
+| Briar Mantle | Orange | Thornhide | Below half life: +8 defense, and your hits poison enemies |
+| Crystal Heart Locket | LightRed | V | Once every 20 seconds, a hit on you is halved and shatters into crystal shards |
+| Pixie Charm | Pink | V | 20% longer flight time |
+| Venom Gland | LightRed | V | Melee and whip hits inflict Venom |
+| Titan Grip | Pink | V | 12% more melee damage and 25% more melee knockback; 10% slower melee attacks |
+| Retaliation Spring | Pink | V | After you're hurt, your next hit within 3 seconds deals 30% more damage |
+| Arcane Prism | Pink | V | Killing an enemy with magic refunds half the mana cost of your weapon |
+| Frost Core Pendant | LightPurple | V | Your hits have a 20% chance to chill enemies; Chilled enemies deal 10% less contact damage to you |
+| Phoenix Plume | Pink | V | While flying, you leave a trail of fire |
+| Sunleaf Bloom | Lime | V | +3 life regeneration in bright daylight on the surface |
+| Turtle Shell Pendant | Lime | V | Falling below a quarter of your life grants 20 defense and 15% damage reduction for 5 seconds; Can only happen once a minute |
+| Ectoplasm Veil | Yellow | V | 10% chance for an enemy projectile to pass through you harmlessly |
+| Beetle Carapace | Yellow | V | Every hit you take hardens your shell: the next hits deal 15% less, stacking to 45%; The shell softens 5 seconds after your last hit |
+| Lunar Compass | Red | V | 4% more damage for each class of weapon you've hit with in the last 5 seconds |
+| Fragment Prism | Red | V | Every 10 seconds the light shifts: 15% more melee, then ranged, then magic, then summon damage |
+| Tidepool Charm | Pink | SirenScale | In water or rain: 15% faster movement and +2 life regeneration |
+| Duelist's Sash | Pink | ValorShard | While only one enemy is within 30 tiles: 12% more damage and +6 defense |
+| Challenge Gauntlet | Pink | ValorShard | Bosses take 8% more damage from you; You take 8% more damage from bosses, and from enemy projectiles while a boss is alive |
+| Spectrum Lens | Pink | PrismShard | Every third hit is prismatic: 25% more damage and ignores 10 defense |
+| Gearbox | LightPurple | CogAlloy | 8% faster attacks for 3 seconds after you switch weapons |
+| Echo Charm | LightPurple | EchoCrystal | Hits have a 1 in 7 chance to echo a moment later for 40% damage |
+| Tuning Peg | LightPurple | EchoCrystal | Hitting the same enemy again within a second adds 2% damage, up to 20%; Switching targets starts over |
+| Permafrost Band | LightPurple | RimeShard | Your first hit on each enemy chills it; Chilled enemies take 12% more damage from you |
+| Snowglobe | LightPurple | RimeShard | Every 15 seconds, if enemies are close, a frost nova freezes them for 1 second; Bosses aren't frozen, but still take the hit |
+| Index Card | Yellow | ArchiveFragment | 2% more damage for each kind of enemy you've hit in the last 10 seconds, up to 10% |
+| Errant Quill | Yellow | ArchiveFragment | Critical hits leave an ink glyph that bursts a second later for 50% damage |
+| Pollinator's Wreath | Yellow | BloomCore | Your summons' hits heal you 1 life, once per second |
+| Thorny Corsage | Yellow | BloomCore | Healing 10 or more life at once throws out four petals |
+| Scarab Brooch | Yellow | PharaohsGilt | Getting hurt sends three golden scarabs after your enemies |
+| Sand Timer | Yellow | PharaohsGilt | Every 30 seconds, your attacks are 20% faster for 5 seconds |
+| Comet Tail | Yellow | StarlitPlume | Falling fast leaves a trail of stardust that seeks out enemies |
+| Plume Quill | Yellow | StarlitPlume | Magic critical hits throw a homing star |
+| Penumbral Shroud | Cyan | PenumbralSilk | While you stand in darkness: 15% more damage and 5% more critical strike chance |
+| Meridian Line | Red | StarchartVellum | Projectiles that have travelled more than 25 tiles deal 20% more damage |
+| Looking Glass | Purple | MirrorEssence | Every 6 seconds, your next hit lands twice as hard |
+| Primordial Ember | Purple | OriginFragment | 10% more damage; Your hits have a 20% chance to inflict a random debuff |
+| Godspark Locket | Purple | Godspark | 12% more damage and 8% more critical strike chance; Every 10th hit calls down a godspark for triple damage |

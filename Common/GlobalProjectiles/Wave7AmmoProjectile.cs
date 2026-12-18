@@ -28,8 +28,10 @@ namespace NotOriginal.Common.GlobalProjectiles
 
 		public IAmmoHooks hooks;
 		public int generation;
+		public Vector2 spawnPos;
 
 		public override void OnSpawn(Projectile projectile, IEntitySource source) {
+			spawnPos = projectile.Center;
 			if (source is EntitySource_ItemUse use && use.Item?.ModItem is IAmmoHooks h && projectile.friendly) {
 				hooks = h;
 			}

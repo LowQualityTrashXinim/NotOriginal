@@ -59,6 +59,10 @@ namespace NotOriginal.Common.GlobalNPCs
 		public int cursed;
 		public int pinned;
 		public int bellHits;
+		public int pricked;
+		public int spores;
+		public int sporeTime;
+		public bool chilledOnce;
 
 		public override bool PreAI(NPC npc) {
 			if (bubbled > 0) {
@@ -123,6 +127,12 @@ namespace NotOriginal.Common.GlobalNPCs
 			}
 			if (pinned > 0) {
 				pinned--;
+			}
+			if (pricked > 0) {
+				pricked--;
+			}
+			if (sporeTime > 0 && --sporeTime == 0) {
+				spores = 0;
 			}
 			if (seedTime > 0 && --seedTime == 0 && seedOwner == Main.myPlayer && seeds > 0) {
 				Player sp = Main.player[seedOwner];
@@ -199,7 +209,20 @@ namespace NotOriginal.Common.GlobalNPCs
 			}
 		}
 
+		public override void UpdateLifeRegen(NPC npc, ref int damage) {
+			if (spores > 0) {
+				if (npc.lifeRegen > 0) {
+					npc.lifeRegen = 0;
+				}
+				npc.lifeRegen -= spores * 6;
+				damage = Math.Max(damage, spores);
+			}
+		}
+
 		public override void DrawEffects(NPC npc, ref Color drawColor) {
+			if (spores > 0 && Main.rand.NextBool(8)) {
+				Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.GlowingMushroom, 0, -1f, 100, default, 0.8f).noGravity = true;
+			}
 			if (frozen > 0 && !npc.boss) {
 				drawColor = Color.Lerp(drawColor, new Color(150, 220, 255), 0.6f);
 			}

@@ -953,7 +953,7 @@ Items: {
 
 	CometTail: {
 		DisplayName: Comet Tail
-		Tooltip: While you move very fast, you leave a trail of stardust that damages enemies
+		Tooltip: Falling fast leaves a trail of stardust that seeks out enemies
 	}
 
 	DeferredHourglass: {
@@ -4011,6 +4011,365 @@ Items: {
 			It strikes like a blade, then shoots like a bow, then bursts like a spell
 			'''
 	}
+
+	LuckyPebble: {
+		DisplayName: Lucky Pebble
+		Tooltip: 3% chance for any hit to deal double damage
+	}
+
+	FeatherAnklet: {
+		DisplayName: Feather Anklet
+		Tooltip:
+			'''
+			Hold Up while falling to glide down slowly
+			You take no fall damage while gliding
+			'''
+	}
+
+	StaticCoil: {
+		DisplayName: Static Coil
+		Tooltip:
+			'''
+			Running builds a static charge over 3 seconds
+			Your next hit at full charge arcs lightning to another enemy
+			'''
+	}
+
+	Bandolier: {
+		DisplayName: Bandolier
+		Tooltip: 15% chance not to consume ammo
+	}
+
+	ManaThimble: {
+		DisplayName: Mana Thimble
+		Tooltip: Your first spell after 3 seconds without casting costs no mana
+	}
+
+	HuntersWhistle: {
+		DisplayName: Hunter's Whistle
+		Tooltip: Whip hits make your summons deal 10% more damage for 3 seconds
+	}
+
+	MushroomCharm: {
+		DisplayName: Mushroom Charm
+		Tooltip: +3 life regeneration while standing still
+	}
+
+	SandbagBelt: {
+		DisplayName: Sandbag Belt
+		Tooltip:
+			'''
+			Immune to knockback
+			5% slower movement
+			'''
+	}
+
+	FireflyLocket: {
+		DisplayName: Firefly Locket
+		Tooltip: Critical hits release a firefly that seeks out another enemy
+	}
+
+	BoneDice: {
+		DisplayName: Bone Dice
+		Tooltip: Every hit rolls a die: a six deals 50% more damage, a one deals 20% less
+	}
+
+	HeartbeatDrum: {
+		DisplayName: Heartbeat Drum
+		Tooltip: Every 15th hit heals you 5 life
+	}
+
+	ObsidianHeart: {
+		DisplayName: Obsidian Heart
+		Tooltip:
+			'''
+			Enemies that touch you catch fire
+			Getting hurt gives you 10% more damage for 2 seconds
+			'''
+	}
+
+	GraniteCore: {
+		DisplayName: Granite Core
+		Tooltip: After 5 seconds without attacking, your next hit is a critical hit for 50% more damage
+	}
+
+	CactusShell: {
+		DisplayName: Cactus Shell
+		Tooltip: Enemies that touch you are pricked: you deal 8% more damage to them for 4 seconds
+	}
+
+	GoldTooth: {
+		DisplayName: Gold Tooth
+		Tooltip: Enemies you kill drop 25% more coins
+	}
+
+	MarbleLaurel: {
+		DisplayName: Marble Laurel
+		Tooltip: 1% more damage for every 5% of life you're missing, up to 15%
+	}
+
+	RootedSandals: {
+		DisplayName: Rooted Sandals
+		Tooltip: While standing on grass: +2 life regeneration and +4 defense
+	}
+
+	AcornLocket: {
+		DisplayName: Acorn Locket
+		Tooltip: Kills have a 10% chance to drop a heart
+	}
+
+	QuakeBoots: {
+		DisplayName: Quake Boots
+		Tooltip:
+			'''
+			Landing after a fall of more than 10 tiles sends out a quake
+			The longer the fall, the bigger the quake
+			'''
+	}
+
+	MycelialNetwork: {
+		DisplayName: Mycelial Network
+		Tooltip:
+			'''
+			Your hits plant spores in enemies, up to 5
+			Each spore deals 3 damage per second
+			'''
+	}
+
+	WispWard: {
+		DisplayName: Wisp Ward
+		Tooltip: A wisp circles you and burns away one enemy projectile every 10 seconds
+	}
+
+	MirageCloak: {
+		DisplayName: Mirage Cloak
+		Tooltip: After you're hurt, enemies lose track of you for 2 seconds
+	}
+
+	EmberPouch: {
+		DisplayName: Ember Pouch
+		Tooltip: Burning enemies that die spread hellfire to the enemies around them
+	}
+
+	BriarMantle: {
+		DisplayName: Briar Mantle
+		Tooltip: Below half life: +8 defense, and your hits poison enemies
+	}
+
+	CrystalHeartLocket: {
+		DisplayName: Crystal Heart Locket
+		Tooltip: Once every 20 seconds, a hit on you is halved and shatters into crystal shards
+	}
+
+	PixieCharm: {
+		DisplayName: Pixie Charm
+		Tooltip: 20% longer flight time
+	}
+
+	VenomGland: {
+		DisplayName: Venom Gland
+		Tooltip: Melee and whip hits inflict Venom
+	}
+
+	TitanGrip: {
+		DisplayName: Titan Grip
+		Tooltip:
+			'''
+			12% more melee damage and 25% more melee knockback
+			10% slower melee attacks
+			'''
+	}
+
+	RetaliationSpring: {
+		DisplayName: Retaliation Spring
+		Tooltip: After you're hurt, your next hit within 3 seconds deals 30% more damage
+	}
+
+	ArcanePrism: {
+		DisplayName: Arcane Prism
+		Tooltip: Killing an enemy with magic refunds half the mana cost of your weapon
+	}
+
+	FrostCorePendant: {
+		DisplayName: Frost Core Pendant
+		Tooltip:
+			'''
+			Your hits have a 20% chance to chill enemies
+			Chilled enemies deal 10% less contact damage to you
+			'''
+	}
+
+	PhoenixPlume: {
+		DisplayName: Phoenix Plume
+		Tooltip: While flying, you leave a trail of fire
+	}
+
+	SunleafBloom: {
+		DisplayName: Sunleaf Bloom
+		Tooltip: +3 life regeneration in bright daylight on the surface
+	}
+
+	TurtleShellPendant: {
+		DisplayName: Turtle Shell Pendant
+		Tooltip:
+			'''
+			Falling below a quarter of your life grants 20 defense and 15% damage reduction for 5 seconds
+			Can only happen once a minute
+			'''
+	}
+
+	EctoplasmVeil: {
+		DisplayName: Ectoplasm Veil
+		Tooltip: 10% chance for an enemy projectile to pass through you harmlessly
+	}
+
+	BeetleCarapace: {
+		DisplayName: Beetle Carapace
+		Tooltip:
+			'''
+			Every hit you take hardens your shell: the next hits deal 15% less, stacking to 45%
+			The shell softens 5 seconds after your last hit
+			'''
+	}
+
+	LunarCompass: {
+		DisplayName: Lunar Compass
+		Tooltip: 4% more damage for each class of weapon you've hit with in the last 5 seconds
+	}
+
+	FragmentPrism: {
+		DisplayName: Fragment Prism
+		Tooltip: Every 10 seconds the light shifts: 15% more melee, then ranged, then magic, then summon damage
+	}
+
+	TidepoolCharm: {
+		DisplayName: Tidepool Charm
+		Tooltip: In water or rain: 15% faster movement and +2 life regeneration
+	}
+
+	DuelistsSash: {
+		DisplayName: Duelist's Sash
+		Tooltip: While only one enemy is within 30 tiles: 12% more damage and +6 defense
+	}
+
+	ChallengeGauntlet: {
+		DisplayName: Challenge Gauntlet
+		Tooltip:
+			'''
+			Bosses take 8% more damage from you
+			You take 8% more damage from bosses, and from enemy projectiles while a boss is alive
+			'''
+	}
+
+	SpectrumLens: {
+		DisplayName: Spectrum Lens
+		Tooltip: Every third hit is prismatic: 25% more damage and ignores 10 defense
+	}
+
+	Gearbox: {
+		DisplayName: Gearbox
+		Tooltip: 8% faster attacks for 3 seconds after you switch weapons
+	}
+
+	EchoCharm: {
+		DisplayName: Echo Charm
+		Tooltip: Hits have a 1 in 7 chance to echo a moment later for 40% damage
+	}
+
+	TuningPeg: {
+		DisplayName: Tuning Peg
+		Tooltip:
+			'''
+			Hitting the same enemy again within a second adds 2% damage, up to 20%
+			Switching targets starts over
+			'''
+	}
+
+	PermafrostBand: {
+		DisplayName: Permafrost Band
+		Tooltip:
+			'''
+			Your first hit on each enemy chills it
+			Chilled enemies take 12% more damage from you
+			'''
+	}
+
+	Snowglobe: {
+		DisplayName: Snowglobe
+		Tooltip:
+			'''
+			Every 15 seconds, if enemies are close, a frost nova freezes them for 1 second
+			Bosses aren't frozen, but still take the hit
+			'''
+	}
+
+	IndexCard: {
+		DisplayName: Index Card
+		Tooltip: 2% more damage for each kind of enemy you've hit in the last 10 seconds, up to 10%
+	}
+
+	ErrantQuill: {
+		DisplayName: Errant Quill
+		Tooltip: Critical hits leave an ink glyph that bursts a second later for 50% damage
+	}
+
+	PollinatorsWreath: {
+		DisplayName: Pollinator's Wreath
+		Tooltip: Your summons' hits heal you 1 life, once per second
+	}
+
+	ThornyCorsage: {
+		DisplayName: Thorny Corsage
+		Tooltip: Healing 10 or more life at once throws out four petals
+	}
+
+	ScarabBrooch: {
+		DisplayName: Scarab Brooch
+		Tooltip: Getting hurt sends three golden scarabs after your enemies
+	}
+
+	SandTimer: {
+		DisplayName: Sand Timer
+		Tooltip: Every 30 seconds, your attacks are 20% faster for 5 seconds
+	}
+
+	PlumeQuill: {
+		DisplayName: Plume Quill
+		Tooltip: Magic critical hits throw a homing star
+	}
+
+	PenumbralShroud: {
+		DisplayName: Penumbral Shroud
+		Tooltip: While you stand in darkness: 15% more damage and 5% more critical strike chance
+	}
+
+	MeridianLine: {
+		DisplayName: Meridian Line
+		Tooltip: Projectiles that have travelled more than 25 tiles deal 20% more damage
+	}
+
+	LookingGlass: {
+		DisplayName: Looking Glass
+		Tooltip: Every 6 seconds, your next hit lands twice as hard
+	}
+
+	PrimordialEmber: {
+		DisplayName: Primordial Ember
+		Tooltip:
+			'''
+			10% more damage
+			Your hits have a 20% chance to inflict a random debuff
+			'''
+	}
+
+	GodsparkLocket: {
+		DisplayName: Godspark Locket
+		Tooltip:
+			'''
+			12% more damage and 8% more critical strike chance
+			Every 10th hit calls down a godspark for triple damage
+			'''
+	}
 }
 
 NPCs: {
@@ -4565,6 +4924,8 @@ Projectiles: {
 	ConstellationStar.DisplayName: Star
 	SurveyorSentry.DisplayName: Surveyor
 	PrimeSeed.DisplayName: Prime Seed
+	PhoenixFlame.DisplayName: Phoenix Flame
+	LatticeBolt.DisplayName: Lattice Bolt
 }
 
 Buffs: {
