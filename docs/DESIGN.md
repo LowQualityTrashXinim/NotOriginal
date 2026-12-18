@@ -1,5 +1,7 @@
 # Not Original — Design Document
 
+What to test, and how to report it: see `docs/PLAYTEST.md`.
+
 *Living document. Updated as content is built.*
 
 ## Theme: Echoes
@@ -112,13 +114,6 @@ The source follows ExampleMod's layout: the folder is the namespace, and each fi
 2. Echo gear: craft **Echo Crystals** at a Mythril/Orichalcum Anvil from Hallowed Bars, a Crystal Shard and Souls of Light and Night.
 3. Mimesis: needs Moon Lord defeated in the world. Craft and place the **Altar of Reflection**, craft a **Mirror Sigil**, then right-click the altar at night.
 
-### Things to watch when playtesting
-- Rootwarden balance: about 1,400 HP in Normal. It's meant to be beatable with wooden or copper gear, but not trivial.
-- Mimesis: 220,000 HP / 80 defense. Tuned for endgame Moon Lord gear, so check fight length in Expert.
-- Mirror Ward (Mimetic set) only plays its dodge effects on the dodging player's own client in multiplayer.
-
----
-
 # Wave 2
 
 ## Updated progression
@@ -215,15 +210,6 @@ New items are in **bold**. In total: 30 weapons (8 melee, 8 ranged, 7 magic, 7 s
 - Added 3 bosses, 20 weapons, 3 class armor sets, 5 effect potions and their materials, bags, trophies and Boss Checklist entries.
 - Shared boss plumbing now lives in `Content/NPCs/BossBase.cs`; tag damage and the Echolocation glow are in `Content/Buffs/TagBuffs.cs`; potion effects are in `Common/Players/PotionPlayer.cs`.
 - Sprites: `tools/sprites/generate_wave2.py` (it reuses `generate.py`). `tools/list_textures.py` lists any texture the code expects but that doesn't exist yet.
-
-### Playtest checklist (wave 2)
-- **Gloomcap Sovereign:** should take roughly 1–2 minutes with post-Eye of Cthulhu gear (gold/platinum tier). Spore clouds linger, so check they don't fill the arena.
-- **Cantor of the Deep:** the paired rings in phase two need a dodge window. If it feels unfair, raise the 18-tick gap in `CantorOfTheDeep.SonicRings`.
-- **Archivist:** in phase two every attack replays about 1.25 s later. Ink Lines are the attack most likely to stack up, so watch them.
-- **Encore Potion:** it shouldn't trigger while the cooldown debuff is active, and it shouldn't stack with other revive effects.
-- **Multiplayer:** the Whirlpool pull runs on each client for its own player. Mirrorglass and Mirror Ward dodge effects only show on the dodging player's own screen.
-
----
 
 # Wave 3
 
@@ -327,16 +313,6 @@ Each one has a unique mechanic and is not an upgrade or downgrade of anything in
 - Added 3 bosses (Cinderbell, Rimeheart, Starfall Herald), 20 weapons, 3 class armor sets (Ember Bronze for melee, Rimeglass for magic, Starfall for ranged), 5 potions and 10 accessories.
 - New code: potion effects are in `Common/Players/PotionPlayer.cs`; accessory effects are in `Common/Players/AccessoryPlayer.cs`; the Chilled, Dazed, Lulled, Bounty and Starlace debuffs are in `Content/Buffs/Wave3Debuffs.cs`; Ricochet is a `GlobalProjectile` in `AccessoryProjectiles.cs`.
 - Sprites are in `tools/sprites/generate_wave3.py`.
-
-### Playtest checklist (wave 3)
-- **Rimeheart's Frost Beams** last 150 ticks and turn 0.011 rad/tick, so a full sweep is about 95°. If they feel inescapable in phase 2, lower the turn speed.
-- **Starfall Herald's Constellation** links each node to the one two steps ahead, so watch for the star shape and step outside it.
-- **Siren's Lullaby and Tolling Charm** only affect non-boss enemies.
-- **Deferred Hourglass** halves every hit up front, and the other half arrives 3 s later unless you land 3 hits first. It can kill you when the debt comes due, which is intended.
-- **Marginalia Bookmark and Fractured Self** skip summons, channelled weapons and held-projectile weapons (spears, yoyos, rapiers, whips, boomerangs).
-- **Blink Potion** is disabled while a vanilla dash accessory (Tabi, Shield of Cthulhu) is equipped, so the double-taps don't clash.
-
----
 
 # Wave 4
 
@@ -445,16 +421,6 @@ Rootwarden (pre-King Slime) → Gloomcap Sovereign (post-Eye) → **Mirage Matri
 - New code: `Content/Buffs/Wave4Buffs.cs` (Sapped, Appraised, Prism/Sunfire tags, Aria verses); wave 4 accessory hooks are in `AccessoryPlayer.Wave4Tick`/`Wave4OnHit`; `Common/Utilities/WorldHelper.cs` holds the ground finder.
 - **Fix during review:** `NPC.NewNPC` overwrites `ai[]` after `SetDefaults`, so The Original now enters its intro on its first AI tick instead of in `SetDefaults`.
 - Sprites are in `tools/sprites/generate_wave4.py`.
-
-### Playtest checklist (wave 4)
-- **Mirage Matriarch:** the shadow under the real one is the only tell. If it's too hard to read, make the mirages more transparent in `PreDraw`.
-- **The Original** (480k HP) is meant to be the hardest fight in the mod. In phase 2 it combines attacks in pairs (Root+Frost, Sonic+Constellation, Ink+Walls), so watch the Ink+Walls pair in particular.
-- **Crescendo:** misses reset the stacks, so spraying at nothing resets it. That's intended.
-- **Undertow Potion** pulls enemies toward you on hit. It doesn't affect bosses or knockback-immune enemies.
-- **Ambusher's Veil:** the double-damage hit is used up by the next hit of any kind, including minion hits.
-- **Appraiser's Monocle:** only one enemy is marked at a time; marking a new one clears the old mark.
-
----
 
 # Wave 5
 
@@ -590,17 +556,6 @@ Each one has its own mechanic and isn't an upgrade or downgrade of anything in v
   - `Wave5GlobalProjectile` (in `Wave5Ranged.cs`): Woodpecker, Frostbore, Echo Chamber, Seven Years and Errata Slip, which keep your ammo but add an effect.
 - Enemy pulls (Riptide Trident, Gravity Well) move enemies on the server only, so they stay in sync in multiplayer.
 - Sprites are in `tools/sprites/generate_wave5.py`.
-
-### Playtest checklist (wave 5)
-- **Errata Slip** re-fires shots that time out without hitting anything. It skips stationary effects, minions, held weapons, whips, yoyos and boomerangs. Watch for odd interactions with weapons from other mods.
-- **Event Horizon** slows enemy projectiles on your own screen only. In multiplayer, the server may snap them forward again; that's expected.
-- **Shroud Potion** uses the same "don't target this enemy type" mechanism as the Royal Gel. Bosses ignore it.
-- **Execution Scroll** combined with high-damage weapons can make mid-size enemies very quick to finish; that's the point, but check that it doesn't feel automatic.
-- **Bouncecap** stomps count as contact, so you take no damage from the enemy you land on.
-- **Mimic's Mask** returns debuffs to the enemy that last hit you, or else to the nearest enemy. Many player-only debuffs (such as Darkness) do nothing to enemies.
-- **Leviathan Harpoon** and **Bubble Prison** don't drag or trap bosses or knockback-immune enemies.
-
----
 
 # Wave 6
 
@@ -844,19 +799,6 @@ Inspired by the synergy idea in LowQualityTrashXinim's Roguelike-Mod and rebuilt
 - Multiplayer: attack selection is server-only (`Next()` returns early on clients); the Dune Sovereign's wind direction comes from synced positions.
 - Compiles with 0 errors and 0 warnings; `tools/list_textures.py` reports only known false positives.
 
-### Playtest checklist (wave 6)
-- [ ] Each summon works only in its place and time, and shows its message otherwise.
-- [ ] Leaving the arena enrages the boss (red tint, chat message), and returning calms it.
-- [ ] Ser Mirrin's stance follows your held weapon class; hitting its Guard triggers a Counter.
-- [ ] Tick & Tock: loot drops only after both are dead; the survivor speeds up.
-- [ ] Heartbloom's shield drops once all of its pods are dead.
-- [ ] Penumbra: the safe circles are drawn and protect you in the dark half (also check in multiplayer).
-- [ ] The Unwritten: Abandon phase (shades), then Last Prayer; dialogue lines appear.
-- [ ] Resonance tooltips turn gold when the partner is carried, and the perks fire.
-- [ ] Owning a boss's trophy boosts its Expert accessory.
-- [ ] Enemies spawn in the right tiers and biomes; sprite frames line up.
-- [ ] Potion buffs show their icons, and their effects work.
-
 # Weapon rework
 
 Goal: every weapon gets its own projectile (no more shared bolts) and a mechanic beyond "on swing, also shoot X": combos, charge-ups, right-click alt-fire, meters and stacking effects. It's done in batches, with a playtest between each:
@@ -905,17 +847,6 @@ Goal: every weapon gets its own projectile (no more shared bolts) and a mechanic
 
 Removed (replaced by the above): SeedRound, OrbitingKhopesh, SunArrow, CoronaRound, SextantRound. Sprites: `tools/sprites/generate_rework1.py`.
 
-### Playtest checklist (rework batch 1)
-- [ ] Riposte: right-click parry negates a hit, shows the counter-slash, and the next hit triples (also check that the 1 s cooldown feels right).
-- [ ] Wickblade and Khopesh of Kings: orbiting projectiles vanish when you switch weapons, and right-click launches them.
-- [ ] Pebble Shotsling and Sunbarge Bow: holding charges (the bow points at the cursor), releasing fires, and only one arrow is used per shot.
-- [ ] Mossmaul slam triggers when you swing while falling.
-- [ ] Umbra Edge: the moon catches the sun often enough for eclipses to happen in normal use.
-- [ ] Meridian: alternating swings at a moving cursor still form star nodes.
-- [ ] Corona Rifle overheat timing: is the lockout too punishing?
-- [ ] Jackal Fangs and Shambler's Club: lodged projectiles follow the enemy and pop or rip correctly.
-- [ ] Multiplayer: a second player sees the orbiting wisps and khopeshes, charge aim, and lodged fangs in the right places.
-
 ## Batch 2: wave 6 magic and summon
 | Weapon | Mechanic type | New projectiles |
 |---|---|---|
@@ -948,15 +879,6 @@ Removed (replaced by the above): SeedRound, OrbitingKhopesh, SunArrow, CoronaRou
 
 Removed (replaced by the above): HealPetal, Duskflare, PulsingSun. The minion and sentry classes moved from `Wave6Friendly.cs` to `Wave6Rework2.cs` with the same names, so summoned minions and placed sentries carry over. Sprites: `tools/sprites/generate_rework2.py`.
 
-### Playtest checklist (rework batch 2)
-- [ ] Wisp Lantern and Sunstaff: holding drains mana sensibly; swapping items mid-hold doesn't leave stuck wisps or suns.
-- [ ] Feint Tome, Atlas portals, Bloomheart and Drone Remote: each right-click does its job and nothing else (no stray cast or summon).
-- [ ] Book of the Dead: mummies rise only from kills and walk over small steps.
-- [ ] Chrono Spark: the rewind looks right in multiplayer.
-- [ ] Squire's Banner: whip, melee and ranged hits rally the squires; minion hits don't.
-- [ ] Canopic Staff: kills near a jar fill it (four motes, then a spirit).
-- [ ] Choir hymn and Wraithbell knells: ring sizes look right.
-
 ## Batch 3: wave 5 (deepening pass)
 Wave 5 already met the rework bar (every weapon has its own projectile; most have a real mechanic: wind-up, lunge, heat, motes, replays, growth stages). The 11 that only fired something got a second layer:
 
@@ -975,13 +897,6 @@ Wave 5 already met the rework bar (every weapon has its own projectile; most hav
 | Inkwell | Pots landing on your puddle feed it (wider, stronger, refreshed; up to 3) |
 
 Left as they were: the whips (they already have tag mechanics: spores, chorus, Fortissimo's crescendo) and every other wave 5 weapon.
-
-### Playtest checklist (rework batch 3)
-- [ ] Glowcap Mace: batting caps feels possible on purpose, not only by luck.
-- [ ] Riptide Trident: the surge doesn't carry you into lava or off ledges too easily.
-- [ ] Frostbore Rifle: frostbite triggers when sweeping your aim, but not constantly from a single stream.
-- [ ] Hourglass and Spore Mortar right-click: nothing extra fires.
-- [ ] Bubble Prison: a popped enemy stops floating in multiplayer (the bubble buff is removed on the caster's client).
 
 ## Batch 4: wave 4 (deepening pass)
 Like wave 5, wave 4 already had its own projectile on every weapon. Kept as they were: Epilogue (chapters), Crescendo, Aria (verses), the three "random earlier weapon" items, the whips (tag effects), Echo Legion and First Summoning. The other 15 got a second layer:
@@ -1006,13 +921,6 @@ Like wave 5, wave 4 already had its own projectile on every weapon. Kept as they
 
 New projectile: SapPuddle (`tools/sprites/generate_rework4.py`).
 
-### Playtest checklist (rework batch 4)
-- [ ] Reverberating Chakram and Thunderhead right-clicks fire nothing extra.
-- [ ] Mirage Khopesh: the triple crescent triggers while running and dashing, not while walking.
-- [ ] Dune Tome: a fully grown tornado isn't too strong against crowds.
-- [ ] Soul Lantern: kills by its own soul bolts don't extend it (intended), and other kills do.
-- [ ] Spiral Shot: the wider helix still hits things in front of you.
-
 ## Batch 5: waves 1–3 (deepening pass)
 These are the earliest weapons, and many already had a mechanic: Rhythm Blade's timing, Rimecleaver's shatter, Metronome, Requiem, Doppelganger's mirrored bullets, Astrolabe Rifle's star links, Ember Rapier, Mirrorbreaker, Paradox Lens, the Grand Pendulum, and the Erratum and Starlace whips. Those stay. The other 13 got a second layer:
 
@@ -1033,13 +941,6 @@ These are the earliest weapons, and many already had a mechanic: Rhythm Blade's 
 | Hailstorm Repeater | Every sixth arrow calls a column of hail on the cursor |
 
 No new sprites (Thornlash uses the shared delayed burst; the rest use existing projectiles).
-
-### Playtest checklist (rework batch 5)
-- [ ] Thornpike's tipper triggers at the end of the thrust and not up close.
-- [ ] The Acorn Slingshot's bounce bonus is worth aiming for, but not overpowered before King Slime.
-- [ ] Verdant Wand's +2 life doesn't make the first boss trivial.
-- [ ] Spore Wand: standing in your own cloud to cast feels like a choice, not an accident.
-- [ ] Bellmouth's point-blank range feels right.
 
 ## Rework summary
 All six weapon batches and all three boss batches are done (v0.6.1–v0.6.5).
@@ -1066,15 +967,6 @@ Shared tools live in `Content/NPCs/BossKit.cs` (server-side spawns, telegraphs, 
 
 Telegraphs added to old attacks: Rootwarden's Bark Charge, Gloomcap's Cap Slam, the Matriarch's Dune Sweep and Cinderbell's Bell Drop.
 
-### Playtest checklist (boss rework batch 1)
-- [ ] Each boss's desperation triggers once, at 20%, and the fight continues afterwards.
-- [ ] Fairy Ring gaps are wide enough to walk through, and the inner gap is on the far side.
-- [ ] Rootwarden's Canopy Slam lands on the ground (not inside it) on uneven terrain.
-- [ ] The Matriarch's Mirage Beams: is the second volley too dense with five mirages?
-- [ ] Cinderbell's Chime Cross: can you outrun the turning beams?
-- [ ] Multiplayer: attacks are the same for everyone, and warning lines appear for all players.
-- [ ] Difficulty: these bosses are now harder; check the fights still suit their place in progression (Rootwarden comes before King Slime).
-
 ## Batch 2: early Hardmode bosses
 | Boss | New attack | New phase-two attack | Desperation (20%) |
 |---|---|---|---|
@@ -1084,13 +976,6 @@ Telegraphs added to old attacks: Rootwarden's Bark Charge, Gloomcap's Cap Slam, 
 | The Archivist | Margin Notes: ink zones written across two rows | Redaction: bars strike down the page, top to bottom | Burn the Archive: falling pages, crossed ink lines, page fans (plus a new dialogue line) |
 
 Telegraphs added to old attacks: Cantor's Siren Dash and Refractor's Rainbow Dash (direction now locked when the line appears). Refractor and Rimeheart had only three attacks each; they now have five in phase two.
-
-### Playtest checklist (boss rework batch 2)
-- [ ] Echo Chorus: there is always a safe pocket.
-- [ ] Prism Cage: the box is fair to stay inside while the bolts come.
-- [ ] Absolute Zero: the chill plus four beams isn't too much at the boss's place in progression.
-- [ ] Margin Notes: crossing a row through already-burst cells works as an escape.
-- [ ] The Archivist's desperation line appears once.
 
 ## Batch 3: the late bosses
 - **Starfall Herald:** the full treatment.
@@ -1105,12 +990,6 @@ Telegraphs added to old attacks: Cantor's Siren Dash and Refractor's Rainbow Das
   - New originals: Fairy Ring (Gloomcap), Mirage Beams (Matriarch), Chime Cross (Cinderbell) and Prism Cage (Refractor).
   - Attacks are picked at random. Phase two still pairs each attack with another (index + 3), and First Sin still follows.
   - It has no separate desperation attack, because its First Sin phase (15%) already is one.
-
-### Playtest checklist (boss rework batch 3)
-- [ ] Herald's Starfall: the gaps between columns are wide enough to stand in.
-- [ ] Mimesis: Probe Barrage in the reflection phase (bolts from both sides) is readable.
-- [ ] The Original's phase-two pairs: watch Prism Cage with Ink Lines, Fairy Ring with Prism Cage, and Constellation with Mirage Beams. These may be too dense; tell me which ones are unfair.
-- [ ] Multiplayer: the Herald's phase-two star burst sound plays once per attack.
 
 # v0.6.6: file restructure
 - Split the 153 wave files into 675 files in ExampleMod's layout (see "File layout" near the top). No behaviour changed: same 970 classes, same class names, and the sprites regenerate pixel-identical.

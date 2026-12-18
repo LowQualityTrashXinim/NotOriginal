@@ -1,0 +1,131 @@
+# Playtest guide (v0.7.4, single player)
+
+A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
+with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
+
+Everything is built and compiles, but most of wave 7 (100 weapons, 60 accessories) and the 34 sword slashes have never been run in game.
+
+## How to report
+Anything works, but this shape is quickest for me to act on:
+
+```
+Item/boss: Gale Saber
+What happened: the gust pushes enemies into me instead of away
+Expected: pushed away
+How often: every swing / sometimes / once
+Feel (optional): too strong / too weak / boring / great
+```
+
+Crashes and errors: the tModLoader log is `Documents/My Games/Terraria/tModLoader/Logs/client.log`; the last ~50 lines are enough.
+
+## Everywhere
+- [ ] **Sword slashes** (34 swords, from Wickblade to The First Blade): the slash lines up with the blade in both directions and doesn't draw below it; right-click specials (Wickblade, Khopesh of Kings, Footnote, Wraith Reaver, Coronal Edge, Apotheosis) don't make one. **Check:** the sword's own on-hit effect still happens when the slash lands the hit (cracks, frost, footnotes, combos).
+- [ ] **Beam attacks hit properly now** (Spectrum Katana, Seraph Longbow, Longitude, Unwritten Verdict, Sunspear, First Summoning, several accessories). They used to drop most hits; they may now feel a lot stronger.
+- [ ] Every new item has a name, tooltip and sprite; nothing shows "Mods.NotOriginal..." text.
+- [ ] Resonance tooltips turn gold when the partner is carried, and the perks fire.
+- [ ] Owning a boss's trophy boosts its Expert accessory.
+- [ ] Leaving a boss's arena enrages it (red tint, chat message); coming back calms it.
+- [ ] Each boss's desperation attack triggers once, at 20%, and the fight continues afterwards.
+
+## 1. First days (before King Slime)
+**Boss: Rootwarden.** Beatable with wooden/copper gear but not trivial. Canopy Slam lands on the ground on uneven terrain.
+
+**Gear to try**
+- Melee: Pebblebreaker, Gale Saber, Slimesplitter. **Check:** Gale Saber's Tailwind isn't too strong this early.
+- Ranged: Farshot Sling, Gelshot Blaster, Tinkerer's Scattergun, Frostbite Blowgun (uses seeds), Acorn Slingshot (the bounce bonus is worth aiming for, not overpowered).
+- Magic: Tinderwand, Glass Wand, Verdant Wand (+2 life shouldn't make Rootwarden trivial).
+- Summon: Acorn Squirrel Staff, Dragonfly Staff.
+- Accessories: Lucky Pebble, Feather Anklet, Static Coil, Bandolier, Mana Thimble, Hunter's Whistle, Mushroom Charm, Sandbag Belt, Firefly Locket, Heartbeat Drum, Granite Core, Cactus Shell, Gold Tooth, Marble Laurel, Rooted Sandals, Acorn Locket.
+- **Check:** Feather Anklet glide (hold Up while falling) cancels fall damage; Granite Core's ambush crit after 5 s idle.
+
+## 2. King Slime to the evil boss
+**Bosses: Burrowmother, Gloomcap Sovereign (1–2 minutes with gold/platinum gear; spore clouds shouldn't fill the arena).** Fairy Ring gaps are wide enough, and the inner gap is on the far side.
+
+**Gear to try**
+- Tremor Cleaver, Burrow Bow, Loamcaller, Mole Whistle, Quake Boots (Loamhide).
+- Wishing Wand (stars circle the cursor; right-click launches them), Mycelial Network (Glowcap).
+- Swarmstring (bees), Apiary Staff (after Queen Bee).
+- **Check:** Burrow Bow arrows that hit the floor come up under an enemy; Tremor Cleaver tremors follow slopes and steps.
+- Glowcap Mace: batting caps feels intentional, not lucky. Spore Wand and Spore Mortar: right-click fires nothing extra.
+
+## 3. Evil boss to Skeletron
+**Bosses: Mirage Matriarch (the shadow is the only tell; is the second Mirage Beams volley too dense?), The Lanternkeeper.**
+
+**Gear to try**
+- Cratermaker (right-click midair dives; **Check:** no fall damage and the crater fires on landing), Waxwick Dirk, Candlelight Pistol, Candlelight Codex (hold), Siphon Rod (hold), Heatshimmer Tome, Leather Lash, Candle Sentry Staff, Meteor Shard Staff.
+- Accessories: Wisp Ward (eats one enemy shot every 10 s), Mirage Cloak.
+- **Check:** holding Candlelight Codex and Siphon Rod drains mana at a sensible rate and stops cleanly when you let go or switch items.
+
+## 4. Skeletron to Wall of Flesh
+**Bosses: Cinderbell (can you outrun Chime Cross?), Verdant Colossus.**
+
+**Gear to try**
+- Melee: Ossuary Pike, Brimstone Disc (returns; erupts on its 5th hit), Bramblespin (yoyo), Barkbiter.
+- Ranged: Magma Repeater, Bellows Cannon (right-click pumps), Briarlash Crossbow (pin against walls).
+- Magic: Necromancer's Primer, Brimfire Censer, Carillon Staff (new bells ring the old ones).
+- Summon: Bellrope Whip, Skull Lantern Staff, Magma Wisp Staff.
+- Accessories: Bone Dice, Obsidian Heart, Ember Pouch, Briar Mantle.
+- Bellmouth's point-blank range; Thornpike's tipper triggers at the end of the thrust, not up close.
+
+## 5. Early Hardmode
+**Bosses: Cantor of the Deep (paired rings need a dodge window), Ser Mirrin (stance follows your weapon class; hitting Guard triggers a Counter), Refractor (Prism Cage is fair to stay inside).** Echo Chorus always has a safe pocket.
+
+**Gear to try**
+- Undertow, Coral Halberd, Spectrum Katana (all three colours on one enemy), Nightjar Rifle (night), Riptide Speargun (**Check:** reeling light enemies vs being pulled to bosses), Refraction Longbow (right-click prism), Twilight Duality (opposite orbs fuse), Abyssal Conch, Spectral Lattice, Geomancer's Prism, Silkspinner Staff, Anglerfish Staff, Prism Familiar Staff.
+- Accessories: Crystal Heart Locket, Pixie Charm, Venom Gland, Titan Grip, Tidepool Charm, Duelist's Sash, Challenge Gauntlet, Spectrum Lens.
+- Riptide Trident's surge doesn't carry you into lava or off ledges too easily.
+
+## 6. After the mechanical bosses
+**Bosses: Tick & Tock (loot only after both die; the survivor speeds up), Rimeheart (Frost Beams escapable in phase 2; Absolute Zero not too much).**
+
+**Gear to try**
+- Clockhand Blade (tick then tock), Penitent Blade (judgment blade falls 2 s later), Glacier Maul (freeze, then shatter), Gatling Crank (**Check:** is the overheat too punishing?), Pocketwatch Revolver (shots on the tick crit), Avalanche Launcher, Seraph Longbow, Fairy Ring Staff, Repeating Hymn, Blizzard Codex (hold), Unicorn Foal Staff, Chainmail Whip, Pendulum Sentry Staff, Snowman Sentry Staff.
+- Accessories: Retaliation Spring, Arcane Prism, Frost Core Pendant, Phoenix Plume (fire trail while flying), Gearbox, Echo Charm, Tuning Peg, Permafrost Band, Snowglobe.
+
+## 7. After Plantera
+**Bosses: The Archivist (Margin Notes: crossing through burst cells is an escape; desperation line appears once), Heartbloom (shield drops once all pods are dead).**
+
+**Gear to try**
+- Mossheart Claymore, Footnote (right-click cites), Thornbloom Scythe (hold to spin), Wraith Reaver (right-click releases souls), Overgrowth Shotgun, Marginalia Crossbow, Nectar Sprayer (puddles heal), Spectral Arbalest, Mycelial Sniper, Photosynthesis Tome (light level), Erasure (hold), Séance Tome, Flytrap Staff, Thornbloom Lash, Haunted Lantern Staff.
+- Accessories: Sunleaf Bloom, Turtle Shell Pendant, Ectoplasm Veil, Beetle Carapace, Index Card, Errant Quill, Pollinator's Wreath, Thorny Corsage.
+- **Check:** Erasure's defense shred (up to 30) isn't too strong on bosses.
+
+## 8. After Golem
+**Bosses: The Dune Sovereign, Starfall Herald (Starfall column gaps wide enough).**
+
+**Gear to try**
+- Sunspear (day ray, night shards), Lihzahrd Crusher, Sandstorm Rifle, Sun Disc Scepter (hold to grow, release to drop), Sphinx Sentry Staff.
+- Accessories: Scarab Brooch, Sand Timer, Comet Tail, Plume Quill.
+
+## 9. Lunatic Cultist to Moon Lord
+**Bosses: Penumbra (safe circles protect you in the dark half), The Cartographer.**
+
+**Gear to try**
+- Eclipse Rend (gold and violet slashes alternate), Moth Lantern Tome, Duskwing Staff, Penumbral Shroud.
+- Longitude (four points join into beams), Cartographer's Quill (**fixed:** hold to draw, release to burn; it should now hurt everything along the line), Surveyor Sentry Staff, Meridian Line.
+
+## 10. After Moon Lord
+**Bosses: Mimesis (Probe Barrage readable in the reflection phase), The Original (phase-two pairs: watch Prism Cage + Ink Lines, Fairy Ring + Prism Cage, Constellation + Mirage Beams), The Unwritten (Abandon phase with shades, then Last Prayer).**
+
+**Gear to try**
+- Coronal Edge (heat; right-click vents), Vortex Cascade, Nebula Cradle, Constellation Staff, Lunar Compass, Fragment Prism.
+- Looking Glass (Mimesis), Primordial Ember and Prime Seed Staff (The Original).
+- **The Original's reworked weapons:**
+  - [ ] The First Blade: rainbow slash plus 2–5 extra attacks per swing.
+  - [ ] Primordial Bow: 3–5 arrows per shot; hits call arrows from the sky. **Check:** damage after the change (190 → 150).
+  - [ ] Codex of Firsts: spectral tomes and staves appear, cast twice, then fling themselves and burst. **Check:** screen clutter and damage.
+  - [ ] First Summoning: a small Original fighting with the boss's attacks (two minion slots). **Check:** strength, clutter, and that it waits beside you with no enemies around.
+- Post-Unwritten: Unwritten Verdict ("Thou", "Shalt", "Not"), Amen, Godspark Locket.
+
+## Older notes worth a look on the way
+- Riposte: right-click parry negates a hit and the next hit triples; is the 1 s cooldown right?
+- Wickblade and Khopesh of Kings: orbiting projectiles vanish when you switch weapons.
+- Pebble Shotsling and Sunbarge Bow: holding charges; one arrow per shot.
+- Umbra Edge: eclipses happen often enough in normal use. Meridian: alternating swings still form star nodes.
+- Corona Rifle overheat timing. Jackal Fangs and Shambler's Club: lodged projectiles follow the enemy.
+- Wisp Lantern and Sunstaff: swapping items mid-hold leaves nothing stuck.
+- Book of the Dead mummies rise only from kills; Canopic Staff fills from kills near a jar.
+- Mirage Khopesh's triple crescent triggers while running and dashing, not walking. Dune Tome tornado vs crowds.
+- Deferred Hourglass can kill you when the debt comes due (intended). Encore Potion doesn't stack with other revives.
+- Execution Scroll with big weapons shouldn't feel automatic. Bouncecap stomps deal you no contact damage.
+- Mimesis (220,000 HP, 80 defense): check fight length in Expert.
