@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -37,7 +38,19 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			throwNext = !throwNext;
-			return throwNext && player.ownedProjectileCounts[type] < 2;
+			if (!throwNext) {
+				return false;
+			}
+			// Every third throw, with both sickles in hand, sends them out together in a crossing X.
+			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+			if (++w.sickleThrows % 3 == 0 && player.ownedProjectileCounts[type] == 0) {
+				for (int k = -1; k <= 1; k += 2) {
+					Projectile.NewProjectile(source, position, velocity.RotatedBy(k * 0.35f), type, (int)(damage * 1.2f), knockback, player.whoAmI);
+				}
+				SoundEngine.PlaySound(SoundID.Item71 with { Pitch = 0.5f }, player.Center);
+				return false;
+			}
+			return player.ownedProjectileCounts[type] < 2;
 		}
 
 		public override void AddRecipes() {
@@ -66,6 +79,18 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 
 		public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback) {
 			damage = (int)(damage * 0.7f);
+		}
+
+		/// <summary>Swinging while moving fast leaves a row of three crescents along your path instead of one.</summary>
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			if (Math.Abs(player.velocity.X) < 6f) {
+				return true;
+			}
+			for (int k = 0; k < 3; k++) {
+				Vector2 at = position - player.velocity * (k * 5f);
+				Projectile.NewProjectile(source, at, velocity, type, damage, knockback, player.whoAmI);
+			}
+			return false;
 		}
 
 		public override void AddRecipes() {
@@ -101,6 +126,17 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 
 		public override bool CanUseItem(Player player) => player.ownedProjectileCounts[Item.shoot] < 1;
 
+		/// <summary>Every fourth thrust also fires a long prism ray along the thrust.</summary>
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+			if (++w.lanceThrusts % 4 == 0) {
+				Vector2 dir = velocity.SafeNormalize(Vector2.UnitX);
+				W5.Beam(source, player.Center + dir * 40f, player.Center + dir * 520f, damage, player.whoAmI, W5Style.Light, DamageClass.Melee, 16);
+				SoundEngine.PlaySound(SoundID.Item72 with { Volume = 0.6f }, player.Center);
+			}
+			return true;
+		}
+
 		public override bool? UseItem(Player player) {
 			if (!Main.dedServ && Item.UseSound.HasValue) {
 				SoundEngine.PlaySound(Item.UseSound.Value, player.Center);
@@ -134,7 +170,35 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			Item.shootSpeed = 16f;
 		}
 
-		public override bool CanUseItem(Player player) => player.ownedProjectileCounts[Item.shoot] < 1;
+		// Right-click while the chakram is out to make it reverberate: a ring of sound bursts from it (once per throw).
+		public override bool AltFunctionUse(Player player) => true;
+
+		public override bool CanUseItem(Player player) {
+			if (player.altFunctionUse == 2) {
+				foreach (Projectile p in Main.ActiveProjectiles) {
+					if (p.type == Item.shoot && p.owner == player.whoAmI && p.ai[2] == 0) {
+						return true;
+					}
+				}
+				return false;
+			}
+			return player.ownedProjectileCounts[Item.shoot] < 1;
+		}
+
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			if (player.altFunctionUse != 2) {
+				return true;
+			}
+			foreach (Projectile p in Main.ActiveProjectiles) {
+				if (p.type == type && p.owner == player.whoAmI && p.ai[2] == 0) {
+					p.ai[2] = 1;
+					p.netUpdate = true;
+					W5.Burst(source, p.Center, 130f, (int)(damage * 1.5f), 4f, player.whoAmI, W5Style.Music, DamageClass.Melee);
+					SoundEngine.PlaySound(SoundID.Item29 with { Pitch = -0.4f }, p.Center);
+				}
+			}
+			return false;
+		}
 
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<EchoCrystal>(12).AddIngredient(ItemID.HallowedBar, 8).AddTile(TileID.MythrilAnvil).Register();
@@ -364,6 +428,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<SpectrumBullet>(), damage, knockback, player.whoAmI, colour);
+			// (All three colours on one enemy within 2 s cause a white burst: see SpectrumBullet.)
 			colour = (colour + 1) % 3;
 			return false;
 		}
@@ -395,9 +460,25 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 			Item.shootSpeed = 12f;
 		}
 
-		public override bool CanUseItem(Player player) => player.ownedProjectileCounts[Item.shoot] < 2;
+		// Right-click conducts the storm: every cloud you have out strikes the enemy nearest the cursor at once, then dissipates.
+		public override bool AltFunctionUse(Player player) => true;
+
+		public override bool CanUseItem(Player player) => player.altFunctionUse == 2 ? player.ownedProjectileCounts[Item.shoot] > 0 : player.ownedProjectileCounts[Item.shoot] < 2;
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			if (player.altFunctionUse == 2) {
+				NPC n = Common.Utilities.TargetingHelper.ClosestTarget(Main.MouseWorld, 500f);
+				foreach (Projectile p in Main.ActiveProjectiles) {
+					if (p.type == type && p.owner == player.whoAmI) {
+						if (n != null) {
+							W5.Beam(source, p.Center, n.Center, damage * 3, player.whoAmI, W5Style.Electric, DamageClass.Ranged, 16);
+						}
+						p.Kill();
+					}
+				}
+				SoundEngine.PlaySound(SoundID.Thunder with { Volume = 0.6f }, Main.MouseWorld);
+				return false;
+			}
 			Vector2 target = Main.MouseWorld + new Vector2(0, -180f);
 			Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, target.X, target.Y);
 			return false;
@@ -433,8 +514,14 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		}
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			// Firing without pause widens the helix (three steps); a wider helix hits 15% harder per step.
+			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+			w.spiralWiden = Math.Min(3, w.spiralWiden + 1);
+			w.spiralIdle = Item.useTime + 12;
+			float width = 1f + (w.spiralWiden - 1) * 0.6f;
+			int dmg = (int)(damage * (1f + (w.spiralWiden - 1) * 0.15f));
 			for (int side = -1; side <= 1; side += 2) {
-				Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<HelixBullet>(), damage, knockback, player.whoAmI, side);
+				Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<HelixBullet>(), dmg, knockback, player.whoAmI, side, width);
 			}
 			return false;
 		}
@@ -628,6 +715,12 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		public override void SetDefaults() => Defaults(64, 14, 24, ModContent.ProjectileType<BloomBud>(), 1f, ItemRarityID.Lime, Item.sellPrice(gold: 7), SoundID.Item8);
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			// Casting on one of your buds feeds it instead (up to twice): four more petals each time.
+			foreach (Projectile p in Main.ActiveProjectiles) {
+				if (p.type == type && p.owner == player.whoAmI && Vector2.Distance(p.Center, Main.MouseWorld) < 50f && p.ModProjectile is BloomBud bud && bud.Feed()) {
+					return false;
+				}
+			}
 			Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, type, damage, knockback, player.whoAmI);
 			return false;
 		}

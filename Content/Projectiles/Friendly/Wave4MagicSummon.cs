@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -56,13 +57,22 @@ namespace NotOriginal.Content.Projectiles.Friendly
 
 		public override void AI() {
 			Projectile.velocity = Vector2.Zero;
+			// Growth: ai[0] = distinct enemies ground so far (synced); the tornado widens and pulls harder.
+			float grow = 1f + Math.Min(6f, Projectile.ai[0]) * 0.1f;
+			if (Math.Abs(Projectile.scale - grow) > 0.01f) {
+				Vector2 bottom = Projectile.Bottom;
+				Projectile.scale = grow;
+				Projectile.width = (int)(50 * grow);
+				Projectile.height = (int)(80 * grow);
+				Projectile.Bottom = bottom;
+			}
 			if (Main.netMode != NetmodeID.MultiplayerClient) {
 				foreach (NPC npc in Main.ActiveNPCs) {
 					if (npc.boss || npc.friendly || npc.knockBackResist == 0f) {
 						continue;
 					}
 					Vector2 to = Projectile.Center - npc.Center;
-					if (to.Length() < 240f && to.Length() > 10f) {
+					if (to.Length() < 240f * Projectile.scale && to.Length() > 10f) {
 						npc.velocity += to.SafeNormalize(Vector2.Zero) * 0.35f;
 						npc.netUpdate = true;
 					}
@@ -76,6 +86,16 @@ namespace NotOriginal.Content.Projectiles.Friendly
 		}
 
 		public override Color? GetAlpha(Color lightColor) => Color.Lerp(lightColor, new Color(240, 220, 160), 0.4f) * Projectile.Opacity;
+
+		private readonly System.Collections.Generic.HashSet<int> ground = new();
+
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+			if (Projectile.owner == Main.myPlayer && ground.Add(target.whoAmI) && Projectile.ai[0] < 6) {
+				Projectile.ai[0]++;
+				Projectile.damage = (int)(Projectile.damage * 1.08f);
+				Projectile.netUpdate = true;
+			}
+		}
 	}
 
 	/// <summary>Refraction Staff beam: very fast, bounces off walls up to 3 times, pierces 3 enemies.</summary>
@@ -111,6 +131,15 @@ namespace NotOriginal.Content.Projectiles.Friendly
 				Projectile.velocity.Y = -oldVelocity.Y;
 			}
 			SoundEngine.PlaySound(SoundID.Item10 with { Volume = 0.3f, Pitch = 0.5f }, Projectile.Center);
+			Projectile.damage = (int)(Projectile.damage * 1.25f);
+			if (Projectile.owner == Main.myPlayer) {
+				NPC t = TargetingHelper.ClosestTarget(Projectile.Center, 500f, true);
+				if (t != null) {
+					Projectile p = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, (t.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * 11f,
+						ModContent.ProjectileType<FriendlyPrismBolt>(), Projectile.damage / 2, 1f, Projectile.owner, 0f, (int)Projectile.ai[0] % 3);
+					p.DamageType = DamageClass.Magic;
+				}
+			}
 			return false;
 		}
 
@@ -205,7 +234,11 @@ namespace NotOriginal.Content.Projectiles.Friendly
 		public override bool? CanHitNPC(NPC target) => target.whoAmI == (int)Projectile.ai[1] && Projectile.ai[0] > 0 ? false : null;
 
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-			if (Projectile.owner != Main.myPlayer || Projectile.ai[0] >= MaxJumps) {
+			if (Projectile.owner != Main.myPlayer) {
+				return;
+			}
+			if (Projectile.ai[0] >= MaxJumps) {
+				Detonate(target);
 				return;
 			}
 			NPC next = null;
@@ -216,6 +249,9 @@ namespace NotOriginal.Content.Projectiles.Friendly
 					best = d;
 					next = npc;
 				}
+			}
+			if (next == null) {
+				Detonate(target);
 			}
 			if (next != null) {
 				Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center, (next.Center - target.Center).SafeNormalize(Vector2.UnitX) * 12f, Type,
@@ -230,6 +266,12 @@ namespace NotOriginal.Content.Projectiles.Friendly
 		public override bool PreDraw(ref Color lightColor) {
 			DrawHelper.DrawTrailAndSelf(Projectile, new Color(170, 230, 255, 60), 0.6f, 0.08f);
 			return false;
+		}
+
+		/// <summary>The last link of a chain bursts; the longer the chain, the bigger the burst.</summary>
+		private void Detonate(NPC target) {
+			float links = Projectile.ai[0] + 1;
+			W5.Burst(Projectile.GetSource_FromThis(), target.Center, 50f + links * 15f, (int)(Projectile.damage * (0.5f + links * 0.4f)), 2f, Projectile.owner, W5Style.Electric, DamageClass.Magic);
 		}
 	}
 
@@ -256,10 +298,23 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			if (Projectile.owner != Main.myPlayer) {
 				return;
 			}
-			for (int i = 0; i < 8; i++) {
-				Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, (MathHelper.TwoPi * i / 8f).ToRotationVector2() * 7f,
+			int petals = 8 + (int)Projectile.ai[0] * 4;
+			for (int i = 0; i < petals; i++) {
+				Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, (MathHelper.TwoPi * i / petals).ToRotationVector2() * 7f,
 					ModContent.ProjectileType<Petal>(), (int)(Projectile.damage * 0.6f), 1f, Projectile.owner);
 			}
+		}
+
+		/// <summary>ai[0] = times this bud has been fed by another cast (up to 2); each adds four petals and resets its growth.</summary>
+		public bool Feed() {
+			if (Projectile.ai[0] >= 2) {
+				return false;
+			}
+			Projectile.ai[0]++;
+			Projectile.timeLeft = 50;
+			Projectile.netUpdate = true;
+			SoundEngine.PlaySound(SoundID.Grass with { Pitch = 0.4f }, Projectile.Center);
+			return true;
 		}
 	}
 
@@ -370,7 +425,9 @@ namespace NotOriginal.Content.Projectiles.Friendly
 					Vector2 from = Projectile.Top;
 					Vector2 d = target.Center - from;
 					Vector2 vel = new Vector2(d.X / 40f, d.Y / 40f - 0.5f * 0.3f * 40f);
-					Projectile.NewProjectile(Projectile.GetSource_FromThis(), from, vel, ModContent.ProjectileType<Pinecone>(), Projectile.damage, 2f, Projectile.owner);
+					bool cluster = ++Projectile.localAI[1] % 5 == 0;
+					Projectile.NewProjectile(Projectile.GetSource_FromThis(), from, vel, ModContent.ProjectileType<Pinecone>(), cluster ? Projectile.damage * 2 : Projectile.damage, 2f,
+						Projectile.owner, cluster ? 1 : 0);
 				}
 			}
 		}
@@ -392,7 +449,20 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			Projectile.rotation += 0.2f;
 		}
 
+		public override void OnSpawn(Terraria.DataStructures.IEntitySource source) {
+			if (Projectile.ai[0] == 1) {
+				Projectile.scale = 1.5f;
+			}
+		}
+
 		public override void OnKill(int timeLeft) {
+			// A cluster cone (ai[0] = 1) bursts into four small cones.
+			if (Projectile.ai[0] == 1 && Projectile.owner == Main.myPlayer) {
+				for (int i = 0; i < 4; i++) {
+					Projectile p = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(-3f + i * 2f, -5f), Type, Projectile.damage / 3, 1f, Projectile.owner);
+					p.scale = 0.8f;
+				}
+			}
 			for (int i = 0; i < 6; i++) {
 				Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.WoodFurniture);
 			}

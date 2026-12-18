@@ -1604,6 +1604,10 @@ namespace NotOriginal.Content.Projectiles.Friendly
 		public int serpentTime;
 		public int kaleidoId = -1;
 		public int kaleidoHits;
+		public int vineHits;
+		public int vineTime;
+		public int spectrumMask;
+		public int spectrumTime;
 
 		public override void ResetEffects(NPC npc) {
 			if (wispBrandTime > 0) {
@@ -1623,6 +1627,12 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			}
 			if (serpentTime > 0 && --serpentTime == 0) {
 				serpentHits = 0;
+			}
+			if (vineTime > 0 && --vineTime == 0) {
+				vineHits = 0;
+			}
+			if (spectrumTime > 0 && --spectrumTime == 0) {
+				spectrumMask = 0;
 			}
 		}
 

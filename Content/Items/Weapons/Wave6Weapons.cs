@@ -69,6 +69,11 @@ namespace NotOriginal.Content.Items.Weapons
 		public int sandPile;
 		public int kaleidoVolley;
 		public const int SandPileMax = 60;
+		// Wave 4 deepening (rework batch 4)
+		public int sickleThrows;
+		public int lanceThrusts;
+		public int spiralWiden;
+		public int spiralIdle;
 		// Old fields kept so nothing else breaks
 		public int bowCount;
 		public int geodeCount;
@@ -88,9 +93,33 @@ namespace NotOriginal.Content.Items.Weapons
 			}
 		}
 
-		public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone) => Rally(target);
+		public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone) {
+			Rally(target);
+			FeedLantern(target);
+		}
+
+		/// <summary>Soul Lantern: an enemy you kill while a lantern circles you feeds it a second (up to 10 s) and a burst of soul bolts.</summary>
+		private void FeedLantern(NPC target) {
+			if (target.life > 0 || target.lifeMax <= 5 || target.friendly || Player.whoAmI != Main.myPlayer) {
+				return;
+			}
+			foreach (Projectile p in Main.ActiveProjectiles) {
+				if (p.owner == Player.whoAmI && p.type == ModContent.ProjectileType<SoulLanternProj>()) {
+					p.timeLeft = Math.Min(600, p.timeLeft + 60);
+					p.netUpdate = true;
+					for (int i = 0; i < 3; i++) {
+						Projectile.NewProjectile(p.GetSource_FromThis(), p.Center, (target.Center - p.Center).SafeNormalize(Vector2.UnitX).RotatedBy((i - 1) * 0.3f) * 10f,
+							ModContent.ProjectileType<SoulBolt>(), p.damage, 1f, Player.whoAmI);
+					}
+					break;
+				}
+			}
+		}
 
 		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
+			if (proj.type != ModContent.ProjectileType<SoulBolt>()) {
+				FeedLantern(target);
+			}
 			if (!proj.minion && !proj.sentry && !ProjectileID.Sets.MinionShot[proj.type] && !ProjectileID.Sets.SentryShot[proj.type] && proj.DamageType != DamageClass.Summon
 				|| ProjectileID.Sets.IsAWhip[proj.type]) {
 				Rally(target);
@@ -103,6 +132,9 @@ namespace NotOriginal.Content.Items.Weapons
 			}
 			if (cometTime > 0 && --cometTime == 0) {
 				cometChain = 0;
+			}
+			if (spiralIdle > 0 && --spiralIdle == 0) {
+				spiralWiden = 0;
 			}
 			if (droneMarkTime > 0) {
 				droneMarkTime--;

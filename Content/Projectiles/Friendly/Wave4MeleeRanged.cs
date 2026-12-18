@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -242,6 +243,22 @@ namespace NotOriginal.Content.Projectiles.Friendly
 				Color.Lerp(lightColor, new Color(120, 220, 90), 0.5f), 0f, new Vector2(tex.Width / 2f, visible), 1f, Microsoft.Xna.Framework.Graphics.SpriteEffects.None, 0);
 			return false;
 		}
+
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+			if (Projectile.owner != Main.myPlayer) {
+				return;
+			}
+			ReworkNPC r = target.GetGlobalNPC<ReworkNPC>();
+			r.vineHits++;
+			r.vineTime = 120;
+			if (r.vineHits >= 3) {
+				r.vineHits = 0;
+				target.AddBuff(ModContent.BuffType<Buffs.Snared>(), 60);
+				for (int i = 0; i < 16; i++) {
+					Dust.NewDustDirect(target.position, target.width, target.height, DustID.Grass, 0, -2f);
+				}
+			}
+		}
 	}
 
 	/// <summary>Epilogue's final-chapter wave: a huge piercing crescent.</summary>
@@ -298,9 +315,32 @@ namespace NotOriginal.Content.Projectiles.Friendly
 
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
 			target.AddBuff(ModContent.BuffType<Sapped>(), 180);
+			hitNPC = true;
 		}
 
+		private bool hitNPC;
+
 		public override void OnKill(int timeLeft) {
+			if (!hitNPC && timeLeft > 0 && Projectile.owner == Main.myPlayer) {
+				Vector2 spot = Projectile.Center;
+				if (Common.Utilities.WorldHelper.TryFindGround(spot.X, spot.Y, out float g) && g - spot.Y < 80f) {
+					int puddle = ModContent.ProjectileType<SapPuddle>();
+					Projectile oldest = null;
+					int n = 0;
+					foreach (Projectile p in Main.ActiveProjectiles) {
+						if (p.type == puddle && p.owner == Projectile.owner) {
+							n++;
+							if (oldest == null || p.timeLeft < oldest.timeLeft) {
+								oldest = p;
+							}
+						}
+					}
+					if (n >= 3) {
+						oldest?.Kill();
+					}
+					Projectile.NewProjectile(Projectile.GetSource_FromThis(), new Vector2(spot.X, g - 6f), Vector2.Zero, puddle, Math.Max(1, Projectile.damage / 3), 0f, Projectile.owner);
+				}
+			}
 			for (int i = 0; i < 6; i++) {
 				Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Honey);
 			}
@@ -371,6 +411,16 @@ namespace NotOriginal.Content.Projectiles.Friendly
 				case 0: target.AddBuff(BuffID.OnFire, 180); break;
 				case 1: target.AddBuff(BuffID.Poisoned, 240); break;
 				default: target.AddBuff(ModContent.BuffType<Chilled>(), 180); break;
+			}
+			if (Projectile.owner == Main.myPlayer) {
+				ReworkNPC r = target.GetGlobalNPC<ReworkNPC>();
+				r.spectrumMask |= 1 << Math.Clamp((int)Projectile.ai[0], 0, 2);
+				r.spectrumTime = 120;
+				if (r.spectrumMask == 7) {
+					r.spectrumMask = 0;
+					W5.Burst(Projectile.GetSource_FromThis(), target.Center, 80f, Projectile.damage * 3, 3f, Projectile.owner, W5Style.Light, DamageClass.Ranged);
+					SoundEngine.PlaySound(SoundID.Item29 with { Pitch = 0.6f, Volume = 0.6f }, target.Center);
+				}
 			}
 		}
 
@@ -465,7 +515,7 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			Projectile.localAI[0]++;
 			float t = Projectile.localAI[0];
 			Vector2 perp = Projectile.velocity.SafeNormalize(Vector2.UnitX).RotatedBy(MathHelper.PiOver2);
-			float delta = (float)(System.Math.Sin(t * Frequency) - System.Math.Sin((t - 1) * Frequency)) * Amplitude * Projectile.ai[0];
+			float delta = (float)(System.Math.Sin(t * Frequency) - System.Math.Sin((t - 1) * Frequency)) * Amplitude * Projectile.ai[0] * (Projectile.ai[1] > 0f ? Projectile.ai[1] : 1f);
 			Projectile.position += perp * delta;
 			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 		}
