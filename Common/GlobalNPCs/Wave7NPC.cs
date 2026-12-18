@@ -54,6 +54,11 @@ namespace NotOriginal.Common.GlobalNPCs
 		public int bubbled;
 		public int erased;
 		public int erasedTime;
+		public int webbed;
+		public int lured;
+		public int cursed;
+		public int pinned;
+		public int bellHits;
 
 		public override bool PreAI(NPC npc) {
 			if (bubbled > 0) {
@@ -104,6 +109,21 @@ namespace NotOriginal.Common.GlobalNPCs
 			if (erasedTime > 0 && --erasedTime == 0) {
 				erased = 0;
 			}
+			if (webbed > 0) {
+				webbed--;
+				if (!npc.boss) {
+					npc.velocity *= 0.9f;
+				}
+			}
+			if (lured > 0) {
+				lured--;
+			}
+			if (cursed > 0) {
+				cursed--;
+			}
+			if (pinned > 0) {
+				pinned--;
+			}
 			if (seedTime > 0 && --seedTime == 0 && seedOwner == Main.myPlayer && seeds > 0) {
 				Player sp = Main.player[seedOwner];
 				W5.Burst(sp.GetSource_FromThis("Overgrowth"), npc.Center, 50f + seeds * 6f, Math.Max(1, seedDamage), 3f, seedOwner, W5Style.Leaf, DamageClass.Ranged);
@@ -137,9 +157,29 @@ namespace NotOriginal.Common.GlobalNPCs
 			if (nectar > 0 && projectile.CountsAsClass(DamageClass.Ranged)) {
 				modifiers.SourceDamage *= 1.15f;
 			}
+			if (projectile.IsMinionOrSentryRelated) {
+				float bonus = 1f + (webbed > 0 ? 0.15f : 0f) + (lured > 0 ? 0.1f : 0f) + (cursed > 0 ? 0.1f : 0f) + (pinned > 0 ? 0.15f : 0f);
+				modifiers.SourceDamage *= bonus;
+				for (int i = 0; i < npc.buffType.Length; i++) {
+					if (npc.buffTime[i] > 0 && BuffLoader.GetBuff(npc.buffType[i]) is ISummonTag tag) {
+						tag.ModifyMinionHit(npc, projectile, ref modifiers);
+					}
+				}
+			}
 		}
 
 		public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone) {
+			if (projectile.IsMinionOrSentryRelated && projectile.owner == Main.myPlayer) {
+				for (int i = 0; i < npc.buffType.Length; i++) {
+					if (npc.buffTime[i] > 0 && BuffLoader.GetBuff(npc.buffType[i]) is ISummonTag tag) {
+						tag.OnMinionHit(npc, projectile, hit, damageDone);
+					}
+				}
+			}
+			Judged(npc, projectile, damageDone);
+		}
+
+		private void Judged(NPC npc, Projectile projectile, int damageDone) {
 			if (projectile.friendly && projectile.owner >= 0 && projectile.owner < Main.maxPlayers
 				&& projectile.type != ModContent.ProjectileType<Content.Items.Weapons.Melee.JudgmentBlade>()) {
 				Judge(projectile.owner, damageDone);

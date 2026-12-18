@@ -1217,3 +1217,34 @@ Held (channelled) spells share `W7.Channel` and `W7.Cursor` (`Common/Utilities/W
 | Cartographer's Quill | Post-Cartographer | Starchart Vellum | Hold to draw a line with the cursor; release to burn it (150%) |
 | Nebula Cradle | Post-Moon Lord | V: luminite, nebula fragments | A galaxy that pulls enemies in for 3 s, then collapses (250%) |
 | Amen | Post-Unwritten | Godspark, luminite | A verse drifts to the cursor, rings three light waves, then detonates (300%) |
+
+## Summon (25)
+Minions use `W7Minion` (`Common/Templates`), a shared follow/target/attack loop on top of `FloatingMinion`. Whip tags implement `ISummonTag`, so each tag's effect lives in its whip's file; `Wave7NPC` calls it for every minion or sentry hit. Enemy marks from sentries (webbed, lured, cursed, pinned) each add their bonus to summon damage.
+
+| Weapon | Tier | Recipe | Mechanic |
+|---|---|---|---|
+| Acorn Squirrel Staff | Start | V: acorns, wood | A flying squirrel lobs bouncing acorns |
+| Dragonfly Staff | Start | V: wood, fallen stars | A dragonfly darts straight through enemies |
+| Leather Lash | Post-evil boss | V: leather, rope | Whip; tag +4, summon hits on tagged enemies crit 10% of the time |
+| Mole Whistle | Post-Burrowmother | Loamhide | A mole tunnels unseen and bursts up under enemies |
+| Candle Sentry Staff | Post-Lanternkeeper | Wisp Wax | Floating candle sentry; fires twice as fast while you're within 10 tiles |
+| Apiary Staff | Post-Queen Bee | V: bee wax, hive blocks | Hive sentry that releases bees |
+| Meteor Shard Staff | Post-evil boss | V: meteorite | A meteor shard circles above enemies and crashes down in a fire burst |
+| Skull Lantern Staff | Post-Skeletron | V: bones, torches | A burning skull charges through enemies and sets them on fire |
+| Magma Wisp Staff | Post-Skeletron | V: hellstone | A wisp hovers over enemies and rains molten drops |
+| Bellrope Whip | Post-Cinderbell | Ember Bronze | Whip; tag +6, every 5th summon hit on a tagged enemy rings a shockwave |
+| Silkspinner Staff | Early Hardmode | V: spider fangs, cobwebs | Spider sentry; webs slow and add +15% summon damage taken |
+| Anglerfish Staff | Post-Cantor | Siren Scale | Biting anglerfish; enemies near its lure take +10% summon damage |
+| Prism Familiar Staff | Post-Refractor | Prism Shard | A floating prism fires beams that split in three on hit |
+| Unicorn Foal Staff | Post-mech | V: hallowed, unicorn horns | A charging foal that leaves a damaging rainbow trail |
+| Chainmail Whip | Post-mech | V: mythril or orichalcum, chains | Whip; tag +8, spread to every enemy within 8 tiles of the one you hit |
+| Pendulum Sentry Staff | Post-Tick & Tock | Cog Alloy | Floating sentry that swings a heavy blade beneath it |
+| Snowman Sentry Staff | Post-Rimeheart | Rime Shard | Snowman throws chilling snowballs; every 4th is a big bursting one |
+| Flytrap Staff | Post-Plantera | V: chlorophyte, vines | Flytrap sentry snaps at enemies within reach; kills heal you 5 |
+| Thornbloom Lash | Post-Heartbloom | Bloom Core | Whip; tag +10, summon hits on tagged enemies may throw a petal |
+| Haunted Lantern Staff | Post-Plantera | V: ectoplasm, souls of night | A ghost sweeps back and forth through enemies, ignoring walls |
+| Sphinx Sentry Staff | Post-Dune Sovereign | Pharaoh's Gilt | Sphinx sentry fires glyphs that curse (+10% summon damage taken) |
+| Duskwing Staff | Post-Penumbra | Penumbral Silk | A light-and-shadow moth pair; hits from both sides within a second deal +50% |
+| Surveyor Sentry Staff | Post-Cartographer | Starchart Vellum | Drone sentry beams enemies and pins them (+15% summon damage taken) |
+| Constellation Staff | Post-Moon Lord | V: luminite, stardust fragments | Star minions shoot star shards and are linked by burning constellation lines |
+| Prime Seed Staff | Post-Original | Origin Fragment | Cycles every 5 s between dashing, shooting and bursting at enemies |

@@ -3814,6 +3814,203 @@ Items: {
 			The verse rings out three waves of light, then ends in a final word for triple damage
 			'''
 	}
+
+	AcornSquirrelStaff: {
+		DisplayName: Acorn Squirrel Staff
+		Tooltip:
+			'''
+			Summons a flying squirrel that lobs acorns
+			Acorns bounce once and can hit again
+			'''
+	}
+
+	DragonflyStaff: {
+		DisplayName: Dragonfly Staff
+		Tooltip: Summons a dragonfly that darts straight through enemies
+	}
+
+	MoleWhistle: {
+		DisplayName: Mole Whistle
+		Tooltip: Summons a mole that tunnels unseen and bursts up under enemies
+	}
+
+	LeatherLash: {
+		DisplayName: Leather Lash
+		Tooltip:
+			'''
+			4 summon tag damage
+			Your summons have a 10% chance to land critical hits on tagged enemies
+			'''
+	}
+
+	CandleSentryStaff: {
+		DisplayName: Candle Sentry Staff
+		Tooltip:
+			'''
+			Places a floating candle that shoots wisp flames
+			It fires twice as fast while you stand within 10 tiles of it
+			'''
+	}
+
+	ApiaryStaff: {
+		DisplayName: Apiary Staff
+		Tooltip: Places a hive that releases bees at nearby enemies
+	}
+
+	MeteorShardStaff: {
+		DisplayName: Meteor Shard Staff
+		Tooltip:
+			'''
+			Summons a burning meteor shard that crashes into enemies
+			Each crash bursts into flame
+			'''
+	}
+
+	BellropeWhip: {
+		DisplayName: Bellrope Whip
+		Tooltip:
+			'''
+			6 summon tag damage
+			Every fifth summon hit on a tagged enemy rings a bell, sending out a shockwave
+			'''
+	}
+
+	SkullLanternStaff: {
+		DisplayName: Skull Lantern Staff
+		Tooltip: Summons a burning skull that charges through enemies, leaving them on fire
+	}
+
+	MagmaWispStaff: {
+		DisplayName: Magma Wisp Staff
+		Tooltip: Summons a magma wisp that hovers over enemies and rains molten drops on them
+	}
+
+	SilkspinnerStaff: {
+		DisplayName: Silkspinner Staff
+		Tooltip:
+			'''
+			Places a spider that spits webs at enemies
+			Webbed enemies are slowed and take 15% more damage from your summons
+			'''
+	}
+
+	AnglerfishStaff: {
+		DisplayName: Anglerfish Staff
+		Tooltip:
+			'''
+			Summons an anglerfish that dangles a lure and bites
+			Enemies near its lure take 10% more damage from your summons
+			'''
+	}
+
+	PrismFamiliarStaff: {
+		DisplayName: Prism Familiar Staff
+		Tooltip:
+			'''
+			Summons a floating prism that fires beams of light
+			Beams split into three smaller beams when they hit
+			'''
+	}
+
+	UnicornFoalStaff: {
+		DisplayName: Unicorn Foal Staff
+		Tooltip:
+			'''
+			Summons a unicorn foal that charges through enemies
+			It leaves a rainbow trail that hurts enemies who cross it
+			'''
+	}
+
+	PendulumSentryStaff: {
+		DisplayName: Pendulum Sentry Staff
+		Tooltip: Places a clockwork pendulum that swings a heavy blade beneath it
+	}
+
+	ChainmailWhip: {
+		DisplayName: Chainmail Whip
+		Tooltip:
+			'''
+			8 summon tag damage
+			The tag spreads to every enemy within 8 tiles of the one you hit
+			'''
+	}
+
+	SnowmanSentryStaff: {
+		DisplayName: Snowman Sentry Staff
+		Tooltip:
+			'''
+			Places a snowman that throws chilling snowballs
+			Every fourth throw is a huge snowball that bursts
+			'''
+	}
+
+	FlytrapStaff: {
+		DisplayName: Flytrap Staff
+		Tooltip:
+			'''
+			Places a giant flytrap that snaps at enemies within reach
+			Kills heal you 5 life
+			'''
+	}
+
+	ThornbloomLash: {
+		DisplayName: Thornbloom Lash
+		Tooltip:
+			'''
+			10 summon tag damage
+			Summon hits on tagged enemies have a 20% chance to scatter a petal
+			'''
+	}
+
+	HauntedLanternStaff: {
+		DisplayName: Haunted Lantern Staff
+		Tooltip: Summons a ghost that drifts through walls and passes straight through enemies
+	}
+
+	SphinxSentryStaff: {
+		DisplayName: Sphinx Sentry Staff
+		Tooltip:
+			'''
+			Places a sphinx that fires glyphs of sand
+			Glyphs curse enemies: cursed enemies take 10% more damage from your summons
+			'''
+	}
+
+	DuskwingStaff: {
+		DisplayName: Duskwing Staff
+		Tooltip:
+			'''
+			Summons a pair of eclipse moths, one of light and one of shadow
+			The moths strike from opposite sides; a hit from both within a second deals 50% more
+			'''
+	}
+
+	ConstellationStaff: {
+		DisplayName: Constellation Staff
+		Tooltip:
+			'''
+			Summons a star that fights beside your other stars
+			Your stars are linked by constellation lines that burn enemies crossing them
+			'''
+	}
+
+	SurveyorSentryStaff: {
+		DisplayName: Surveyor Sentry Staff
+		Tooltip:
+			'''
+			Places a surveying drone that pins enemies with survey markers
+			Pinned enemies take 15% more damage from your summons
+			'''
+	}
+
+	PrimeSeedStaff: {
+		DisplayName: Prime Seed Staff
+		Tooltip:
+			'''
+			Summons a seed of the first growth that changes its way of fighting every 5 seconds
+			It strikes like a blade, then shoots like a bow, then bursts like a spell
+			'''
+	}
 }
 
 NPCs: {
@@ -4336,6 +4533,38 @@ Projectiles: {
 	CradleGalaxy.DisplayName: Galaxy
 	QuillLine.DisplayName: Ink Line
 	AmenVerse.DisplayName: Verse
+	FlyingSquirrel.DisplayName: Flying Squirrel
+	LobbedAcorn.DisplayName: Acorn
+	DragonflyMinion.DisplayName: Dragonfly
+	TunnelMole.DisplayName: Mole
+	LeatherLashProjectile.DisplayName: Leather Lash
+	CandleSentry.DisplayName: Candle Sentry
+	ApiarySentry.DisplayName: Apiary
+	MeteorShardMinion.DisplayName: Meteor Shard
+	BellropeWhipProjectile.DisplayName: Bellrope Whip
+	SkullLanternMinion.DisplayName: Skull Lantern
+	MagmaWispMinion.DisplayName: Magma Wisp
+	MoltenDrop.DisplayName: Molten Drop
+	SilkspinnerSentry.DisplayName: Silkspinner
+	SpunWeb.DisplayName: Web
+	AnglerfishMinion.DisplayName: Anglerfish
+	PrismFamiliar.DisplayName: Prism Familiar
+	FamiliarBeam.DisplayName: Light Beam
+	UnicornFoal.DisplayName: Unicorn Foal
+	RainbowTrail.DisplayName: Rainbow
+	PendulumSentry.DisplayName: Pendulum
+	ChainmailWhipProjectile.DisplayName: Chainmail Whip
+	SnowmanSentry.DisplayName: Snowman
+	SnowmanBall.DisplayName: Snowball
+	FlytrapSentry.DisplayName: Flytrap
+	ThornbloomLashProjectile.DisplayName: Thornbloom Lash
+	LanternGhost.DisplayName: Lantern Ghost
+	SphinxSentry.DisplayName: Sphinx
+	SandGlyph.DisplayName: Glyph
+	DuskwingMoth.DisplayName: Duskwing
+	ConstellationStar.DisplayName: Star
+	SurveyorSentry.DisplayName: Surveyor
+	PrimeSeed.DisplayName: Prime Seed
 }
 
 Buffs: {
@@ -4792,6 +5021,91 @@ Buffs: {
 	FuseBuff: {
 		DisplayName: Fuse
 		Description: Every 8th shot leaves a bomb
+	}
+
+	SquirrelBuff: {
+		DisplayName: Flying Squirrel
+		Description: A flying squirrel is pelting your enemies with acorns
+	}
+
+	DragonflyBuff: {
+		DisplayName: Dragonfly
+		Description: A dragonfly is darting through your enemies
+	}
+
+	MoleBuff: {
+		DisplayName: Mole
+		Description: A mole is tunnelling toward your enemies
+	}
+
+	LeatherTag: {
+		DisplayName: Leather Lash
+		Description: Tagged
+	}
+
+	MeteorShardBuff: {
+		DisplayName: Meteor Shard
+		Description: A meteor shard is crashing into your enemies
+	}
+
+	BellropeTag: {
+		DisplayName: Bellrope
+		Description: Tagged
+	}
+
+	SkullLanternBuff: {
+		DisplayName: Skull Lantern
+		Description: A burning skull is fighting for you
+	}
+
+	MagmaWispBuff: {
+		DisplayName: Magma Wisp
+		Description: A magma wisp is fighting for you
+	}
+
+	AnglerfishBuff: {
+		DisplayName: Anglerfish
+		Description: An anglerfish is fighting for you
+	}
+
+	PrismFamiliarBuff: {
+		DisplayName: Prism Familiar
+		Description: A prism familiar is fighting for you
+	}
+
+	UnicornFoalBuff: {
+		DisplayName: Unicorn Foal
+		Description: A unicorn foal is fighting for you
+	}
+
+	ChainmailTag: {
+		DisplayName: Chainmail
+		Description: Tagged
+	}
+
+	ThornbloomTag: {
+		DisplayName: Thornbloom
+		Description: Tagged
+	}
+
+	HauntedLanternBuff: {
+		DisplayName: Lantern Ghost
+		Description: A ghost is fighting for you
+	}
+
+	DuskwingBuff: {
+		DisplayName: Duskwing
+		Description: Eclipse moths are fighting for you
+	}
+
+	ConstellationBuff: {
+		DisplayName: Constellation
+		Description: Stars are fighting for you
+	}
+
+	PrimeSeedBuff: {
+		DisplayName: Prime Seed
+		Description: A seed of the first growth is fighting for you
 	}
 }
 
