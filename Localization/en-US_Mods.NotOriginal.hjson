@@ -3370,6 +3370,230 @@ Items: {
 			'Not' freezes nearby enemies in place and brings down five pillars of judgment
 			'''
 	}
+
+	FarshotSling: {
+		DisplayName: Farshot Sling
+		Tooltip:
+			'''
+			Slings stones that hit harder the farther they fly
+			10% more damage for every 8 tiles travelled, up to double
+			'''
+	}
+
+	GelshotBlaster: {
+		DisplayName: Gelshot Blaster
+		Tooltip:
+			'''
+			Uses gel for ammo
+			Gel shots stick to enemies and slow them
+			Every fifth shot is a spark that sets them on fire and burns the stuck gel for 20% bonus damage per glob
+			'''
+	}
+
+	BurrowBow: {
+		DisplayName: Burrow Bow
+		Tooltip: Arrows that hit the ground burrow through it and burst out under the nearest enemy
+	}
+
+	Swarmstring: {
+		DisplayName: Swarmstring
+		Tooltip:
+			'''
+			Arrows sting enemies, up to 5 stings: each sting makes your arrows deal 4% more to it
+			Arrow hits have a 50% chance to release a bee
+			'''
+	}
+
+	CandlelightPistol: {
+		DisplayName: Candlelight Pistol
+		Tooltip:
+			'''
+			Bullets drop wisp embers along their path
+			Embers float for a moment, then seek out enemies
+			'''
+	}
+
+	TinkerersScattergun: {
+		DisplayName: Tinkerer's Scattergun
+		Tooltip:
+			'''
+			Fires four pellets
+			Pellets deal 50% more damage to enemies within 10 tiles of you
+			'''
+	}
+
+	BellowsCannon: {
+		DisplayName: Bellows Cannon
+		Tooltip:
+			'''
+			Right-click to pump the bellows, up to 5 times
+			Fires an ember slug that deals 30% more damage per pump
+			At 3 pumps or more, the slug bursts into flame on impact
+			'''
+	}
+
+	MagmaRepeater: {
+		DisplayName: Magma Repeater
+		Tooltip:
+			'''
+			Wooden arrows turn into fire arrows
+			Arrows that hit the ground leave a pool of magma for 2 seconds
+			'''
+	}
+
+	BriarlashCrossbow: {
+		DisplayName: Briarlash Crossbow
+		Tooltip:
+			'''
+			Bolts that hit an enemy with a wall right behind it pin it in place for 1 second and deal 50% more damage
+			Bosses can't be pinned
+			'''
+	}
+
+	FrostbiteBlowgun: {
+		DisplayName: Frostbite Blowgun
+		Tooltip:
+			'''
+			Uses seeds for ammo
+			Darts chill enemies; the third hit within 3 seconds freezes them for 1 second
+			Bosses can't be frozen
+			'''
+	}
+
+	NightjarRifle: {
+		DisplayName: Nightjar Rifle
+		Tooltip:
+			'''
+			20% more damage at night
+			At night, every sixth shot is a moon bullet that seeks out enemies
+			'''
+	}
+
+	RiptideSpeargun: {
+		DisplayName: Riptide Speargun
+		Tooltip:
+			'''
+			Fires a tethered harpoon that sticks in enemies
+			Right-click to reel in: light enemies are dragged to you and take double damage
+			Against heavy enemies and bosses, you are pulled to them instead
+			'''
+	}
+
+	RefractionLongbow: {
+		DisplayName: Refraction Longbow
+		Tooltip:
+			'''
+			Right-click to set a prism at the cursor for 10 seconds
+			Arrows that fly through the prism split into three coloured bolts
+			'''
+	}
+
+	GatlingCrank: {
+		DisplayName: Gatling Crank
+		Tooltip:
+			'''
+			Fires faster and faster the longer you hold the trigger, up to four times as fast
+			After 6 seconds of firing it overheats and stops for 2 seconds
+			'''
+	}
+
+	PocketwatchRevolver: {
+		DisplayName: Pocketwatch Revolver
+		Tooltip:
+			'''
+			Six shots, then a short reload
+			Shots fired on the tick of the watch are critical hits
+			The sixth shot pierces
+			'''
+	}
+
+	AvalancheLauncher: {
+		DisplayName: Avalanche Launcher
+		Tooltip:
+			'''
+			Launches a snow shell that breaks into five snowballs
+			The snowballs roll along the ground, growing bigger and stronger as they go
+			'''
+	}
+
+	SeraphLongbow: {
+		DisplayName: Seraph Longbow
+		Tooltip:
+			'''
+			Arrows crown enemies with halos
+			The third halo calls down a pillar of light for 150% damage
+			'''
+	}
+
+	OvergrowthShotgun: {
+		DisplayName: Overgrowth Shotgun
+		Tooltip:
+			'''
+			Fires five pellets that plant seeds in enemies
+			Two seconds later the seeds sprout in a thorny burst, stronger for every seed planted
+			'''
+	}
+
+	MarginaliaCrossbow: {
+		DisplayName: Marginalia Crossbow
+		Tooltip:
+			'''
+			Bolts annotate enemies for 5 seconds
+			A bolt that hits an annotated enemy sends an ink note on to another annotated enemy
+			'''
+	}
+
+	NectarSprayer: {
+		DisplayName: Nectar Sprayer
+		Tooltip:
+			'''
+			Uses gel for ammo
+			Sprays sticky nectar: coated enemies take 15% more damage from your ranged attacks
+			Nectar that lands leaves a puddle that heals you while you stand in it
+			'''
+	}
+
+	SpectralArbalest: {
+		DisplayName: Spectral Arbalest
+		Tooltip: Arrows become ghostly: they pass through walls and drift toward enemies
+	}
+
+	SandstormRifle: {
+		DisplayName: Sandstorm Rifle
+		Tooltip:
+			'''
+			Bullets pack sand onto enemies, slowing them
+			At 10 layers of sand the enemy is buried for 300% damage
+			'''
+	}
+
+	MycelialSniper: {
+		DisplayName: Mycelial Sniper
+		Tooltip:
+			'''
+			Bullets leave a trail of spores for 2 seconds
+			Spores burst when an enemy touches them
+			'''
+	}
+
+	VortexCascade: {
+		DisplayName: Vortex Cascade
+		Tooltip:
+			'''
+			Bullets that hit split into two seeking vortex shards
+			The shards burst into smaller ones when they break
+			25% chance not to consume ammo
+			'''
+	}
+
+	Longitude: {
+		DisplayName: Longitude
+		Tooltip:
+			'''
+			Bullets plot a point on the map where they hit
+			The fourth point joins them all with burning lines of latitude for 150% damage
+			'''
+	}
 }
 
 NPCs: {
@@ -3855,6 +4079,18 @@ Projectiles: {
 	SunspearProj.DisplayName: Sunspear
 	TempleSpikeBall.DisplayName: Spike Ball
 	SolarCrescent.DisplayName: Solar Crescent
+	FarshotStone.DisplayName: Stone
+	GelBlob.DisplayName: Gel Blob
+	WispEmber.DisplayName: Wisp Ember
+	EmberSlug.DisplayName: Ember Slug
+	MagmaPool.DisplayName: Magma
+	TetherHarpoon.DisplayName: Harpoon
+	LongbowPrism.DisplayName: Prism
+	SnowShell.DisplayName: Snow Shell
+	RollingSnowball.DisplayName: Snowball
+	NectarSpray.DisplayName: Nectar
+	NectarPuddle.DisplayName: Nectar Puddle
+	SporeMote.DisplayName: Spore
 }
 
 Buffs: {

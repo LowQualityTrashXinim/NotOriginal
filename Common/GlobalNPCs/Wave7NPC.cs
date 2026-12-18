@@ -11,6 +11,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using NotOriginal.Common.GlobalNPCs;
+using NotOriginal.Common.GlobalProjectiles;
 using NotOriginal.Common.Players;
 using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
@@ -39,6 +40,17 @@ namespace NotOriginal.Common.GlobalNPCs
 		public int judgmentDamage;
 		public int eclipse;
 		public int undertow;
+		public int gel;
+		public int stings;
+		public int stingTime;
+		public int halos;
+		public int seeds;
+		public int seedTime;
+		public int seedDamage;
+		public int seedOwner = -1;
+		public int annotated;
+		public int nectar;
+		public int sand;
 
 		public override bool PreAI(NPC npc) {
 			if (frozen > 0) {
@@ -66,6 +78,26 @@ namespace NotOriginal.Common.GlobalNPCs
 			}
 			if (undertow > 0) {
 				undertow--;
+			}
+			if (stingTime > 0 && --stingTime == 0) {
+				stings = 0;
+			}
+			if (annotated > 0) {
+				annotated--;
+			}
+			if (nectar > 0) {
+				nectar--;
+			}
+			if (seedTime > 0 && --seedTime == 0 && seedOwner == Main.myPlayer && seeds > 0) {
+				Player sp = Main.player[seedOwner];
+				W5.Burst(sp.GetSource_FromThis("Overgrowth"), npc.Center, 50f + seeds * 6f, Math.Max(1, seedDamage), 3f, seedOwner, W5Style.Leaf, DamageClass.Ranged);
+				SoundEngine.PlaySound(SoundID.Grass, npc.Center);
+				seeds = 0;
+				seedDamage = 0;
+				seedOwner = -1;
+			}
+			if (sand > 0 && !npc.boss) {
+				npc.velocity.X *= 1f - 0.02f * sand;
 			}
 			if (judgment > 0 && --judgment == 0 && judgmentOwner == Main.myPlayer) {
 				int dmg = Math.Clamp((int)(judgmentDamage * 0.3f), 1, 4000);

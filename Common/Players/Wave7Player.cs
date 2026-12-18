@@ -11,6 +11,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using NotOriginal.Common.GlobalNPCs;
+using NotOriginal.Common.GlobalProjectiles;
 using NotOriginal.Common.Players;
 using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
@@ -40,6 +41,18 @@ namespace NotOriginal.Common.Players
 		public int verdictWord;
 		public int quakeCooldown;
 
+		// ---- ranged
+		public int spin;
+		public int spinIdle;
+		public int overheat;
+		public int nightShots;
+		public int revolverShots;
+		public int reload;
+		public int pressure;
+		public int gelShots;
+		public readonly List<Vector2> longitudePoints = new();
+		public uint longitudeTime;
+
 		public override void ResetEffects() {
 			if (diving && Player.HeldItem.ModItem is not Content.Items.Weapons.Melee.Cratermaker) {
 				diving = false;
@@ -55,6 +68,18 @@ namespace NotOriginal.Common.Players
 			}
 			if (quakeCooldown > 0) {
 				quakeCooldown--;
+			}
+			if (reload > 0) {
+				reload--;
+			}
+			if (overheat > 0) {
+				overheat--;
+			}
+			if (spinIdle > 0) {
+				spinIdle--;
+			}
+			else {
+				spin = 0;
 			}
 			if (heatIdle > 0) {
 				heatIdle--;

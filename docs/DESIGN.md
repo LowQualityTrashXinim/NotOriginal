@@ -1155,3 +1155,34 @@ V = vanilla materials only.
 | Eclipse Rend | Post-Penumbra | Penumbral Silk | Alternating dark and light swings; dark hits mark (up to 3), light hits burst the marks for 80% each |
 | Coronal Edge | Post-Moon Lord | V: luminite, solar fragments | Hits build heat; full heat fires solar crescents; right-click (40%+) vents a flare that grows with the heat |
 | Unwritten Verdict | Post-Unwritten | Godspark, luminite | Swings write "Thou" (beam), "Shalt" (star burst) and "Not" (freezes enemies and drops five judgment pillars) |
+
+## Ranged (25)
+Weapons that fire real ammo hook into the bullets and arrows they shoot through `IAmmoHooks` (`Common/Templates`) and `Wave7AmmoProjectile` (`Common/GlobalProjectiles`), so each weapon's effect stays in its own file.
+
+| Weapon | Tier | Recipe | Mechanic |
+|---|---|---|---|
+| Farshot Sling | Start | V: wood, cobwebs | Stones deal 10% more per 8 tiles flown, up to double |
+| Gelshot Blaster | Start | V: gel, iron | Uses gel; blobs stick and slow; every 5th shot is a spark that ignites and cashes in the gel (+20% per glob) |
+| Tinkerer's Scattergun | Pre-boss | V: iron, lenses | Four pellets; +50% within 10 tiles |
+| Burrow Bow | Post-Burrowmother | Loamhide | Arrows that hit the ground burrow and burst up under the nearest enemy |
+| Swarmstring | Post-Queen Bee | V: bee wax, stingers | Hits sting (+4% arrow damage each, up to 5) and may release a bee |
+| Candlelight Pistol | Post-Lanternkeeper | Wisp Wax | Bullets drop up to three wisp embers that hover, then seek enemies |
+| Frostbite Blowgun | Pre-boss (snow) | V: ice, flinx fur | Uses seeds; chills; three hits in 3 s freeze for 1 s |
+| Magma Repeater | Post-Skeletron | V: hellstone | Wooden arrows become fire arrows; floor hits leave magma pools |
+| Bellows Cannon | Post-Cinderbell | Ember Bronze | Right-click pumps (up to 5); the slug deals +30% per pump and bursts at 3+ |
+| Briarlash Crossbow | Post-Verdant Colossus | Thornhide | Hits with a wall right behind the enemy pin it for 1 s and deal +50% |
+| Nightjar Rifle | Early Hardmode | V: cobalt or palladium, souls of night | +20% at night; every 6th night shot adds a homing moon bolt |
+| Riptide Speargun | Post-Cantor | Siren Scale | Tethered harpoon; right-click reels light enemies in for 200% or pulls you to heavy ones |
+| Refraction Longbow | Post-Refractor | Prism Shard | Right-click places a prism; arrows through it split into three bolts |
+| Gatling Crank | Post-mech | V: mythril or orichalcum, illegal gun parts | Spins up to 4x fire rate over 3 s; overheats after 6 s for 2 s |
+| Pocketwatch Revolver | Post-Tick & Tock | Cog Alloy | Six shots then a reload; shots on the watch's tick crit; the 6th pierces |
+| Avalanche Launcher | Post-Rimeheart | Rime Shard | Shell breaks into five snowballs that grow as they roll (up to 3x) |
+| Seraph Longbow | Post-mech | V: hallowed, souls of light | Three halos on an enemy call a light pillar (150%) |
+| Overgrowth Shotgun | Post-Plantera | V: chlorophyte | Pellets plant seeds; 2 s after the last, they sprout in a thorn burst |
+| Marginalia Crossbow | Post-Archivist | Archive Fragment | Hits annotate; hitting an annotated enemy sends an ink bolt to another annotated one |
+| Nectar Sprayer | Post-Heartbloom | Bloom Core | Gel spray; coated enemies take +15% ranged; puddles heal you while you stand in them |
+| Spectral Arbalest | Post-Plantera | V: ectoplasm, souls of fright | Arrows pass through walls and drift toward enemies |
+| Sandstorm Rifle | Post-Dune Sovereign | Pharaoh's Gilt | Hits pack sand (slows); 10 layers bury the enemy for 300% |
+| Mycelial Sniper | Post-Plantera | V: shroomite | Bullets leave a 2 s spore trail that bursts on contact |
+| Longitude | Post-Cartographer | Starchart Vellum | Hits plot points; the 4th joins all four with beams (150%) |
+| Vortex Cascade | Post-Moon Lord | V: luminite, vortex fragments | Hits split into two seeking shards, which split again when they break |
