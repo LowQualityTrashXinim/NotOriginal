@@ -8,6 +8,7 @@ Armor body/leg sheets recolour tModLoader ExampleMod's layout templates (MIT, se
 everything else is drawn from scratch here.
 """
 import math
+import json
 import os
 import random
 import sys
@@ -19,7 +20,13 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 TEMPLATES = os.path.join(os.path.dirname(__file__), 'templates')
 
 
+# The source tree was re-laid-out (v0.6.6); generators still name the old paths, so redirect them.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'texture_moves.json')) as _f:
+    TEXTURE_MOVES = json.load(_f)
+
+
 def save(img, rel):
+    rel = TEXTURE_MOVES.get(rel, rel)
     path = os.path.join(ROOT, rel + '.png')
     os.makedirs(os.path.dirname(path), exist_ok=True)
     img.save(path)

@@ -89,6 +89,18 @@ All three sets are **multi-class** (generic damage), so any class can use them.
 - Boss Checklist support is optional (detected at runtime via `ModLoader.TryGetMod`).
 - Sprites are generated with Python/Pillow (`tools/sprites/`). Armor equip sheets recolor tModLoader ExampleMod's MIT-licensed layout templates.
 
+## File layout (since v0.6.6)
+The source follows ExampleMod's layout: the folder is the namespace, and each file is named after the class it holds.
+- `Content/Items/Weapons/{Melee,Ranged,Magic,Summon}`: one file per weapon. A projectile or buff that only that weapon uses lives in the weapon's file, after the weapon (for example `Riposte.cs` holds `Riposte` and `RiposteSlash`). Sprites sit next to the file.
+- `Content/Items/{Accessories,Consumables,Materials,Placeable,Armor}`: one file per item. A potion's buff lives in the potion's file; boss bags and summon items are consumables; trophies are placeable. Armor is flat, like ExampleMod.
+- `Content/NPCs/<Boss>/`: one folder per boss, with the projectiles only that boss fires in the boss's file. Clockwork (Tick and Tock), Heartbloom (with Pollen Pod) and the Unwritten (with its Shade) share a folder. `Content/NPCs/Enemies`: one file per enemy.
+- `Content/Projectiles` and `Content/Buffs`: projectiles and buffs used by more than one item or NPC (or only by hooks), each in its own file with its sprite.
+- `Content/Tiles`: trophies, relics and other tiles.
+- `Common/Players`, `Common/GlobalNPCs`, `Common/GlobalItems`, `Common/GlobalProjectiles`, `Common/Systems`, `Common/ItemDropRules`: hook classes, one per file.
+- `Common/Templates`: abstract base classes (sword, gun, minion, whip, boss bases and so on). `Common/Utilities`: static helpers, enums and structs.
+- The build logs below name the old wave files (`Wave5Weapons.cs` and so on); those classes now live in the files above, under the same class names, so saves and localization are unchanged.
+- `tools/sprites/texture_moves.json` maps the old sprite paths to the new ones; the generators' `save()` uses it, so they still write to the right place.
+
 ## Build log
 
 **v0.1 (first playable build)**
@@ -1099,3 +1111,8 @@ Telegraphs added to old attacks: Cantor's Siren Dash and Refractor's Rainbow Das
 - [ ] Mimesis: Probe Barrage in the reflection phase (bolts from both sides) is readable.
 - [ ] The Original's phase-two pairs: watch Prism Cage with Ink Lines, Fairy Ring with Prism Cage, and Constellation with Mirage Beams. These may be too dense; tell me which ones are unfair.
 - [ ] Multiplayer: the Herald's phase-two star burst sound plays once per attack.
+
+# v0.6.6: file restructure
+- Split the 153 wave files into 675 files in ExampleMod's layout (see "File layout" near the top). No behaviour changed: same 970 classes, same class names, and the sprites regenerate pixel-identical.
+- Single-use projectiles and buffs merged into their weapon's, item's or boss's file; shared ones moved to `Content/Projectiles` and `Content/Buffs`.
+- Hook classes, templates and helpers moved to `Common/`.
