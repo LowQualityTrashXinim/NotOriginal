@@ -23,10 +23,28 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			Projectile.localNPCHitCooldown = 20;
 		}
 
+		/// <summary>ai[1] = 1 once the mace has batted this cap at an enemy (see GlowcapMace.MeleeEffects).</summary>
+		public bool Batted => Projectile.ai[1] == 1;
+
+		public void Bat(Vector2 velocity) {
+			Projectile.ai[1] = 1;
+			Projectile.velocity = velocity;
+			Projectile.damage *= 2;
+			Projectile.penetrate = 2;
+			Projectile.timeLeft = 90;
+			Projectile.netUpdate = true;
+			SoundEngine.PlaySound(SoundID.Item56 with { Pitch = 0.8f }, Projectile.Center);
+		}
+
 		public override void AI() {
-			Projectile.velocity.Y = Math.Min(Projectile.velocity.Y + 0.35f, 12f);
+			if (!Batted || Projectile.timeLeft < 70) {
+				Projectile.velocity.Y = Math.Min(Projectile.velocity.Y + 0.35f, 12f);
+			}
 			Projectile.rotation += Projectile.velocity.X * 0.05f;
 			Lighting.AddLight(Projectile.Center, 0.1f, 0.25f, 0.6f);
+			if (Batted && Main.rand.NextBool(2)) {
+				Dust.NewDustPerfect(Projectile.Center, DustID.GlowingMushroom, -Projectile.velocity * 0.2f, 100, default, 1.2f).noGravity = true;
+			}
 		}
 
 		public override bool OnTileCollide(Vector2 oldVelocity) {

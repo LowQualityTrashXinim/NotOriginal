@@ -61,6 +61,14 @@ namespace NotOriginal.Content.Items.Weapons
 		// Drone Remote: the marked enemy
 		public int droneMark;
 		public int droneMarkTime;
+		// Wave 5 deepening (rework batch 3)
+		public int riptideCount;
+		public Vector2 cometLast;
+		public int cometTime;
+		public int cometChain;
+		public int sandPile;
+		public int kaleidoVolley;
+		public const int SandPileMax = 60;
 		// Old fields kept so nothing else breaks
 		public int bowCount;
 		public int geodeCount;
@@ -92,6 +100,9 @@ namespace NotOriginal.Content.Items.Weapons
 		public override void PostUpdate() {
 			if (squireRallyTime > 0) {
 				squireRallyTime--;
+			}
+			if (cometTime > 0 && --cometTime == 0) {
+				cometChain = 0;
 			}
 			if (droneMarkTime > 0) {
 				droneMarkTime--;

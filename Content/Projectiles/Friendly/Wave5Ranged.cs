@@ -7,6 +7,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Content.Items.Weapons;
 using NotOriginal.Common.Players;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Buffs;
@@ -91,6 +92,22 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			Projectile.rotation = (forward + side * wave * 0.25f).ToRotation() + MathHelper.PiOver2;
 			if (Main.rand.NextBool(3)) {
 				Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Sand, 0, 0, 100, default, 0.9f).noGravity = true;
+			}
+		}
+
+		// Three serpent bites on one enemy within 3 seconds constrict it: slowed, with a crushing burst of sand.
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+			if (Projectile.owner != Main.myPlayer) {
+				return;
+			}
+			ReworkNPC r = target.GetGlobalNPC<ReworkNPC>();
+			r.serpentHits++;
+			r.serpentTime = 180;
+			if (r.serpentHits >= 3) {
+				r.serpentHits = 0;
+				target.AddBuff(BuffID.Slow, 180);
+				W5.Burst(Projectile.GetSource_FromThis(), target.Center, 60f, Projectile.damage * 2, 1f, Projectile.owner, W5Style.Sand, DamageClass.Ranged);
+				SoundEngine.PlaySound(SoundID.NPCHit18 with { Pitch = -0.3f }, target.Center);
 			}
 		}
 
@@ -356,9 +373,31 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			}
 		}
 
+		// Comets that land near the last impact within 2 s chain: each link widens the crater, and the fourth calls three more comets.
 		public override void OnKill(int timeLeft) {
-			if (Projectile.owner == Main.myPlayer) {
-				W5.Burst(Projectile.GetSource_FromThis(), Projectile.Center, 60f, Projectile.damage / 2, 2f, Projectile.owner, W5Style.Star, DamageClass.Ranged);
+			if (Projectile.owner != Main.myPlayer) {
+				return;
+			}
+			Wave6WeaponPlayer w = Main.player[Projectile.owner].GetModPlayer<Wave6WeaponPlayer>();
+			if (w.cometTime > 0 && Vector2.Distance(w.cometLast, Projectile.Center) < 130f) {
+				w.cometChain++;
+			}
+			else {
+				w.cometChain = 0;
+			}
+			w.cometLast = Projectile.Center;
+			w.cometTime = 120;
+			float radius = 60f + w.cometChain * 25f;
+			W5.Burst(Projectile.GetSource_FromThis(), Projectile.Center, radius, Projectile.damage / 2 * (1 + w.cometChain / 2), 2f, Projectile.owner, W5Style.Star, DamageClass.Ranged);
+			if (w.cometChain >= 3 && Projectile.ai[2] == 0) {
+				w.cometChain = 0;
+				SoundEngine.PlaySound(SoundID.Item88, Projectile.Center);
+				for (int k = -1; k <= 1; k++) {
+					Vector2 to = Projectile.Center + new Vector2(k * 140f, 0);
+					Vector2 from = to + new Vector2(Main.rand.NextFloat(-120f, 120f), -720f);
+					Projectile.NewProjectile(Projectile.GetSource_FromThis(), from, (to - from).SafeNormalize(Vector2.UnitY) * 20f, Type, Projectile.damage, Projectile.knockBack,
+						Projectile.owner, to.X, to.Y, 1);
+				}
 			}
 		}
 
@@ -501,13 +540,35 @@ namespace NotOriginal.Content.Projectiles.Friendly
 		public override void AI(Projectile projectile) {
 			if (frostbore && projectile.owner == Main.myPlayer && ++trailTimer % 5 == 0) {
 				Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Center, Vector2.Zero, ModContent.ProjectileType<FrostTrail>(),
-					Math.Max(1, projectile.damage / 4), 0f, projectile.owner);
+					Math.Max(1, projectile.damage / 4), 0f, projectile.owner, projectile.identity);
+			}
+			// A Frostbore bullet that crosses another bullet's frozen trail is frostbitten: +35% damage, and it freezes what it hits.
+			if (frostbore && !frostBoost && projectile.owner == Main.myPlayer && trailTimer % 2 == 0) {
+				int trail = ModContent.ProjectileType<FrostTrail>();
+				foreach (Projectile t in Main.ActiveProjectiles) {
+					if (t.type == trail && t.owner == projectile.owner && (int)t.ai[0] != projectile.identity && t.Hitbox.Intersects(projectile.Hitbox)) {
+						frostBoost = true;
+						for (int k = 0; k < 10; k++) {
+							Dust.NewDustPerfect(projectile.Center, DustID.IceTorch, Main.rand.NextVector2Circular(3f, 3f), 100, default, 1.4f).noGravity = true;
+						}
+						break;
+					}
+				}
+			}
+			if (frostBoost && Main.rand.NextBool(2)) {
+				Dust.NewDustPerfect(projectile.Center, DustID.IceTorch, Vector2.Zero, 100, default, 1.1f).noGravity = true;
 			}
 		}
+
+		public bool frostBoost;
+		public int kaleidoVolley;
 
 		private int trailTimer;
 
 		public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers) {
+			if (frostBoost) {
+				modifiers.SourceDamage *= 1.35f;
+			}
 			if (!woodpecker) {
 				return;
 			}
@@ -524,6 +585,26 @@ namespace NotOriginal.Content.Projectiles.Friendly
 
 		public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone) {
 			hitSomething = true;
+			if (frostBoost) {
+				target.AddBuff(BuffID.Frostburn2, 180);
+				target.AddBuff(ModContent.BuffType<Chilled>(), 180);
+			}
+			// Kaleidoscope: all three bullets of one volley on the same enemy burst into a prism.
+			if (kaleidoVolley > 0 && projectile.owner == Main.myPlayer) {
+				ReworkNPC r = target.GetGlobalNPC<ReworkNPC>();
+				if (r.kaleidoId != kaleidoVolley) {
+					r.kaleidoId = kaleidoVolley;
+					r.kaleidoHits = 0;
+				}
+				if (++r.kaleidoHits >= 3) {
+					r.kaleidoHits = 0;
+					r.kaleidoId = -1;
+					W5.Burst(projectile.GetSource_FromThis(), target.Center, 90f, projectile.damage * 3, 3f, projectile.owner, W5Style.Light, DamageClass.Ranged);
+					for (int k = 0; k < 18; k++) {
+						Dust.NewDustPerfect(target.Center, DustID.RainbowMk2, Main.rand.NextVector2CircularEdge(6f, 6f), 0, Main.hslToRgb(k / 18f, 1f, 0.7f), 1.2f).noGravity = true;
+					}
+				}
+			}
 			if (echoGeneration > 0 && echoGeneration < 3 && target.life <= 0 && projectile.owner == Main.myPlayer) {
 				NPC next = W5.ClosestExcept(target.Center, 600f, target.whoAmI);
 				if (next != null) {

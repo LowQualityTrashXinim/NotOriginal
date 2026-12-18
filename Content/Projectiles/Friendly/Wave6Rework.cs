@@ -1600,6 +1600,10 @@ namespace NotOriginal.Content.Projectiles.Friendly
 		public int knellTime;
 		public int shades;
 		public int shadeTime;
+		public int serpentHits;
+		public int serpentTime;
+		public int kaleidoId = -1;
+		public int kaleidoHits;
 
 		public override void ResetEffects(NPC npc) {
 			if (wispBrandTime > 0) {
@@ -1616,6 +1620,9 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			}
 			if (shadeTime > 0) {
 				shadeTime--;
+			}
+			if (serpentTime > 0 && --serpentTime == 0) {
+				serpentHits = 0;
 			}
 		}
 

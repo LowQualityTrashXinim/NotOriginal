@@ -5,6 +5,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Utilities;
 using NotOriginal.Common.Players;
 using NotOriginal.Content.Buffs;
 using NotOriginal.Content.Items.Materials;
@@ -79,6 +80,17 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		public override void MeleeEffects(Player player, Rectangle hitbox) {
 			if (Main.rand.NextBool(3)) {
 				Dust.NewDustDirect(hitbox.TopLeft(), hitbox.Width, hitbox.Height, DustID.GlowingMushroom).noGravity = true;
+			}
+			// Swing through a bouncing cap to bat it at the nearest enemy for double damage.
+			if (player.whoAmI != Main.myPlayer) {
+				return;
+			}
+			foreach (Projectile p in Main.ActiveProjectiles) {
+				if (p.owner == player.whoAmI && p.ModProjectile is BouncingCap cap && !cap.Batted && p.Hitbox.Intersects(hitbox)) {
+					NPC t = TargetingHelper.ClosestTarget(p.Center, 600f);
+					Vector2 dir = t != null ? (t.Center - p.Center).SafeNormalize(Vector2.UnitX) : new Vector2(player.direction, -0.3f);
+					cap.Bat(dir * 15f);
+				}
 			}
 		}
 
@@ -191,9 +203,25 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 	}
 
+	/// <summary>Every third thrust rides the riptide: you surge forward with the thrust, briefly untouchable.</summary>
 	public class RiptideTrident : W5SpearItem
 	{
 		public override void SetDefaults() => Spear(42, 24, ModContent.ProjectileType<RiptideTridentProjectile>(), ItemRarityID.LightRed, Item.sellPrice(gold: 3));
+
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+			if (++w.riptideCount % 3 == 0) {
+				player.velocity = velocity.SafeNormalize(Vector2.UnitX) * 12f;
+				player.GiveImmuneTimeForCollisionAttack(18);
+				SoundEngine.PlaySound(SoundID.Item84 with { Volume = 0.6f }, player.Center);
+				for (int k = 0; k < 14; k++) {
+					Dust.NewDustDirect(player.position, player.width, player.height, DustID.Water, -player.velocity.X * 0.3f, -player.velocity.Y * 0.3f, 100, default, 1.3f).noGravity = true;
+				}
+				Projectile.NewProjectile(source, position, velocity, type, (int)(damage * 1.3f), knockback, player.whoAmI);
+				return false;
+			}
+			return true;
+		}
 
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<SirenScale>(14).AddTile(TileID.Anvils).Register();
@@ -490,6 +518,23 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 			Item.shoot = ModContent.ProjectileType<MushroomBomb>();
 		}
 
+		// Right-click detonates every bomb you have out.
+		public override bool AltFunctionUse(Player player) => true;
+
+		public override bool CanUseItem(Player player) => player.altFunctionUse != 2 || player.ownedProjectileCounts[Item.shoot] > 0;
+
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			if (player.altFunctionUse != 2) {
+				return true;
+			}
+			foreach (Projectile p in Main.ActiveProjectiles) {
+				if (p.type == type && p.owner == player.whoAmI) {
+					p.Kill();
+				}
+			}
+			return false;
+		}
+
 		public override Vector2? HoldoutOffset() => new Vector2(-6f, 0f);
 
 		public override void AddRecipes() {
@@ -556,10 +601,14 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 			Wave5Player w5 = player.GetModPlayer<Wave5Player>();
 			w5.kaleidoAngle += 0.7f;
 			Vector2 aim = Main.MouseWorld;
+			// Tag the volley: if all three bullets hit the same enemy, it bursts into a prism (see Wave5GlobalProjectile).
+			Wave6WeaponPlayer w6 = player.GetModPlayer<Wave6WeaponPlayer>();
+			w6.kaleidoVolley = (w6.kaleidoVolley + 1) % 100000;
 			for (int i = 0; i < 3; i++) {
 				Vector2 from = position + (w5.kaleidoAngle + MathHelper.TwoPi * i / 3f).ToRotationVector2() * 22f;
 				Vector2 v = (aim - from).SafeNormalize(velocity.SafeNormalize(Vector2.UnitX)) * velocity.Length();
-				Projectile.NewProjectile(source, from, v, type, damage, knockback, player.whoAmI);
+				Projectile b = Projectile.NewProjectileDirect(source, from, v, type, damage, knockback, player.whoAmI);
+				b.GetGlobalProjectile<Wave5GlobalProjectile>().kaleidoVolley = w6.kaleidoVolley;
 			}
 			return false;
 		}
@@ -743,8 +792,27 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 			Item.height = 30;
 		}
 
+		// Grains that land pile up as sand; right-click turns the hourglass, collapsing the pile into a sandstorm at the cursor.
+		public override bool AltFunctionUse(Player player) => true;
+
+		public override bool CanUseItem(Player player) => player.altFunctionUse != 2 || player.GetModPlayer<Wave6WeaponPlayer>().sandPile >= 10;
+
+		public override void HoldItem(Player player) {
+			int pile = player.GetModPlayer<Wave6WeaponPlayer>().sandPile;
+			if (pile >= 10 && Main.rand.NextFloat() < pile / 120f) {
+				Dust.NewDustDirect(player.position, player.width, player.height, DustID.Sand, 0, -1f, 100, default, 0.9f).noGravity = true;
+			}
+		}
+
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			Vector2 target = Main.MouseWorld;
+			if (player.altFunctionUse == 2) {
+				Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+				W5.Burst(source, target, 70f + w.sandPile * 2f, damage * (2 + w.sandPile / 6), 6f, player.whoAmI, W5Style.Sand, DamageClass.Magic);
+				SoundEngine.PlaySound(SoundID.Item45 with { Pitch = -0.4f }, target);
+				w.sandPile = 0;
+				return false;
+			}
 			for (int i = 0; i < 2; i++) {
 				Vector2 from = new Vector2(target.X + Main.rand.NextFloat(-28f, 28f), target.Y - 360f);
 				Projectile.NewProjectile(source, from, new Vector2(0, 4f), type, damage, knockback, player.whoAmI, target.Y - 60f);

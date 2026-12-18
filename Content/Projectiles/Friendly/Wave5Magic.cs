@@ -7,6 +7,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Content.Items.Weapons;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Buffs;
 
@@ -161,9 +162,16 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			}
 		}
 
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => Projectile.localAI[1] = 1;
+
 		public override void OnKill(int timeLeft) {
 			for (int i = 0; i < 3; i++) {
 				Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Sand).noGravity = true;
+			}
+			// Grains that land (rather than hit something) pile up for the Hourglass's right-click.
+			if (Projectile.owner == Main.myPlayer && Projectile.localAI[1] == 0 && timeLeft > 0) {
+				Wave6WeaponPlayer w = Main.player[Projectile.owner].GetModPlayer<Wave6WeaponPlayer>();
+				w.sandPile = Math.Min(Wave6WeaponPlayer.SandPileMax, w.sandPile + 1);
 			}
 		}
 	}
@@ -222,6 +230,15 @@ namespace NotOriginal.Content.Projectiles.Friendly
 				return;
 			}
 			bool trappable = !target.boss && target.knockBackResist > 0f && !NPCID.Sets.ShouldBeCountedAsBoss[target.type];
+			// A second bubble on a trapped enemy pops it at once, three times as hard.
+			int bubbled = target.FindBuffIndex(ModContent.BuffType<Bubbled>());
+			if (bubbled >= 0) {
+				target.GetGlobalNPC<Wave5NPC>().bubblePopDamage = 0;
+				target.DelBuff(bubbled);
+				W5.Burst(Projectile.GetSource_FromThis(), target.Center, 110f, Projectile.damage * 3, 4f, Projectile.owner, W5Style.Water, DamageClass.Magic);
+				SoundEngine.PlaySound(SoundID.Item96, target.Center);
+				return;
+			}
 			if (trappable) {
 				target.AddBuff(ModContent.BuffType<Bubbled>(), 120);
 				target.GetGlobalNPC<Wave5NPC>().bubblePopDamage = Projectile.damage;
@@ -344,6 +361,14 @@ namespace NotOriginal.Content.Projectiles.Friendly
 				if (WorldHelper.TryFindGround(spot.X, spot.Y, out float ground) && ground - spot.Y < 160f) {
 					spot.Y = ground - 10f;
 				}
+				// A pot that lands on one of your puddles feeds it instead (up to three times): wider, stronger, refreshed.
+				foreach (Projectile p in Main.ActiveProjectiles) {
+					if (p.owner == Projectile.owner && p.ModProjectile is InkPuddle puddle && puddle.Stacks < 3
+						&& Math.Abs(p.Center.X - spot.X) < p.width / 2f + 20f && Math.Abs(p.Center.Y - spot.Y) < 50f) {
+						puddle.Feed(Projectile.damage / 2);
+						return;
+					}
+				}
 				Projectile.NewProjectile(Projectile.GetSource_FromThis(), spot, Vector2.Zero, ModContent.ProjectileType<InkPuddle>(), Projectile.damage / 2, 0f, Projectile.owner);
 			}
 		}
@@ -363,7 +388,26 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			Projectile.localNPCHitCooldown = 20;
 		}
 
+		/// <summary>ai[0] = times this puddle has been fed by another pot (0-3).</summary>
+		public int Stacks => (int)Projectile.ai[0];
+
+		public void Feed(int damage) {
+			Projectile.ai[0]++;
+			Projectile.damage += damage / 2;
+			Projectile.timeLeft = 240;
+			Projectile.netUpdate = true;
+			SoundEngine.PlaySound(SoundID.Item86, Projectile.Center);
+		}
+
 		public override void AI() {
+			// Width follows the stack count on every client (ai[0] is synced).
+			int want = 110 + Stacks * 50;
+			if (Projectile.width != want) {
+				Vector2 c = Projectile.Center;
+				Projectile.width = want;
+				Projectile.Center = c;
+				Projectile.scale = want / 110f;
+			}
 			Projectile.Opacity = Math.Min(1f, Projectile.timeLeft / 30f);
 			if (Main.rand.NextBool(5)) {
 				Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, 0, -1f, 100, default, 0.9f).noGravity = true;
@@ -387,17 +431,36 @@ namespace NotOriginal.Content.Projectiles.Friendly
 			Projectile.timeLeft = 70;
 		}
 
+		/// <summary>ai[0] = 1 when this star was absorbed by another (no supernova); ai[1] = fused size bonus.</summary>
 		public override void AI() {
-			Projectile.scale = Math.Min(2f, Projectile.scale + 0.018f);
+			Projectile.scale = Math.Min(2f + Projectile.ai[1], Projectile.scale + 0.018f);
 			Projectile.velocity *= 0.985f;
 			Projectile.rotation += 0.1f;
+			// Two of your novas that touch fuse into one bigger, longer-lived star.
+			if (Projectile.owner == Main.myPlayer && Projectile.ai[0] == 0) {
+				foreach (Projectile other in Main.ActiveProjectiles) {
+					if (other.type == Type && other.owner == Projectile.owner && other.whoAmI > Projectile.whoAmI && other.ai[0] == 0
+						&& Vector2.Distance(other.Center, Projectile.Center) < 12f * (Projectile.scale + other.scale)) {
+						other.ai[0] = 1;
+						other.netUpdate = true;
+						other.Kill();
+						Projectile.ai[1] = Math.Min(1.5f, Projectile.ai[1] + 0.5f);
+						Projectile.scale = Math.Min(2f + Projectile.ai[1], Projectile.scale + other.scale * 0.5f);
+						Projectile.damage += other.damage / 2;
+						Projectile.timeLeft = Math.Max(Projectile.timeLeft, 40);
+						Projectile.netUpdate = true;
+						SoundEngine.PlaySound(SoundID.Item29 with { Volume = 0.5f, Pitch = 0.4f }, Projectile.Center);
+						break;
+					}
+				}
+			}
 			Lighting.AddLight(Projectile.Center, 1f * Projectile.scale, 0.85f * Projectile.scale, 0.4f * Projectile.scale);
 		}
 
 		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) => modifiers.SourceDamage *= Projectile.scale;
 
 		public override void OnKill(int timeLeft) {
-			if (Projectile.owner == Main.myPlayer) {
+			if (Projectile.owner == Main.myPlayer && Projectile.ai[0] == 0) {
 				W5.Burst(Projectile.GetSource_FromThis(), Projectile.Center, 70f * Projectile.scale, (int)(Projectile.damage * Projectile.scale * 0.6f), 5f,
 					Projectile.owner, W5Style.Star, DamageClass.Magic);
 			}
