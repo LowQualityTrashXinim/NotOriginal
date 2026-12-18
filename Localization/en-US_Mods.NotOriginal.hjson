@@ -2140,139 +2140,239 @@ Items: {
 
 	GeodeWand: {
 		DisplayName: Geode Wand
-		Tooltip: Fires a crystal that shatters into four homing shards
+		Tooltip:
+			'''
+			Crystals shatter into seeking shards when they hit an enemy
+			On walls they embed as clusters that shoot shards for 5 seconds
+			'''
 	}
 
 	WispLantern: {
 		DisplayName: Wisp Lantern
-		Tooltip: Releases three homing wisps
+		Tooltip:
+			'''
+			Hold to gather up to five wisps around the cursor, costing mana for each
+			Release to send them hunting
+			'''
 	}
 
 	WildgrowthTome: {
 		DisplayName: Wildgrowth Tome
-		Tooltip: Sends a creeping vine along the ground
+		Tooltip:
+			'''
+			A vine crawls along the ground toward the cursor
+			It plants three blooms that burst when enemies come near
+			'''
 	}
 
 	FeintTome: {
 		DisplayName: Feint Tome
-		Tooltip: Bolts fly off in a random direction, then dart at the nearest enemy
+		Tooltip:
+			'''
+			Casts gather blades around the cursor, up to six
+			Right-click to launch them all at the enemy nearest the cursor
+			Each blade in the volley adds 10% damage
+			'''
 	}
 
 	ChronoSpark: {
 		DisplayName: Chrono Spark
-		Tooltip: Bolts rewind back along their path, able to hit everything again
+		Tooltip:
+			'''
+			Bolts fly out, then rewind back along their path
+			On the way back they hit again for double damage and slow
+			'''
 	}
 
 	BloomheartStaff: {
 		DisplayName: Bloomheart Staff
 		Tooltip:
 			'''
-			Fires three homing petals
-			Each petal heals you 1 life when it hits
+			Petals heal you 1 life when they hit
+			At full life they store overgrowth instead
+			Right-click to release it as a bloom burst
 			'''
 	}
 
 	BookOfTheDead: {
 		DisplayName: Book of the Dead
-		Tooltip: Mummified hands burst from the ground under the cursor
+		Tooltip:
+			'''
+			Bandaged hands burst from the ground under the cursor
+			Enemies they kill rise as mummies that fight for you, up to three
+			'''
 	}
 
 	DuskflareTome: {
 		DisplayName: Duskflare Tome
-		Tooltip: A flare that bursts into eclipse fire and three homing moths
+		Tooltip:
+			'''
+			Casts alternate between dawn and dusk flares
+			An enemy struck by both within 2 seconds is eclipsed for a heavy hit
+			'''
 	}
 
 	AtlasOfElsewhere: {
 		DisplayName: Atlas of Elsewhere
-		Tooltip: Bolts vanish, then reappear behind the nearest enemy
+		Tooltip:
+			'''
+			Right-click to open a portal at the cursor, up to two
+			Bolts that enter one portal leave the other, aimed at an enemy and 60% stronger
+			'''
 	}
 
 	ScriptureOfSilence: {
 		DisplayName: Scripture of Silence
-		Tooltip: Writes five rings of scripture around the cursor that go off one after another
+		Tooltip:
+			'''
+			Writes a sigil at the cursor
+			Casting on a sigil adds a verse instead, up to five
+			It goes off 1.5 seconds after its last verse, stronger with each
+			'''
 	}
 
 	TwigsnapWand: {
 		DisplayName: Twigsnap Wand
-		Tooltip: Fires a twig that snaps into two splinters
+		Tooltip:
+			'''
+			Twigs snap in two when they hit an enemy
+			On the ground they become snares that snap at whatever crosses them
+			'''
 	}
 
 	PhantomQuill: {
 		DisplayName: Phantom Quill
-		Tooltip: Quills pass through walls
+		Tooltip:
+			'''
+			Quills pass through walls
+			Half a second after a quill ends, the line it wrote strikes along its whole length
+			'''
 	}
 
 	Sunstaff: {
 		DisplayName: Sunstaff
-		Tooltip: Casts a slow sun that pulses light as it travels
+		Tooltip:
+			'''
+			Hold to grow a sun at the staff's tip; mana drains while it grows
+			Release to fling it: bigger suns hit harder and wider
+			'''
 	}
 
 	BurrowlingStaff: {
 		DisplayName: Burrowling Staff
-		Tooltip: Summons a burrowling that bursts out of the ground under enemies
+		Tooltip:
+			'''
+			Summons a burrowling that bursts up beneath enemies
+			Each eruption flings dirt clods
+			'''
 	}
 
 	KeepersCenser: {
 		DisplayName: Keeper's Censer
-		Tooltip: Summons a floating lantern that fires homing wisps
+		Tooltip:
+			'''
+			Places a lantern that shoots homing flames
+			Its glow sets nearby enemies alight
+			'''
 	}
 
 	MosslingStaff: {
 		DisplayName: Mossling Staff
-		Tooltip: Summons a mossling that rams and poisons enemies
+		Tooltip:
+			'''
+			Summons a poisonous mossling
+			Every fourth bite spits a moss glob that roots its target
+			'''
 	}
 
 	SquiresBanner: {
 		DisplayName: Squire's Banner
-		Tooltip: Summons a squire that charges in with a lance
+		Tooltip:
+			'''
+			Summons a squire that charges with a lance
+			When you hit an enemy yourself, your squires rally and all charge it at once, harder
+			'''
 	}
 
 	ClockworkSentryRod: {
 		DisplayName: Clockwork Sentry Rod
-		Tooltip: Summons a clockwork turret that fires on every beat
+		Tooltip:
+			'''
+			Places a clockwork sentry that fires brass bolts
+			On every fourth beat, all your clock sentries fire a synchronized volley
+			'''
 	}
 
 	PodStaff: {
 		DisplayName: Pod Staff
-		Tooltip: Summons a pollen pod that spits homing petals
+		Tooltip:
+			'''
+			Places a pod sentry that stockpiles seed pods while nothing is near, up to six
+			It fires the whole stock as a salvo at the first enemy
+			'''
 	}
 
 	CanopicStaff: {
 		DisplayName: Canopic Staff
-		Tooltip: Summons a canopic jar that releases homing spirits
+		Tooltip:
+			'''
+			Places a canopic jar that lobs seeking curse orbs
+			Enemies that die near it fill it with souls; at four, it releases a homing spirit
+			'''
 	}
 
 	MothlightStaff: {
 		DisplayName: Mothlight Staff
-		Tooltip: Summons an eclipse moth that fires homing dust
+		Tooltip:
+			'''
+			Summons a moth that changes form every few seconds
+			Sun moths shed burning scales; eclipse moths dive through enemies
+			'''
 	}
 
 	CompassRoseStaff: {
 		DisplayName: Compass Rose Staff
-		Tooltip: Summons a compass that fires four needles of light
+		Tooltip:
+			'''
+			Places a compass that fires four needles of light
+			The needles swing round to converge on its target
+			'''
 	}
 
 	ChoirOfTheForsaken: {
 		DisplayName: Choir of the Forsaken
-		Tooltip: Summons a forsaken angel that sings rings of light at enemies
+		Tooltip:
+			'''
+			Summons an angel that sings notes at enemies
+			Every 3 seconds your angels sing together: a hymn ring that grows with the choir
+			'''
 	}
 
 	Wraithbell: {
 		DisplayName: Wraithbell
-		Tooltip: Summons a floating bell that tolls when enemies come close
+		Tooltip:
+			'''
+			Places a bell that tolls when enemies come close
+			Each toll adds a knell; the third knell dooms an enemy for a heavy hit
+			'''
 	}
 
 	DroneRemote: {
 		DisplayName: Drone Remote
-		Tooltip: Summons a drone that fires lasers
+		Tooltip:
+			'''
+			Summons a drone that fires lasers
+			Right-click to mark the enemy nearest the cursor
+			Drones focus a marked enemy and fire joined beams at it
+			'''
 	}
 
 	ShadeWhip: {
 		DisplayName: Shade Whip
 		Tooltip:
 			'''
-			25 summon tag damage
-			Your summons' hits on the target have a 25% chance to strike again for half
+			Hits add a shade to the enemy
+			The third hit within 2 seconds tears the shades loose in a burst
 			'''
 	}
 
@@ -3295,9 +3395,6 @@ Projectiles: {
 	PodSentry.DisplayName: Pollen Pod
 	CanopicJar.DisplayName: Canopic Jar
 	ShadeWhipProjectile.DisplayName: Shade Whip
-	HealPetal.DisplayName: Petal
-	Duskflare.DisplayName: Duskflare
-	PulsingSun.DisplayName: Sun
 	ClawPebble.DisplayName: Pebble
 	ClawBoulder.DisplayName: Boulder
 	WickWisp.DisplayName: Wick Wisp
@@ -3333,6 +3430,43 @@ Projectiles: {
 	RiteBell.DisplayName: Bell of Rites
 	JackalFang.DisplayName: Jackal Fang
 	HollowEcho.DisplayName: Echo Arrow
+	GeodeCrystal.DisplayName: Geode Crystal
+	GeodeShard.DisplayName: Geode Shard
+	LanternChannel.DisplayName: Wisp Lantern
+	LanternWisp.DisplayName: Lantern Wisp
+	GrowthVine.DisplayName: Growth Vine
+	VineBloom.DisplayName: Vine Bloom
+	FeintBlade.DisplayName: Feint Blade
+	ChronoBolt.DisplayName: Chrono Bolt
+	HeartPetal.DisplayName: Heart Petal
+	BloomBurst.DisplayName: Bloom Burst
+	TombHand.DisplayName: Tomb Hand
+	RisenMummy.DisplayName: Risen Mummy
+	DuskFlare.DisplayName: Duskflare
+	DuskMoth.DisplayName: Dusk Moth
+	AtlasPortal.DisplayName: Portal
+	AtlasBolt.DisplayName: Atlas Bolt
+	ScriptureSigil.DisplayName: Sigil
+	SnapTwig.DisplayName: Twig
+	PhantomQuillBolt.DisplayName: Phantom Quill
+	DelayedLine.DisplayName: Written Line
+	HeldSun.DisplayName: Sun
+	DirtClod.DisplayName: Dirt Clod
+	MossGlob.DisplayName: Moss Glob
+	SquireLance.DisplayName: Lance
+	MothScale.DisplayName: Moth Scale
+	ChoirNote.DisplayName: Note
+	HymnRing.DisplayName: Hymn
+	RemoteLaser.DisplayName: Laser
+	KeeperFlame.DisplayName: Keeper's Flame
+	CompassNeedle.DisplayName: Compass Needle
+	KnellRing.DisplayName: Knell
+	ClockBolt.DisplayName: Brass Bolt
+	PodSeed.DisplayName: Seed Pod
+	CanopicCurse.DisplayName: Curse
+	CanopicSpirit.DisplayName: Canopic Spirit
+	ShadeBurst.DisplayName: Shade Burst
+	HTelegraph.DisplayName: Warning
 }
 
 Buffs: {

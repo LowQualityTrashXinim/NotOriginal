@@ -51,7 +51,17 @@ namespace NotOriginal.Content.Items.Weapons
 		// Corona Rifle
 		public float coronaHeat;
 		public int coronaLock;
-		// Magic (unchanged weapons)
+		// Bloomheart Staff, Duskflare Tome
+		public const int OvergrowthMax = 50;
+		public int overgrowth;
+		public bool duskNext;
+		// Squire's Banner: your own hits rally the squires
+		public int squireRallyTarget;
+		public int squireRallyTime;
+		// Drone Remote: the marked enemy
+		public int droneMark;
+		public int droneMarkTime;
+		// Old fields kept so nothing else breaks
 		public int bowCount;
 		public int geodeCount;
 
@@ -63,7 +73,29 @@ namespace NotOriginal.Content.Items.Weapons
 			ascensionDecay = 180;
 		}
 
+		private void Rally(NPC target) {
+			if (Player.ownedProjectileCounts[ModContent.ProjectileType<SquireMinion>()] > 0) {
+				squireRallyTarget = target.whoAmI;
+				squireRallyTime = 90;
+			}
+		}
+
+		public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone) => Rally(target);
+
+		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
+			if (!proj.minion && !proj.sentry && !ProjectileID.Sets.MinionShot[proj.type] && !ProjectileID.Sets.SentryShot[proj.type] && proj.DamageType != DamageClass.Summon
+				|| ProjectileID.Sets.IsAWhip[proj.type]) {
+				Rally(target);
+			}
+		}
+
 		public override void PostUpdate() {
+			if (squireRallyTime > 0) {
+				squireRallyTime--;
+			}
+			if (droneMarkTime > 0) {
+				droneMarkTime--;
+			}
 			if (parryWindow > 0) {
 				parryWindow--;
 			}
@@ -901,55 +933,48 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 // ============================== MAGIC (13) ==============================
 namespace NotOriginal.Content.Items.Weapons.Magic
 {
+	/// <summary>Crystals shatter into seeking shards on enemies; on walls they embed as clusters that shoot shards for 5 s.</summary>
 	public class GeodeWand : SimpleMagicWeapon
 	{
 		public override void SetStaticDefaults() => Item.staff[Type] = true;
 
-		public override void SetDefaults() => Defaults(16, 6, 24, ModContent.ProjectileType<FShard>(), 9f, ItemRarityID.Blue, Item.sellPrice(silver: 60), SoundID.Item43);
-
-		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			W6Shoot.Bolt(source, position, velocity, damage, knockback, player.whoAmI, HColor.Eclipse, 0, 4, true);
-			return false;
-		}
+		public override void SetDefaults() => Defaults(16, 6, 24, ModContent.ProjectileType<GeodeCrystal>(), 9f, ItemRarityID.Blue, Item.sellPrice(silver: 60), SoundID.Item43);
 
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<Loamhide>(10).AddIngredient(ItemID.Amethyst, 3).AddTile(TileID.Anvils).Register();
 		}
 	}
 
+	/// <summary>Hold to gather up to five wisps around the cursor (mana for each); release to send them hunting.</summary>
 	public class WispLantern : SimpleMagicWeapon
 	{
 		public override void SetDefaults() {
-			Defaults(20, 9, 26, ModContent.ProjectileType<FOrb>(), 5f, ItemRarityID.Green, Item.sellPrice(gold: 1), SoundID.Item8);
+			Defaults(20, 4, 20, ModContent.ProjectileType<LanternChannel>(), 1f, ItemRarityID.Green, Item.sellPrice(gold: 1), SoundID.Item8);
 			Item.width = 22;
 			Item.height = 30;
+			Item.channel = true;
+			Item.useStyle = ItemUseStyleID.Shoot;
 		}
 
-		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			for (int i = -1; i <= 1; i++) {
-				W6Shoot.Bolt(source, position, velocity.RotatedBy(i * 0.4f), damage, knockback, player.whoAmI, HColor.Wisp, 1);
-			}
-			return false;
-		}
+		public override bool CanShoot(Player player) => player.ownedProjectileCounts[Item.shoot] == 0;
 
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<WispWax>(12).AddTile(TileID.Anvils).Register();
 		}
 	}
 
+	/// <summary>A vine crawls along the ground toward the cursor, planting three blooms that burst when enemies come near.</summary>
 	public class WildgrowthTome : SimpleMagicWeapon
 	{
 		public override void SetDefaults() {
-			Defaults(30, 10, 26, ModContent.ProjectileType<FWave>(), 9f, ItemRarityID.Orange, Item.sellPrice(gold: 2), SoundID.Item8);
+			Defaults(30, 12, 30, ModContent.ProjectileType<GrowthVine>(), 7f, ItemRarityID.Orange, Item.sellPrice(gold: 2), SoundID.Item8);
 			Item.width = 28;
 			Item.height = 30;
 		}
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			float dir = Main.MouseWorld.X < player.Center.X ? -1f : 1f;
-			Projectile p = Projectile.NewProjectileDirect(source, player.Bottom + new Vector2(dir * 20f, -20f), new Vector2(dir * 9f, 0), type, damage, knockback, player.whoAmI, HColor.Leaf);
-			p.DamageType = DamageClass.Magic;
-			p.timeLeft = 70;
+			Projectile.NewProjectile(source, player.Bottom + new Vector2(dir * 16f, -18f), new Vector2(dir * 7f, 0), type, damage / 2, knockback, player.whoAmI);
 			return false;
 		}
 
@@ -958,16 +983,41 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 	}
 
+	/// <summary>Casts gather blades around the cursor (up to six). Right-click launches them all at the enemy nearest the cursor; each blade in the volley adds 10%.</summary>
 	public class FeintTome : SimpleMagicWeapon
 	{
 		public override void SetDefaults() {
-			Defaults(46, 10, 20, ModContent.ProjectileType<FOrb>(), 10f, ItemRarityID.LightRed, Item.sellPrice(gold: 3), SoundID.Item20);
+			Defaults(46, 8, 16, ModContent.ProjectileType<FeintBlade>(), 1f, ItemRarityID.LightRed, Item.sellPrice(gold: 3), SoundID.Item20);
 			Item.width = 28;
 			Item.height = 30;
 		}
 
+		public override bool AltFunctionUse(Player player) => true;
+
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			W6Shoot.Bolt(source, position, velocity.RotatedByRandom(1.2f), damage, knockback, player.whoAmI, HColor.Steel, 4);
+			List<Projectile> blades = new();
+			foreach (Projectile p in Main.ActiveProjectiles) {
+				if (p.type == type && p.owner == player.whoAmI && p.ai[0] == 0) {
+					blades.Add(p);
+				}
+			}
+			if (player.altFunctionUse == 2) {
+				NPC target = TargetingHelper.ClosestTarget(Main.MouseWorld, 400f);
+				foreach (Projectile p in blades) {
+					Vector2 to = target != null ? target.Center : Main.MouseWorld;
+					p.ai[0] = 1;
+					p.velocity = (to - p.Center).SafeNormalize(Vector2.UnitX) * 18f;
+					p.damage = (int)(p.damage * (1f + 0.1f * blades.Count));
+					p.netUpdate = true;
+				}
+				if (blades.Count > 0) {
+					SoundEngine.PlaySound(SoundID.Item71 with { Pitch = 0.4f }, player.Center);
+				}
+				return false;
+			}
+			if (blades.Count < 6) {
+				Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, 0, blades.Count);
+			}
 			return false;
 		}
 
@@ -976,36 +1026,52 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 	}
 
+	/// <summary>Bolts fly out, then rewind back along their path, hitting again at double damage and slowing.</summary>
 	public class ChronoSpark : SimpleMagicWeapon
 	{
 		public override void SetStaticDefaults() => Item.staff[Type] = true;
 
-		public override void SetDefaults() => Defaults(56, 10, 18, ModContent.ProjectileType<FOrb>(), 11f, ItemRarityID.Pink, Item.sellPrice(gold: 5), SoundID.Item9);
-
-		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			Projectile p = W6Shoot.Bolt(source, position, velocity, damage, knockback, player.whoAmI, HColor.Brass, 5);
-			p.penetrate = 4;
-			p.timeLeft = 70;
-			return false;
-		}
+		public override void SetDefaults() => Defaults(56, 10, 18, ModContent.ProjectileType<ChronoBolt>(), 11f, ItemRarityID.Pink, Item.sellPrice(gold: 5), SoundID.Item9);
 
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<CogAlloy>(14).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 
-	/// <summary>Petals that heal you 1 life when they hit.</summary>
+	/// <summary>Petals heal you 1 life per hit. At full life they store overgrowth instead; right-click releases it as a bloom burst.</summary>
 	public class BloomheartStaff : SimpleMagicWeapon
 	{
 		public override void SetStaticDefaults() => Item.staff[Type] = true;
 
-		public override void SetDefaults() => Defaults(72, 12, 22, ModContent.ProjectileType<HealPetal>(), 9f, ItemRarityID.Lime, Item.sellPrice(gold: 7), SoundID.Item8);
+		public override void SetDefaults() => Defaults(72, 12, 22, ModContent.ProjectileType<HeartPetal>(), 9f, ItemRarityID.Lime, Item.sellPrice(gold: 7), SoundID.Item8);
+
+		public override bool AltFunctionUse(Player player) => true;
+
+		public override bool CanUseItem(Player player) {
+			if (player.altFunctionUse == 2) {
+				return player.GetModPlayer<Wave6WeaponPlayer>().overgrowth >= 10;
+			}
+			return true;
+		}
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			if (player.altFunctionUse == 2) {
+				Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+				Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<BloomBurst>(), damage * w.overgrowth / 5, 6f, player.whoAmI);
+				w.overgrowth = 0;
+				return false;
+			}
 			for (int i = -1; i <= 1; i++) {
-				Projectile.NewProjectile(source, position, velocity.RotatedBy(i * 0.15f), type, damage, knockback, player.whoAmI, HColor.Petal, 1);
+				Projectile.NewProjectile(source, position, velocity.RotatedBy(i * 0.15f), type, damage, knockback, player.whoAmI);
 			}
 			return false;
+		}
+
+		public override void HoldItem(Player player) {
+			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+			if (w.overgrowth >= 10 && Main.rand.NextFloat() < w.overgrowth / 150f) {
+				Dust.NewDustDirect(player.position, player.width, player.height, DustID.PinkTorch, 0, -1f, 100, default, 1f).noGravity = true;
+			}
 		}
 
 		public override void AddRecipes() {
@@ -1013,11 +1079,11 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 	}
 
-	/// <summary>Mummified hands burst from the ground under the cursor.</summary>
+	/// <summary>Bandaged hands burst from the ground under the cursor. Enemies they kill rise as mummies that fight for you (up to three).</summary>
 	public class BookOfTheDead : SimpleMagicWeapon
 	{
 		public override void SetDefaults() {
-			Defaults(105, 14, 24, ModContent.ProjectileType<BoneHand>(), 1f, ItemRarityID.Yellow, Item.sellPrice(gold: 9), SoundID.Item103);
+			Defaults(105, 14, 24, ModContent.ProjectileType<TombHand>(), 1f, ItemRarityID.Yellow, Item.sellPrice(gold: 9), SoundID.Item103);
 			Item.width = 28;
 			Item.height = 30;
 		}
@@ -1026,9 +1092,8 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 			Vector2 at = Main.MouseWorld;
 			for (int i = -1; i <= 1; i++) {
 				float x = at.X + i * 40f;
-				float y = Common.Utilities.WorldHelper.TryFindGround(x, at.Y, out float g) ? g + 20f : at.Y + 40f;
-				Projectile p = Projectile.NewProjectileDirect(source, new Vector2(x, y), new Vector2(0, -8f), type, damage, 6f, player.whoAmI);
-				p.DamageType = DamageClass.Magic;
+				float y = WorldHelper.TryFindGround(x, at.Y, out float g) ? g + 10f : at.Y + 30f;
+				Projectile.NewProjectile(source, new Vector2(x, y), new Vector2(0, -9f), type, damage, 6f, player.whoAmI);
 			}
 			return false;
 		}
@@ -1038,13 +1103,20 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 	}
 
-	/// <summary>A flare that bursts into eclipse fire and three homing moths.</summary>
+	/// <summary>Casts alternate dawn and dusk flares. An enemy struck by both within 2 seconds is eclipsed for a heavy hit.</summary>
 	public class DuskflareTome : SimpleMagicWeapon
 	{
 		public override void SetDefaults() {
-			Defaults(150, 16, 24, ModContent.ProjectileType<Duskflare>(), 12f, ItemRarityID.Cyan, Item.sellPrice(gold: 12), SoundID.Item20);
+			Defaults(150, 14, 18, ModContent.ProjectileType<DuskFlare>(), 12f, ItemRarityID.Cyan, Item.sellPrice(gold: 12), SoundID.Item20);
 			Item.width = 28;
 			Item.height = 30;
+		}
+
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+			w.duskNext = !w.duskNext;
+			Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, w.duskNext ? 1 : 0);
+			return false;
 		}
 
 		public override void AddRecipes() {
@@ -1052,18 +1124,38 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 	}
 
-	/// <summary>Bolts blink out and reappear behind the nearest enemy.</summary>
+	/// <summary>Right-click opens a portal at the cursor (two at most). Bolts that enter one portal leave the other, aimed at an enemy and 60% stronger.</summary>
 	public class AtlasOfElsewhere : SimpleMagicWeapon
 	{
 		public override void SetDefaults() {
-			Defaults(175, 12, 14, ModContent.ProjectileType<FOrb>(), 10f, ItemRarityID.Red, Item.sellPrice(gold: 15), SoundID.Item8);
+			Defaults(175, 10, 14, ModContent.ProjectileType<AtlasBolt>(), 10f, ItemRarityID.Red, Item.sellPrice(gold: 15), SoundID.Item8);
 			Item.width = 28;
 			Item.height = 30;
 		}
 
+		public override bool AltFunctionUse(Player player) => true;
+
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			W6Shoot.Bolt(source, position, velocity, damage, knockback, player.whoAmI, HColor.Star, 6);
-			return false;
+			if (player.altFunctionUse == 2) {
+				int portal = ModContent.ProjectileType<AtlasPortal>();
+				Projectile oldest = null;
+				int n = 0;
+				foreach (Projectile p in Main.ActiveProjectiles) {
+					if (p.type == portal && p.owner == player.whoAmI) {
+						n++;
+						if (oldest == null || p.timeLeft < oldest.timeLeft) {
+							oldest = p;
+						}
+					}
+				}
+				if (n >= 2) {
+					oldest?.Kill();
+				}
+				Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, portal, 0, 0f, player.whoAmI);
+				SoundEngine.PlaySound(SoundID.Item6, Main.MouseWorld);
+				return false;
+			}
+			return true;
 		}
 
 		public override void AddRecipes() {
@@ -1071,22 +1163,24 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 	}
 
-	/// <summary>Writes five rings of scripture around the cursor that go off one after another.</summary>
+	/// <summary>Writes a sigil at the cursor. Casting on a sigil adds a verse (up to five) instead; it goes off 1.5 s after its last verse, stronger with each.</summary>
 	public class ScriptureOfSilence : SimpleMagicWeapon
 	{
 		public override void SetDefaults() {
-			Defaults(380, 30, 30, ModContent.ProjectileType<DelayedBurst>(), 1f, ItemRarityID.Purple, Item.sellPrice(gold: 40), SoundID.Item29);
+			Defaults(300, 20, 24, ModContent.ProjectileType<ScriptureSigil>(), 1f, ItemRarityID.Purple, Item.sellPrice(gold: 40), SoundID.Item29);
 			Item.width = 30;
 			Item.height = 34;
 		}
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			Vector2 at = Main.MouseWorld;
-			for (int i = 0; i < 5; i++) {
-				Vector2 spot = i == 0 ? at : at + (MathHelper.TwoPi * i / 4f).ToRotationVector2() * 110f;
-				Projectile p = Projectile.NewProjectileDirect(source, spot, Vector2.Zero, type, damage, knockback, player.whoAmI, 15 + i * 8, 90f, (int)W5Style.Light);
-				p.DamageType = DamageClass.Magic;
+			foreach (Projectile p in Main.ActiveProjectiles) {
+				if (p.type == type && p.owner == player.whoAmI && Vector2.Distance(p.Center, at) < 70f && p.ModProjectile is ScriptureSigil s && s.Verses < 5) {
+					s.AddVerse();
+					return false;
+				}
 			}
+			Projectile.NewProjectile(source, at, Vector2.Zero, type, damage, knockback, player.whoAmI);
 			return false;
 		}
 
@@ -1095,38 +1189,39 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 	}
 
-	/// <summary>Dropped by Sapling Sprites. Twigs that snap into two splinters.</summary>
+	/// <summary>Dropped by Sapling Sprites. Twigs snap in two on enemies; on the ground they become snares (up to six) that snap at whatever crosses them.</summary>
 	public class TwigsnapWand : SimpleMagicWeapon
 	{
 		public override void SetStaticDefaults() => Item.staff[Type] = true;
 
-		public override void SetDefaults() => Defaults(11, 5, 22, ModContent.ProjectileType<FShard>(), 9f, ItemRarityID.Blue, Item.sellPrice(silver: 40), SoundID.Item8);
-
-		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			W6Shoot.Bolt(source, position, velocity, damage, knockback, player.whoAmI, HColor.Leaf, 0, 2, true);
-			return false;
-		}
+		public override void SetDefaults() => Defaults(11, 5, 22, ModContent.ProjectileType<SnapTwig>(), 9f, ItemRarityID.Blue, Item.sellPrice(silver: 40), SoundID.Item8);
 	}
 
-	/// <summary>Dropped by Ink Phantoms. Quills pass through walls and ink enemies.</summary>
+	/// <summary>Dropped by Ink Phantoms. Quills pass through walls; half a second after one ends, the line it wrote strikes along its whole length.</summary>
 	public class PhantomQuill : SimpleMagicWeapon
 	{
-		public override void SetDefaults() => Defaults(68, 8, 12, ModContent.ProjectileType<FShard>(), 12f, ItemRarityID.Lime, Item.sellPrice(gold: 6), SoundID.Item8);
-
-		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			Projectile p = W6Shoot.Bolt(source, position, velocity, damage, knockback, player.whoAmI, HColor.Ink, 0, 0, true);
-			p.tileCollide = false;
-			p.penetrate = 2;
-			return false;
-		}
+		public override void SetDefaults() => Defaults(68, 8, 12, ModContent.ProjectileType<PhantomQuillBolt>(), 14f, ItemRarityID.Lime, Item.sellPrice(gold: 6), SoundID.Item8);
 	}
 
-	/// <summary>Dropped by Sun Priests. A slow sun that pulses light as it travels.</summary>
+	/// <summary>Dropped by Sun Priests. Hold to grow a sun at the staff's tip (mana drains while it grows); release to fling it.</summary>
 	public class Sunstaff : SimpleMagicWeapon
 	{
 		public override void SetStaticDefaults() => Item.staff[Type] = true;
 
-		public override void SetDefaults() => Defaults(90, 18, 32, ModContent.ProjectileType<PulsingSun>(), 4f, ItemRarityID.Yellow, Item.sellPrice(gold: 8), SoundID.Item20);
+		public override void SetDefaults() {
+			Defaults(90, 6, 20, ModContent.ProjectileType<HeldSun>(), 1f, ItemRarityID.Yellow, Item.sellPrice(gold: 8), SoundID.Item20);
+			Item.channel = true;
+			Item.UseSound = null;
+		}
+
+		public override bool CanShoot(Player player) {
+			foreach (Projectile p in Main.ActiveProjectiles) {
+				if (p.type == Item.shoot && p.owner == player.whoAmI && p.ai[1] == 0) {
+					return false;
+				}
+			}
+			return true;
+		}
 	}
 }
 
@@ -1235,10 +1330,34 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 		public override void SetDefaults() => Sentry(26, ModContent.ProjectileType<WraithbellSentry>(), ItemRarityID.Orange, Item.sellPrice(gold: 1, silver: 50));
 	}
 
-	/// <summary>Dropped by Clockwork Drones.</summary>
+	/// <summary>Dropped by Clockwork Drones. Right-click marks the enemy nearest the cursor for your drones to focus.</summary>
 	public class DroneRemote : W5MinionStaff
 	{
 		public override void SetDefaults() => Staff(50, ModContent.BuffType<RemoteDroneBuff>(), ModContent.ProjectileType<RemoteDrone>(), ItemRarityID.Pink, Item.sellPrice(gold: 4));
+
+		public override bool AltFunctionUse(Player player) => true;
+
+		public override bool CanUseItem(Player player) {
+			Item.mana = player.altFunctionUse == 2 ? 0 : 10;
+			Item.UseSound = player.altFunctionUse == 2 ? SoundID.Item115 : SoundID.Item44;
+			return player.altFunctionUse != 2 || player.ownedProjectileCounts[Item.shoot] > 0;
+		}
+
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			if (player.altFunctionUse == 2) {
+				NPC target = TargetingHelper.ClosestTarget(Main.MouseWorld, 240f);
+				if (target != null) {
+					Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
+					w.droneMark = target.whoAmI;
+					w.droneMarkTime = 600;
+					for (int i = 0; i < 16; i++) {
+						Dust.NewDustPerfect(target.Center + Main.rand.NextVector2CircularEdge(30f, 30f), DustID.RedTorch, Vector2.Zero, 100, default, 1.2f).noGravity = true;
+					}
+				}
+				return false;
+			}
+			return base.Shoot(player, source, position, velocity, type, damage, knockback);
+		}
 	}
 
 	/// <summary>Dropped by Mirror Shades.</summary>

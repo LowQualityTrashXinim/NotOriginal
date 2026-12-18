@@ -1594,10 +1594,43 @@ namespace NotOriginal.Content.Projectiles.Friendly
 
 		public int wispBrands;
 		public int wispBrandTime;
+		public int dawnMark;
+		public int duskMark;
+		public int knells;
+		public int knellTime;
+		public int shades;
+		public int shadeTime;
 
 		public override void ResetEffects(NPC npc) {
 			if (wispBrandTime > 0) {
 				wispBrandTime--;
+			}
+			if (dawnMark > 0) {
+				dawnMark--;
+			}
+			if (duskMark > 0) {
+				duskMark--;
+			}
+			if (knellTime > 0) {
+				knellTime--;
+			}
+			if (shadeTime > 0) {
+				shadeTime--;
+			}
+		}
+
+		// Canopic jars collect the souls of enemies that die near them. HitEffect runs on every client,
+		// so the jar's owner counts it locally and syncs the jar.
+		public override void HitEffect(NPC npc, NPC.HitInfo hit) {
+			if (npc.life > 0 || npc.lifeMax <= 5 || npc.friendly || Main.netMode == NetmodeID.Server) {
+				return;
+			}
+			int jar = ModContent.ProjectileType<CanopicJar>();
+			foreach (Projectile p in Main.ActiveProjectiles) {
+				if (p.type == jar && p.owner == Main.myPlayer && Vector2.Distance(p.Center, npc.Center) < 300f && p.ModProjectile is CanopicJar j) {
+					j.AddSoul();
+					break;
+				}
 			}
 		}
 	}
