@@ -470,10 +470,10 @@ No new bosses this wave. Instead, every stage of the mod's progression gets new 
 | Name | Tier | Mechanic |
 |---|---|---|
 | Heartwood Splitter | T0 | The longer you wait between swings (up to 2 s), the harder the next one hits, up to double damage |
-| Glowcap Mace | T1 | Hits knock loose a glowing mushroom that bounces along the ground three times |
+| Glowcap Mace | T1 | Hits knock loose a glowing mushroom that bounces along the ground three times. Rework: Swing through a bouncing cap to bat it at the nearest enemy (double damage) |
 | Sandstride Scimitar | T2 | Each swing lunges you forward; hits during the lunge deal 30% more |
 | Forgebrand | T3 | Hits heat the blade; at 6 heat the next swing hurls a molten arc |
-| Riptide Trident | T4 | Spear; hits open a small whirlpool that drags non-boss enemies in and grinds them |
+| Riptide Trident | T4 | Spear; hits open a small whirlpool that drags non-boss enemies in and grinds them. Rework: Every third thrust surges you forward, briefly untouchable |
 | Glimmer Saber | T4 | Each swing adds a pixie mote that circles you (up to 5); with 5 motes, the next swing launches them all at the cursor |
 | Hoarfrost | T5 | Yoyo; leaves icicles hanging in the air that drop on enemies passing beneath |
 | Returning Refrain | T5 | Boomerang; when it comes back, an echo of it flies the same path again |
@@ -487,15 +487,15 @@ No new bosses this wave. Instead, every stage of the mod's progression gets new 
 | Name | Tier | Mechanic |
 |---|---|---|
 | Woodpecker Repeater | T0 | Fires 3-arrow bursts; each consecutive hit on the same target adds +2 damage (up to +10) |
-| Spore Mortar | T1 | No ammo; lobs bouncing mushroom bombs that burst into spore clouds |
-| Sidewinder | T2 | Arrows become sand serpents that weave as they fly and pierce twice |
+| Spore Mortar | T1 | No ammo; lobs bouncing mushroom bombs that burst into spore clouds. Rework: Right-click detonates every bomb you have out |
+| Sidewinder | T2 | Arrows become sand serpents that weave as they fly and pierce twice. Rework: Three bites on one enemy in 3 s constrict it |
 | Cinderspitter | T3 | Uses gel; sprays sticky embers that cling to the ground and keep burning |
 | Leviathan Harpoon | T4 | Fires a harpoon that sticks in an enemy, then rips back out a second later for a second hit, dragging non-boss enemies toward you |
-| Kaleidoscope | T4 | Each shot fires three bullets in a turning triangle that meets at the cursor |
-| Frostbore Rifle | T5 | Bullets leave a frozen trail that damages and chills enemies crossing it |
+| Kaleidoscope | T4 | Each shot fires three bullets in a turning triangle that meets at the cursor. Rework: All three bullets on one enemy burst into a prism |
+| Frostbore Rifle | T5 | Bullets leave a frozen trail that damages and chills enemies crossing it. Rework: Bullets crossing another bullet's trail are frostbitten (+35%, freeze) |
 | Echo Chamber | T5 | When a bullet kills, a copy of it bursts out of the body toward the nearest enemy |
 | Typesetter | T6 | Fires a sentence of glyphs; every fifth shot is a heavy full stop that explodes |
-| Comet Caller | T7 | Arrows fly up out of sight and fall as comets on the cursor |
+| Comet Caller | T7 | Arrows fly up out of sight and fall as comets on the cursor. Rework: Comets landing on the last crater chain; the fourth calls three more |
 | Overture | T8 | After a 1 s pause, the next shot is a huge piercing blast |
 | Seven Years | T9 | Shotgun; pellets that strike a wall shatter into shards that seek enemies |
 | Firstlight | T10 | Arrows become light that grows faster, larger and stronger the farther it travels |
@@ -505,13 +505,13 @@ No new bosses this wave. Instead, every stage of the mod's progression gets new 
 |---|---|---|
 | Dandelion Wand | T0 | A drifting dandelion puff that bursts into seeds when an enemy comes near |
 | Lumen Lamp | T1 | Hold to shine a cone of light that burns enemies inside it |
-| Hourglass of Sand | T2 | Pours a stream of sand down from above the cursor |
+| Hourglass of Sand | T2 | Pours a stream of sand down from above the cursor. Rework: Landed grains pile up; right-click collapses the pile into a sandstorm |
 | Kindling Tome | T3 | Ignites enemies; enemies killed while burning explode and spread the fire |
-| Bubble Prison | T4 | Bubbles trap non-boss enemies and float them upward; popping hurts |
+| Bubble Prison | T4 | Bubbles trap non-boss enemies and float them upward; popping hurts. Rework: A bubble on a trapped enemy pops it at once, ×3 |
 | Stasis Shard | T5 | A frozen zone at the cursor that chills non-boss enemies and pulses ice shards |
 | Recall Scepter | T5 | Each bolt is fired again a second later from wherever you were standing |
-| Inkwell | T6 | Throws a pot of ink that leaves a sticky, damaging puddle |
-| Nova Tome | T7 | A star that swells as it flies, then goes supernova |
+| Inkwell | T6 | Throws a pot of ink that leaves a sticky, damaging puddle. Rework: Pots landing on your puddle feed it (up to 3) |
+| Nova Tome | T7 | A star that swells as it flies, then goes supernova. Rework: Two touching stars fuse into a bigger one |
 | Gravity Well | T8 | A black hole at the cursor that pulls in non-boss enemies and crushes them |
 | Shard Storm | T9 | Eight mirror shards ring the cursor, then collapse inward |
 | Ex Nihilo | T10 | A void at the cursor swallows enemy projectiles, then explodes harder for each one it ate |
@@ -851,10 +851,10 @@ Goal: every weapon gets its own projectile (no more shared bolts) and a mechanic
 
 1. Wave 6 melee and ranged (24): done in v0.6.1
 2. Wave 6 magic and summon (26): done in v0.6.2
-3. Wave 5 (~45)
+3. Wave 5 (50): reviewed in v0.6.3. Every weapon already had its own projectile; the 11 shallowest got a second mechanic
 4. Wave 4 (~30)
 5. Waves 1–3 (~45)
-6. The 11 original bosses' attack patterns: first four (pre-Hardmode) done in v0.6.2
+6. The 11 original bosses' attack patterns: first four (pre-Hardmode) done in v0.6.2, next four (early Hardmode) in v0.6.3
 
 ## Shared tools (in `Wave6Rework.cs`)
 - `ChargeHeld`: hold to charge, release to fire. The item sets `channel` and spawns it with the ammo type in ai[0].
@@ -945,6 +945,32 @@ Removed (replaced by the above): HealPetal, Duskflare, PulsingSun. The minion an
 - [ ] Canopic Staff: kills near a jar fill it (four motes, then a spirit).
 - [ ] Choir hymn and Wraithbell knells: ring sizes look right.
 
+## Batch 3: wave 5 (deepening pass)
+Wave 5 already met the rework bar (every weapon has its own projectile; most have a real mechanic: wind-up, lunge, heat, motes, replays, growth stages). The 11 that only fired something got a second layer:
+
+| Weapon | Added |
+|---|---|
+| Glowcap Mace | Swing through a bouncing cap to bat it at the nearest enemy (double damage) |
+| Riptide Trident | Every third thrust surges you forward, briefly untouchable |
+| Spore Mortar | Right-click detonates every bomb you have out |
+| Sidewinder | Three bites on one enemy in 3 s constrict it (slow + sand burst) |
+| Kaleidoscope | All three bullets of a volley on one enemy burst into a prism |
+| Comet Caller | Comets landing on the last crater chain; the fourth calls three more |
+| Frostbore Rifle | Bullets crossing another bullet's frozen trail are frostbitten (+35%, freeze) |
+| Hourglass of Sand | Landed grains pile up; right-click collapses the pile into a sandstorm |
+| Nova Tome | Two touching stars fuse into a bigger one |
+| Bubble Prison | A bubble on an already trapped enemy pops it at once, ×3 |
+| Inkwell | Pots landing on your puddle feed it (wider, stronger, refreshed; up to 3) |
+
+Left as they were: the whips (they already have tag mechanics: spores, chorus, Fortissimo's crescendo) and every other wave 5 weapon.
+
+### Playtest checklist (rework batch 3)
+- [ ] Glowcap Mace: batting caps feels possible on purpose, not only by luck.
+- [ ] Riptide Trident: the surge doesn't carry you into lava or off ledges too easily.
+- [ ] Frostbore Rifle: frostbite triggers when sweeping your aim, but not constantly from a single stream.
+- [ ] Hourglass and Spore Mortar right-click: nothing extra fires.
+- [ ] Bubble Prison: a popped enemy stops floating in multiplayer (the bubble buff is removed on the caster's client).
+
 # Boss rework
 
 The original bosses ran a fixed attack cycle with one phase change. Reworked bosses:
@@ -973,3 +999,20 @@ Telegraphs added to old attacks: Rootwarden's Bark Charge, Gloomcap's Cap Slam, 
 - [ ] Cinderbell's Chime Cross: can you outrun the turning beams?
 - [ ] Multiplayer: attacks are the same for everyone, and warning lines appear for all players.
 - [ ] Difficulty: these bosses are now harder; check the fights still suit their place in progression (Rootwarden comes before King Slime).
+
+## Batch 2: early Hardmode bosses
+| Boss | New attack | New phase-two attack | Desperation (20%) |
+|---|---|---|---|
+| Cantor of the Deep | Echo Chorus: sonic rings from three points around you | Tidal Surge: staggered horizontal water beams | Siren's Requiem: five warned dashes, each ending in a sonic ring |
+| Refractor | Spectrum Lines: beams cut through you, each turned further round | Prism Cage: a box of light around you while prism bolts pour in | Total Internal Reflection: a spinning fan of three beams, twice, with prism rings |
+| Rimeheart | Glacier Grid: a grid of ice beams over you | Frozen Charge: warned charges that leave dropping icicles | Absolute Zero: four turning frost beams, an icicle storm and a chilling aura |
+| The Archivist | Margin Notes: ink zones written across two rows | Redaction: bars strike down the page, top to bottom | Burn the Archive: falling pages, crossed ink lines, page fans (plus a new dialogue line) |
+
+Telegraphs added to old attacks: Cantor's Siren Dash and Refractor's Rainbow Dash (direction now locked when the line appears). Refractor and Rimeheart had only three attacks each; they now have five in phase two.
+
+### Playtest checklist (boss rework batch 2)
+- [ ] Echo Chorus: there is always a safe pocket.
+- [ ] Prism Cage: the box is fair to stay inside while the bolts come.
+- [ ] Absolute Zero: the chill plus four beams isn't too much at the boss's place in progression.
+- [ ] Margin Notes: crossing a row through already-burst cells works as an escape.
+- [ ] The Archivist's desperation line appears once.
