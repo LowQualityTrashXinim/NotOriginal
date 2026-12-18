@@ -37,9 +37,9 @@ namespace NotOriginal.Content.Tiles
 			AddMapEntry(new Color(170, 180, 220), CreateMapEntryName());
 			DustType = DustID.Glass;
 
-			NeedNightText = Mod.GetLocalization("AltarOfReflection.NeedNight");
-			NeedMoonLordText = Mod.GetLocalization("AltarOfReflection.NeedMoonLord");
-			NeedSigilText = Mod.GetLocalization("AltarOfReflection.NeedSigil");
+			NeedNightText = Mod.GetLocalization("Tiles.AltarOfReflection.NeedNight");
+			NeedMoonLordText = Mod.GetLocalization("Tiles.AltarOfReflection.NeedMoonLord");
+			NeedSigilText = Mod.GetLocalization("Tiles.AltarOfReflection.NeedSigil");
 		}
 
 		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b) {

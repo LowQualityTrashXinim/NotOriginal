@@ -120,7 +120,7 @@ namespace NotOriginal.Content.NPCs.Mimesis
 		}
 
 		public override void OnKill() {
-			BossText.Say("Mods.Mimesis.Dialogue.Death", TextColor);
+			BossText.Say("Mods.NotOriginal.NPCs.Mimesis.Dialogue.Death", TextColor);
 			NPC.SetEventFlagCleared(ref DownedBossSystem.downedMimesis, -1);
 		}
 
@@ -268,7 +268,7 @@ namespace NotOriginal.Content.NPCs.Mimesis
 			NPC.alpha = (int)MathHelper.Lerp(255, 0, Math.Min(1f, Timer / 60f));
 			if (Timer == 1) {
 				SoundEngine.PlaySound(SoundID.Item119, NPC.Center);
-				BossText.Say("Mods.Mimesis.Dialogue.Spawn", TextColor);
+				BossText.Say("Mods.NotOriginal.NPCs.Mimesis.Dialogue.Spawn", TextColor);
 			}
 			if (Timer >= 120) {
 				NPC.alpha = 0;
@@ -282,7 +282,7 @@ namespace NotOriginal.Content.NPCs.Mimesis
 			NPC.velocity *= 0.9f;
 			if (Timer == 1) {
 				SoundEngine.PlaySound(SoundID.Item122, NPC.Center);
-				BossText.Say(Phase >= 2 ? "Mods.Mimesis.Dialogue.Phase3" : "Mods.Mimesis.Dialogue.Phase2", TextColor);
+				BossText.Say(Phase >= 2 ? "Mods.NotOriginal.NPCs.Mimesis.Dialogue.Phase3" : "Mods.NotOriginal.NPCs.Mimesis.Dialogue.Phase2", TextColor);
 			}
 			if (Main.netMode != NetmodeID.Server && Timer % 3 == 0) {
 				Vector2 mirror = MirroredPoint(player, NPC.Center);

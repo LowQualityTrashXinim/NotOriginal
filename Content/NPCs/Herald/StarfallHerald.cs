@@ -104,7 +104,7 @@ namespace NotOriginal.Content.NPCs.Herald
 		}
 
 		public override void OnKill() {
-			BossText.Say("Mods.StarfallHerald.Dialogue.Death", TextColor);
+			BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Death", TextColor);
 			NPC.SetEventFlagCleared(ref DownedBossSystem.downedHerald, -1);
 		}
 
@@ -136,7 +136,7 @@ namespace NotOriginal.Content.NPCs.Herald
 			}
 			if (NPC.localAI[0] == 0f) {
 				NPC.localAI[0] = 1f;
-				BossText.Say("Mods.StarfallHerald.Dialogue.Spawn", TextColor);
+				BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Spawn", TextColor);
 			}
 			if (Phase == 0 && NPC.life < NPC.lifeMax / 2 && IsServer) {
 				Phase = 1;
@@ -145,7 +145,7 @@ namespace NotOriginal.Content.NPCs.Herald
 			if (PhaseTwo && NPC.localAI[1] == 0f) {
 				NPC.localAI[1] = 1f;
 				SoundEngine.PlaySound(SoundID.Item119, NPC.Center);
-				BossText.Say("Mods.StarfallHerald.Dialogue.Phase2", TextColor);
+				BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Phase2", TextColor);
 			}
 
 			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
@@ -155,7 +155,7 @@ namespace NotOriginal.Content.NPCs.Herald
 			if (Desperate && NPC.localAI[2] == 0f) {
 				NPC.localAI[2] = 1f;
 				SoundEngine.PlaySound(SoundID.Item119 with { Pitch = -0.4f }, NPC.Center);
-				BossText.Say("Mods.StarfallHerald.Dialogue.Desperate", TextColor);
+				BossText.Say("Mods.NotOriginal.NPCs.StarfallHerald.Dialogue.Desperate", TextColor);
 			}
 
 			Timer++;

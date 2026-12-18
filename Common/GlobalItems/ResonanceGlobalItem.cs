@@ -22,7 +22,7 @@ namespace NotOriginal.Common.GlobalItems
 			int i = 0;
 			foreach (var (partner, perk) in Resonance.Table[item.type]) {
 				bool on = Resonance.Owns(player, partner);
-				string text = $"[i:{partner}] " + Language.GetTextValue("Mods.Resonance.Label") + " " + Language.GetTextValue("Mods.Resonance." + perk);
+				string text = $"[i:{partner}] " + Language.GetTextValue("Mods.NotOriginal.Resonance.Label") + " " + Language.GetTextValue("Mods.NotOriginal.Resonance." + perk);
 				tooltips.Add(new TooltipLine(Mod, "Resonance" + i++, text) { OverrideColor = on ? new Color(255, 210, 120) : new Color(130, 130, 140) });
 			}
 		}

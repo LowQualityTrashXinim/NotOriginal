@@ -115,7 +115,7 @@ namespace NotOriginal.Content.NPCs.Archivist
 		}
 
 		public override void OnKill() {
-			BossText.Say("Mods.Archivist.Dialogue.Death", TextColor);
+			BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Death", TextColor);
 			NPC.SetEventFlagCleared(ref DownedBossSystem.downedArchivist, -1);
 		}
 
@@ -162,12 +162,12 @@ namespace NotOriginal.Content.NPCs.Archivist
 			}
 			if (NPC.localAI[0] == 0f) {
 				NPC.localAI[0] = 1f;
-				BossText.Say("Mods.Archivist.Dialogue.Spawn", TextColor);
+				BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Spawn", TextColor);
 			}
 			if (PhaseTwo && NPC.localAI[1] == 0f) {
 				NPC.localAI[1] = 1f;
 				SoundEngine.PlaySound(SoundID.Item119, NPC.Center);
-				BossText.Say("Mods.Archivist.Dialogue.Phase2", TextColor);
+				BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Phase2", TextColor);
 			}
 
 			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
@@ -179,7 +179,7 @@ namespace NotOriginal.Content.NPCs.Archivist
 			if (Desperate && NPC.localAI[2] == 0f) {
 				NPC.localAI[2] = 1f;
 				SoundEngine.PlaySound(SoundID.Item119 with { Pitch = -0.4f }, NPC.Center);
-				BossText.Say("Mods.Archivist.Dialogue.Desperate", TextColor);
+				BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Desperate", TextColor);
 			}
 
 			Timer++;
