@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -24,7 +25,7 @@ namespace NotOriginal.Content.NPCs.Refractor
 	[AutoloadBossHead]
 	public class Refractor : BossBase
 	{
-		private enum Attack { Refraction, PrismSpin, RainbowDash }
+		private enum Attack { Refraction, PrismSpin, RainbowDash, SpectrumLines, PrismCage, InternalReflection }
 
 		private const int LaserDamage = 52;
 		private const int BoltDamage = 44;
@@ -35,6 +36,21 @@ namespace NotOriginal.Content.NPCs.Refractor
 
 		private Attack Current => (Attack)(int)StateRaw;
 		private bool PhaseTwo => Phase >= 1;
+		private bool Desperate => Phase >= 2;
+
+		/// <summary>Rainbow Dash direction and Spectrum Lines' starting angle (the server picks them; synced).</summary>
+		private float dashAngle;
+		private float spectrumBase;
+
+		public override void SendExtraAI(BinaryWriter writer) {
+			writer.Write(dashAngle);
+			writer.Write(spectrumBase);
+		}
+
+		public override void ReceiveExtraAI(BinaryReader reader) {
+			dashAngle = reader.ReadSingle();
+			spectrumBase = reader.ReadSingle();
+		}
 
 		public override void SetStaticDefaults() {
 			Main.npcFrameCount[Type] = 6;
@@ -90,8 +106,15 @@ namespace NotOriginal.Content.NPCs.Refractor
 			NPC.SetEventFlagCleared(ref DownedBossSystem.downedRefractor, -1);
 		}
 
+		/// <summary>The server picks the next attack at random (never the same one twice in a row).</summary>
 		private void Next() {
-			SetState(((int)Current + 1) % 3);
+			if (!IsServer) {
+				return;
+			}
+			int[] pool = PhaseTwo
+				? new[] { (int)Attack.Refraction, (int)Attack.PrismSpin, (int)Attack.RainbowDash, (int)Attack.SpectrumLines, (int)Attack.PrismCage }
+				: new[] { (int)Attack.Refraction, (int)Attack.PrismSpin, (int)Attack.RainbowDash, (int)Attack.SpectrumLines };
+			SetState(BossKit.Pick((int)Current, pool));
 		}
 
 		public override void AI() {
@@ -103,8 +126,26 @@ namespace NotOriginal.Content.NPCs.Refractor
 				NPC.netUpdate = true;
 			}
 
+			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
+				Phase = 2;
+				SetState((int)Attack.InternalReflection);
+			}
+			if (Desperate && NPC.localAI[1] == 0f) {
+				NPC.localAI[1] = 1f;
+				SoundEngine.PlaySound(SoundID.Item163 with { Pitch = -0.5f }, NPC.Center);
+			}
+
 			Timer++;
 			switch (Current) {
+				case Attack.SpectrumLines:
+					DoSpectrumLines(player);
+					break;
+				case Attack.PrismCage:
+					DoPrismCage(player);
+					break;
+				case Attack.InternalReflection:
+					DoInternalReflection(player);
+					break;
 				case Attack.Refraction:
 					HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 360 : -360, -200), 8f, 0.06f);
 					if (Timer == 15 && IsServer) {
@@ -157,10 +198,16 @@ namespace NotOriginal.Content.NPCs.Refractor
 				case Attack.RainbowDash:
 					if (Counter % 2 == 0) {
 						HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 400 : -400, -80), 16f, 0.12f);
-						if (Timer >= (PhaseTwo ? 28 : 36)) {
+						int aim = PhaseTwo ? 28 : 36;
+						if (Timer == aim - 18 && IsServer) {
+							dashAngle = (player.Center - NPC.Center).ToRotation();
+							NPC.netUpdate = true;
+							BossKit.Telegraph(NPC, NPC.Center, dashAngle, 18, HColor.Star, 900f, true);
+						}
+						if (Timer >= aim) {
 							Timer = 0;
 							Counter++;
-							NPC.velocity = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitX) * 22f;
+							NPC.velocity = dashAngle.ToRotationVector2() * 22f;
 							NPC.netUpdate = true;
 							SoundEngine.PlaySound(SoundID.Item163, NPC.Center);
 						}
@@ -184,6 +231,72 @@ namespace NotOriginal.Content.NPCs.Refractor
 			}
 			NPC.rotation += 0.02f + NPC.velocity.Length() * 0.004f;
 			Lighting.AddLight(NPC.Center, Main.hslToRgb(Main.GlobalTimeWrappedHourly * 0.3f % 1f, 0.7f, 0.6f).ToVector3() * 0.8f);
+		}
+
+		/// <summary>Light beams cut through the player's position one after another, each turned a little further round.</summary>
+		private void DoSpectrumLines(Player player) {
+			HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 380 : -380, -220), 8f, 0.06f);
+			int lines = PhaseTwo ? 6 : 4;
+			for (int k = 0; k < lines; k++) {
+				if (Timer == 20 + k * 16) {
+					SoundEngine.PlaySound(SoundID.Item72 with { Volume = 0.5f, Pitch = 0.2f * k }, NPC.Center);
+					float angle = spectrumBase + k * MathHelper.Pi / lines;
+					BossKit.LineThrough(NPC, player.Center, angle, LaserDamage, k % 2 == 0 ? HColor.Star : HColor.Holy);
+				}
+			}
+			if (Timer == 1 && IsServer) {
+				spectrumBase = Main.rand.NextFloat(MathHelper.Pi);
+				NPC.netUpdate = true;
+			}
+			if (Timer >= 20 + (lines - 1) * 16 + HBeam.Warning + HBeam.Active + 30) {
+				Next();
+			}
+		}
+
+		/// <summary>Phase two: a box of light closes round the player (warned), while prism bolts pour in from the Refractor.</summary>
+		private void DoPrismCage(Player player) {
+			HoverTo(player.Center + new Vector2(0, -380), 8f, 0.05f);
+			if (Timer == 15) {
+				SoundEngine.PlaySound(SoundID.Item29 with { Pitch = 0.4f }, player.Center);
+				const float half = 230f;
+				BossKit.LineThrough(NPC, player.Center + new Vector2(0, -half), 0f, LaserDamage, HColor.Holy, 600f);
+				BossKit.LineThrough(NPC, player.Center + new Vector2(0, half), 0f, LaserDamage, HColor.Holy, 600f);
+				BossKit.LineThrough(NPC, player.Center + new Vector2(-half, 0), MathHelper.PiOver2, LaserDamage, HColor.Holy, 600f);
+				BossKit.LineThrough(NPC, player.Center + new Vector2(half, 0), MathHelper.PiOver2, LaserDamage, HColor.Holy, 600f);
+			}
+			if (Timer > 25 && Timer < 15 + HBeam.Warning + HBeam.Active && Timer % 10 == 0) {
+				Vector2 aim = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitY);
+				for (int i = -1; i <= 1; i++) {
+					Shoot(NPC.Center, aim.RotatedBy(i * 0.25f) * 7f, ModContent.ProjectileType<PrismBolt>(), BoltDamage, 0f, (Timer / 10 + i + 3) % 3);
+				}
+			}
+			if (Timer >= 15 + HBeam.Warning + HBeam.Active + 40) {
+				Next();
+			}
+		}
+
+		/// <summary>Desperation (once, at 20%): the Refractor holds still and spins a fan of three beams round itself, twice, with prism rings between.</summary>
+		private void DoInternalReflection(Player player) {
+			NPC.velocity *= 0.9f;
+			for (int v = 0; v < 2; v++) {
+				int at = 30 + v * (HBeam.Warning + HBeam.Active + 20);
+				if (Timer == at) {
+					SoundEngine.PlaySound(SoundID.Item122, NPC.Center);
+					float start = (player.Center - NPC.Center).ToRotation() + (v == 0 ? 0.6f : -0.6f);
+					for (int i = 0; i < 3; i++) {
+						BossKit.Beam(NPC, NPC.Center, start + i * MathHelper.TwoPi / 3f, LaserDamage, HColor.Star, v == 0 ? 0.018f : -0.018f, true, 1100f);
+					}
+				}
+				if (Timer == at + HBeam.Warning + 4) {
+					int count = 14;
+					for (int i = 0; i < count; i++) {
+						Shoot(NPC.Center, (MathHelper.TwoPi * i / count).ToRotationVector2() * 5f, ModContent.ProjectileType<PrismBolt>(), BoltDamage, 0f, i % 3);
+					}
+				}
+			}
+			if (Timer >= 30 + 2 * (HBeam.Warning + HBeam.Active + 20) + 30) {
+				Next();
+			}
 		}
 
 		public override void FindFrame(int frameHeight) {

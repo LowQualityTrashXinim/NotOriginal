@@ -1396,7 +1396,11 @@ Items: {
 
 	GlowcapMace: {
 		DisplayName: Glowcap Mace
-		Tooltip: Hits knock loose a glowing mushroom that bounces along the ground
+		Tooltip:
+			'''
+			Hits knock loose a glowing mushroom that bounces along the ground
+			Swing through a bouncing cap to bat it at the nearest enemy for double damage
+			'''
 	}
 
 	SandstrideScimitar: {
@@ -1419,7 +1423,11 @@ Items: {
 
 	RiptideTrident: {
 		DisplayName: Riptide Trident
-		Tooltip: Hits open a whirlpool that drags enemies in
+		Tooltip:
+			'''
+			Hits open a whirlpool that drags enemies in
+			Every third thrust rides the riptide: you surge forward with it, briefly untouchable
+			'''
 	}
 
 	GlimmerSaber: {
@@ -1497,12 +1505,17 @@ Items: {
 			'''
 			Lobs bouncing mushroom bombs that burst into spores
 			Needs no ammo
+			Right-click to detonate every bomb you have out
 			'''
 	}
 
 	Sidewinder: {
 		DisplayName: Sidewinder
-		Tooltip: Arrows become sand serpents that weave as they fly
+		Tooltip:
+			'''
+			Arrows become sand serpents that weave as they fly
+			Three serpent bites on one enemy within 3 seconds constrict it: slowed, with a crushing burst of sand
+			'''
 	}
 
 	Cinderspitter: {
@@ -1526,12 +1539,20 @@ Items: {
 
 	Kaleidoscope: {
 		DisplayName: Kaleidoscope
-		Tooltip: Fires three bullets in a turning triangle that meet at the cursor
+		Tooltip:
+			'''
+			Fires three bullets in a turning triangle that meet at the cursor
+			If all three bullets of a volley hit the same enemy, they burst into a prism
+			'''
 	}
 
 	FrostboreRifle: {
 		DisplayName: Frostbore Rifle
-		Tooltip: Bullets leave a frozen trail that chills enemies crossing it
+		Tooltip:
+			'''
+			Bullets leave a frozen trail that chills enemies crossing it
+			A bullet that crosses another bullet's frozen trail is frostbitten: 35% more damage, and it freezes what it hits
+			'''
 	}
 
 	EchoChamber: {
@@ -1550,7 +1571,12 @@ Items: {
 
 	CometCaller: {
 		DisplayName: Comet Caller
-		Tooltip: Arrows fly up out of sight and fall on the cursor as comets
+		Tooltip:
+			'''
+			Arrows fly up out of sight and fall on the cursor as comets
+			Comets that land where the last one did build a chain, widening the crater
+			The fourth comet in a chain calls down three more
+			'''
 	}
 
 	Overture: {
@@ -1588,7 +1614,12 @@ Items: {
 
 	HourglassOfSand: {
 		DisplayName: Hourglass of Sand
-		Tooltip: Pours a stream of sand down from above the cursor
+		Tooltip:
+			'''
+			Pours a stream of sand down from above the cursor
+			Grains that land pile up as sand
+			Right-click to turn the hourglass, collapsing the pile into a sandstorm at the cursor
+			'''
 	}
 
 	KindlingTome: {
@@ -1607,6 +1638,7 @@ Items: {
 			Traps enemies in bubbles that float them away
 			The bubble pops when it ends
 			Bosses can't be trapped
+			A bubble that hits an already trapped enemy pops it at once, three times as hard
 			'''
 	}
 
@@ -1626,12 +1658,20 @@ Items: {
 
 	Inkwell: {
 		DisplayName: Inkwell
-		Tooltip: Throws a pot of ink that leaves a sticky, damaging puddle
+		Tooltip:
+			'''
+			Throws a pot of ink that leaves a sticky, damaging puddle
+			A pot that lands on one of your puddles feeds it instead: wider, stronger and refreshed, up to three times
+			'''
 	}
 
 	NovaTome: {
 		DisplayName: Nova Tome
-		Tooltip: Casts a star that swells as it flies, then goes supernova
+		Tooltip:
+			'''
+			Casts a star that swells as it flies, then goes supernova
+			Two of your stars that touch fuse into one bigger, stronger star
+			'''
 	}
 
 	GravityWell: {
@@ -3034,6 +3074,7 @@ NPCs: {
 		Dialogue: {
 			Spawn: You wish to borrow something? Everything here is a copy.
 			Phase2: I remember everything you just did. Let me read it back to you.
+			Desperate: Then let it all burn. Nothing here was ever the original anyway.
 			Death: ...Finally, a page I have never read.
 		}
 	}

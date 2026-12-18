@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -22,7 +24,7 @@ namespace NotOriginal.Content.NPCs.Rimeheart
 	[AutoloadBossHead]
 	public class Rimeheart : BossBase
 	{
-		private enum Attack { IcicleRain, FrostBeams, ShardOrbit }
+		private enum Attack { IcicleRain, FrostBeams, ShardOrbit, GlacierGrid, FrozenCharge, AbsoluteZero }
 
 		private const int IcicleDamage = 60;
 		private const int BeamDamage = 70;
@@ -30,6 +32,14 @@ namespace NotOriginal.Content.NPCs.Rimeheart
 
 		private Attack Current => (Attack)(int)StateRaw;
 		private bool PhaseTwo => Phase >= 1;
+		private bool Desperate => Phase >= 2;
+
+		/// <summary>Frozen Charge direction, locked when its warning line appears (the server picks it; synced).</summary>
+		private float dashAngle;
+
+		public override void SendExtraAI(BinaryWriter writer) => writer.Write(dashAngle);
+
+		public override void ReceiveExtraAI(BinaryReader reader) => dashAngle = reader.ReadSingle();
 
 		public override void SetStaticDefaults() {
 			Main.npcFrameCount[Type] = 6;
@@ -86,8 +96,15 @@ namespace NotOriginal.Content.NPCs.Rimeheart
 			NPC.SetEventFlagCleared(ref DownedBossSystem.downedRimeheart, -1);
 		}
 
+		/// <summary>The server picks the next attack at random (never the same one twice in a row).</summary>
 		private void Next() {
-			SetState(((int)Current + 1) % 3);
+			if (!IsServer) {
+				return;
+			}
+			int[] pool = PhaseTwo
+				? new[] { (int)Attack.IcicleRain, (int)Attack.FrostBeams, (int)Attack.ShardOrbit, (int)Attack.GlacierGrid, (int)Attack.FrozenCharge }
+				: new[] { (int)Attack.IcicleRain, (int)Attack.FrostBeams, (int)Attack.ShardOrbit, (int)Attack.GlacierGrid };
+			SetState(BossKit.Pick((int)Current, pool));
 		}
 
 		public override void AI() {
@@ -103,8 +120,26 @@ namespace NotOriginal.Content.NPCs.Rimeheart
 				SoundEngine.PlaySound(SoundID.Item120, NPC.Center);
 			}
 
+			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
+				Phase = 2;
+				SetState((int)Attack.AbsoluteZero);
+			}
+			if (Desperate && NPC.localAI[1] == 0f) {
+				NPC.localAI[1] = 1f;
+				SoundEngine.PlaySound(SoundID.Item120 with { Pitch = -0.6f }, NPC.Center);
+			}
+
 			Timer++;
 			switch (Current) {
+				case Attack.GlacierGrid:
+					DoGlacierGrid(player);
+					break;
+				case Attack.FrozenCharge:
+					DoFrozenCharge(player);
+					break;
+				case Attack.AbsoluteZero:
+					DoAbsoluteZero(player);
+					break;
 				case Attack.IcicleRain:
 					HoverTo(player.Center + new Vector2((float)System.Math.Sin(Timer * 0.03f) * 200f, -300f), 8f, 0.05f);
 					if (Timer > 15 && Timer < 175 && Timer % (PhaseTwo ? 6 : 10) == 0) {
@@ -147,6 +182,82 @@ namespace NotOriginal.Content.NPCs.Rimeheart
 			}
 			NPC.rotation = NPC.velocity.X * 0.02f;
 			Lighting.AddLight(NPC.Center, 0.35f, 0.6f, 0.8f);
+		}
+
+		/// <summary>Lines of ice lock into a grid over the player: two columns and a row, then the cells shift for a second grid in phase two.</summary>
+		private void DoGlacierGrid(Player player) {
+			HoverTo(player.Center + new Vector2(0, -320f), 6f, 0.05f);
+			int grids = PhaseTwo ? 2 : 1;
+			for (int g = 0; g < grids; g++) {
+				if (Timer == 20 + g * 60) {
+					SoundEngine.PlaySound(SoundID.Item30 with { Pitch = -0.3f }, player.Center);
+					float shift = g == 1 ? 90f : 0f;
+					BossKit.LineThrough(NPC, player.Center + new Vector2(-90f + shift, 0), MathHelper.PiOver2, BeamDamage, HColor.Ice);
+					BossKit.LineThrough(NPC, player.Center + new Vector2(90f + shift, 0), MathHelper.PiOver2, BeamDamage, HColor.Ice);
+					BossKit.LineThrough(NPC, player.Center + new Vector2(0, g == 1 ? 80f : -80f), 0f, BeamDamage, HColor.Ice);
+				}
+			}
+			if (Timer >= 20 + (grids - 1) * 60 + HBeam.Warning + HBeam.Active + 30) {
+				Next();
+			}
+		}
+
+		/// <summary>Phase two: three warned charges; the heart leaves icicles hanging along its path that drop moments later.</summary>
+		private void DoFrozenCharge(Player player) {
+			const int Aim = 34;
+			if (Counter % 2 == 0) {
+				HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 420 : -420, -120f), 15f, 0.12f);
+				if (Timer == Aim - 20 && IsServer) {
+					dashAngle = (player.Center - NPC.Center).ToRotation();
+					NPC.netUpdate = true;
+					BossKit.Telegraph(NPC, NPC.Center, dashAngle, 20, HColor.Ice, 1000f, true);
+				}
+				if (Timer >= Aim) {
+					Timer = 0;
+					Counter++;
+					NPC.velocity = dashAngle.ToRotationVector2() * 20f;
+					SoundEngine.PlaySound(SoundID.Item120 with { Pitch = 0.3f }, NPC.Center);
+				}
+				return;
+			}
+			if (Timer % 6 == 0) {
+				Shoot(NPC.Center, Vector2.Zero, ModContent.ProjectileType<FallingIcicle>(), IcicleDamage);
+			}
+			if (Timer > 26) {
+				NPC.velocity *= 0.88f;
+			}
+			if (Timer >= 38) {
+				Timer = 0;
+				Counter++;
+				if (Counter >= 6) {
+					Next();
+				}
+			}
+		}
+
+		/// <summary>Desperation (once, at 20%): absolute zero. Four frost beams turn round the heart, icicles rain, and the cold slows everyone near.</summary>
+		private void DoAbsoluteZero(Player player) {
+			HoverTo(player.Center + new Vector2(0, -240f), 3f, 0.04f);
+			if (Timer == 20) {
+				SoundEngine.PlaySound(SoundID.Item120, NPC.Center);
+				float start = (player.Center - NPC.Center).ToRotation() + MathHelper.PiOver4;
+				for (int i = 0; i < 4; i++) {
+					Shoot(NPC.Center, Vector2.Zero, ModContent.ProjectileType<FrostBeam>(), BeamDamage, start + MathHelper.PiOver2 * i, NPC.whoAmI, 0.009f);
+				}
+			}
+			if (Timer > 20 && Timer < 20 + FrostBeam.Warning + FrostBeam.Active && Timer % 12 == 0) {
+				Vector2 spot = new Vector2(player.Center.X + Main.rand.NextFloat(-520f, 520f), player.Center.Y - 500f);
+				Shoot(spot, Vector2.Zero, ModContent.ProjectileType<FallingIcicle>(), IcicleDamage);
+			}
+			if (Main.netMode != NetmodeID.Server && Timer > 20 && Timer < 20 + FrostBeam.Warning + FrostBeam.Active) {
+				Player local = Main.LocalPlayer;
+				if (!local.dead && Vector2.Distance(local.Center, NPC.Center) < 1400f) {
+					local.AddBuff(BuffID.Chilled, 30);
+				}
+			}
+			if (Timer >= 20 + FrostBeam.Warning + FrostBeam.Active + 40) {
+				Next();
+			}
 		}
 
 		public override void FindFrame(int frameHeight) {

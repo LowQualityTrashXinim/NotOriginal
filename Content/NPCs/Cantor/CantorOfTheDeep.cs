@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -25,7 +26,7 @@ namespace NotOriginal.Content.NPCs.Cantor
 	[AutoloadBossHead]
 	public class CantorOfTheDeep : BossBase
 	{
-		private enum Attack { SonicRings, TidalLances, SirenDash, Whirlpool }
+		private enum Attack { SonicRings, TidalLances, SirenDash, Whirlpool, EchoChorus, TidalSurge, Requiem }
 
 		private const int RingDamage = 44;
 		private const int LanceDamage = 50;
@@ -33,6 +34,14 @@ namespace NotOriginal.Content.NPCs.Cantor
 
 		private Attack Current => (Attack)(int)StateRaw;
 		private bool PhaseTwo => Phase >= 1;
+		private bool Desperate => Phase >= 2;
+
+		/// <summary>The dash direction, locked when its warning line appears (the server picks it; synced).</summary>
+		private float dashAngle;
+
+		public override void SendExtraAI(BinaryWriter writer) => writer.Write(dashAngle);
+
+		public override void ReceiveExtraAI(BinaryReader reader) => dashAngle = reader.ReadSingle();
 
 		public override void SetStaticDefaults() {
 			Main.npcFrameCount[Type] = 6;
@@ -88,9 +97,15 @@ namespace NotOriginal.Content.NPCs.Cantor
 			NPC.SetEventFlagCleared(ref DownedBossSystem.downedCantor, -1);
 		}
 
+		/// <summary>The server picks the next attack at random (never the same one twice in a row).</summary>
 		private void Next() {
-			int count = PhaseTwo ? 4 : 3;
-			SetState(((int)Current + 1) % count);
+			if (!IsServer) {
+				return;
+			}
+			int[] pool = PhaseTwo
+				? new[] { (int)Attack.SonicRings, (int)Attack.TidalLances, (int)Attack.SirenDash, (int)Attack.Whirlpool, (int)Attack.EchoChorus, (int)Attack.TidalSurge }
+				: new[] { (int)Attack.SonicRings, (int)Attack.TidalLances, (int)Attack.SirenDash, (int)Attack.EchoChorus };
+			SetState(BossKit.Pick((int)Current, pool));
 		}
 
 		public override void AI() {
@@ -106,8 +121,26 @@ namespace NotOriginal.Content.NPCs.Cantor
 				SoundEngine.PlaySound(SoundID.Item119, NPC.Center);
 			}
 
+			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
+				Phase = 2;
+				SetState((int)Attack.Requiem);
+			}
+			if (Desperate && NPC.localAI[1] == 0f) {
+				NPC.localAI[1] = 1f;
+				SoundEngine.PlaySound(SoundID.Item119 with { Pitch = -0.4f }, NPC.Center);
+			}
+
 			Timer++;
 			switch (Current) {
+				case Attack.EchoChorus:
+					DoEchoChorus(player);
+					break;
+				case Attack.TidalSurge:
+					DoTidalSurge(player);
+					break;
+				case Attack.Requiem:
+					DoRequiem(player);
+					break;
 				case Attack.SonicRings:
 					HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 340 : -340, -160), 8f, 0.05f);
 					int interval = 55;
@@ -173,7 +206,7 @@ namespace NotOriginal.Content.NPCs.Cantor
 					}
 					break;
 			}
-			if (Current != Attack.SirenDash) {
+			if (Current != Attack.SirenDash && Current != Attack.Requiem) {
 				NPC.rotation = NPC.rotation.AngleLerp(NPC.velocity.X * 0.02f, 0.1f);
 			}
 			Lighting.AddLight(NPC.Center, 0.2f, 0.5f, 0.6f);
@@ -185,10 +218,16 @@ namespace NotOriginal.Content.NPCs.Cantor
 			if (Counter % 2 == 0) {
 				HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 380 : -380, -60), 14f, 0.1f);
 				NPC.rotation = (player.Center - NPC.Center).ToRotation() - MathHelper.PiOver2;
-				if (Timer >= (PhaseTwo ? 28 : 36)) {
+				int aim = PhaseTwo ? 28 : 36;
+				if (Timer == aim - 18 && IsServer) {
+					dashAngle = (player.Center - NPC.Center).ToRotation();
+					NPC.netUpdate = true;
+					BossKit.Telegraph(NPC, NPC.Center, dashAngle, 18, HColor.Wisp, 900f, true);
+				}
+				if (Timer >= aim) {
 					Timer = 0;
 					Counter++;
-					NPC.velocity = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitX) * 22f;
+					NPC.velocity = dashAngle.ToRotationVector2() * 22f;
 					NPC.netUpdate = true;
 					SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
 				}
@@ -207,6 +246,76 @@ namespace NotOriginal.Content.NPCs.Cantor
 					if (Counter >= dashes * 2) {
 						Next();
 					}
+				}
+			}
+		}
+
+		/// <summary>Sonic rings swell from three points around the player; their gaps overlap only in a few safe pockets.</summary>
+		private void DoEchoChorus(Player player) {
+			HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 360 : -360, -180), 8f, 0.05f);
+			int volleys = PhaseTwo ? 3 : 2;
+			for (int v = 0; v < volleys; v++) {
+				if (Timer == 20 + v * 55) {
+					SoundEngine.PlaySound(SoundID.Item103 with { Pitch = -0.2f }, player.Center);
+					float turn = Main.rand.NextFloat(MathHelper.TwoPi);
+					for (int i = 0; i < 3; i++) {
+						Vector2 from = player.Center + (turn + i * MathHelper.TwoPi / 3f).ToRotationVector2() * 320f;
+						BossKit.Ring(NPC, from, 5.5f, 520f, RingDamage, HColor.Wisp);
+					}
+				}
+			}
+			if (Timer >= 20 + (volleys - 1) * 55 + 120) {
+				Next();
+			}
+		}
+
+		/// <summary>Phase two: horizontal walls of water strike above, through and below the player in turn, then again offset.</summary>
+		private void DoTidalSurge(Player player) {
+			HoverTo(player.Center + new Vector2(0, -360), 8f, 0.05f);
+			for (int k = 0; k < 6; k++) {
+				if (Timer == 20 + k * 18) {
+					float row = (k % 3 - 1) * 140f + (k >= 3 ? 70f : 0f);
+					SoundEngine.PlaySound(SoundID.Item85 with { Volume = 0.6f }, player.Center);
+					BossKit.LineThrough(NPC, new Vector2(player.Center.X, player.Center.Y + row), 0f, LanceDamage, HColor.Wisp);
+				}
+			}
+			if (Timer >= 20 + 5 * 18 + HBeam.Warning + HBeam.Active + 30) {
+				Next();
+			}
+		}
+
+		/// <summary>Desperation (once, at 20%): five siren dashes, each warned, with a sonic ring after every one.</summary>
+		private void DoRequiem(Player player) {
+			const int Aim = 26;
+			if (Counter % 2 == 0) {
+				HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 360 : -360, -80), 15f, 0.12f);
+				NPC.rotation = (player.Center - NPC.Center).ToRotation() - MathHelper.PiOver2;
+				if (Timer == Aim - 16 && IsServer) {
+					dashAngle = (player.Center + player.velocity * 10f - NPC.Center).ToRotation();
+					NPC.netUpdate = true;
+					BossKit.Telegraph(NPC, NPC.Center, dashAngle, 16, HColor.Wisp, 900f, true);
+				}
+				if (Timer >= Aim) {
+					Timer = 0;
+					Counter++;
+					NPC.velocity = dashAngle.ToRotationVector2() * 24f;
+					SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
+				}
+				return;
+			}
+			NPC.rotation = NPC.velocity.ToRotation() - MathHelper.PiOver2;
+			if (Timer % 4 == 0) {
+				Shoot(NPC.Center, Main.rand.NextVector2Circular(1.5f, 1.5f), ModContent.ProjectileType<HostileBubble>(), BubbleDamage);
+			}
+			if (Timer > 20) {
+				NPC.velocity *= 0.88f;
+			}
+			if (Timer >= 30) {
+				Shoot(NPC.Center, Vector2.Zero, ModContent.ProjectileType<SonicRing>(), RingDamage);
+				Timer = 0;
+				Counter++;
+				if (Counter >= 10) {
+					Next();
 				}
 			}
 		}

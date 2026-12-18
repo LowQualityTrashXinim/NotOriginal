@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -27,7 +28,7 @@ namespace NotOriginal.Content.NPCs.Archivist
 	[AutoloadBossHead]
 	public class Archivist : BossBase
 	{
-		private enum Attack { PageStorm, InkLines, Rewrite }
+		private enum Attack { PageStorm, InkLines, Rewrite, MarginNotes, Redaction, BurnTheArchive }
 
 		private const int PageDamage = 70;
 		private const int LineDamage = 85;
@@ -51,6 +52,14 @@ namespace NotOriginal.Content.NPCs.Archivist
 
 		private Attack Current => (Attack)(int)StateRaw;
 		private bool PhaseTwo => Phase >= 1;
+		private bool Desperate => Phase >= 2;
+
+		/// <summary>Where Margin Notes and Redaction are written (the player's position when the attack starts; synced).</summary>
+		private Vector2 noteOrigin;
+
+		public override void SendExtraAI(BinaryWriter writer) => writer.WriteVector2(noteOrigin);
+
+		public override void ReceiveExtraAI(BinaryReader reader) => noteOrigin = reader.ReadVector2();
 		private static readonly Color TextColor = new Color(210, 180, 255);
 
 		public override void SetStaticDefaults() {
@@ -124,8 +133,15 @@ namespace NotOriginal.Content.NPCs.Archivist
 			}
 		}
 
+		/// <summary>The server picks the next attack at random (never the same one twice in a row).</summary>
 		private void Next() {
-			SetState(((int)Current + 1) % 3);
+			if (!IsServer) {
+				return;
+			}
+			int[] pool = PhaseTwo
+				? new[] { (int)Attack.PageStorm, (int)Attack.InkLines, (int)Attack.Rewrite, (int)Attack.MarginNotes, (int)Attack.Redaction }
+				: new[] { (int)Attack.PageStorm, (int)Attack.InkLines, (int)Attack.Rewrite, (int)Attack.MarginNotes };
+			SetState(BossKit.Pick((int)Current, pool));
 		}
 
 		public override void AI() {
@@ -151,8 +167,29 @@ namespace NotOriginal.Content.NPCs.Archivist
 				BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Phase2", TextColor);
 			}
 
+			if (!Desperate && NPC.life < NPC.lifeMax / 5 && IsServer) {
+				Phase = 2;
+				NPC.alpha = 0;
+				NPC.dontTakeDamage = false;
+				SetState((int)Attack.BurnTheArchive);
+			}
+			if (Desperate && NPC.localAI[2] == 0f) {
+				NPC.localAI[2] = 1f;
+				SoundEngine.PlaySound(SoundID.Item119 with { Pitch = -0.4f }, NPC.Center);
+				BossText.Say("Mods.NotOriginal.NPCs.Archivist.Dialogue.Desperate", TextColor);
+			}
+
 			Timer++;
 			switch (Current) {
+				case Attack.MarginNotes:
+					DoMarginNotes(player);
+					break;
+				case Attack.Redaction:
+					DoRedaction(player);
+					break;
+				case Attack.BurnTheArchive:
+					DoBurnTheArchive(player);
+					break;
 				case Attack.PageStorm:
 					HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 340 : -340, -100 + (float)Math.Sin(Timer * 0.05f) * 80f), 9f, 0.06f);
 					if (Timer % 32 == 0 && Counter < 4) {
@@ -227,6 +264,72 @@ namespace NotOriginal.Content.NPCs.Archivist
 				if (Counter >= 3) {
 					Next();
 				}
+			}
+		}
+
+		/// <summary>Ink is written across two lines of the page: the player's row left to right, the row above right to left.</summary>
+		private void DoMarginNotes(Player player) {
+			HoverTo(player.Center + new Vector2(0, -330), 8f, 0.05f);
+			if (Timer == 1 && IsServer) {
+				noteOrigin = player.Center;
+				NPC.netUpdate = true;
+			}
+			const int Cells = 10;
+			int step = PhaseTwo ? 7 : 9;
+			if (Timer >= 15 && Timer < 15 + Cells * step && (Timer - 15) % step == 0) {
+				int k = (int)(Timer - 15) / step;
+				float x0 = noteOrigin.X - (Cells - 1) * 50f;
+				BossKit.Zone(NPC, new Vector2(x0 + k * 100f, noteOrigin.Y), 55f, 40, GlyphDamage, HColor.Ink);
+				BossKit.Zone(NPC, new Vector2(x0 + (Cells - 1 - k) * 100f, noteOrigin.Y - 130f), 55f, 40, GlyphDamage, HColor.Ink);
+				if (k % 3 == 0) {
+					SoundEngine.PlaySound(SoundID.Item8 with { Volume = 0.5f, Pitch = -0.3f }, noteOrigin);
+				}
+			}
+			if (Timer >= 15 + Cells * step + 80) {
+				Next();
+			}
+		}
+
+		/// <summary>Phase two: black bars of redaction strike across the page from the top down, one after another.</summary>
+		private void DoRedaction(Player player) {
+			HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 380 : -380, -200), 8f, 0.05f);
+			if (Timer == 1 && IsServer) {
+				noteOrigin = player.Center;
+				NPC.netUpdate = true;
+			}
+			for (int k = 0; k < 5; k++) {
+				if (Timer == 20 + k * 20) {
+					SoundEngine.PlaySound(SoundID.Item103 with { Volume = 0.5f }, NPC.Center);
+					BossKit.LineThrough(NPC, new Vector2(noteOrigin.X, noteOrigin.Y - 300f + k * 150f), 0f, LineDamage, HColor.Ink);
+				}
+			}
+			if (Timer >= 20 + 4 * 20 + HBeam.Warning + HBeam.Active + 30) {
+				Next();
+			}
+		}
+
+		/// <summary>Desperation (once, at 20%): the Archivist burns its archive. Burning pages fall, crossed ink lines cut through you, and pages fly.</summary>
+		private void DoBurnTheArchive(Player player) {
+			NPC.alpha = 0;
+			NPC.dontTakeDamage = false;
+			HoverTo(player.Center + new Vector2(player.Center.X < NPC.Center.X ? 340 : -340, -160), 7f, 0.05f);
+			if (Timer > 20 && Timer < 300 && Timer % 8 == 0) {
+				BossKit.Falling(NPC, new Vector2(player.Center.X + Main.rand.NextFloat(-560f, 560f), player.Center.Y - 480f), 40, PageDamage, HColor.Ink);
+			}
+			if (Timer == 60 || Timer == 150 || Timer == 240) {
+				float baseAngle = Main.rand.NextFloat(MathHelper.Pi);
+				for (int i = 0; i < 3; i++) {
+					Shoot(player.Center, Vector2.Zero, ModContent.ProjectileType<InkLine>(), LineDamage, baseAngle + i * MathHelper.Pi / 3f);
+				}
+			}
+			if (Timer % 50 == 25 && Timer < 300) {
+				Vector2 aim = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitX) * 11f;
+				for (int i = -2; i <= 2; i++) {
+					Shoot(NPC.Center, aim.RotatedBy(i * 0.22f), ModContent.ProjectileType<FlyingPage>(), PageDamage);
+				}
+			}
+			if (Timer >= 340) {
+				Next();
 			}
 		}
 
