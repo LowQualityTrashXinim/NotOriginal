@@ -364,29 +364,29 @@ Rootwarden (pre-King Slime) → Gloomcap Sovereign (post-Eye) → **Mirage Matri
 
 | Name | Class | Tier | Mechanic |
 |---|---|---|---|
-| Sickle Pair | Melee | Pre-HM (Heartwood + Iron/Lead) | Every other swing throws a returning sickle |
-| Mirage Khopesh | Melee | Matriarch | Each swing leaves a sand crescent that appears and flies a moment later |
-| Prism Lance | Melee (spear) | Refractor | Hits split into three coloured bolts |
-| Reverberating Chakram | Melee | Post-mech | Bounces between up to 4 enemies, then returns |
-| Overgrowth | Melee | Post-Plantera | Hits make vines erupt from the ground under the target |
+| Sickle Pair | Melee | Pre-HM (Heartwood + Iron/Lead) | Every other swing throws a returning sickle. Rework: Every third throw sends both sickles out in a crossing X |
+| Mirage Khopesh | Melee | Matriarch | Each swing leaves a sand crescent that appears and flies a moment later. Rework: Swinging while moving fast leaves three crescents along your path |
+| Prism Lance | Melee (spear) | Refractor | Hits split into three coloured bolts. Rework: Every fourth thrust fires a long prism ray |
+| Reverberating Chakram | Melee | Post-mech | Bounces between up to 4 enemies, then returns. Rework: Right-click while it's out: a ring of sound bursts from it (once per throw) |
+| Overgrowth | Melee | Post-Plantera | Hits make vines erupt from the ground under the target. Rework: Three vines on one enemy in 2 s snare it |
 | Epilogue | Melee | Post-Moon Lord | Hits write chapters; at 5, the next swing releases a giant wave |
 | The First Blade | Melee | The Original | Each swing fires the signature projectile of a random earlier mod sword |
-| Sap Flinger | Ranged | Pre-King Slime | Lobbed sap globs that slow enemies |
+| Sap Flinger | Ranged | Pre-King Slime | Lobbed sap globs that slow enemies. Rework: Landed globs leave slowing sap puddles (up to 3) |
 | Mirage Longbow | Ranged | Matriarch | Arrows split into three mirages mid-flight |
-| Spectrum Repeater | Ranged | Refractor | Bullets cycle red/green/blue: burn, poison, chill |
-| Thunderhead Launcher | Ranged | Post-mech | Fires a storm cloud that rains lightning at the cursor |
-| Spiral Shot | Ranged | Post-Plantera | Fires two bullets that spiral around each other |
+| Spectrum Repeater | Ranged | Refractor | Bullets cycle red/green/blue: burn, poison, chill. Rework: All three colours on one enemy in 2 s: white burst |
+| Thunderhead Launcher | Ranged | Post-mech | Fires a storm cloud that rains lightning at the cursor. Rework: Right-click: every cloud strikes the enemy nearest the cursor, then fades |
+| Spiral Shot | Ranged | Post-Plantera | Fires two bullets that spiral around each other. Rework: Continuous fire widens the helix (3 steps, +15% each) |
 | Crescendo | Ranged | Post-Moon Lord | Consecutive hits build up to +50% damage; a miss resets it |
 | Primordial Bow | Ranged | The Original | Fires a random earlier mod arrow every shot |
 | Morning Dew Wand | Magic | Pre-King Slime | Dewdrops sometimes heal you 1 life on hit |
-| Dune Tome | Magic | Matriarch | A sand tornado at the cursor that pulls in non-boss enemies |
-| Refraction Staff | Magic | Refractor | A fast beam that bounces off walls up to 3 times |
-| Soul Lantern | Magic | Post-Wall of Flesh | A lantern circles you, firing at enemies for 5 seconds |
-| Chain Codex | Magic | Post-mech | A bolt that chains between up to 5 enemies |
-| Bloom Sceptre | Magic | Post-Plantera | A bud at the cursor that blooms into homing petals |
+| Dune Tome | Magic | Matriarch | A sand tornado at the cursor that pulls in non-boss enemies. Rework: Tornadoes grow with every new enemy they grind |
+| Refraction Staff | Magic | Refractor | A fast beam that bounces off walls up to 3 times. Rework: Each bounce: +25% damage and a prism bolt at the nearest enemy |
+| Soul Lantern | Magic | Post-Wall of Flesh | A lantern circles you, firing at enemies for 5 seconds. Rework: Kills while it circles you add 1 s and a burst of soul bolts |
+| Chain Codex | Magic | Post-mech | A bolt that chains between up to 5 enemies. Rework: The last link bursts, bigger for longer chains |
+| Bloom Sceptre | Magic | Post-Plantera | A bud at the cursor that blooms into homing petals. Rework: Casting on your bud feeds it (up to twice, +4 petals each) |
 | Aria | Magic | Post-Moon Lord | Notes add verses to an enemy; the 4th verse detonates |
 | Codex of Firsts | Magic | The Original | Casts a random earlier mod spell |
-| Pinecone Sentry Staff | Summon (sentry) | Pre-King Slime | A small tree that lobs pinecones |
+| Pinecone Sentry Staff | Summon (sentry) | Pre-King Slime | A small tree that lobs pinecones. Rework: Every fifth pinecone is a cluster of four |
 | Scarab Staff | Summon | Matriarch | A scarab minion that rams enemies |
 | Prism Whip | Summon (whip) | Refractor | Tag: minion hits fire a prism bolt at another enemy |
 | Gyro Drone Staff | Summon | Post-mech | An orbiting drone that fires lasers |
@@ -852,9 +852,9 @@ Goal: every weapon gets its own projectile (no more shared bolts) and a mechanic
 1. Wave 6 melee and ranged (24): done in v0.6.1
 2. Wave 6 magic and summon (26): done in v0.6.2
 3. Wave 5 (50): reviewed in v0.6.3. Every weapon already had its own projectile; the 11 shallowest got a second mechanic
-4. Wave 4 (~30)
+4. Wave 4 (31): reviewed in v0.6.4. All had their own projectiles; the 15 shallowest got a second mechanic
 5. Waves 1–3 (~45)
-6. The 11 original bosses' attack patterns: first four (pre-Hardmode) done in v0.6.2, next four (early Hardmode) in v0.6.3
+6. The 11 original bosses' attack patterns: first four (pre-Hardmode) done in v0.6.2, next four (early Hardmode) in v0.6.3, the last three in v0.6.4
 
 ## Shared tools (in `Wave6Rework.cs`)
 - `ChargeHeld`: hold to charge, release to fire. The item sets `channel` and spawns it with the ammo type in ai[0].
@@ -971,6 +971,36 @@ Left as they were: the whips (they already have tag mechanics: spores, chorus, F
 - [ ] Hourglass and Spore Mortar right-click: nothing extra fires.
 - [ ] Bubble Prison: a popped enemy stops floating in multiplayer (the bubble buff is removed on the caster's client).
 
+## Batch 4: wave 4 (deepening pass)
+Like wave 5, wave 4 already had its own projectile on every weapon. Kept as they were: Epilogue (chapters), Crescendo, Aria (verses), the three "random earlier weapon" items, the whips (tag effects), Echo Legion and First Summoning. The other 15 got a second layer:
+
+| Weapon | Added |
+|---|---|
+| Sickle Pair | Every third throw sends both sickles out in a crossing X |
+| Mirage Khopesh | Swinging while moving fast leaves three crescents along your path |
+| Prism Lance | Every fourth thrust fires a long prism ray |
+| Reverberating Chakram | Right-click while it's out: a ring of sound bursts from it (once per throw) |
+| Overgrowth | Three vines on one enemy in 2 s snare it |
+| Sap Flinger | Landed globs leave slowing sap puddles (up to 3) |
+| Spectrum Repeater | All three colours on one enemy in 2 s: white burst |
+| Thunderhead Launcher | Right-click: every cloud strikes the enemy nearest the cursor, then fades |
+| Spiral Shot | Continuous fire widens the helix (3 steps, +15% each) |
+| Dune Tome | Tornadoes grow with every new enemy they grind |
+| Refraction Staff | Each bounce: +25% damage and a prism bolt at the nearest enemy |
+| Soul Lantern | Kills while it circles you add 1 s and a burst of soul bolts |
+| Chain Codex | The last link bursts, bigger for longer chains |
+| Bloom Sceptre | Casting on your bud feeds it (up to twice, +4 petals each) |
+| Pinecone Sentry Staff | Every fifth pinecone is a cluster of four |
+
+New projectile: SapPuddle (`tools/sprites/generate_rework4.py`).
+
+### Playtest checklist (rework batch 4)
+- [ ] Reverberating Chakram and Thunderhead right-clicks fire nothing extra.
+- [ ] Mirage Khopesh: the triple crescent triggers while running and dashing, not while walking.
+- [ ] Dune Tome: a fully grown tornado isn't too strong against crowds.
+- [ ] Soul Lantern: kills by its own soul bolts don't extend it (intended), and other kills do.
+- [ ] Spiral Shot: the wider helix still hits things in front of you.
+
 # Boss rework
 
 The original bosses ran a fixed attack cycle with one phase change. Reworked bosses:
@@ -1016,3 +1046,23 @@ Telegraphs added to old attacks: Cantor's Siren Dash and Refractor's Rainbow Das
 - [ ] Absolute Zero: the chill plus four beams isn't too much at the boss's place in progression.
 - [ ] Margin Notes: crossing a row through already-burst cells works as an escape.
 - [ ] The Archivist's desperation line appears once.
+
+## Batch 3: the late bosses
+- **Starfall Herald:** the full treatment.
+  - New Starfall: columns of starlight fall from the outside in, the last on you.
+  - New phase-two Supernova: three shock rings and a star burst after a visible charge-up.
+  - Desperation, Last Light: meteors for five seconds while constellations form round you three times. It has its own dialogue line.
+  - Star Lances dashes are locked and telegraphed.
+- **Mimesis:** its design stays (echoes of vanilla bosses, then the mirror reflection, then Original Sin).
+  - Attacks are now picked at random from its echoes, never twice in a row.
+  - New echo, Probe Barrage (the Destroyer): probes blink in round you one by one and fire along their warning lines. The reflection mirrors them automatically.
+- **The Original:** it now fights with the originals of all ten bosses, not six.
+  - New originals: Fairy Ring (Gloomcap), Mirage Beams (Matriarch), Chime Cross (Cinderbell) and Prism Cage (Refractor).
+  - Attacks are picked at random. Phase two still pairs each attack with another (index + 3), and First Sin still follows.
+  - It has no separate desperation attack, because its First Sin phase (15%) already is one.
+
+### Playtest checklist (boss rework batch 3)
+- [ ] Herald's Starfall: the gaps between columns are wide enough to stand in.
+- [ ] Mimesis: Probe Barrage in the reflection phase (bolts from both sides) is readable.
+- [ ] The Original's phase-two pairs: watch Prism Cage with Ink Lines, Fairy Ring with Prism Cage, and Constellation with Mirage Beams. These may be too dense; tell me which ones are unfair.
+- [ ] Multiplayer: the Herald's phase-two star burst sound plays once per attack.
