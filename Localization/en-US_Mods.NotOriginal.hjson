@@ -3227,7 +3227,11 @@ NPCs: {
 		}
 	}
 
-	ClockworkTick.DisplayName: Tick
+	ClockworkTick: {
+		DisplayName: Tick
+		BossChecklistIntegration.EntryName: Clockwork
+	}
+
 	ClockworkTock.DisplayName: Tock
 	Heartbloom.DisplayName: Heartbloom
 	PollenPod.DisplayName: Pollen Pod
