@@ -62,8 +62,8 @@ Class split: 3 melee, 3 ranged, 2 magic, 2 summon = 10 weapons.
 
 | # | Name | Class | Tier | Dmg | Use time | Gimmick |
 |---|---|---|---|---|---|---|
-| 1 | Thornlash | Melee sword | Rootwarden | 16 | 22 | Each swing fires a thorn seed |
-| 2 | Barkbow | Ranged bow | Rootwarden | 11 | 26 | Wooden arrows become Splinter Arrows that burst into 3 splinters on hit |
+| 1 | Thornlash | Melee sword | Rootwarden | 16 | 22 | Each swing fires a thorn seed. Rework: seeds that land take root and burst into thorns |
+| 2 | Barkbow | Ranged bow | Rootwarden | 11 | 26 | Wooden arrows become Splinter Arrows that burst into 3 splinters on hit. Rework: every fifth shot is a heavy log arrow (×2, pierces, seven splinters) |
 | 3 | Sproutling Staff | Summon | Rootwarden | 8 | 36 | Summons a sapling that shoots seeds |
 | 4 | Echo Cleaver | Melee sword | Post-mech | 62 | 20 | Hits echo: an echo strike hits the same target again a moment later for 50% damage |
 | 5 | Twin Refrain | Ranged gun | Post-mech | 36 | 14 | Each shot also fires a translucent, gently homing echo bullet for 60% damage |
@@ -160,15 +160,15 @@ New items are in **bold**. In total: 30 weapons (8 melee, 8 ranged, 7 magic, 7 s
 
 | Name | Class | Dmg | Use | Gimmick |
 |---|---|---|---|---|
-| Thornpike | Melee spear | 14 | 24 | Poisons on hit |
-| Acorn Slingshot | Ranged | 9 | 22 | No ammo needed; acorns bounce twice |
-| Verdant Wand | Magic | 12 | 24 | Gently homing leaves |
-| Briar Whip | Summon whip | 10 | 30 | Tag: minions deal +3 damage to the struck enemy |
+| Thornpike | Melee spear | 14 | 24 | Poisons on hit. Rework: Tipper: hits at full reach deal 50% more |
+| Acorn Slingshot | Ranged | 9 | 22 | No ammo needed; acorns bounce twice. Rework: Each bounce before a hit adds 40% |
+| Verdant Wand | Magic | 12 | 24 | Gently homing leaves. Rework: Four leaves on one enemy in 3 s: leaf burst, +2 life |
+| Briar Whip | Summon whip | 10 | 30 | Tag: minions deal +3 damage to the struck enemy. Rework: Hits shed two splinters at nearby enemies |
 | Mycelium | Melee yoyo | 20 | 25 | Leaves damaging spore puffs |
-| Shroomshot | Ranged gun | 18 | 30 | Musket Balls become spore rounds that burst into 3 spores |
-| Spore Wand | Magic | 17 | 28 | Creates a lingering spore cloud at the cursor |
+| Shroomshot | Ranged gun | 18 | 30 | Musket Balls become spore rounds that burst into 3 spores. Rework: Every eighth round is giant and leaves a spore cloud |
+| Spore Wand | Magic | 17 | 28 | Creates a lingering spore cloud at the cursor. Rework: Casting inside your own cloud consumes it for five seeker spores |
 | Glowcap Staff | Summon | 11 | 36 | Floating mushroom minion that shoots spores |
-| Tidebreaker | Melee sword | 48 | 22 | Swings send out a piercing water wave |
+| Tidebreaker | Melee sword | 48 | 22 | Swings send out a piercing water wave. Rework: Every third swing fans out three waves |
 | Siren's Call | Ranged bow | 38 | 22 | Arrows become piercing sonic arrows |
 | Tidal Hymn | Magic tome | 40 | 26 | A growing bubble that pops into droplets |
 | Coral Spire Staff | Summon sentry | 36 | 30 | Coral sentry that fires water bolts |
@@ -257,19 +257,19 @@ Rootwarden (pre-King Slime) → Gloomcap Sovereign (post-Eye) → **Cinderbell**
 | Bramble Blowpipe | Ranged | Post-Gloomcap | Seeds and darts become bramble darts that stick and poison |
 | Lantern Moth Staff | Summon | Post-Gloomcap | A moth minion that circles you and dives at enemies |
 | Ember Rapier | Melee (shortsword) | Cinderbell | Ignites; every 5th hit bursts into embers |
-| Bellmouth Blunderbuss | Ranged | Cinderbell | Fires 4 pellets plus a molten slug |
+| Bellmouth Blunderbuss | Ranged | Cinderbell | Fires 4 pellets plus a molten slug. Rework: Point blank: +50% within 140 px of the muzzle |
 | Molten Chime | Magic | Cinderbell | Hangs a chime at the cursor that tolls 3 ember rings |
 | Cinder Chime Rod | Summon (sentry) | Cinderbell | A bell sentry that tolls damaging shockwaves |
 | Rhythm Blade | Melee | Post-Skeletron | Swing again right as the last swing ends to build up to 5 stacks of damage |
 | Rimecleaver | Melee | Rimeheart | Hits chill enemies; hitting a chilled enemy shatters it for bonus damage and shards |
-| Hailstorm Repeater | Ranged | Rimeheart | Arrows become icicles that split into shards on hit |
+| Hailstorm Repeater | Ranged | Rimeheart | Arrows become icicles that split into shards on hit. Rework: Every sixth arrow calls a column of hail on the cursor |
 | Shatterglass Wand | Magic | Rimeheart | Ice crystal: double damage on a direct hit, shatters into 5 shards on walls |
 | Frostling Staff | Summon | Rimeheart | An ice wisp that dashes at enemies and chills them |
-| Starsplitter | Melee | Starfall Herald | Swings call 3 falling stars at the cursor |
+| Starsplitter | Melee | Starfall Herald | Swings call 3 falling stars at the cursor. Rework: Every fourth swing calls a star on every enemy near the cursor |
 | Astrolabe Rifle | Ranged | Starfall Herald | Bullet hits leave star points, and each new point links to the last with a damaging line |
 | Orrery Staff | Magic | Starfall Herald | A planet that orbits the cursor point, grinding enemies |
 | Starlace Whip | Summon (whip) | Starfall Herald | Tag: minion hits on the target call down small stars |
-| Coda | Melee | Post-Moon Lord | Swings release a wave of five notes |
+| Coda | Melee | Post-Moon Lord | Swings release a wave of five notes. Rework: Four unbroken swings build to a nine-note piercing finale |
 | Metronome | Ranged | Post-Moon Lord | Fires faster and faster the longer you hold it, up to 4x |
 | Requiem | Magic | Post-Moon Lord | Five notes in a staff line that converge on the cursor |
 | Grand Pendulum | Summon (sentry) | Post-Moon Lord | A huge pendulum that swings through enemies below it |
@@ -853,7 +853,7 @@ Goal: every weapon gets its own projectile (no more shared bolts) and a mechanic
 2. Wave 6 magic and summon (26): done in v0.6.2
 3. Wave 5 (50): reviewed in v0.6.3. Every weapon already had its own projectile; the 11 shallowest got a second mechanic
 4. Wave 4 (31): reviewed in v0.6.4. All had their own projectiles; the 15 shallowest got a second mechanic
-5. Waves 1–3 (~45)
+5. Waves 1–3 (50): reviewed in v0.6.5; the 13 shallowest got a second mechanic
 6. The 11 original bosses' attack patterns: first four (pre-Hardmode) done in v0.6.2, next four (early Hardmode) in v0.6.3, the last three in v0.6.4
 
 ## Shared tools (in `Wave6Rework.cs`)
@@ -1000,6 +1000,39 @@ New projectile: SapPuddle (`tools/sprites/generate_rework4.py`).
 - [ ] Dune Tome: a fully grown tornado isn't too strong against crowds.
 - [ ] Soul Lantern: kills by its own soul bolts don't extend it (intended), and other kills do.
 - [ ] Spiral Shot: the wider helix still hits things in front of you.
+
+## Batch 5: waves 1–3 (deepening pass)
+These are the earliest weapons, and many already had a mechanic: Rhythm Blade's timing, Rimecleaver's shatter, Metronome, Requiem, Doppelganger's mirrored bullets, Astrolabe Rifle's star links, Ember Rapier, Mirrorbreaker, Paradox Lens, the Grand Pendulum, and the Erratum and Starlace whips. Those stay. The other 13 got a second layer:
+
+| Weapon | Added |
+|---|---|
+| Thornlash | Seeds that land take root and burst into thorns |
+| Barkbow | Every fifth shot is a heavy log arrow (×2, pierces, seven splinters) |
+| Thornpike | Tipper: hits at full reach deal 50% more |
+| Acorn Slingshot | Each bounce before a hit adds 40% |
+| Verdant Wand | Four leaves on one enemy in 3 s: leaf burst, +2 life |
+| Shroomshot | Every eighth round is giant and leaves a spore cloud |
+| Spore Wand | Casting inside your own cloud consumes it for five seeker spores |
+| Tidebreaker | Every third swing fans out three waves |
+| Briar Whip | Hits shed two splinters at nearby enemies |
+| Starsplitter | Every fourth swing calls a star on every enemy near the cursor |
+| Coda | Four unbroken swings build to a nine-note piercing finale |
+| Bellmouth Blunderbuss | Point blank: +50% within 140 px of the muzzle |
+| Hailstorm Repeater | Every sixth arrow calls a column of hail on the cursor |
+
+No new sprites (Thornlash uses the shared delayed burst; the rest use existing projectiles).
+
+### Playtest checklist (rework batch 5)
+- [ ] Thornpike's tipper triggers at the end of the thrust and not up close.
+- [ ] The Acorn Slingshot's bounce bonus is worth aiming for, but not overpowered before King Slime.
+- [ ] Verdant Wand's +2 life doesn't make the first boss trivial.
+- [ ] Spore Wand: standing in your own cloud to cast feels like a choice, not an accident.
+- [ ] Bellmouth's point-blank range feels right.
+
+## Rework summary
+All six weapon batches and all three boss batches are done (v0.6.1–v0.6.5).
+- **Weapons:** wave 6 was rebuilt (50 weapons with their own projectiles and mechanics). Waves 1–5 already had their own projectiles, so the shallowest 50 of them got a second mechanic; the rest were already deep enough and stay as they were.
+- **Bosses:** all 11 original bosses were reworked. Eight got random attack order, two new attacks, a desperation attack and locked, telegraphed dashes. Mimesis and The Original kept their own structure but gained a new echo and four new originals.
 
 # Boss rework
 
