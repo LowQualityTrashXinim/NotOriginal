@@ -357,7 +357,7 @@ namespace NotOriginal.Common.Systems
 
 		public static readonly Blueprint Gloomcap = new Blueprint {
 			FloorRow = 9,
-			BlockA = TileID.MushroomBlock, BlockB = TileID.MushroomGrass, Accent = TileID.SapphireGemspark, AccentBare = TileID.SapphireGemspark, Leaves = TileID.MushroomBlock,
+			BlockA = TileID.MushroomBlock, BlockB = TileID.Mud, Accent = TileID.SapphireGemspark, AccentBare = TileID.SapphireGemspark, Leaves = TileID.MushroomBlock,
 			WallA = WallID.Mushroom, WallB = WallID.Mushroom, Fence = WallID.Mushroom, TorchStyle = 1,
 			Ground = 0,
 			Rows = new[] {

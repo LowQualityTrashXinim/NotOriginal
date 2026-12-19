@@ -134,7 +134,7 @@ The mod now tells you who to fight and how:
 | Lanternkeeper | grey brick chapel with a bell tower, side room, fence and lamp posts | forest surface |
 | Mirage Matriarch | sandstone step pyramid with gold floor, flanked by two obelisks | desert surface |
 | Burrowmother | a warren: a 56-wide den with beams, platforms and topaz lamps, plus five winding tunnels running sideways and down into the caverns, each ending in a chamber with pots | straight under spawn, near the bottom of the underground layer |
-| Gloomcap Sovereign | mushroom house under a wide mushroom cap with sapphire lights | inside a glowing mushroom biome |
+| Gloomcap Sovereign | mushroom house under a wide mushroom cap with sapphire lights | one house, in the glowing mushroom biome nearest the middle of the world (searched left and right in turn) |
 | Refractor | marble pavilion with a glass dome and a gemspark floor | forest surface |
 | Ser Mirrin | stone slab keep with two crenellated towers | forest surface |
 | Rimeheart | tall ice brick spire with a sapphire light | snow surface |

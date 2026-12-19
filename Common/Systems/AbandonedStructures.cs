@@ -282,41 +282,51 @@ namespace NotOriginal.Common.Systems
 		/// trying spot after spot until one fits.
 		/// </summary>
 		bool Mushroom(Key key, Blueprint bp, int chestStyle) {
-			// Every patch of mushroom grass in the world, on a coarse grid.
-			List<Point16> spots = new List<Point16>();
-			for (int x = 200; x < Main.maxTilesX - 200; x += 4) {
-				for (int y = (int)Main.worldSurface; y < Main.maxTilesY - 220; y += 4) {
-					if (Main.tile[x, y].HasTile && Main.tile[x, y].TileType == TileID.MushroomGrass) {
-						spots.Add(new Point16(x, y));
-					}
-				}
-			}
+			// Search outward from the middle of the world, one column left then one column right, so the nearest
+			// glowing mushroom biome on either side is found first. A strict pass, then a looser one.
 			int w = bp.Width;
-			for (int n = 0; n < 6000 && spots.Count > 0; n++) {
-				Point16 s = spots[WorldGen.genRand.Next(spots.Count)];
-				bool loose = n > 3000;
-				int left = s.X - w / 2, floor = s.Y + WorldGen.genRand.Next(-4, 5);
-				int top = floor - bp.FloorRow;
-				// The floor must rest mostly on mushroom grass and mud, inside the biome.
-				int ground = 0;
-				for (int x = 0; x < w; x++) {
-					Tile t = Main.tile[left + x, floor + 1];
-					if (t.HasTile && (t.TileType == TileID.MushroomGrass || t.TileType == TileID.Mud)) {
-						ground++;
+			bool anyGrass = false;
+			for (int pass = 0; pass < 2; pass++) {
+				bool loose = pass == 1;
+				for (int d = 0; d < Main.maxTilesX / 2; d += 3) {
+					int[] columns = d == 0 ? new[] { Main.spawnTileX } : new[] { Main.spawnTileX - d, Main.spawnTileX + d };
+					foreach (int x in columns) {
+						if (x < 200 + w || x > Main.maxTilesX - 200 - w) {
+							continue;
+						}
+						for (int y = (int)Main.worldSurface; y < Main.maxTilesY - 220; y += 2) {
+							if (!Main.tile[x, y].HasTile || Main.tile[x, y].TileType != TileID.MushroomGrass) {
+								continue;
+							}
+							anyGrass = true;
+							if (MushroomFits(bp, x, y, loose)) {
+								int left = x - w / 2, floor = y - 1, top = floor - bp.FloorRow;
+								CutTrees(bp, left, top);
+								return Finish(key, bp.Build(left, floor), chestStyle);
+							}
+						}
 					}
 				}
-				if (ground * 10 < w * (loose ? 4 : 7) || (loose ? Overlaps(s.X, floor, w) : TooClose(s.X, floor)) || !Clear(bp, left, top, cutTrees: true)) {
-					continue;
-				}
-				CutTrees(bp, left, top);
-				if (Finish(key, bp.Build(left, floor), chestStyle)) {
-					return true;
+			}
+			Mod.Logger.Warn(anyGrass
+				? $"No room found for the {key} structure in this world's mushroom biomes."
+				: $"No glowing mushroom biome found for the {key} structure.");
+			return false;
+		}
+
+		/// <summary>Whether the mushroom house fits with its floor just above the mushroom grass at (x, y).</summary>
+		static bool MushroomFits(Blueprint bp, int x, int y, bool loose) {
+			int w = bp.Width;
+			int left = x - w / 2, floor = y - 1, top = floor - bp.FloorRow;
+			// The floor must rest mostly on mushroom grass and mud, inside the biome.
+			int ground = 0;
+			for (int i = 0; i < w; i++) {
+				Tile t = Main.tile[left + i, floor + 1];
+				if (t.HasTile && (t.TileType == TileID.MushroomGrass || t.TileType == TileID.Mud)) {
+					ground++;
 				}
 			}
-			Mod.Logger.Warn(spots.Count == 0
-				? $"No glowing mushroom biome found for the {key} structure."
-				: $"No room found for the {key} structure in this world's mushroom biomes.");
-			return false;
+			return ground * 10 >= w * (loose ? 4 : 7) && !Overlaps(x, floor, w) && Clear(bp, left, top, cutTrees: true);
 		}
 
 		/// <summary>Raises a new floating island of dirt, grass and cloud high above the surface and builds on top of it.</summary>
@@ -454,19 +464,37 @@ namespace NotOriginal.Common.Systems
 			if (at.X < 0) {
 				return false;
 			}
-			if (chestStyle >= 0) {
-				if (!PlaceChest(at.X, at.Y, chestStyle, key)) {
-					return false;
+			// The structure is already built at this point, so this always counts as done: returning false here would
+			// make the caller build a second copy somewhere else.
+			if (!PlaceContainer(at, chestStyle, key)) {
+				// Something blocked the spot: empty the 2x2, give it a solid floor and try once more.
+				for (int x = at.X; x < at.X + 2; x++) {
+					for (int y = at.Y - 1; y <= at.Y; y++) {
+						Main.tile[x, y].ClearTile();
+					}
+					Tile floor = Main.tile[x, at.Y + 1];
+					if (!floor.HasTile || !Main.tileSolid[floor.TileType]) {
+						floor.ClearTile();
+						WorldGen.PlaceTile(x, at.Y + 1, TileID.Dirt, mute: true, forced: true);
+					}
 				}
-			}
-			else {
-				WorldGen.PlaceObject(at.X, at.Y, ModContent.TileType<SealedReliquary>(), mute: true);
-				if (Main.tile[at.X, at.Y].TileType != ModContent.TileType<SealedReliquary>()) {
-					return false;
+				if (!PlaceContainer(at, chestStyle, key)) {
+					Mod.Logger.Warn($"The {key} structure was built, but its chest couldn't be placed.");
 				}
-				sealedReliquaries.Add((at, key));
 			}
 			structures.Add((at, key));
+			return true;
+		}
+
+		static bool PlaceContainer(Point16 at, int chestStyle, Key key) {
+			if (chestStyle >= 0) {
+				return PlaceChest(at.X, at.Y, chestStyle, key);
+			}
+			WorldGen.PlaceObject(at.X, at.Y, ModContent.TileType<SealedReliquary>(), mute: true);
+			if (Main.tile[at.X, at.Y].TileType != ModContent.TileType<SealedReliquary>()) {
+				return false;
+			}
+			sealedReliquaries.Add((at, key));
 			return true;
 		}
 
