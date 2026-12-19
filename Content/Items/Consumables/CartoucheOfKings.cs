@@ -6,7 +6,9 @@ using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Systems;
 using NotOriginal.Common.Templates;
+using NotOriginal.Content.Items.Lines;
 using NotOriginal.Content.NPCs.DuneSovereign;
 
 namespace NotOriginal.Content.Items.Consumables
@@ -22,8 +24,8 @@ namespace NotOriginal.Content.Items.Consumables
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.LihzahrdPowerCell).AddIngredient(ItemID.SandBlock, 30).AddIngredient(ItemID.GoldBar, 5).AddTile(TileID.MythrilAnvil).Register();
-			CreateRecipe().AddIngredient(ItemID.LihzahrdPowerCell).AddIngredient(ItemID.SandBlock, 30).AddIngredient(ItemID.PlatinumBar, 5).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient(ItemID.LihzahrdPowerCell).AddIngredient(ItemID.SandBlock, 30).AddIngredient(ItemID.GoldBar, 5).AddCondition(ProgressionLines.Holding(ModContent.ItemType<AnnotatedIndex>())).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient(ItemID.LihzahrdPowerCell).AddIngredient(ItemID.SandBlock, 30).AddIngredient(ItemID.PlatinumBar, 5).AddCondition(ProgressionLines.Holding(ModContent.ItemType<AnnotatedIndex>())).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 }

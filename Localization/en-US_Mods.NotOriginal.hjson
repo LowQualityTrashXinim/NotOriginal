@@ -268,6 +268,7 @@ Items: {
 			Where: the ocean
 			When: any time
 			Requires: the Wall of Flesh (Hardmode)
+			Crafting it needs the Ember Tuning Fork in your inventory (Resonant Line)
 			'''
 		WrongPlace: Only the sea will answer this call, and only once the world has changed.
 	}
@@ -280,6 +281,7 @@ Items: {
 			Where: the Dungeon
 			When: any time
 			Requires: Plantera
+			Crafting it needs the Mirage Page in your inventory (Recorded Line)
 			'''
 		WrongPlace: The pages stay blank. The Dungeon's keeper sleeps until the jungle's guardian falls.
 	}
@@ -613,6 +615,7 @@ Items: {
 			Where: the Snow biome
 			When: any time
 			Requires: the Wall of Flesh (Hardmode)
+			Crafting it needs the Drowned Hymnal in your inventory (Resonant Line)
 			'''
 		WrongPlace: The locket won't open anywhere warm.
 	}
@@ -3007,6 +3010,7 @@ Items: {
 			Where: the Jungle
 			When: any time
 			Requires: Skeletron
+			Crafting it needs the Spore Heart in your inventory (Wild Line)
 			'''
 		WrongPlace: It needs to be used in the Jungle, after Skeletron.
 	}
@@ -3055,6 +3059,7 @@ Items: {
 			Where: the Desert
 			When: day
 			Requires: Golem
+			Crafting it needs the Annotated Index in your inventory (Recorded Line)
 			'''
 		WrongPlace: It needs the Desert sun, after Golem.
 	}
@@ -4549,6 +4554,257 @@ Items: {
 			Dropped by creatures of the sky after Golem
 			'''
 	}
+
+	EmberTuningFork: {
+		DisplayName: Ember Tuning Fork
+		Tooltip:
+			'''
+			Resonant Line, key 1 of 3
+			Keep it in your inventory to craft the Siren Conch (it isn't used up)
+			Next: Cantor of the Deep, at the ocean in Hardmode
+			'''
+	}
+
+	DrownedHymnal: {
+		DisplayName: Drowned Hymnal
+		Tooltip:
+			'''
+			Resonant Line, key 2 of 3
+			Keep it in your inventory to craft the Frigid Locket (it isn't used up)
+			Next: Rimeheart, in the Snow biome after a mechanical boss
+			'''
+	}
+
+	FrozenEcho: {
+		DisplayName: Frozen Echo
+		Tooltip:
+			'''
+			Resonant Line, key 3 of 3
+			Next: Tick & Tock, at night after a mechanical boss (Winding Key)
+			Keep all three Resonant keys to craft with the Perfect Pitch
+			'''
+	}
+
+	PerfectPitch: {
+		DisplayName: Perfect Pitch
+		Tooltip:
+			'''
+			Resonant Line core
+			With all three Resonant keys in your inventory, craft at a Mythril Anvil:
+			Bellringer, Harmonic Repeater, Score of Hours, Metronome Lash or the Resonant Attunement
+			'''
+	}
+
+	MiragePage: {
+		DisplayName: Mirage Page
+		Tooltip:
+			'''
+			Recorded Line, key 1 of 3
+			Keep it in your inventory to craft the Forbidden Index (it isn't used up)
+			Next: the Archivist, in the Dungeon after Plantera
+			'''
+	}
+
+	AnnotatedIndex: {
+		DisplayName: Annotated Index
+		Tooltip:
+			'''
+			Recorded Line, key 2 of 3
+			Keep it in your inventory to craft the Cartouche of Kings (it isn't used up)
+			Next: the Dune Sovereign, in the Desert by day after Golem
+			'''
+	}
+
+	RoyalSeal: {
+		DisplayName: Royal Seal
+		Tooltip:
+			'''
+			Recorded Line, key 3 of 3
+			Next: the Cartographer, after the Celestial Pillars (Uncharted Map)
+			Keep all three Recorded keys to craft with the Last Page
+			'''
+	}
+
+	LastPage: {
+		DisplayName: Last Page
+		Tooltip:
+			'''
+			Recorded Line core
+			With all three Recorded keys in your inventory, craft at the Ancient Manipulator:
+			Final Chapter, Redacted Rifle, Last Edition, Bookbinder's Lash or the Recorded Attunement
+			'''
+	}
+
+	SporeHeart: {
+		DisplayName: Spore Heart
+		Tooltip:
+			'''
+			Wild Line, key 1 of 2
+			Keep it in your inventory to craft the Mossy Effigy (it isn't used up)
+			Next: Verdant Colossus, in the Jungle after Skeletron
+			'''
+	}
+
+	MossHeartstone: {
+		DisplayName: Moss Heartstone
+		Tooltip:
+			'''
+			Wild Line, key 2 of 2
+			Next: Penumbra, at night after the Lunatic Cultist (Smoked Glass)
+			Keep both Wild keys to craft with the Wild Heart
+			'''
+	}
+
+	WildHeart: {
+		DisplayName: Wild Heart
+		Tooltip:
+			'''
+			Wild Line core
+			With both Wild keys in your inventory, craft at the Ancient Manipulator:
+			Mothwing Scythe, Sporestorm Bow, Overgrowth Codex, Mothsilk Lash or the Wild Attunement
+			'''
+	}
+
+	ResonantAttunement: {
+		DisplayName: Resonant Attunement
+		Tooltip:
+			'''
+			Use it once to attune every weapon of this mod:
+			Rhythm: every 4th hit rings a shockwave for 40% of the hit
+			Use it again to switch it off or on
+			'''
+	}
+
+	RecordedAttunement: {
+		DisplayName: Recorded Attunement
+		Tooltip:
+			'''
+			Use it once to attune every weapon of this mod:
+			Annotate: hits mark enemies for 5 seconds, and marked enemies take 8% more damage from you
+			Use it again to switch it off or on
+			'''
+	}
+
+	WildAttunement: {
+		DisplayName: Wild Attunement
+		Tooltip:
+			'''
+			Use it once to attune every weapon of this mod:
+			Spore: kills burst into a spore cloud for 50% of the hit and heal you 3 life
+			Use it again to switch it off or on
+			'''
+	}
+
+	Bellringer: {
+		DisplayName: Bellringer
+		Tooltip:
+			'''
+			Hits ring a shockwave for half the damage around the enemy
+			Resonant Line reward
+			'''
+	}
+
+	HarmonicRepeater: {
+		DisplayName: Harmonic Repeater
+		Tooltip:
+			'''
+			Every 4th shot also fires a piercing sound beam for 75% damage
+			Resonant Line reward
+			'''
+	}
+
+	ScoreOfHours: {
+		DisplayName: Score of Hours
+		Tooltip:
+			'''
+			Plays three homing notes in a fan
+			Resonant Line reward
+			'''
+	}
+
+	MetronomeLash: {
+		DisplayName: Metronome Lash
+		Tooltip:
+			'''
+			8 summon tag damage
+			Every 4th minion hit on a tagged enemy is a critical hit
+			Resonant Line reward
+			'''
+	}
+
+	FinalChapter: {
+		DisplayName: Final Chapter
+		Tooltip:
+			'''
+			Hits tear out three ink shards that seek other enemies
+			Recorded Line reward
+			'''
+	}
+
+	RedactedRifle: {
+		DisplayName: Redacted Rifle
+		Tooltip:
+			'''
+			Every shot also strikes an ink line through everything ahead for 40% damage
+			Recorded Line reward
+			'''
+	}
+
+	LastEdition: {
+		DisplayName: Last Edition
+		Tooltip:
+			'''
+			Casts an ink orb that blinks behind the nearest enemy and splits into three shards
+			Recorded Line reward
+			'''
+	}
+
+	BookbindersLash: {
+		DisplayName: Bookbinder's Lash
+		Tooltip:
+			'''
+			16 summon tag damage
+			Minion hits on a tagged enemy deal 6% more damage
+			Recorded Line reward
+			'''
+	}
+
+	MothwingScythe: {
+		DisplayName: Mothwing Scythe
+		Tooltip:
+			'''
+			Hits burst into a spore cloud for a third of the damage
+			Wild Line reward
+			'''
+	}
+
+	SporestormBow: {
+		DisplayName: Sporestorm Bow
+		Tooltip:
+			'''
+			Every shot also looses two homing seeds for 35% damage each
+			Wild Line reward
+			'''
+	}
+
+	OvergrowthCodex: {
+		DisplayName: Overgrowth Codex
+		Tooltip:
+			'''
+			Lobs a heavy seed that bursts into four homing shards
+			Wild Line reward
+			'''
+	}
+
+	MothsilkLash: {
+		DisplayName: Mothsilk Lash
+		Tooltip:
+			'''
+			14 summon tag damage
+			Minion hits on a tagged enemy have a 15% critical strike chance
+			Wild Line reward
+			'''
+	}
 }
 
 NPCs: {
@@ -5140,6 +5396,30 @@ Projectiles: {
 	MossheartClaymoreSlash.DisplayName: Mossheart Claymore
 	UmbraEdgeSlash.DisplayName: Umbra Edge
 	ClockhandBladeSlash.DisplayName: Clockhand Blade
+
+	BellringerSlash: {
+		DisplayName: Bellringer
+	}
+
+	FinalChapterSlash: {
+		DisplayName: Final Chapter
+	}
+
+	MothwingScytheSlash: {
+		DisplayName: Mothwing Scythe
+	}
+
+	MetronomeLashProjectile: {
+		DisplayName: Metronome Lash
+	}
+
+	BookbindersLashProjectile: {
+		DisplayName: Bookbinder's Lash
+	}
+
+	MothsilkLashProjectile: {
+		DisplayName: Mothsilk Lash
+	}
 }
 
 Buffs: {
@@ -5702,6 +5982,26 @@ Buffs: {
 			Losing {2}% of max life per second
 			'''
 	}
+
+	MetronomeLashTag: {
+		DisplayName: Metronome Lash
+		Description: Every 4th minion hit is critical
+	}
+
+	BookbindersLashTag: {
+		DisplayName: Bookbinder's Lash
+		Description: Minion hits deal 6% more damage
+	}
+
+	MothsilkLashTag: {
+		DisplayName: Mothsilk Lash
+		Description: Minion hits have a 15% critical strike chance
+	}
+
+	Annotated: {
+		DisplayName: Annotated
+		Description: Takes 8% more damage from whoever marked it
+	}
 }
 
 Tiles: {
@@ -5800,12 +6100,12 @@ BossChecklist: {
 	}
 
 	CantorOfTheDeep: {
-		SpawnInfo: Use a [i:NotOriginal/SirenConch] at the ocean in Hardmode.
+		SpawnInfo: Use a [i:NotOriginal/SirenConch] at the ocean in Hardmode. Crafting it needs the [i:NotOriginal/EmberTuningFork] from Cinderbell.
 		Despawn: The song fades beneath the waves...
 	}
 
 	Archivist: {
-		SpawnInfo: After Plantera, use a [i:NotOriginal/ForbiddenIndex] in the Dungeon.
+		SpawnInfo: After Plantera, use a [i:NotOriginal/ForbiddenIndex] in the Dungeon. Crafting it needs the [i:NotOriginal/MiragePage] from the Mirage Matriarch.
 		Despawn: The Archivist closes the book on you.
 	}
 
@@ -5815,7 +6115,7 @@ BossChecklist: {
 	}
 
 	Rimeheart: {
-		SpawnInfo: Use a [i:NotOriginal/FrigidLocket] in the Snow biome in Hardmode.
+		SpawnInfo: Use a [i:NotOriginal/FrigidLocket] in the Snow biome in Hardmode. Crafting it needs the [i:NotOriginal/DrownedHymnal] from the Cantor of the Deep.
 		Despawn: Rimeheart thaws into mist...
 	}
 
@@ -5850,7 +6150,7 @@ BossChecklist: {
 	}
 
 	VerdantColossus: {
-		SpawnInfo: Use a [i:NotOriginal/MossyEffigy] in the Jungle after Skeletron.
+		SpawnInfo: Use a [i:NotOriginal/MossyEffigy] in the Jungle after Skeletron. Crafting it needs the [i:NotOriginal/SporeHeart] from the Gloomcap Sovereign.
 		Despawn: The Colossus settles back into the moss.
 	}
 
@@ -5870,7 +6170,7 @@ BossChecklist: {
 	}
 
 	DuneSovereign: {
-		SpawnInfo: Use a [i:NotOriginal/CartoucheOfKings] in the Desert by day, after Golem.
+		SpawnInfo: Use a [i:NotOriginal/CartoucheOfKings] in the Desert by day, after Golem. Crafting it needs the [i:NotOriginal/AnnotatedIndex] from the Archivist.
 		Despawn: The Sovereign returns to his tomb.
 	}
 
@@ -5938,6 +6238,7 @@ Progression: {
 		Rootwarden: The oldest roots of the forest stir. An Ancient Acorn would wake them, and a hollow shrine somewhere on the surface keeps one.
 		Burrowmother: Something large is digging beneath your feet. Its warren lies deep under the place you first woke up.
 		Gloomcap: Spores drift up from the glowing mushroom caves. A mushroom house down there keeps a Luminous Spore Bulb.
+		Cinderbell: A bell is ringing in the Underworld for no one. With Skeletron gone, a Tarnished Clapper could answer it.
 		Matriarch: The desert air shimmers with things that are not there. A ruin in the sand keeps a Shimmering Scarab.
 		Lanternkeeper: A cold light walks the surface at night, looking for its lantern. An abandoned graveyard keeps one.
 		Refractor: Light itself has started to think. Somewhere in the Hallow, it waits to be focused through a Prismatic Lens.
@@ -5950,6 +6251,53 @@ Progression: {
 	ReliquariesOpen: You can hear sealed chests open on the surface, somewhere inside your head.
 	WorldGen: Abandoning old shrines
 	MapIcon: "{0}'s abandoned shrine"
+
+	Lines: {
+		Holding: "{0} in your inventory"
+		HoldingAll: Every {0} key in your inventory
+		Attuned: "Attuned: {0}"
+
+		Resonant: {
+			Name: Resonant
+			Perk: "Rhythm: every 4th hit rings a shockwave"
+		}
+
+		Recorded: {
+			Name: Recorded
+			Perk: "Annotate: hits mark enemies, who take 8% more damage from you"
+		}
+
+		Wild: {
+			Name: Wild
+			Perk: "Spore: kills burst into a spore cloud and heal you"
+		}
+
+		Attune: {
+			Unlocked: "Attuned! {0}"
+			On: "{0}: on"
+			Off: "{0}: off"
+		}
+
+		State: {
+			Locked: Not attuned yet
+			On: Attuned and on
+			Off: Attuned, switched off
+		}
+
+		After: {
+			Cinderbell: The Ember Tuning Fork hums a note that only the sea answers. Keep it, and a Siren Conch can be made once the world changes.
+			Cantor: The Drowned Hymnal turns cold in your hands. Rimeheart answers it, once a mechanical boss has fallen.
+			Rimeheart: The Frozen Echo keeps a beat. Something mechanical keeps the same one: wind a key at night.
+			Clockwork: The Perfect Pitch rings true. With every Resonant key in your pack, it can be forged into something that keeps time.
+			Matriarch: The Mirage Page is written in a hand from the Dungeon. Its librarian wakes after Plantera.
+			Archivist: The Annotated Index points to a sunken kingdom. Its king holds court in the desert, after Golem.
+			Sovereign: The Royal Seal shows a map of the sky. Its maker waits beyond the Celestial Pillars.
+			Cartographer: The Last Page is blank. With every Recorded key in your pack, write on it.
+			Gloomcap: The Spore Heart beats toward the Jungle. Something old and mossy stirs there after Skeletron.
+			Colossus: The Moss Heartstone dims at night. Once the Cultist is gone, something will come to its light.
+			Penumbra: The Wild Heart flutters. With every Wild key in your pack, it can grow into something.
+		}
+	}
 
 	Gates: {
 		Evil: the Corruption and Crimson

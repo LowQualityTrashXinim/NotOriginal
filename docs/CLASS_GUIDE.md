@@ -138,7 +138,7 @@ How it felt: fair / too easy / too hard, and why
 ```
 
 ## Appendix: every weapon by stage
-Generated from the code: base damage / use time in ticks (60 = 1 second; "-" for minions and sentries). *Italics*: vanilla materials only. "(drop)": dropped, not crafted. [Boss]: needs that vanilla boss's new material (v0.8). Damage is before prefixes and doesn't count extra projectiles or effects, so compare within a stage, not across classes.
+Generated from the code: base damage / use time in ticks (60 = 1 second; "-" for minions and sentries). *Italics*: vanilla materials only. "(drop)": dropped, not crafted. "(line reward)": crafted from a progression line's core (v0.9). [Boss]: needs that vanilla boss's new material (v0.8). Damage is before prefixes and doesn't count extra projectiles or effects, so compare within a stage, not across classes.
 
 ### Stage 1: before Rootwarden / with Heartwood
 - **Melee:** Thornlash 16/22, Thornpike 14/26, *Pebblebreaker* 13/26
@@ -171,10 +171,10 @@ Generated from the code: base damage / use time in ticks (60 = 1 second; "-" for
 - **Summon:** Chainmail Whip [Wall of Flesh] 52/30, Squire's Banner 40/-, Coral Spire Staff 36/30, Jellyfish Staff 36/-, Prism Whip 36/30, *Silkspinner Staff* 30/-
 
 ### Stage 6: after the mechs
-- **Melee:** Rimecleaver 66/22, Echo Cleaver 62/20, Glacier Maul 62/34, Gearsaw 60/18, Returning Refrain 60/16, *Penitent Blade* 58/20, Reverberating Chakram 58/18, Hoarfrost 56/25, Clockhand Blade 55/22
-- **Ranged:** Frostbore Rifle 64/26, Avalanche Launcher 60/34, Escapement 58/12, Pocketwatch Revolver 52/14, Hailstorm Repeater 50/17, *Seraph Longbow* 48/20, Echo Chamber 44/9, Thunderhead Launcher 40/40, Twin Refrain 36/14
-- **Magic:** Chrono Spark 56/18, Recall Scepter 54/18, Chain Codex 52/22, Stasis Shard 50/30, Repeating Hymn 48/22, Resonance Tome 48/18, *Fairy Ring Staff* 45/34, Blizzard Codex 40/12, Shatterglass Wand 34/20
-- **Summon:** Clockwork Sentry Rod 52/-, Chorus Lash 50/28, Cryo Totem Rod 50/-, Drone Remote (drop) 50/-, Frostling Staff 46/30, Snowman Sentry Staff 46/-, Unicorn Foal Staff [Queen Slime] 46/-, Pendulum Sentry Staff 45/-, Gyro Drone Staff 40/30
+- **Melee:** Rimecleaver 66/22, Bellringer (line reward) 64/22, Echo Cleaver 62/20, Glacier Maul 62/34, Gearsaw 60/18, Returning Refrain 60/16, *Penitent Blade* 58/20, Reverberating Chakram 58/18, Hoarfrost 56/25, Clockhand Blade 55/22
+- **Ranged:** Frostbore Rifle 64/26, Avalanche Launcher 60/34, Escapement 58/12, Pocketwatch Revolver 52/14, Hailstorm Repeater 50/17, Harmonic Repeater (line reward) 50/8, *Seraph Longbow* 48/20, Echo Chamber 44/9, Thunderhead Launcher 40/40, Twin Refrain 36/14
+- **Magic:** Chrono Spark 56/18, Score of Hours (line reward) 56/20, Recall Scepter 54/18, Chain Codex 52/22, Stasis Shard 50/30, Repeating Hymn 48/22, Resonance Tome 48/18, *Fairy Ring Staff* 45/34, Blizzard Codex 40/12, Shatterglass Wand 34/20
+- **Summon:** Clockwork Sentry Rod 52/-, Metronome Lash (line reward) 52/28, Chorus Lash 50/28, Cryo Totem Rod 50/-, Drone Remote (drop) 50/-, Frostling Staff 46/30, Snowman Sentry Staff 46/-, Unicorn Foal Staff [Queen Slime] 46/-, Pendulum Sentry Staff 45/-, Gyro Drone Staff 40/30
 
 ### Stage 7: after Plantera
 - **Melee:** Palimpsest 88/20, Spectrum Katana [Empress of Light] 85/18, Overgrowth 82/22, Petalstorm 82/20, Lexicon Glaive 80/15, Mossheart Claymore [Plantera] 80/26, Thornbloom Scythe 80/20, Footnote 72/12, Riptide Trident [Duke Fishron] 72/24
@@ -189,10 +189,10 @@ Generated from the code: base damage / use time in ticks (60 = 1 second; "-" for
 - **Summon:** Sunfire Whip 110/28, Starlace Whip 95/28, Canopic Staff 85/-, Starling Staff 80/-, Sphinx Sentry Staff 75/-
 
 ### Stage 9: after the Cultist
-- **Melee:** Meridian 185/20, Umbra Edge 160/16, Eclipse Rend 140/20, Wraith Reaver [Lunatic Cultist] 120/24
-- **Ranged:** Sextant Gun 150/10, Corona Rifle 145/16, Longitude 120/18, Spectral Arbalest [Lunatic Cultist] 94/20
-- **Magic:** Atlas of Elsewhere 175/14, Duskflare Tome 150/18, Cartographer's Quill 130/20, Séance Tome [Lunatic Cultist] 100/18, Moth Lantern Tome 90/30
-- **Summon:** Compass Rose Staff 140/-, Surveyor Sentry Staff 120/-, Mothlight Staff 110/-, Haunted Lantern Staff [Lunatic Cultist] 92/-, Duskwing Staff 90/-
+- **Melee:** Meridian 185/20, Final Chapter (line reward) 175/20, Umbra Edge 160/16, Mothwing Scythe (line reward) 150/22, Eclipse Rend 140/20, Wraith Reaver [Lunatic Cultist] 120/24
+- **Ranged:** Sextant Gun 150/10, Corona Rifle 145/16, Redacted Rifle (line reward) 140/18, Longitude 120/18, Sporestorm Bow (line reward) 120/20, Spectral Arbalest [Lunatic Cultist] 94/20
+- **Magic:** Atlas of Elsewhere 175/14, Last Edition (line reward) 160/22, Duskflare Tome 150/18, Overgrowth Codex (line reward) 140/24, Cartographer's Quill 130/20, Séance Tome [Lunatic Cultist] 100/18, Moth Lantern Tome 90/30
+- **Summon:** Bookbinder's Lash (line reward) 150/28, Compass Rose Staff 140/-, Mothsilk Lash (line reward) 125/28, Surveyor Sentry Staff 120/-, Mothlight Staff 110/-, Haunted Lantern Staff [Lunatic Cultist] 92/-, Duskwing Staff 90/-
 
 ### Stage 10: after Moon Lord
 - **Melee:** Genesis 340/18, The First Blade (drop) 330/18, Mirrorpike 260/20, Mirrorbreaker (drop) 255/18, Epilogue 240/22, Coda 210/18, *Coronal Edge* 190/18, *Eventide* 175/16

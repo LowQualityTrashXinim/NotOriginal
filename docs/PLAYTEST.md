@@ -1,4 +1,4 @@
-# Playtest guide (v0.8.2, single player)
+# Playtest guide (v0.9.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -18,6 +18,13 @@ The progression was reworked; see `docs/PROGRESSION.md`. A fresh world is the re
 - [ ] The four pre-Hardmode structures exist (forest shrine, graveyard shrine, desert ruin, underground burrow) and their chests hold the summon + materials. Tell me if one is missing, buried, floating or cut into something.
 - [ ] Sealed Reliquaries on the surface can't be opened or mined before Hardmode, and turn into chests (with the chat line) when Hardmode starts.
 - [ ] Area creatures drop the summon materials at a fair rate.
+
+## New in v0.9: progression lines
+- [ ] Each line boss drops its key (or the last boss its core), in Expert too.
+- [ ] The next summon can't be crafted without the key in your inventory, and the key stays after crafting.
+- [ ] The key's tooltip and the chat line after each boss tell you clearly where to go next.
+- [ ] Line reward weapons feel worth the trip for their stage.
+- [ ] Attunements: first use unlocks, next uses switch on/off; the perk shows on mod weapon tooltips and works with melee, projectiles and minions.
 
 ## How to report
 For balance, compare against `docs/CLASS_GUIDE.md` (benchmarks and loadouts per stage) and use its run log template for bosses.

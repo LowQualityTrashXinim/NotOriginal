@@ -5,7 +5,9 @@ using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.Systems;
 using NotOriginal.Common.Templates;
+using NotOriginal.Content.Items.Lines;
 using NotOriginal.Content.NPCs.VerdantColossus;
 
 namespace NotOriginal.Content.Items.Consumables
@@ -21,7 +23,7 @@ namespace NotOriginal.Content.Items.Consumables
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.JungleSpores, 10).AddIngredient(ItemID.Stinger, 5).AddIngredient(ItemID.RichMahogany, 20).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient(ItemID.JungleSpores, 10).AddIngredient(ItemID.Stinger, 5).AddIngredient(ItemID.RichMahogany, 20).AddCondition(ProgressionLines.Holding(ModContent.ItemType<SporeHeart>())).AddTile(TileID.Anvils).Register();
 		}
 	}
 }

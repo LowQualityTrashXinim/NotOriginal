@@ -170,6 +170,41 @@ Also: the Frigid Locket swaps its Souls for Rime Splinters, the Withered Bloom i
 
 **Requirement change:** Gloomcap Sovereign now needs the Eye of Cthulhu. I left Verdant Colossus after Skeletron: moving it earlier would also mean retuning the boss and its Thornhide gear (30–38 damage, a full step above the evil-boss weapons). That's your call.
 
+## Progression lines (v0.9)
+
+The eleven bosses that aren't on the main path (and aren't post-Moon Lord) now sit on three optional lines. A line is a chain:
+- **Hard links:** every boss but the last drops a **key** (always, in every mode). The next boss's summon item can only be crafted with that key in your inventory; the key isn't used up.
+- **Soft end:** the last boss of a line needs no key. It drops the line's **core** (2, or 1 each from Tick and Tock).
+- **Gathering stages:** between two bosses there's usually a stretch where you gather the summon's other materials, like Hardmode before the mechanical bosses (Souls for the Siren Conch, Hallowed Bars and Rime Splinters for the Frigid Locket, Ectoplasm and Echo Crystals for the Forbidden Index, a Lihzahrd Power Cell for the Cartouche, jungle materials for the Mossy Effigy).
+- **Rewards:** with every key of the line in your inventory, a core crafts one of four weapons (one per class) or the line's **Attunement**.
+
+| Line | Bosses (key each drops) | Core | Reward station |
+|---|---|---|---|
+| Resonant | Cinderbell (Ember Tuning Fork) → Cantor of the Deep (Drowned Hymnal) → Rimeheart (Frozen Echo) → Tick & Tock | Perfect Pitch | Mythril Anvil |
+| Recorded | Mirage Matriarch (Mirage Page) → Archivist (Annotated Index) → Dune Sovereign (Royal Seal) → Cartographer | Last Page | Ancient Manipulator |
+| Wild | Gloomcap Sovereign (Spore Heart) → Verdant Colossus (Moss Heartstone) → Penumbra | Wild Heart | Ancient Manipulator |
+
+Hard links in recipes: Siren Conch needs the Ember Tuning Fork, Frigid Locket the Drowned Hymnal, Forbidden Index the Mirage Page, Cartouche of Kings the Annotated Index, Mossy Effigy the Spore Heart. (So Rimeheart, and with her the frozen depths, now come after Cinderbell and Cantor.)
+
+**Guidance:**
+- Every key's tooltip says which line it belongs to, what it crafts and who comes next, where and when.
+- After each line boss falls the first time, the chat says what comes next (once per world).
+- Cinderbell, who starts the Resonant Line, is announced after Skeletron. Gloomcap and Matriarch were already announced.
+- The summon tooltips and Boss Checklist entries name the key they need.
+
+**Reward weapons** (one per class per line; each recipe: 1 core, 8 of the last boss's material, all keys held):
+
+| Line | Melee | Ranged | Magic | Summon |
+|---|---|---|---|---|
+| Resonant (after the mechs) | Bellringer 64: hits ring a shockwave for half the damage | Harmonic Repeater 50: every 4th shot adds a piercing sound beam | Score of Hours 56: three homing notes | Metronome Lash 52: tag 8, every 4th minion hit crits |
+| Recorded (after the pillars) | Final Chapter 175: hits tear out 3 seeking ink shards | Redacted Rifle 140: every shot adds an ink line for 40% | Last Edition 160: an ink orb that blinks behind the nearest enemy and splits | Bookbinder's Lash 150: tag 16, minion hits +6% |
+| Wild (after the Cultist) | Mothwing Scythe 150: hits burst into spores | Sporestorm Bow 120: two homing seeds per shot | Overgrowth Codex 140: a heavy seed that bursts into 4 shards | Mothsilk Lash 125: tag 14, minion hits 15% crit |
+
+**Attunements** (new Resonance perks): crafted from a core (plus 3 of the last boss's material). Using one unlocks its perk for good on every weapon of this mod; using it again switches the perk off or on. Unlocked perks are listed on every mod weapon's tooltip, lit when on.
+- Rhythm (Resonant): every 4th hit rings a shockwave for 40% of the hit.
+- Annotate (Recorded): hits mark the enemy for 5 seconds; marked enemies take 8% more damage from you.
+- Spore (Wild): kills burst into a spore cloud for 50% of the hit and heal you 3 life.
+
 ## Decided
 - **Barkbow** stays as it is (v0.8.1).
 - **Woodpecker Repeater** keeps its stats but now also needs 6 Watcher's Iris, so it comes after the Eye of Cthulhu instead of competing with Barkbow (v0.8.1).

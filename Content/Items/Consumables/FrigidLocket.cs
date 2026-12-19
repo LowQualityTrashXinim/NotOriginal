@@ -3,7 +3,9 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using NotOriginal.Common.Systems;
 using NotOriginal.Common.Templates;
+using NotOriginal.Content.Items.Lines;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.NPCs.Rimeheart;
 
@@ -25,6 +27,7 @@ namespace NotOriginal.Content.Items.Consumables
 				.AddIngredient(ItemID.IceBlock, 30)
 				.AddIngredient(ItemID.HallowedBar, 5)
 				.AddIngredient<RimeSplinter>(3)
+				.AddCondition(ProgressionLines.Holding(ModContent.ItemType<DrownedHymnal>()))
 				.AddTile(TileID.MythrilAnvil)
 				.Register();
 		}

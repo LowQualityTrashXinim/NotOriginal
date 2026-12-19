@@ -3,7 +3,9 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using NotOriginal.Common.Systems;
 using NotOriginal.Common.Templates;
+using NotOriginal.Content.Items.Lines;
 using NotOriginal.Content.NPCs.Cantor;
 
 namespace NotOriginal.Content.Items.Consumables
@@ -25,6 +27,7 @@ namespace NotOriginal.Content.Items.Consumables
 				.AddIngredient(ItemID.Seashell, 3)
 				.AddIngredient(ItemID.SoulofLight, 4)
 				.AddIngredient(ItemID.SoulofNight, 4)
+				.AddCondition(ProgressionLines.Holding(ModContent.ItemType<EmberTuningFork>()))
 				.AddTile(TileID.Anvils)
 				.Register();
 		}

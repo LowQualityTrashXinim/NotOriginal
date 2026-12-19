@@ -23,7 +23,7 @@ for f in glob.glob('**/*.cs', recursive=True):
         classes = list(re.finditer(r'(\[AutoloadEquip\(EquipType\.(\w+)\)\]\s*)?(\[AutoloadBossHead\]\s*)?public (abstract )?class (\w+) : (\w+)', block))
         for i, m in enumerate(classes):
             equip, head, abstract, cls, base = m.group(2), m.group(3), m.group(4), m.group(5), m.group(6)
-            if abstract or base in ('ModSystem', 'ModPlayer', 'Mod', 'GlobalNPC', 'GlobalItem', 'GlobalProjectile', 'ModConfig'):
+            if abstract or base in ('ModSystem', 'ModPlayer', 'Mod', 'GlobalNPC', 'GlobalItem', 'GlobalProjectile', 'ModConfig', 'ModMapLayer'):
                 continue
             end = classes[i + 1].start() if i + 1 < len(classes) else len(block)
             body = block[m.end():end]

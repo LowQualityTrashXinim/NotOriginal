@@ -19,9 +19,9 @@ namespace NotOriginal.Common.Systems
 	{
 		public static readonly Color Color = new Color(150, 200, 255);
 
-		/// <summary>The bosses with an abandoned structure: the ones that open gates, plus Gloomcap.</summary>
+		/// <summary>The bosses with an abandoned structure (the ones that open gates, plus Gloomcap), and Cinderbell, who starts the Resonant Line.</summary>
 		static readonly Key[] Announced = {
-			Key.Rootwarden, Key.Burrowmother, Key.Gloomcap, Key.Matriarch, Key.Lanternkeeper,
+			Key.Rootwarden, Key.Burrowmother, Key.Gloomcap, Key.Matriarch, Key.Lanternkeeper, Key.Cinderbell,
 			Key.Refractor, Key.Mirrin, Key.Rimeheart, Key.Heartbloom, Key.Herald
 		};
 
@@ -33,6 +33,7 @@ namespace NotOriginal.Common.Systems
 			Key.Burrowmother => NPC.downedSlimeKing,
 			Key.Gloomcap => NPC.downedBoss1,
 			Key.Matriarch or Key.Lanternkeeper => NPC.downedBoss2,
+			Key.Cinderbell => NPC.downedBoss3,
 			Key.Refractor or Key.Mirrin or Key.Rimeheart => Main.hardMode,
 			Key.Heartbloom => NPC.downedPlantBoss,
 			Key.Herald => NPC.downedGolemBoss,
