@@ -107,7 +107,7 @@ Ten vanilla bosses had no material of their own. They now drop one (in the treas
 | Boss | Material | Drops | Weapons it moves there (old → new damage) |
 |---|---|---|---|
 | King Slime | Crowned Gel | 8–12 | Slimesplitter 18→22, Sap Flinger 10→14, Gelshot Blaster 12→15, Morning Dew Wand 9→13 |
-| Eye of Cthulhu | Watcher's Iris | 8–12 | Tinkerer's Scattergun 8→10, Firefly Jar 8→13, Owlet Staff 9→12 |
+| Eye of Cthulhu | Watcher's Iris | 8–12 | Tinkerer's Scattergun 8→10, Firefly Jar 8→13, Owlet Staff 9→12, Woodpecker Repeater (stats unchanged: moved later as a nerf; keeps 6 Heartwood) |
 | Deerclops | Shadow Antler | 8–12 | Frostbite Blowgun 14→22, Sickle Pair 15→24, Leather Lash 14→20 |
 | Skeletron | Cursed Marrow | 8–12 | Ossuary Pike 24→32, Necromancer's Primer 26→32, Skull Lantern Staff 20→26 |
 | Wall of Flesh | Fleshbound Sinew | 10–14 | Undertow 45→50, Nightjar Rifle 38→44, Twilight Duality 38→44, Chainmail Whip 48→52 |
@@ -119,11 +119,13 @@ Ten vanilla bosses had no material of their own. They now drop one (in the treas
 
 Each recipe keeps its old ingredients and adds 4–6 of the new material. The Duke weapons now need a Mythril/Orichalcum Anvil, and the Cultist weapons the Ancient Manipulator. Rarities went up where the step did.
 
-**Heartwood bloat.** Sap Flinger, Morning Dew Wand, Firefly Jar, Owlet Staff and Sickle Pair no longer use Heartwood, so Heartwood now feeds 12 weapons instead of 17, and the first boss's window is less crowded. The vanilla-only weapons that gained a boss material (Slimesplitter, Gelshot Blaster, Frostbite Blowgun and others) are no longer vanilla-only.
+**Heartwood bloat.** Sap Flinger, Morning Dew Wand, Firefly Jar, Owlet Staff and Sickle Pair no longer use Heartwood, and Woodpecker Repeater needs less of it, so Heartwood now feeds 12 weapons instead of 17, and the first boss's window is less crowded. The vanilla-only weapons that gained a boss material (Slimesplitter, Gelshot Blaster, Frostbite Blowgun and others) are no longer vanilla-only.
+
+## Decided
+- **Barkbow** stays as it is (v0.8.1).
+- **Woodpecker Repeater** keeps its stats but now also needs 6 Watcher's Iris, so it comes after the Eye of Cthulhu instead of competing with Barkbow (v0.8.1).
 
 ## Open points for our next discussion
 
 - **Boss summoning.** You said this is next. Things I noticed while mapping: Verdant Colossus needs Skeletron, which puts it late for a jungle boss; Gloomcap has no prerequisite at all; Archivist and Herald can only be summoned inside their own biome, which is why they can't gate it.
-- **Barkbow.** Still waiting for its rework. It now sits at the Evil gate, so its faction bonus applies against the Eater of Worlds and Brain of Cthulhu, which makes the rework a little more pressing.
-- **Woodpecker Repeater vs Barkbow.** Both are still Rootwarden bows. One of them could move to the Eye of Cthulhu if you want them in different windows.
 - **More gates?** Candidates I left out: Ocean (Cantor would be circular), Dungeon after Plantera (Archivist would be circular), Space (it would lock floating islands before Hardmode).

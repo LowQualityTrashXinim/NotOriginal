@@ -1227,3 +1227,4 @@ From the playtest after the Eye of Cthulhu: the mod's bosses felt optional and t
 - **Vanilla boss materials:** ten new materials in `Content/Items/Materials` (Crowned Gel, Watcher's Iris, Shadow Antler, Cursed Marrow, Fleshbound Sinew, Royal Gelatin, Bulb Petal, Tempest Fin, Radiant Wingscale, Eldritch Sigil), dropped by `Common/GlobalNPCs/VanillaBossMaterials.cs` (not in Expert) and added to the bags. Sprites: `tools/sprites/gen8_progression.py`.
 - **Weapon moves:** 37 weapons gained one of those materials and the stats of their new step (table in PROGRESSION.md). Five of them dropped Heartwood, so Heartwood feeds 12 weapons, down from 17.
 - Boss summoning is untouched; it's the next discussion.
+- **v0.8.1:** Barkbow stays as it is. Woodpecker Repeater keeps its stats but its recipe now needs 6 Watcher's Iris (and 6 Heartwood instead of 10), so it's locked behind the Eye of Cthulhu.

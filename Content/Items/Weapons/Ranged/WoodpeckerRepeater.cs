@@ -20,7 +20,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<Heartwood>(10).AddRecipeGroup(RecipeGroupID.IronBar, 4).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<WatchersIris>(6).AddIngredient<Heartwood>(6).AddRecipeGroup(RecipeGroupID.IronBar, 4).AddTile(TileID.Anvils).Register();
 		}
 	}
 }

@@ -148,7 +148,7 @@ Generated from the code: base damage / use time in ticks (60 = 1 second; "-" for
 
 ### Stage 2: King Slime to Gloomcap
 - **Melee:** Glowcap Mace 22/26, Slimesplitter [King Slime] 22/22, Tremor Cleaver 22/28, Shambler's Club (drop) 21/30, Mycelium 20/25, Heartwood Splitter 18/28, Clawpick 17/22, *Gale Saber* 15/20
-- **Ranged:** Spore Mortar 20/34, Shroomshot 18/30, Burrow Bow 16/24, Gelshot Blaster [King Slime] 15/22, Bramble Blowpipe 14/30, Sap Flinger [King Slime] 14/26, Tinkerer's Scattergun [Eye of Cthulhu] 10/40, Pebble Shotsling 9/20, Woodpecker Repeater 8/4
+- **Ranged:** Spore Mortar 20/34, Shroomshot 18/30, Burrow Bow 16/24, Gelshot Blaster [King Slime] 15/22, Bramble Blowpipe 14/30, Sap Flinger [King Slime] 14/26, Tinkerer's Scattergun [Eye of Cthulhu] 10/40, Pebble Shotsling 9/20, Woodpecker Repeater [Eye of Cthulhu] 8/4
 - **Magic:** Loamcaller 22/30, Spore Wand 17/28, Geode Wand 16/24, Lumen Lamp 16/20, *Wishing Wand* 16/22, Firefly Jar [Eye of Cthulhu] 13/26, Morning Dew Wand [King Slime] 13/18
 - **Summon:** Mycelial Lash 15/30, Mole Whistle 14/-, Burrowling Staff 12/-, Owlet Staff [Eye of Cthulhu] 12/-, Glowcap Staff 11/36, Lantern Moth Staff 10/36
 
