@@ -1,0 +1,207 @@
+# Class progression guide
+
+What a well-geared player of each class carries at each stage, so we can compare the run you actually play against what the mod
+was built for. Benchmarks are for **Expert mode**, with vanilla armour and accessories filling the gaps the mod leaves (as in
+your runs). "Good" is a target, not a requirement: skilled players will beat bosses below it.
+
+How to use it:
+- Before each boss, check the stage below: are your HP, defense and weapons roughly at the benchmark?
+- After the fight, note what you actually used (the template at the bottom). If a boss was easy while you were well below the
+  benchmark, it's probably too weak; if it was hard while you were above it, it's probably too strong.
+- The full list of every weapon per stage, with base damage and use time, is at the end. It's generated from the code.
+
+Stage numbers match the appendix. Rarity colours and boss order follow `docs/PLAYTEST.md`.
+
+## Benchmarks per stage
+
+| Stage | Bosses in this stage | Life | Defense | Vanilla armour you'd usually have |
+|---|---|---|---|---|
+| 1 | Rootwarden | 100–160 | 3–8 | Wood, copper or tin |
+| 2 | King Slime, Burrowmother, Eye of Cthulhu, Gloomcap Sovereign | 160–260 | 8–16 | Iron, silver or gold (Heartwood from Rootwarden) |
+| 3 | Brain/Eater, Mirage Matriarch, Lanternkeeper, Queen Bee | 240–300 | 14–20 | Gold, shadow/crimson, meteor, jungle |
+| 4 | Skeletron, Cinderbell, Verdant Colossus, Wall of Flesh | 300–400 | 18–30 | Molten, necro, jungle, bee |
+| 5 | Cantor of the Deep, Ser Mirrin, Refractor, mechanical bosses | 400–420 | 30–45 | Cobalt to titanium/adamantite, frost, forbidden, spider |
+| 6 | Tick & Tock, Rimeheart, Plantera | 400–460 | 45–55 | Hallowed |
+| 7 | The Archivist, Heartbloom, Golem | 460–500 | 55–70 | Chlorophyte, turtle, shroomite, spectre, spooky/tiki |
+| 8 | The Dune Sovereign, Starfall Herald, Lunatic Cultist | 500 | 65–80 | Beetle, shroomite, spectre, spooky |
+| 9 | Penumbra, the pillars, The Cartographer, Moon Lord | 500 | 70–85 | Same as stage 8 (lunar armour needs luminite) |
+| 10 | Mimesis, The Original, The Unwritten | 500+ | 85–100 | Lunar sets, or the mod's Mimetic and Primordial |
+| 11 | (after The Unwritten) | 500+ | 95+ | Primordial or lunar |
+
+## Mod armour at a glance
+
+| Set | From | Stage | Defense (full) | For |
+|---|---|---|---|---|
+| Heartwood | Rootwarden | 2 | 7 | Any (+3% damage, thorns) |
+| Sporeweave | Gloomcap Sovereign | 2 | 10 | Magic |
+| Mirage | Mirage Matriarch | 3 | 13 | Ranged |
+| Ember Bronze | Cinderbell | 4 | 16 | Melee |
+| Tidecaller | Cantor of the Deep | 5 | 39 | Melee |
+| Prism | Refractor | 5 | 27 | Summon |
+| Rimeglass | Rimeheart | 6 | 35 | Magic |
+| Resonant | Echo Crystal (hallowed) | 6 | 42 | Any |
+| Scrivener | The Archivist | 7 | 36 | Summon |
+| Starfall | Starfall Herald | 8 | 57 | Ranged |
+| Mimetic | Mimesis | 10 | 80 | Any |
+| Primordial | The Original | 10 | 92 | Any |
+
+## Loadouts by stage
+
+Each line: **armour** · main weapons · accessories. Weapons in *italics* come from vanilla materials only.
+"Any" accessories suit every class; pair them with the vanilla class emblem from the Wall of Flesh onward.
+
+### Stage 1: before Rootwarden
+- **Any:** wood/copper/tin · accessories *Lucky Pebble*, *Static Coil*, *Cactus Shell*, *Mushroom Charm*, *Sandbag Belt*, *Firefly Locket*
+- **Melee:** *Pebblebreaker*, copper/tin broadsword
+- **Ranged:** *Farshot Sling* with Stone Pebbles, *Frostbite Blowgun* (snow), Acorn Slingshot
+- **Magic:** *Glass Wand*, *Tinderwand*, Dandelion Wand
+- **Summon:** *Dragonfly Staff*, *Acorn Squirrel Staff*, Pinecone Sentry Staff
+
+### Stage 2: King Slime to Gloomcap Sovereign
+- **Any:** Heartwood set · *Bandolier* (ranged), *Mana Thimble* (magic), *Hunter's Whistle* (summon), *Granite Core*, *Heartbeat Drum*, *Feather Anklet*, Quake Boots, Mycelial Network, Rooted Sandals
+- **Melee:** Thornlash, *Gale Saber*, Tremor Cleaver, Glowcap Mace
+- **Ranged:** Barkbow, Burrow Bow, Shroomshot, Spore Mortar, *Gelshot Blaster*
+- **Magic:** Verdant Wand, Loamcaller, Spore Wand, *Wishing Wand* · Sporeweave set after Gloomcap
+- **Summon:** Sproutling Staff, Mole Whistle, *Leather Lash*, Mycelial Lash, Glowcap Staff
+
+### Stage 3: the evil boss to Queen Bee
+- **Any:** gold, then shadow/crimson · Mirage Cloak, Wisp Ward, Wisp in a Jar, Ambusher's Veil
+- **Melee:** Wickblade, Sandstride Scimitar, *Cratermaker*
+- **Ranged:** Mirage set · Wispfire Bow, Sidewinder, Candlelight Pistol, *Swarmstring*
+- **Magic:** jungle armour · *Siphon Rod*, Wisp Lantern, Hourglass of Sand
+- **Summon:** bee armour · Keeper's Censer, *Meteor Shard Staff*, Candle Sentry Staff, *Apiary Staff*
+
+### Stage 4: Skeletron to Wall of Flesh
+- **Any:** *Bone Dice*, *Obsidian Heart*, Ember Pouch, Briar Mantle, Grave Lantern, Execution Scroll
+- **Melee:** Ember Bronze set · Barkbiter, Forgebrand, Bramblespin, *Brimstone Disc*, Rhythm Blade
+- **Ranged:** necro armour · Bellows Cannon, Briarlash Crossbow, Thornspitter, *Magma Repeater*
+- **Magic:** jungle or meteor armour · Carillon Staff, Wildgrowth Tome, Kindling Tome, *Brimfire Censer*, *Necromancer's Primer*
+- **Summon:** bee or obsidian armour · Bellrope Whip, Mossling Staff, Wraithbell (drop), *Magma Wisp Staff*, *Skull Lantern Staff*
+
+### Stage 5: early Hardmode (Cantor, Ser Mirrin, Refractor, mechanical bosses)
+- **Any:** class emblem · *Crystal Heart Locket*, Duelist's Sash, Spectrum Lens, Refracting Lens, Tolling Charm, Siren's Lullaby
+- **Melee:** Tidecaller set · *Titan Grip*, *Venom Gland* · Echo Knight's Blade, Spectrum Katana, Riposte, Tidebreaker, *Undertow*
+- **Ranged:** adamantite/titanium · Leviathan Harpoon, Refraction Longbow, Duelist's Longbow, *Nightjar Rifle*
+- **Magic:** forbidden or adamantite/titanium · Feint Tome, Spectral Lattice, Abyssal Conch, Tidal Hymn, *Twilight Duality*
+- **Summon:** Prism set · *Chainmail Whip*, Squire's Banner, Anglerfish Staff, Jellyfish Staff, Prism Whip
+
+### Stage 6: after the mechanical bosses (Tick & Tock, Rimeheart, Plantera)
+- **Any:** hallowed or Resonant · Echo Charm, Gearbox, Tuning Peg, Permafrost Band, Snowglobe, *Retaliation Spring*
+- **Melee:** Gearwork Gauntlet · Rimecleaver, Echo Cleaver, Gearsaw, Clockhand Blade, *Penitent Blade*
+- **Ranged:** Frostbore Rifle, Escapement, Pocketwatch Revolver, *Seraph Longbow*
+- **Magic:** Rimeglass set · *Arcane Prism* · Chrono Spark, Chain Codex, Recall Scepter, Resonance Tome
+- **Summon:** Clockwork Sentry Rod, Chorus Lash, Cryo Totem Rod, Drone Remote, *Unicorn Foal Staff*
+
+### Stage 7: after Plantera (Archivist, Heartbloom, Golem)
+- **Any:** Index Card, Errant Quill, Pollen Sachet, *Turtle Shell Pendant*, *Ectoplasm Veil*
+- **Melee:** chlorophyte or turtle · Palimpsest, Overgrowth, Petalstorm, Lexicon Glaive, Footnote
+- **Ranged:** shroomite · *Mycelial Sniper*, Pollen Cannon, Typesetter, Quill Repeater
+- **Magic:** spectre · Inkwell, Bloomheart Staff, Unfinished Manuscript, Phantom Quill
+- **Summon:** Scrivener set · Pollinator's Wreath · Erratum, Mandrake Staff, Thornbloom Lash, Paper Crane Staff
+
+### Stage 8: after Golem (Dune Sovereign, Starfall Herald, Lunatic Cultist)
+- **Any:** *Beetle Carapace*, Sand Timer, Scarab Brooch, Watcher's Eye, Sun Disk Amulet
+- **Melee:** beetle · Skyfall Maul, Khopesh of Kings, Starsplitter, *Lihzahrd Crusher*
+- **Ranged:** Starfall set · Sunbarge Bow, Astrolabe Rifle, Comet Caller
+- **Magic:** spectre · Plume Quill · Book of the Dead, Nova Tome, Sunstaff
+- **Summon:** spooky or Scrivener · Sunfire Whip, Starlace Whip, Canopic Staff
+
+### Stage 9: after the Cultist (Penumbra, the pillars, Cartographer, Moon Lord)
+- **Any:** Penumbral Shroud, Meridian Line, Moth Dust Pouch
+- **Melee:** Meridian, Umbra Edge, Eclipse Rend
+- **Ranged:** Sextant Gun, Corona Rifle, Longitude
+- **Magic:** Atlas of Elsewhere, Duskflare Tome, Cartographer's Quill
+- **Summon:** Atlas Fragment · Compass Rose Staff, Surveyor Sentry Staff, Mothlight Staff
+
+### Stage 10: after Moon Lord (Mimesis, The Original, The Unwritten)
+- **Any:** lunar set, then Mimetic, then Primordial · Looking Glass, Primordial Ember, *Lunar Compass*, *Fragment Prism*, Echo Ledger
+- **Melee:** Genesis, Mirrorpike, Epilogue, Coda, *Coronal Edge*, then The First Blade
+- **Ranged:** Firstlight, Seven Years, Encore, *Vortex Cascade*, then Primordial Bow
+- **Magic:** Ex Nihilo, Last Word, Shard Storm, Aria, *Nebula Cradle*, then Codex of Firsts
+- **Summon:** Twin Mirror Staff, Progenitor Staff, Grand Pendulum, *Constellation Staff*, then Shade Whip and First Summoning
+
+### Stage 11: after The Unwritten
+- **Any:** Primordial set · Godspark Locket, Halo of the Forsaken
+- **Melee:** Apotheosis, Unwritten Verdict · **Ranged:** Last Rites · **Magic:** Amen, Scripture of Silence · **Summon:** Choir of the Forsaken
+
+## Run log template
+
+Copy one per boss into your feedback:
+
+```
+Boss: Gloomcap Sovereign (stage 2)   Mode: Expert   Deaths: 1
+Life / defense: 240 / 14
+Class: mixed (ranged + summon)
+Weapons: Burrow Bow, Mole Whistle
+Armour: gold     Accessories: ...
+How it felt: fair / too easy / too hard, and why
+```
+
+## Appendix: every weapon by stage
+Generated from the code: base damage / use time in ticks (60 = 1 second; "-" for minions and sentries). *Italics*: vanilla materials only. "(drop)": dropped, not crafted. Damage is before prefixes and doesn't count extra projectiles or effects, so compare within a stage, not across classes.
+
+### Stage 1: before Rootwarden / with Heartwood
+- **Melee:** Thornlash 16/22, Thornpike 14/26, *Pebblebreaker* 13/26
+- **Ranged:** *Frostbite Blowgun* 14/26, Barkbow 11/26, *Farshot Sling* 11/28, Acorn Slingshot 9/22
+- **Magic:** *Glass Wand* 12/20, Verdant Wand 12/24, Twigsnap Wand (drop) 11/22, Dandelion Wand 10/30, *Tinderwand* 10/22, Morning Dew Wand 9/18, Firefly Jar 8/26
+- **Summon:** *Dragonfly Staff* 9/-, Pinecone Sentry Staff 9/30, Sproutling Staff 8/36, *Acorn Squirrel Staff* 7/-
+
+### Stage 2: King Slime to Gloomcap
+- **Melee:** Glowcap Mace 22/26, Tremor Cleaver 22/28, Shambler's Club (drop) 21/30, Mycelium 20/25, Heartwood Splitter 18/28, *Slimesplitter* 18/22, Clawpick 17/22, *Gale Saber* 15/20, Sickle Pair 15/20
+- **Ranged:** Spore Mortar 20/34, Shroomshot 18/30, Burrow Bow 16/24, Bramble Blowpipe 14/30, *Gelshot Blaster* 12/22, Sap Flinger 10/26, Pebble Shotsling 9/20, *Tinkerer's Scattergun* 8/40, Woodpecker Repeater 8/4
+- **Magic:** Loamcaller 22/30, Spore Wand 17/28, Geode Wand 16/24, Lumen Lamp 16/20, *Wishing Wand* 16/22
+- **Summon:** Mycelial Lash 15/30, *Leather Lash* 14/30, Mole Whistle 14/-, Burrowling Staff 12/-, Glowcap Staff 11/36, Lantern Moth Staff 10/36, Owlet Staff 9/-
+
+### Stage 3: evil boss to Queen Bee
+- **Melee:** *Cratermaker* 26/30, Wickblade 25/22, Sandstride Scimitar 24/22, Mirage Khopesh 21/22, Waxwick Dirk 20/12
+- **Ranged:** Wispfire Bow 22/24, Sidewinder 20/22, Candlelight Pistol 18/16, Mirage Longbow 17/26, *Swarmstring* 17/22, Jackal Fangs (drop) 14/20
+- **Magic:** *Siphon Rod* 20/15, Wisp Lantern 20/20, Hourglass of Sand 16/8
+- **Summon:** Keeper's Censer 20/-, *Meteor Shard Staff* 18/-, Candle Sentry Staff 16/-, Sun Obelisk Rod 14/-, Scarab Staff 13/36, *Apiary Staff* 12/-
+
+### Stage 4: Skeletron to Wall of Flesh
+- **Melee:** Barkbiter 38/32, Mossmaul 34/32, Bramblespin 30/25, *Brimstone Disc* 30/18, Forgebrand 30/24, Rhythm Blade 26/24, *Ossuary Pike* 24/26, Ember Rapier 22/11
+- **Ranged:** Bellows Cannon 34/30, Briarlash Crossbow 32/30, *Magma Repeater* 30/22, Thornspitter 30/20, Cinderspitter 22/6, Bellmouth Blunderbuss 13/40
+- **Magic:** Carillon Staff 30/30, Wildgrowth Tome 30/30, *Brimfire Censer* 28/26, Kindling Tome 26/20, *Necromancer's Primer* 26/24, Heatshimmer Tome 24/24, Molten Chime 24/34, Candlelight Codex 18/12, Dune Tome 15/30
+- **Summon:** Bellrope Whip 28/30, Mossling Staff 26/-, Wraithbell (drop) 26/-, Cinder Chime Rod 22/30, *Magma Wisp Staff* 22/-, Ember Bat Staff 20/-, *Skull Lantern Staff* 20/-
+
+### Stage 5: early Hardmode
+- **Melee:** Echo Knight's Blade (drop) 50/20, Spectrum Katana 50/18, Coral Halberd 48/24, Riposte 48/14, Tidebreaker 48/22, Glimmer Saber 46/20, *Undertow* 45/24, Prism Lance 44/22, Riptide Trident 42/24
+- **Ranged:** Leviathan Harpoon 48/30, Refraction Longbow 46/22, Duelist's Longbow 44/22, Riptide Speargun 44/26, Hollow Longbow (drop) 40/24, *Nightjar Rifle* 38/24, Siren's Call 38/22, Kaleidoscope 30/16, Spectrum Repeater 30/9, *Gatling Crank* 26/20
+- **Magic:** Feint Tome 46/16, Spectral Lattice 44/20, Abyssal Conch 42/28, Bubble Prison 40/28, *Geomancer's Prism* 40/30, Tidal Hymn 40/26, Refraction Staff 38/20, *Twilight Duality* 38/18, Soul Lantern 34/30
+- **Summon:** *Chainmail Whip* 48/30, Squire's Banner 40/-, Anglerfish Staff 36/-, Coral Spire Staff 36/30, Jellyfish Staff 36/-, Prism Whip 36/30, Prism Familiar Staff 34/-, *Silkspinner Staff* 30/-
+
+### Stage 6: after the mechs
+- **Melee:** Rimecleaver 66/22, Echo Cleaver 62/20, Glacier Maul 62/34, Gearsaw 60/18, Returning Refrain 60/16, *Penitent Blade* 58/20, Reverberating Chakram 58/18, Hoarfrost 56/25, Clockhand Blade 55/22
+- **Ranged:** Frostbore Rifle 64/26, Avalanche Launcher 60/34, Escapement 58/12, Pocketwatch Revolver 52/14, Hailstorm Repeater 50/17, *Seraph Longbow* 48/20, Echo Chamber 44/9, Thunderhead Launcher 40/40, Twin Refrain 36/14
+- **Magic:** Chrono Spark 56/18, Recall Scepter 54/18, Chain Codex 52/22, Stasis Shard 50/30, Repeating Hymn 48/22, Resonance Tome 48/18, *Fairy Ring Staff* 45/34, Blizzard Codex 40/12, Shatterglass Wand 34/20
+- **Summon:** Clockwork Sentry Rod 52/-, Chorus Lash 50/28, Cryo Totem Rod 50/-, Drone Remote (drop) 50/-, Frostling Staff 46/30, Snowman Sentry Staff 46/-, Pendulum Sentry Staff 45/-, Gyro Drone Staff 40/30, *Unicorn Foal Staff* 40/-
+
+### Stage 7: after Plantera
+- **Melee:** Palimpsest 88/20, Overgrowth 82/22, Petalstorm 82/20, Lexicon Glaive 80/15, Thornbloom Scythe 80/20, *Wraith Reaver* 78/24, Footnote 72/12, *Mossheart Claymore* 70/26
+- **Ranged:** *Mycelial Sniper* 150/36, Pollen Cannon 80/30, Typesetter 66/10, Marginalia Crossbow 62/22, Quill Repeater 62/16, *Spectral Arbalest* 58/20, Spiral Shot 54/14, Nectar Sprayer 40/6, *Overgrowth Shotgun* 16/40
+- **Magic:** Inkwell 76/22, Bloomheart Staff 72/22, Unfinished Manuscript 70/20, Phantom Quill (drop) 68/12, Bloom Sceptre 64/24, *Séance Tome* 64/18, *Photosynthesis Tome* 60/16, Erasure 55/10
+- **Summon:** Erratum 70/30, Mandrake Staff 70/30, Thornbloom Lash 70/28, Paper Crane Staff 62/-, Pod Staff 62/-, *Flytrap Staff* 60/-, *Haunted Lantern Staff* 58/-, Briar Whip 10/30
+
+### Stage 8: after Golem
+- **Melee:** Skyfall Maul 120/34, Khopesh of Kings 115/22, Starsplitter 115/20, *Lihzahrd Crusher* 105/36, Reverb Hammer 105/28, Sunspear 95/22
+- **Ranged:** Sunbarge Bow 95/20, Astrolabe Rifle 92/20, Comet Caller 92/20, Sandstorm Rifle 70/12
+- **Magic:** Book of the Dead 105/24, Nova Tome 100/26, Sunstaff (drop) 90/20, Sun Disc Scepter 80/20, Orrery Staff 78/26
+- **Summon:** Sunfire Whip 110/28, Starlace Whip 95/28, Canopic Staff 85/-, Starling Staff 80/-, Sphinx Sentry Staff 75/-
+
+### Stage 9: after the Cultist
+- **Melee:** Meridian 185/20, Umbra Edge 160/16, Eclipse Rend 140/20
+- **Ranged:** Sextant Gun 150/10, Corona Rifle 145/16, Longitude 120/18
+- **Magic:** Atlas of Elsewhere 175/14, Duskflare Tome 150/18, Cartographer's Quill 130/20, Moth Lantern Tome 90/30
+- **Summon:** Compass Rose Staff 140/-, Surveyor Sentry Staff 120/-, Mothlight Staff 110/-, Duskwing Staff 90/-
+
+### Stage 10: after Moon Lord
+- **Melee:** Genesis 340/18, The First Blade (drop) 330/18, Mirrorpike 260/20, Mirrorbreaker (drop) 255/18, Epilogue 240/22, Coda 210/18, *Coronal Edge* 190/18, *Eventide* 175/16
+- **Ranged:** Firstlight 200/18, Primordial Bow (drop) 150/16, *Overture* 120/10, Seven Years 110/32, Encore 85/18, *Vortex Cascade* 85/8, Doppelganger 72/8, Metronome 70/20, Crescendo 64/6
+- **Magic:** Ex Nihilo 300/45, Last Word 300/30, Codex of Firsts (drop) 240/36, Shard Storm 220/26, Aria 150/16, *Nebula Cradle* 150/30, *Gravity Well* 140/40, Requiem 135/22, Paradox Lens 120/22
+- **Summon:** Shade Whip (drop) 230/26, Prime Seed Staff 200/-, Progenitor Staff 200/-, Twin Mirror Staff 180/-, Grand Pendulum 160/30, First Summoning (drop) 150/30, *Fortissimo* 150/26, Reflection Scepter (drop) 120/30, *Constellation Staff* 110/-, Echo Legion Staff 110/30, Conductor's Baton 85/30
+
+### Stage 11: after The Unwritten
+- **Melee:** Apotheosis 420/18, Unwritten Verdict 380/22
+- **Ranged:** Last Rites 330/14
+- **Magic:** Amen 300/30, Scripture of Silence 300/24
+- **Summon:** Choir of the Forsaken 260/-

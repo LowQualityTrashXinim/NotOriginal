@@ -6,6 +6,8 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles, but most of wave 7 (100 weapons, 60 accessories) and the 34 sword slashes have never been run in game.
 
 ## How to report
+For balance, compare against `docs/CLASS_GUIDE.md` (benchmarks and loadouts per stage) and use its run log template for bosses.
+
 Anything works, but this shape is quickest for me to act on:
 
 ```
