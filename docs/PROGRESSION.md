@@ -1,0 +1,129 @@
+# Progression (v0.8)
+
+This is the progression map for Land of Original. In v0.8 the mod's bosses stop being side content: several of them now hold the key to a biome, and every boss's gear is strongest in its own territory. Vanilla bosses got tougher to match, and the vanilla bosses that had no material of their own now drop one.
+
+Everything here can be tuned in the **Progression** config (server side): biome gates on/off, faction bonus %, and vanilla boss scaling %.
+
+## The main path
+
+Arrows mean "needs". Mod bosses are in **bold**; *(gate)* marks a biome that rejects you until that boss is beaten.
+
+```
+Pre-Hardmode
+  **Rootwarden** (daytime forest)  ──opens──▶  Corruption / Crimson  ──▶  Eater of Worlds / Brain of Cthulhu
+  King Slime ──▶ **Burrowmother** (underground) ──opens──▶  Underworld  ──▶  Wall of Flesh
+  evil boss ──▶ **Lanternkeeper** (night surface) ──opens──▶  Underground Jungle  ──▶  Queen Bee, later Plantera
+  evil boss ──▶ **Mirage Matriarch** (desert surface) ──opens──▶  Underground Desert
+  Skeletron ──▶ Dungeon (vanilla) ; **Cinderbell** (Underworld), **Verdant Colossus** (Jungle)
+
+Hardmode
+  **Refractor** (Hallow) ──opens──▶  Underground Hallow  ──▶  Souls of Light, Queen Slime's crystal  ──▶  Twins, Prime
+  **Ser Mirrin** (underground) ──opens──▶  the corrupted depths  ──▶  Souls of Night  ──▶  Destroyer, Prime
+  **Rimeheart** (snow) ──opens──▶  the frozen depths (Hardmode underground snow)
+  Plantera ──▶ **Heartbloom** (underground jungle) ──opens──▶  Lihzahrd Temple  ──▶  Golem
+  Golem ──▶ **Starfall Herald** (space) ──opens──▶  Celestial Pillars  ──▶  Moon Lord
+```
+
+So a full run now has to go through Rootwarden, Burrowmother, Lanternkeeper, Refractor, Ser Mirrin, Heartbloom and Starfall Herald. Matriarch and Rimeheart gate optional areas, and the rest stay optional but give faction bonuses and the materials for their gear.
+
+## Biome gates
+
+| Gate | Opened by | Biome | Already open in old worlds if |
+|---|---|---|---|
+| Evil | Rootwarden | Corruption and Crimson, any depth | evil boss beaten or Hardmode |
+| Underworld | Burrowmother | the Underworld | Hardmode |
+| Underground Desert | Mirage Matriarch | Underground Desert (the surface desert stays open, so her summon still works) | Skeletron beaten or Hardmode |
+| Underground Jungle | Lanternkeeper | Jungle below the surface | Queen Bee or Skeletron beaten, or Hardmode |
+| Underground Hallow | Refractor | Hardmode Hallow below the surface | any mechanical boss beaten |
+| Corrupted depths | Ser Mirrin | Hardmode Corruption/Crimson below the surface | any mechanical boss beaten |
+| Frozen depths | Rimeheart | Hardmode snow below the surface | any mechanical boss beaten |
+| Lihzahrd Temple | Heartbloom | the Temple | Golem beaten |
+| Celestial Pillars | Starfall Herald | inside a pillar's area | Lunatic Cultist beaten |
+
+**How a closed gate feels (the "hazard" option):**
+- On entering, a chat line says where you are and who to beat: *"You are not welcome in the Underworld. Defeat Burrowmother first."*
+- You get the **Unwelcome** debuff. The first 3 seconds are free, so a fall into a chasm or a quick dash through is fine.
+- After that you lose 3% of your max life per second, rising by 1.5% every second, up to 25% per second. Life regeneration stops. From full life, staying in for about 13 seconds kills you.
+- Leaving lets the exposure fade twice as fast as it built up.
+- Because it's a share of max life, it bites the same at 100 life and at 500.
+
+**Old worlds.** The first time a world is loaded with v0.8, each gate it has obviously already passed (the right-hand column) stays open for good. A fresh world starts with every gate closed.
+
+**Circular gates I avoided.** Every gate above was checked against the summon conditions so that no boss needs its own locked biome:
+- Matriarch is summoned in the surface desert, so only the *Underground* Desert is gated.
+- Gloomcap (mushroom biome), Cantor (beach), Archivist (Dungeon) and Herald (space) can't gate their own biome, so they don't gate anything; Herald gates the pillars instead.
+
+## Factions
+
+A weapon made from a key boss's material, or dropped by that boss (bag included), deals **+20% damage** (config: 0–50%) to creatures of that boss's faction. The tooltip says so, for example *"Rootwarden's favour: +20% damage to Corruption and Crimson creatures"*. Projectiles, minions and sentries carry the bonus of the item that made them.
+
+A creature's faction comes from its Bestiary entry (biome and event tags), so it covers vanilla enemies, other mods' enemies and vanilla bosses (the Eater of Worlds is Corruption, the Wall of Flesh is Underworld).
+
+| Boss | Material | Faction |
+|---|---|---|
+| Rootwarden | Heartwood | Corruption and Crimson |
+| Burrowmother | Loamhide | Underworld |
+| Gloomcap Sovereign | Glowcap Fiber | glowing mushroom |
+| Mirage Matriarch | Mirage Silk | desert |
+| Lanternkeeper | Wisp Wax | night |
+| Cinderbell | Ember Bronze | Underworld |
+| Verdant Colossus | Thornhide | jungle |
+| Ser Mirrin | Valor Shard | Corruption and Crimson |
+| Cantor of the Deep | Siren Scale | ocean |
+| Refractor | Prism Shard | Hallow |
+| Rimeheart | Rime Shard | snow, Frost Legion, Frost Moon |
+| Tick & Tock | Cog Alloy | invasions (goblins, pirates, Martians, Old One's Army) |
+| Archivist | Archive Fragment | Dungeon |
+| Heartbloom | Bloom Core | jungle and Temple |
+| Dune Sovereign | Pharaoh's Gilt | desert |
+| Starfall Herald | Starlit Plume | sky and Celestial Pillars |
+| Penumbra | Penumbral Silk | Solar Eclipse and Blood Moon |
+| Cartographer | Starchart Vellum | Celestial Pillars and sky |
+
+Mimesis, The Original and The Unwritten are endgame and have no faction.
+
+## Vanilla boss scaling
+
+Players now reach each vanilla boss with key-boss gear on, so vanilla bosses get more life and damage. Their projectiles get the damage multiplier too. The config's **Vanilla boss scaling** sets how much of the extra applies: 100% is as listed, 0% is vanilla.
+
+| Boss (all parts) | Life | Damage |
+|---|---|---|
+| King Slime, Eye of Cthulhu | ×1.40 | ×1.15 |
+| Eater of Worlds, Brain of Cthulhu | ×1.35 | ×1.15 |
+| Queen Bee, Skeletron, Deerclops | ×1.30 | ×1.15 |
+| Wall of Flesh | ×1.35 | ×1.15 |
+| Queen Slime, the mechanical bosses, Plantera | ×1.30 | ×1.15 |
+| Golem | ×1.35 | ×1.15 |
+| Duke Fishron, Empress of Light | ×1.20 | ×1.10 |
+| Lunatic Cultist | ×1.40 | ×1.15 |
+| Moon Lord | ×1.25 | ×1.10 |
+
+These stack with Expert/Master scaling. Duke and the Empress get less because they're already the hardest fights of their stage.
+
+## New vanilla boss materials
+
+Ten vanilla bosses had no material of their own. They now drop one (in the treasure bag in Expert/Master; the Cultist has no bag, so it always drops it, and drops enough for all four of its weapons). Bosses that already have an exclusive material (Eater of Worlds, Brain of Cthulhu, Queen Bee, the mechs, Golem, Moon Lord) get nothing.
+
+| Boss | Material | Drops | Weapons it moves there (old → new damage) |
+|---|---|---|---|
+| King Slime | Crowned Gel | 8–12 | Slimesplitter 18→22, Sap Flinger 10→14, Gelshot Blaster 12→15, Morning Dew Wand 9→13 |
+| Eye of Cthulhu | Watcher's Iris | 8–12 | Tinkerer's Scattergun 8→10, Firefly Jar 8→13, Owlet Staff 9→12 |
+| Deerclops | Shadow Antler | 8–12 | Frostbite Blowgun 14→22, Sickle Pair 15→24, Leather Lash 14→20 |
+| Skeletron | Cursed Marrow | 8–12 | Ossuary Pike 24→32, Necromancer's Primer 26→32, Skull Lantern Staff 20→26 |
+| Wall of Flesh | Fleshbound Sinew | 10–14 | Undertow 45→50, Nightjar Rifle 38→44, Twilight Duality 38→44, Chainmail Whip 48→52 |
+| Queen Slime | Royal Gelatin | 10–14 | Glimmer Saber 46→52, Kaleidoscope 30→38, Geomancer's Prism 40→46, Unicorn Foal Staff 40→46 |
+| Plantera | Bulb Petal | 10–14 | Mossheart Claymore 70→80, Overgrowth Shotgun 16→22, Photosynthesis Tome 60→70, Flytrap Staff 60→68 |
+| Duke Fishron | Tempest Fin | 10–14 | Riptide Trident 42→72, Leviathan Harpoon 48→78, Bubble Prison 40→66, Anglerfish Staff 36→60 |
+| Empress of Light | Radiant Wingscale | 10–14 | Spectrum Katana 50→85, Refraction Longbow 46→74, Spectral Lattice 44→72, Prism Familiar Staff 34→60 |
+| Lunatic Cultist | Eldritch Sigil | 18–22 | Wraith Reaver 78→120, Spectral Arbalest 58→94, Séance Tome 64→100, Haunted Lantern Staff 58→92 |
+
+Each recipe keeps its old ingredients and adds 4–6 of the new material. The Duke weapons now need a Mythril/Orichalcum Anvil, and the Cultist weapons the Ancient Manipulator. Rarities went up where the step did.
+
+**Heartwood bloat.** Sap Flinger, Morning Dew Wand, Firefly Jar, Owlet Staff and Sickle Pair no longer use Heartwood, so Heartwood now feeds 12 weapons instead of 17, and the first boss's window is less crowded. The vanilla-only weapons that gained a boss material (Slimesplitter, Gelshot Blaster, Frostbite Blowgun and others) are no longer vanilla-only.
+
+## Open points for our next discussion
+
+- **Boss summoning.** You said this is next. Things I noticed while mapping: Verdant Colossus needs Skeletron, which puts it late for a jungle boss; Gloomcap has no prerequisite at all; Archivist and Herald can only be summoned inside their own biome, which is why they can't gate it.
+- **Barkbow.** Still waiting for its rework. It now sits at the Evil gate, so its faction bonus applies against the Eater of Worlds and Brain of Cthulhu, which makes the rework a little more pressing.
+- **Woodpecker Repeater vs Barkbow.** Both are still Rootwarden bows. One of them could move to the Eye of Cthulhu if you want them in different windows.
+- **More gates?** Candidates I left out: Ocean (Cantor would be circular), Dungeon after Plantera (Archivist would be circular), Space (it would lock floating islands before Hardmode).

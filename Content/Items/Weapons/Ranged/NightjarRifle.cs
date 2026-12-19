@@ -24,7 +24,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 	/// <summary>Night: +20% damage; every 6th shot fires an extra homing moon bolt.</summary>
 	public class NightjarRifle : W5Gun
 	{
-		public override void SetDefaults() => Gun(38, 24, AmmoID.Bullet, 13f, ItemRarityID.LightRed, Item.sellPrice(gold: 3), SoundID.Item40, 58, 22);
+		public override void SetDefaults() => Gun(44, 24, AmmoID.Bullet, 13f, ItemRarityID.LightRed, Item.sellPrice(gold: 3), SoundID.Item40, 58, 22);
 
 		public override void ModifyWeaponDamage(Player player, ref StatModifier damage) {
 			if (!Main.dayTime) {
@@ -47,8 +47,8 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		public override Vector2? HoldoutOffset() => new Vector2(-8f, 0f);
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.CobaltBar, 12).AddIngredient(ItemID.SoulofNight, 8).AddTile(TileID.Anvils).Register();
-			CreateRecipe().AddIngredient(ItemID.PalladiumBar, 12).AddIngredient(ItemID.SoulofNight, 8).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<FleshboundSinew>(6).AddIngredient(ItemID.CobaltBar, 12).AddIngredient(ItemID.SoulofNight, 8).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<FleshboundSinew>(6).AddIngredient(ItemID.PalladiumBar, 12).AddIngredient(ItemID.SoulofNight, 8).AddTile(TileID.Anvils).Register();
 		}
 	}
 }

@@ -19,10 +19,10 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 	{
 		public override void SetStaticDefaults() => Item.staff[Type] = true;
 
-		public override void SetDefaults() => Defaults(40, 12, 28, ModContent.ProjectileType<PrisonBubble>(), 6f, ItemRarityID.LightRed, Item.sellPrice(gold: 3), SoundID.Item85);
+		public override void SetDefaults() => Defaults(66, 12, 28, ModContent.ProjectileType<PrisonBubble>(), 6f, ItemRarityID.Yellow, Item.sellPrice(gold: 3), SoundID.Item85);
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<SirenScale>(12).AddIngredient(ItemID.BottledWater, 3).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<TempestFin>(6).AddIngredient<SirenScale>(12).AddIngredient(ItemID.BottledWater, 3).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

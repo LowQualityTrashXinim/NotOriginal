@@ -14,10 +14,10 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 	{
 		public override void SetStaticDefaults() => Item.staff[Type] = true;
 
-		public override void SetDefaults() => Defaults(9, 4, 18, ModContent.ProjectileType<DewDrop>(), 9f, ItemRarityID.Blue, Item.sellPrice(silver: 40), SoundID.Item21);
+		public override void SetDefaults() => Defaults(13, 4, 18, ModContent.ProjectileType<DewDrop>(), 9f, ItemRarityID.Blue, Item.sellPrice(silver: 40), SoundID.Item21);
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<Heartwood>(8).AddIngredient(ItemID.Daybloom, 2).AddIngredient(ItemID.BottledWater).AddTile(TileID.WorkBenches).Register();
+			CreateRecipe().AddIngredient<CrownedGel>(5).AddIngredient(ItemID.Daybloom, 2).AddIngredient(ItemID.BottledWater).AddTile(TileID.WorkBenches).Register();
 		}
 	}
 

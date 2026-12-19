@@ -24,10 +24,10 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 	/// <summary>Wall-passing bolts. While held, kills by your magic release a homing spirit (100%).</summary>
 	public class SeanceTome : SimpleMagicWeapon
 	{
-		public override void SetDefaults() => Defaults(64, 10, 18, ModContent.ProjectileType<SeanceBolt>(), 9f, ItemRarityID.Yellow, Item.sellPrice(gold: 6), SoundID.Item8, false);
+		public override void SetDefaults() => Defaults(100, 10, 18, ModContent.ProjectileType<SeanceBolt>(), 9f, ItemRarityID.Cyan, Item.sellPrice(gold: 6), SoundID.Item8, false);
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Ectoplasm, 10).AddIngredient(ItemID.SpellTome).AddTile(TileID.Bookcases).Register();
+			CreateRecipe().AddIngredient<EldritchSigil>(4).AddIngredient(ItemID.Ectoplasm, 10).AddIngredient(ItemID.SpellTome).AddTile(TileID.LunarCraftingStation).Register();
 		}
 	}
 

@@ -24,7 +24,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 	/// <summary>Bow. Arrows ignore tiles and home gently.</summary>
 	public class SpectralArbalest : W5Gun, IAmmoHooks
 	{
-		public override void SetDefaults() => Gun(58, 20, AmmoID.Arrow, 12f, ItemRarityID.Yellow, Item.sellPrice(gold: 6), SoundID.Item102, 50, 28);
+		public override void SetDefaults() => Gun(94, 20, AmmoID.Arrow, 12f, ItemRarityID.Cyan, Item.sellPrice(gold: 6), SoundID.Item102, 50, 28);
 
 		public void AmmoAI(Projectile p) {
 			p.tileCollide = false;
@@ -43,7 +43,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Ectoplasm, 12).AddIngredient(ItemID.SoulofFright, 6).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<EldritchSigil>(4).AddIngredient(ItemID.Ectoplasm, 12).AddIngredient(ItemID.SoulofFright, 6).AddTile(TileID.LunarCraftingStation).Register();
 		}
 	}
 }

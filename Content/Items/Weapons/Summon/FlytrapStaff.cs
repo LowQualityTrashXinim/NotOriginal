@@ -24,10 +24,10 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 	/// <summary>Ground sentry: snaps at the nearest enemy within 12 tiles every 40 ticks (a bite burst at the target). Kills heal 5.</summary>
 	public class FlytrapStaff : W5SentryStaff
 	{
-		public override void SetDefaults() => Sentry(60, ModContent.ProjectileType<FlytrapSentry>(), ItemRarityID.Lime, Item.sellPrice(gold: 6));
+		public override void SetDefaults() => Sentry(68, ModContent.ProjectileType<FlytrapSentry>(), ItemRarityID.Lime, Item.sellPrice(gold: 6));
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.ChlorophyteBar, 12).AddIngredient(ItemID.Vine, 3).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<BulbPetal>(6).AddIngredient(ItemID.ChlorophyteBar, 12).AddIngredient(ItemID.Vine, 3).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

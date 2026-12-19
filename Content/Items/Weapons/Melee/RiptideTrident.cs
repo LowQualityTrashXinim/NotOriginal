@@ -15,7 +15,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 	/// <summary>Every third thrust rides the riptide: you surge forward with the thrust, briefly untouchable.</summary>
 	public class RiptideTrident : W5SpearItem
 	{
-		public override void SetDefaults() => Spear(42, 24, ModContent.ProjectileType<RiptideTridentProjectile>(), ItemRarityID.LightRed, Item.sellPrice(gold: 3));
+		public override void SetDefaults() => Spear(72, 24, ModContent.ProjectileType<RiptideTridentProjectile>(), ItemRarityID.Yellow, Item.sellPrice(gold: 3));
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			Wave6WeaponPlayer w = player.GetModPlayer<Wave6WeaponPlayer>();
@@ -33,7 +33,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<SirenScale>(14).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<TempestFin>(6).AddIngredient<SirenScale>(14).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

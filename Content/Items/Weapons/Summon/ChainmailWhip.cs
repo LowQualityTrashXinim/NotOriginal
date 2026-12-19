@@ -25,7 +25,7 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 	public class ChainmailWhip : ModItem
 	{
 		public override void SetDefaults() {
-			Item.DefaultToWhip(ModContent.ProjectileType<ChainmailWhipProjectile>(), 48, 2f, 4f, 30);
+			Item.DefaultToWhip(ModContent.ProjectileType<ChainmailWhipProjectile>(), 52, 2f, 4f, 30);
 			Item.rare = ItemRarityID.LightPurple;
 			Item.value = Item.sellPrice(gold: 4);
 		}
@@ -33,8 +33,8 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 		public override bool MeleePrefix() => true;
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.MythrilBar, 12).AddIngredient(ItemID.Chain, 10).AddTile(TileID.MythrilAnvil).Register();
-			CreateRecipe().AddIngredient(ItemID.OrichalcumBar, 12).AddIngredient(ItemID.Chain, 10).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<FleshboundSinew>(6).AddIngredient(ItemID.MythrilBar, 12).AddIngredient(ItemID.Chain, 10).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<FleshboundSinew>(6).AddIngredient(ItemID.OrichalcumBar, 12).AddIngredient(ItemID.Chain, 10).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

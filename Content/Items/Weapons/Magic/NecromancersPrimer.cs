@@ -24,10 +24,10 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 	/// <summary>Bouncing skulls (3 bounces). A kill spawns a homing skull (ai[0] = 1) that lasts 3 s.</summary>
 	public class NecromancersPrimer : SimpleMagicWeapon
 	{
-		public override void SetDefaults() => Defaults(26, 8, 24, ModContent.ProjectileType<RattleSkull>(), 8f, ItemRarityID.Green, Item.sellPrice(gold: 1, silver: 20), SoundID.Item8, false);
+		public override void SetDefaults() => Defaults(32, 8, 24, ModContent.ProjectileType<RattleSkull>(), 8f, ItemRarityID.Green, Item.sellPrice(gold: 1, silver: 20), SoundID.Item8, false);
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Bone, 40).AddIngredient(ItemID.Book).AddTile(TileID.Bookcases).Register();
+			CreateRecipe().AddIngredient<CursedMarrow>(6).AddIngredient(ItemID.Bone, 40).AddIngredient(ItemID.Book).AddTile(TileID.Bookcases).Register();
 		}
 	}
 

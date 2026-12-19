@@ -24,10 +24,10 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 	/// <summary>Ghost minion: sweeps back and forth through its target, ignoring walls.</summary>
 	public class HauntedLanternStaff : W5MinionStaff
 	{
-		public override void SetDefaults() => Staff(58, ModContent.BuffType<HauntedLanternBuff>(), ModContent.ProjectileType<LanternGhost>(), ItemRarityID.Yellow, Item.sellPrice(gold: 6));
+		public override void SetDefaults() => Staff(92, ModContent.BuffType<HauntedLanternBuff>(), ModContent.ProjectileType<LanternGhost>(), ItemRarityID.Cyan, Item.sellPrice(gold: 6));
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Ectoplasm, 10).AddIngredient(ItemID.SoulofNight, 8).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<EldritchSigil>(4).AddIngredient(ItemID.Ectoplasm, 10).AddIngredient(ItemID.SoulofNight, 8).AddTile(TileID.LunarCraftingStation).Register();
 		}
 	}
 

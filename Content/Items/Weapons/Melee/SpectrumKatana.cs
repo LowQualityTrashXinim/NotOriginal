@@ -25,7 +25,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 	{
 		private static readonly Color[] tints = { new Color(255, 80, 80), new Color(90, 255, 120), new Color(90, 150, 255) };
 
-		public override void SetDefaults() => Sword(50, 18, 4f, ItemRarityID.Pink, Item.sellPrice(gold: 4), 52);
+		public override void SetDefaults() => Sword(85, 18, 4f, ItemRarityID.Yellow, Item.sellPrice(gold: 4), 52);
 
 		public override bool? UseItem(Player player) {
 			if (player.ItemAnimationJustStarted) {
@@ -57,7 +57,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<PrismShard>(12).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<RadiantWingscale>(6).AddIngredient<PrismShard>(12).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

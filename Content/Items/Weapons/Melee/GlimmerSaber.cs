@@ -16,7 +16,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 	public class GlimmerSaber : W5Sword
 	{
 		public override void SetDefaults() {
-			Sword(46, 20, 4f, ItemRarityID.LightRed, Item.sellPrice(gold: 3));
+			Sword(52, 20, 4f, ItemRarityID.Pink, Item.sellPrice(gold: 3));
 			Item.shoot = ModContent.ProjectileType<PixieMote>();
 			Item.shootSpeed = 1f;
 		}
@@ -47,7 +47,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<PrismShard>(12).AddIngredient(ItemID.PixieDust, 10).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<RoyalGelatin>(6).AddIngredient<PrismShard>(12).AddIngredient(ItemID.PixieDust, 10).AddTile(TileID.Anvils).Register();
 		}
 	}
 

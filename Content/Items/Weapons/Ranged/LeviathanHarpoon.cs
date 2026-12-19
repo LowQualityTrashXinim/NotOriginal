@@ -16,7 +16,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 	public class LeviathanHarpoon : W5Gun
 	{
 		public override void SetDefaults() {
-			Gun(48, 30, AmmoID.None, 16f, ItemRarityID.LightRed, Item.sellPrice(gold: 3), SoundID.Item10, 52, 22);
+			Gun(78, 30, AmmoID.None, 16f, ItemRarityID.Yellow, Item.sellPrice(gold: 3), SoundID.Item10, 52, 22);
 			Item.useAmmo = AmmoID.None;
 			Item.shoot = ModContent.ProjectileType<LeviathanHarpoonProj>();
 			Item.autoReuse = false;
@@ -25,7 +25,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		public override bool CanUseItem(Player player) => player.ownedProjectileCounts[Item.shoot] < 1;
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<SirenScale>(14).AddIngredient(ItemID.Chain, 10).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<TempestFin>(6).AddIngredient<SirenScale>(14).AddIngredient(ItemID.Chain, 10).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

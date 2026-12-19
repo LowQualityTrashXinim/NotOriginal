@@ -14,7 +14,7 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		public override void SetDefaults() {
 			Item.width = 20;
 			Item.height = 26;
-			Item.damage = 8;
+			Item.damage = 13;
 			Item.DamageType = DamageClass.Magic;
 			Item.mana = 6;
 			Item.useTime = 26;
@@ -38,7 +38,7 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<Heartwood>(6).AddIngredient(ItemID.Firefly, 3).AddIngredient(ItemID.Bottle).AddTile(TileID.WorkBenches).Register();
+			CreateRecipe().AddIngredient<WatchersIris>(5).AddIngredient(ItemID.Firefly, 3).AddIngredient(ItemID.Bottle).AddTile(TileID.WorkBenches).Register();
 		}
 	}
 

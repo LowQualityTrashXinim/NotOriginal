@@ -14,10 +14,10 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 {
 	public class OwletStaff : W5MinionStaff
 	{
-		public override void SetDefaults() => Staff(9, ModContent.BuffType<OwletBuff>(), ModContent.ProjectileType<OwletMinion>(), ItemRarityID.Blue, Item.sellPrice(silver: 40));
+		public override void SetDefaults() => Staff(12, ModContent.BuffType<OwletBuff>(), ModContent.ProjectileType<OwletMinion>(), ItemRarityID.Blue, Item.sellPrice(silver: 40));
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<Heartwood>(10).AddIngredient(ItemID.Feather, 3).AddTile(TileID.WorkBenches).Register();
+			CreateRecipe().AddIngredient<WatchersIris>(6).AddIngredient(ItemID.Feather, 3).AddTile(TileID.WorkBenches).Register();
 		}
 	}
 

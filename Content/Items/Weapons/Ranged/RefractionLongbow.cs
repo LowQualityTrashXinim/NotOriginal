@@ -24,7 +24,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 	/// <summary>Bow. Right-click places one prism (10 s). Arrows passing within 3 tiles of it split once into three bolts (70% each).</summary>
 	public class RefractionLongbow : W5Gun, IAmmoHooks
 	{
-		public override void SetDefaults() => Gun(46, 22, AmmoID.Arrow, 11f, ItemRarityID.Pink, Item.sellPrice(gold: 4), SoundID.Item5, 24, 54);
+		public override void SetDefaults() => Gun(74, 22, AmmoID.Arrow, 11f, ItemRarityID.Yellow, Item.sellPrice(gold: 4), SoundID.Item5, 24, 54);
 
 		public override bool AltFunctionUse(Player player) => true;
 
@@ -61,7 +61,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<PrismShard>(12).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<RadiantWingscale>(6).AddIngredient<PrismShard>(12).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

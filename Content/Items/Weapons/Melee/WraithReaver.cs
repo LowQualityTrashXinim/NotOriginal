@@ -23,7 +23,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 	/// <summary>Hits add orbiting souls (cap 5, harmless while orbiting). Right-click sends them all as homing spirits (100% each).</summary>
 	public class WraithReaver : W5Sword
 	{
-		public override void SetDefaults() => Sword(78, 24, 5f, ItemRarityID.Yellow, Item.sellPrice(gold: 7), 54);
+		public override void SetDefaults() => Sword(120, 24, 5f, ItemRarityID.Cyan, Item.sellPrice(gold: 7), 54);
 
 		public override bool AltFunctionUse(Player player) => true;
 
@@ -55,7 +55,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Ectoplasm, 10).AddIngredient(ItemID.SoulofNight, 8).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<EldritchSigil>(4).AddIngredient(ItemID.Ectoplasm, 10).AddIngredient(ItemID.SoulofNight, 8).AddTile(TileID.LunarCraftingStation).Register();
 		}
 	}
 

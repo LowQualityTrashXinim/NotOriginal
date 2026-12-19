@@ -24,7 +24,7 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 	/// <summary>Leaf bolts; damage scales with the light level at the player (70% to 140%).</summary>
 	public class PhotosynthesisTome : SimpleMagicWeapon
 	{
-		public override void SetDefaults() => Defaults(60, 8, 16, ProjectileID.Leaf, 11f, ItemRarityID.Lime, Item.sellPrice(gold: 6), SoundID.Item8, false);
+		public override void SetDefaults() => Defaults(70, 8, 16, ProjectileID.Leaf, 11f, ItemRarityID.Lime, Item.sellPrice(gold: 6), SoundID.Item8, false);
 
 		public override void ModifyWeaponDamage(Player player, ref StatModifier damage) {
 			Point t = player.Center.ToTileCoordinates();
@@ -41,7 +41,7 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.ChlorophyteBar, 12).AddIngredient(ItemID.SpellTome).AddTile(TileID.Bookcases).Register();
+			CreateRecipe().AddIngredient<BulbPetal>(6).AddIngredient(ItemID.ChlorophyteBar, 12).AddIngredient(ItemID.SpellTome).AddTile(TileID.Bookcases).Register();
 		}
 	}
 }

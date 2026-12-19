@@ -4387,6 +4387,56 @@ Items: {
 		DisplayName: Stone Pebble
 		Tooltip: Ammo for slings
 	}
+
+	CrownedGel: {
+		DisplayName: Crowned Gel
+		Tooltip: King Slime's own gel, still wearing the crown
+	}
+
+	WatchersIris: {
+		DisplayName: Watcher's Iris
+		Tooltip: It keeps looking at you
+	}
+
+	CursedMarrow: {
+		DisplayName: Cursed Marrow
+		Tooltip: The curse that held Skeletron together, still in the bone
+	}
+
+	ShadowAntler: {
+		DisplayName: Shadow Antler
+		Tooltip: Cold to the touch, and heavier than it looks
+	}
+
+	FleshboundSinew: {
+		DisplayName: Fleshbound Sinew
+		Tooltip: It still twitches when the world shakes
+	}
+
+	RoyalGelatin: {
+		DisplayName: Royal Gelatin
+		Tooltip: Crystallised royalty
+	}
+
+	BulbPetal: {
+		DisplayName: Bulb Petal
+		Tooltip: A petal from Plantera's bloom. The thorns are optional
+	}
+
+	TempestFin: {
+		DisplayName: Tempest Fin
+		Tooltip: Smells of the storm it came from
+	}
+
+	RadiantWingscale: {
+		DisplayName: Radiant Wingscale
+		Tooltip: A scale of light the Empress left behind
+	}
+
+	EldritchSigil: {
+		DisplayName: Eldritch Sigil
+		Tooltip: The Cultist's seal. Something on the other side is waiting
+	}
 }
 
 NPCs: {
@@ -5529,6 +5579,17 @@ Buffs: {
 			Lost when you're hurt
 			'''
 	}
+
+	Unwelcome: {
+		DisplayName: Unwelcome
+		Description: This place rejects you
+		Detail:
+			'''
+			You are not welcome in {0}
+			Defeat {1} first
+			Losing {2}% of max life per second
+			'''
+	}
 }
 
 Tiles: {
@@ -5736,4 +5797,70 @@ Resonance: {
 	Crit: +10% critical strike chance
 	Haste: +12% attack speed
 	Slots: +1 minion slot while held
+}
+
+Progression: {
+	Rejected: You are not welcome in {0}. Defeat {1} first.
+	Death: "{0} was rejected by {1}."
+	FactionLine: "{0}'s favour: +{1}% damage to {2} creatures"
+	ClockworkName: Tick & Tock
+
+	Gates: {
+		Evil: the Corruption and Crimson
+		Underworld: the Underworld
+		UndergroundDesert: the Underground Desert
+		UndergroundJungle: the Underground Jungle
+		UndergroundHallow: the Underground Hallow
+		UndergroundEvil: the corrupted depths
+		UndergroundSnow: the frozen depths
+		Temple: the Lihzahrd Temple
+		Pillars: the Celestial Pillars
+	}
+
+	Factions: {
+		Rootwarden: Corruption and Crimson
+		Burrowmother: Underworld
+		Gloomcap: glowing mushroom
+		Matriarch: desert
+		Lanternkeeper: night
+		Cinderbell: Underworld
+		Colossus: jungle
+		Mirrin: Corruption and Crimson
+		Cantor: ocean
+		Refractor: Hallow
+		Rimeheart: snow and frost
+		Clockwork: invasion
+		Archivist: dungeon
+		Heartbloom: jungle and temple
+		Sovereign: desert
+		Herald: sky and celestial
+		Penumbra: eclipse and blood moon
+		Cartographer: celestial and sky
+	}
+}
+
+Configs: {
+	ProgressionConfig: {
+		DisplayName: Progression
+
+		BiomeGates: {
+			Label: Biome gates
+			Tooltip:
+				'''
+				Key biomes hurt players until the boss holding their key is beaten:
+				Rootwarden for the Corruption and Crimson, Burrowmother for the Underworld, and more.
+				See docs/PROGRESSION.md for the full list.
+				'''
+		}
+
+		FactionBonus: {
+			Label: Faction bonus (%)
+			Tooltip: Extra damage that weapons made from a key boss's material deal to creatures of its faction
+		}
+
+		VanillaBossScaling: {
+			Label: Vanilla boss scaling (%)
+			Tooltip: How much of the extra life and damage vanilla bosses get. 100% is the intended balance, 0% is vanilla
+		}
+	}
 }

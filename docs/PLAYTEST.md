@@ -1,9 +1,19 @@
-# Playtest guide (v0.7.4, single player)
+# Playtest guide (v0.8.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
 
 Everything is built and compiles, but most of wave 7 (100 weapons, 60 accessories) and the 34 sword slashes have never been run in game.
+
+## New in v0.8 (start a new world)
+The progression was reworked; see `docs/PROGRESSION.md`. A fresh world is the real test, since old worlds keep the gates they were already past.
+- [ ] Walk into the Corruption/Crimson before Rootwarden: chat warning, Unwelcome debuff, 3 s of grace, then a drain that grows. Leave and it fades.
+- [ ] Same for the Underworld before Burrowmother and the Underground Jungle before Lanternkeeper.
+- [ ] After beating the key boss, the biome is safe.
+- [ ] A Rootwarden weapon's tooltip shows "Rootwarden's favour"; it hits Corruption/Crimson creatures (and the evil boss) harder. Minion and sentry shots too.
+- [ ] Vanilla bosses feel a step tougher, not a wall. Note any that feel unfair.
+- [ ] King Slime, the Eye, Skeletron, Deerclops etc. drop their new material (in the bag in Expert) and the moved weapons can be crafted.
+- [ ] The Progression config: gates off removes the debuff; scaling at 0% gives vanilla bosses.
 
 ## How to report
 For balance, compare against `docs/CLASS_GUIDE.md` (benchmarks and loadouts per stage) and use its run log template for bosses.

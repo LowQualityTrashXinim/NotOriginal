@@ -24,7 +24,7 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 	/// <summary>Alternating light/dark orbs (ai[0] 0/1). Opposite orbs within 30 px fuse: a 300% burst, both orbs consumed.</summary>
 	public class TwilightDuality : SimpleMagicWeapon
 	{
-		public override void SetDefaults() => Defaults(38, 8, 18, ModContent.ProjectileType<DualityOrb>(), 7f, ItemRarityID.LightRed, Item.sellPrice(gold: 3), SoundID.Item8, false);
+		public override void SetDefaults() => Defaults(44, 8, 18, ModContent.ProjectileType<DualityOrb>(), 7f, ItemRarityID.LightRed, Item.sellPrice(gold: 3), SoundID.Item8, false);
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			Wave7Player w = player.GetModPlayer<Wave7Player>();
@@ -34,7 +34,7 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.SpellTome).AddIngredient(ItemID.SoulofLight, 8).AddIngredient(ItemID.SoulofNight, 8).AddTile(TileID.Bookcases).Register();
+			CreateRecipe().AddIngredient<FleshboundSinew>(6).AddIngredient(ItemID.SpellTome).AddIngredient(ItemID.SoulofLight, 8).AddIngredient(ItemID.SoulofNight, 8).AddTile(TileID.Bookcases).Register();
 		}
 	}
 

@@ -24,7 +24,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 	public class MossheartClaymore : W5Sword
 	{
 		public override void SetDefaults() {
-			Sword(70, 26, 6f, ItemRarityID.Lime, Item.sellPrice(gold: 6), 56);
+			Sword(80, 26, 6f, ItemRarityID.Lime, Item.sellPrice(gold: 6), 56);
 			Item.shoot = ModContent.ProjectileType<MossSeed>();
 			Item.shootSpeed = 8f;
 		}
@@ -37,7 +37,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.ChlorophyteBar, 14).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<BulbPetal>(6).AddIngredient(ItemID.ChlorophyteBar, 14).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

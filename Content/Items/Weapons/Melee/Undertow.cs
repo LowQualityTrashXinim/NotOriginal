@@ -24,7 +24,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 	public class Undertow : W5Sword
 	{
 		public override void SetDefaults() {
-			Sword(45, 24, 5f, ItemRarityID.LightRed, Item.sellPrice(gold: 3), 50);
+			Sword(50, 24, 5f, ItemRarityID.LightRed, Item.sellPrice(gold: 3), 50);
 			Item.shoot = ModContent.ProjectileType<UndertowWave>();
 			Item.shootSpeed = 11f;
 		}
@@ -36,8 +36,8 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.CobaltBar, 12).AddIngredient(ItemID.SharkFin, 3).AddTile(TileID.Anvils).Register();
-			CreateRecipe().AddIngredient(ItemID.PalladiumBar, 12).AddIngredient(ItemID.SharkFin, 3).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<FleshboundSinew>(6).AddIngredient(ItemID.CobaltBar, 12).AddIngredient(ItemID.SharkFin, 3).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<FleshboundSinew>(6).AddIngredient(ItemID.PalladiumBar, 12).AddIngredient(ItemID.SharkFin, 3).AddTile(TileID.Anvils).Register();
 		}
 	}
 

@@ -24,10 +24,10 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 	/// <summary>Anglerfish minion: lunges to bite every 35 ticks; enemies within 6 tiles of it are lured (+10% summon damage).</summary>
 	public class AnglerfishStaff : W5MinionStaff
 	{
-		public override void SetDefaults() => Staff(36, ModContent.BuffType<AnglerfishBuff>(), ModContent.ProjectileType<AnglerfishMinion>(), ItemRarityID.Pink, Item.sellPrice(gold: 4));
+		public override void SetDefaults() => Staff(60, ModContent.BuffType<AnglerfishBuff>(), ModContent.ProjectileType<AnglerfishMinion>(), ItemRarityID.Yellow, Item.sellPrice(gold: 4));
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<SirenScale>(12).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<TempestFin>(6).AddIngredient<SirenScale>(12).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

@@ -24,10 +24,10 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 	/// <summary>Charging minion (every 40 ticks); while charging it drops rainbow trail pieces (1 s, 30% damage).</summary>
 	public class UnicornFoalStaff : W5MinionStaff
 	{
-		public override void SetDefaults() => Staff(40, ModContent.BuffType<UnicornFoalBuff>(), ModContent.ProjectileType<UnicornFoal>(), ItemRarityID.Pink, Item.sellPrice(gold: 5));
+		public override void SetDefaults() => Staff(46, ModContent.BuffType<UnicornFoalBuff>(), ModContent.ProjectileType<UnicornFoal>(), ItemRarityID.Pink, Item.sellPrice(gold: 5));
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.HallowedBar, 12).AddIngredient(ItemID.UnicornHorn, 3).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<RoyalGelatin>(6).AddIngredient(ItemID.HallowedBar, 12).AddIngredient(ItemID.UnicornHorn, 3).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

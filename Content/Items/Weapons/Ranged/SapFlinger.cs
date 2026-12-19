@@ -17,7 +17,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		public override void SetDefaults() {
 			Item.width = 26;
 			Item.height = 26;
-			Item.damage = 10;
+			Item.damage = 14;
 			Item.DamageType = DamageClass.Ranged;
 			Item.useTime = 26;
 			Item.useAnimation = 26;
@@ -34,7 +34,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<Heartwood>(8).AddIngredient(ItemID.Gel, 15).AddTile(TileID.WorkBenches).Register();
+			CreateRecipe().AddIngredient<CrownedGel>(6).AddIngredient(ItemID.Gel, 15).AddTile(TileID.WorkBenches).Register();
 		}
 	}
 

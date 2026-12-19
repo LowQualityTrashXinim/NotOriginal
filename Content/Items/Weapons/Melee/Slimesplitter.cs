@@ -23,7 +23,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 	/// <summary>Hits sometimes knock off a slime glob that bounces toward the nearest other enemy; kills always drop two.</summary>
 	public class Slimesplitter : W5Sword
 	{
-		public override void SetDefaults() => Sword(18, 22, 4.5f, ItemRarityID.Blue, Item.sellPrice(silver: 60), 42);
+		public override void SetDefaults() => Sword(22, 22, 4.5f, ItemRarityID.Blue, Item.sellPrice(silver: 60), 42);
 
 		public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone) {
 			int n = target.life <= 0 ? 2 : Main.rand.NextBool() ? 1 : 0;
@@ -40,8 +40,8 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Gel, 40).AddIngredient(ItemID.SilverBar, 8).AddTile(TileID.Anvils).Register();
-			CreateRecipe().AddIngredient(ItemID.Gel, 40).AddIngredient(ItemID.TungstenBar, 8).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<CrownedGel>(6).AddIngredient(ItemID.Gel, 40).AddIngredient(ItemID.SilverBar, 8).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<CrownedGel>(6).AddIngredient(ItemID.Gel, 40).AddIngredient(ItemID.TungstenBar, 8).AddTile(TileID.Anvils).Register();
 		}
 	}
 

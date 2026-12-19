@@ -25,7 +25,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 	public class FrostbiteBlowgun : W5Gun, IAmmoHooks
 	{
 		public override void SetDefaults() {
-			Gun(14, 26, AmmoID.Dart, 11f, ItemRarityID.Blue, Item.sellPrice(silver: 50), SoundID.Item63, 40, 12);
+			Gun(22, 26, AmmoID.Dart, 11f, ItemRarityID.Green, Item.sellPrice(silver: 50), SoundID.Item63, 40, 12);
 			Item.shoot = ProjectileID.Seed;
 		}
 
@@ -49,7 +49,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.IceBlock, 30).AddIngredient(ItemID.FlinxFur, 4).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<ShadowAntler>(6).AddIngredient(ItemID.IceBlock, 30).AddIngredient(ItemID.FlinxFur, 4).AddTile(TileID.Anvils).Register();
 		}
 	}
 }

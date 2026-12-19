@@ -19,14 +19,14 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		public override void SetDefaults() {
 			Item.width = 36;
 			Item.height = 36;
-			Item.damage = 15;
+			Item.damage = 24;
 			Item.DamageType = DamageClass.Melee;
 			Item.useTime = 20;
 			Item.useAnimation = 20;
 			Item.useStyle = ItemUseStyleID.Swing;
 			Item.knockBack = 3.5f;
 			Item.value = Item.sellPrice(silver: 50);
-			Item.rare = ItemRarityID.Blue;
+			Item.rare = ItemRarityID.Green;
 			Item.UseSound = SoundID.Item1;
 			Item.autoReuse = true;
 			Item.shoot = ModContent.ProjectileType<ThrownSickle>();
@@ -51,7 +51,7 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<Heartwood>(10).AddRecipeGroup(RecipeGroupID.IronBar, 6).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<ShadowAntler>(6).AddRecipeGroup(RecipeGroupID.IronBar, 6).AddTile(TileID.Anvils).Register();
 		}
 	}
 

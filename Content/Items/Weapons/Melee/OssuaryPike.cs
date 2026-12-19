@@ -23,10 +23,10 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 	/// <summary>Spear. Hits sometimes (kills always, three times) burst a bone hand up under the nearest other enemy.</summary>
 	public class OssuaryPike : W5SpearItem
 	{
-		public override void SetDefaults() => Spear(24, 26, ModContent.ProjectileType<OssuaryPikeProj>(), ItemRarityID.Green, Item.sellPrice(gold: 1));
+		public override void SetDefaults() => Spear(32, 26, ModContent.ProjectileType<OssuaryPikeProj>(), ItemRarityID.Green, Item.sellPrice(gold: 1));
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Bone, 40).AddRecipeGroup(RecipeGroupID.IronBar, 6).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<CursedMarrow>(6).AddIngredient(ItemID.Bone, 40).AddRecipeGroup(RecipeGroupID.IronBar, 6).AddTile(TileID.Anvils).Register();
 		}
 	}
 

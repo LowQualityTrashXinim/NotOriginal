@@ -24,10 +24,10 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 	/// <summary>Skull minion: charges at the target every 40 ticks and sets it on fire.</summary>
 	public class SkullLanternStaff : W5MinionStaff
 	{
-		public override void SetDefaults() => Staff(20, ModContent.BuffType<SkullLanternBuff>(), ModContent.ProjectileType<SkullLanternMinion>(), ItemRarityID.Green, Item.sellPrice(gold: 1));
+		public override void SetDefaults() => Staff(26, ModContent.BuffType<SkullLanternBuff>(), ModContent.ProjectileType<SkullLanternMinion>(), ItemRarityID.Green, Item.sellPrice(gold: 1));
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Bone, 30).AddIngredient(ItemID.Torch, 10).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<CursedMarrow>(6).AddIngredient(ItemID.Bone, 30).AddIngredient(ItemID.Torch, 10).AddTile(TileID.Anvils).Register();
 		}
 	}
 

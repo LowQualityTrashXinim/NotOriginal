@@ -15,7 +15,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 	/// <summary>Three bullets in a turning triangle that meet at the cursor.</summary>
 	public class Kaleidoscope : W5Gun
 	{
-		public override void SetDefaults() => Gun(30, 16, AmmoID.Bullet, 11f, ItemRarityID.LightRed, Item.sellPrice(gold: 3), SoundID.Item11);
+		public override void SetDefaults() => Gun(38, 16, AmmoID.Bullet, 11f, ItemRarityID.Pink, Item.sellPrice(gold: 3), SoundID.Item11);
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			Wave5Player w5 = player.GetModPlayer<Wave5Player>();
@@ -34,7 +34,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<PrismShard>(14).AddRecipeGroup(RecipeGroupID.IronBar, 8).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<RoyalGelatin>(6).AddIngredient<PrismShard>(14).AddRecipeGroup(RecipeGroupID.IronBar, 8).AddTile(TileID.Anvils).Register();
 		}
 	}
 }

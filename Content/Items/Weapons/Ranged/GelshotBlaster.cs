@@ -25,7 +25,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 	public class GelshotBlaster : W5Gun
 	{
 		public override void SetDefaults() {
-			Gun(12, 22, AmmoID.Gel, 9f, ItemRarityID.White, Item.sellPrice(silver: 30), SoundID.Item13, 38, 22);
+			Gun(15, 22, AmmoID.Gel, 9f, ItemRarityID.Blue, Item.sellPrice(silver: 30), SoundID.Item13, 38, 22);
 			Item.shoot = ModContent.ProjectileType<GelBlob>();
 		}
 
@@ -37,7 +37,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Gel, 30).AddRecipeGroup(RecipeGroupID.IronBar, 6).AddTile(TileID.Anvils).Register();
+			CreateRecipe().AddIngredient<CrownedGel>(5).AddIngredient(ItemID.Gel, 30).AddRecipeGroup(RecipeGroupID.IronBar, 6).AddTile(TileID.Anvils).Register();
 		}
 	}
 

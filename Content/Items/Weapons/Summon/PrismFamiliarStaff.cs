@@ -24,10 +24,10 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 	/// <summary>Prism minion: keeps its distance and fires a beam bolt every 30 ticks; a hit splits into three 40% bolts.</summary>
 	public class PrismFamiliarStaff : W5MinionStaff
 	{
-		public override void SetDefaults() => Staff(34, ModContent.BuffType<PrismFamiliarBuff>(), ModContent.ProjectileType<PrismFamiliar>(), ItemRarityID.Pink, Item.sellPrice(gold: 4));
+		public override void SetDefaults() => Staff(60, ModContent.BuffType<PrismFamiliarBuff>(), ModContent.ProjectileType<PrismFamiliar>(), ItemRarityID.Yellow, Item.sellPrice(gold: 4));
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<PrismShard>(12).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<RadiantWingscale>(6).AddIngredient<PrismShard>(12).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

@@ -25,15 +25,15 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 	public class LeatherLash : ModItem
 	{
 		public override void SetDefaults() {
-			Item.DefaultToWhip(ModContent.ProjectileType<LeatherLashProjectile>(), 14, 1.5f, 4f, 30);
-			Item.rare = ItemRarityID.Blue;
+			Item.DefaultToWhip(ModContent.ProjectileType<LeatherLashProjectile>(), 20, 1.5f, 4f, 30);
+			Item.rare = ItemRarityID.Green;
 			Item.value = Item.sellPrice(silver: 60);
 		}
 
 		public override bool MeleePrefix() => true;
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Leather, 6).AddIngredient(ItemID.Rope, 20).AddTile(TileID.WorkBenches).Register();
+			CreateRecipe().AddIngredient<ShadowAntler>(5).AddIngredient(ItemID.Leather, 6).AddIngredient(ItemID.Rope, 20).AddTile(TileID.WorkBenches).Register();
 		}
 	}
 

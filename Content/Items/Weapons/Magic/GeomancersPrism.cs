@@ -26,7 +26,7 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 	{
 		public override void SetStaticDefaults() => Item.staff[Type] = true;
 
-		public override void SetDefaults() => Defaults(40, 14, 30, ModContent.ProjectileType<GeoCrystal>(), 1f, ItemRarityID.Pink, Item.sellPrice(gold: 4), SoundID.Item101);
+		public override void SetDefaults() => Defaults(46, 14, 30, ModContent.ProjectileType<GeoCrystal>(), 1f, ItemRarityID.Pink, Item.sellPrice(gold: 4), SoundID.Item101);
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			R2.Cap(player.whoAmI, type, 3);
@@ -35,8 +35,8 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.CrystalShard, 20).AddIngredient(ItemID.MythrilBar, 10).AddTile(TileID.MythrilAnvil).Register();
-			CreateRecipe().AddIngredient(ItemID.CrystalShard, 20).AddIngredient(ItemID.OrichalcumBar, 10).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<RoyalGelatin>(6).AddIngredient(ItemID.CrystalShard, 20).AddIngredient(ItemID.MythrilBar, 10).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<RoyalGelatin>(6).AddIngredient(ItemID.CrystalShard, 20).AddIngredient(ItemID.OrichalcumBar, 10).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

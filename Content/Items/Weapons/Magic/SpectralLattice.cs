@@ -26,10 +26,10 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 	{
 		public override void SetStaticDefaults() => Item.staff[Type] = true;
 
-		public override void SetDefaults() => Defaults(44, 9, 20, ModContent.ProjectileType<LatticeBolt>(), 11f, ItemRarityID.Pink, Item.sellPrice(gold: 4), SoundID.Item72);
+		public override void SetDefaults() => Defaults(72, 9, 20, ModContent.ProjectileType<LatticeBolt>(), 11f, ItemRarityID.Yellow, Item.sellPrice(gold: 4), SoundID.Item72);
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<PrismShard>(12).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<RadiantWingscale>(6).AddIngredient<PrismShard>(12).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 

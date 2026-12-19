@@ -24,7 +24,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 	/// <summary>Five pellets; each hit plants a seed (2 s fuse, reset by new seeds). The sprout bursts for 40% of each planting pellet's damage.</summary>
 	public class OvergrowthShotgun : W5Gun, IAmmoHooks
 	{
-		public override void SetDefaults() => Gun(16, 40, AmmoID.Bullet, 8f, ItemRarityID.Lime, Item.sellPrice(gold: 6), SoundID.Item36, 54, 22);
+		public override void SetDefaults() => Gun(22, 40, AmmoID.Bullet, 8f, ItemRarityID.Lime, Item.sellPrice(gold: 6), SoundID.Item36, 54, 22);
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			for (int i = 0; i < 5; i++) {
@@ -42,7 +42,7 @@ namespace NotOriginal.Content.Items.Weapons.Ranged
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.ChlorophyteBar, 14).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient<BulbPetal>(6).AddIngredient(ItemID.ChlorophyteBar, 14).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 }
