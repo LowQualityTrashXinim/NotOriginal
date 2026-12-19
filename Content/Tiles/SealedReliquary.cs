@@ -20,7 +20,6 @@ namespace NotOriginal.Content.Tiles
 			Main.tileNoAttach[Type] = true;
 			Main.tileSpelunker[Type] = true;
 			Main.tileOreFinderPriority[Type] = 450;
-			TileID.Sets.HasOutlines[Type] = true;
 			TileID.Sets.DisableSmartCursor[Type] = true;
 			TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
 			TileObjectData.newTile.Origin = new Point16(0, 1);
