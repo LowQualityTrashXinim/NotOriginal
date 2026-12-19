@@ -1,4 +1,4 @@
-# Playtest guide (v0.8.0, single player)
+# Playtest guide (v0.8.2, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -14,6 +14,10 @@ The progression was reworked; see `docs/PROGRESSION.md`. A fresh world is the re
 - [ ] Vanilla bosses feel a step tougher, not a wall. Note any that feel unfair.
 - [ ] King Slime, the Eye, Skeletron, Deerclops etc. drop their new material (in the bag in Expert) and the moved weapons can be crafted.
 - [ ] The Progression config: gates off removes the debuff; scaling at 0% gives vanilla bosses.
+- [ ] A few seconds into a new world, the Rootwarden announcement appears. Later ones appear after King Slime, the evil boss, Hardmode, Plantera and Golem.
+- [ ] The four pre-Hardmode structures exist (forest shrine, graveyard shrine, desert ruin, underground burrow) and their chests hold the summon + materials. Tell me if one is missing, buried, floating or cut into something.
+- [ ] Sealed Reliquaries on the surface can't be opened or mined before Hardmode, and turn into chests (with the chat line) when Hardmode starts.
+- [ ] Area creatures drop the summon materials at a fair rate.
 
 ## How to report
 For balance, compare against `docs/CLASS_GUIDE.md` (benchmarks and loadouts per stage) and use its run log template for bosses.

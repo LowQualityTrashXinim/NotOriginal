@@ -121,11 +121,53 @@ Each recipe keeps its old ingredients and adds 4–6 of the new material. The Du
 
 **Heartwood bloat.** Sap Flinger, Morning Dew Wand, Firefly Jar, Owlet Staff and Sickle Pair no longer use Heartwood, and Woodpecker Repeater needs less of it, so Heartwood now feeds 12 weapons instead of 17, and the first boss's window is less crowded. The vanilla-only weapons that gained a boss material (Slimesplitter, Gelshot Blaster, Frostbite Blowgun and others) are no longer vanilla-only.
 
+## Finding the bosses (v0.8.2)
+
+The mod now tells you who to fight and how:
+- **Gate messages** name the boss, its summon item and where to use it: *"You are not welcome in the Underworld. Defeat Burrowmother first: use a Wriggling Lure underground."* The Unwelcome debuff's tooltip says the same.
+- **Announcements:** each gate boss gets a one-time chat line when it can first be summoned (Rootwarden a few seconds into a new world, Burrowmother after King Slime, and so on). The pre-Hardmode lines hint at the boss's abandoned structure.
+- **Abandoned structures** (new worlds only), one per gate boss, each holding its summon item and the summon material for a second one, plus a few potions:
+
+| Boss | Structure | Where |
+|---|---|---|
+| Rootwarden | living wood shrine, Living Wood Chest | forest surface |
+| Lanternkeeper | grey brick shrine with two graves | forest surface |
+| Mirage Matriarch | sandstone ruin | desert surface |
+| Burrowmother | collapsed burrow with wooden supports | underground (dirt layer) |
+| Refractor, Ser Mirrin, Herald | marble, stone slab and sunplate shrines with a **Sealed Reliquary** | forest surface |
+| Rimeheart | ice brick shrine with a Sealed Reliquary | snow surface |
+| Heartbloom | mahogany shrine with a Sealed Reliquary | jungle surface |
+
+  A Sealed Reliquary can't be opened, mined or blown up before Hardmode. When Hardmode starts, every reliquary becomes a gold chest and the chat says *"You can hear sealed chests open on the surface, somewhere inside your head."*
+- **Mob drops:** creatures of each gate boss's area drop its summon material, so old worlds and repeat fights work too (1 in 5 for this mod's creatures, 1 in 10 for vanilla ones):
+
+| Summon | New material (3 per summon) | Dropped by |
+|---|---|---|
+| Ancient Acorn | Rootknot (2) | Mossback Beetle, Sapling Sprite |
+| Wriggling Lure | Burrow Tuft | Burrowling, Cobble Crawler, Giant Worm |
+| Shimmering Scarab | Antlion Mandible (vanilla) | also Mirage Jackal, Dune Skipper (1 in 4) |
+| Unlit Lantern | Wisp Cinder | Lamp Wisp, Candlewick |
+| Prismatic Lens | Prism Mote | Prism Moth, Pixie, Unicorn |
+| Duelist's Gauntlet | Tarnished Crest | Echo Knight, Echo Archer |
+| Frigid Locket | Rime Splinter | Frost Revenant, Rime Elemental, Wolf |
+| Withered Bloom | Withered Petal | Bloom Mantis, Pollen Drifter, Derpling |
+| Herald's Beacon | Starshard | Star Hound, Wyvern (1 in 2) |
+
+- **Summon tooltips** all use the same three lines: Where, When, Requires.
+
+**Fixes found while doing this.** v0.8.0 left three summons that couldn't be crafted in the intended order:
+- The Prismatic Lens needed Souls of Light and Crystal Shards, which come from the Underground Hallow that Refractor himself opens. It now needs Prism Motes, Pixie Dust and Glass.
+- The Duelist's Gauntlet needed Souls of Light and Night and Echo Crystals. Souls of Night come from the corrupted depths that Ser Mirrin opens. It now needs iron bars and Tarnished Crests.
+- The Unlit Lantern needed Bones, which effectively come from the Dungeon after Skeletron, though Lanternkeeper is meant to come before the Underground Jungle. Bones were replaced by Wisp Cinders.
+
+Also: the Frigid Locket swaps its Souls for Rime Splinters, the Withered Bloom its Jungle Rose for Withered Petals, and the Herald's Beacon its Echo Crystals for Starshards.
+
+**Requirement change:** Gloomcap Sovereign now needs the Eye of Cthulhu. I left Verdant Colossus after Skeletron: moving it earlier would also mean retuning the boss and its Thornhide gear (30–38 damage, a full step above the evil-boss weapons). That's your call.
+
 ## Decided
 - **Barkbow** stays as it is (v0.8.1).
 - **Woodpecker Repeater** keeps its stats but now also needs 6 Watcher's Iris, so it comes after the Eye of Cthulhu instead of competing with Barkbow (v0.8.1).
 
 ## Open points for our next discussion
 
-- **Boss summoning.** You said this is next. Things I noticed while mapping: Verdant Colossus needs Skeletron, which puts it late for a jungle boss; Gloomcap has no prerequisite at all; Archivist and Herald can only be summoned inside their own biome, which is why they can't gate it.
 - **More gates?** Candidates I left out: Ocean (Cantor would be circular), Dungeon after Plantera (Archivist would be circular), Space (it would lock floating islands before Hardmode).

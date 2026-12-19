@@ -215,5 +215,139 @@ def main():
     save(unwelcome_buff(), 'Content/Buffs/Unwelcome')
 
 
+# ------------------------------------------------------------------ v0.8.2 summon materials
+BARK = ramp('2a170c', '4a2c17', '6e4524', '93643a', 'b98a55')
+MOSSG = ramp('0e2a0a', '1e4a14', '3a7a22', '6ab03a', 'b0e07a')
+FUR = ramp('2a1a10', '4a3020', '6e4a32', '9a6e4e', 'c8a07a')
+WISPC = ramp('2a1a06', '6a3a0a', 'c06a10', 'ffb040', 'fff0b0')
+STEELC = ramp('1a1a22', '3a3a48', '6a6a7a', 'a0a0b0', 'e0e0ec')
+ICEC = ramp('0a2a4a', '1a5a8a', '4a9ad0', '9ad8ff', 'f0ffff')
+DRY = ramp('2a1a10', '5a3a1a', '8a5a2a', 'b8864a', 'e0b87a')
+STARC = ramp('3a2a06', '8a6a0a', 'e0b020', 'fff070', 'ffffff')
+
+
+def rootknot():
+    img = canvas(20, 20)
+    shaded_ellipse(img, (4, 4, 15, 15), BARK)
+    for pts in [[(9, 9), (2, 3)], [(10, 10), (18, 4)], [(9, 11), (3, 18)], [(11, 11), (17, 18)]]:
+        line(img, pts, BARK[2])
+    for (x, y) in [(7, 6), (12, 7), (9, 12)]:
+        put(img, x, y, MOSSG[3])
+    put(img, 8, 8, BARK[4])
+    return finish(img, (20, 10, 4, 255))
+
+
+def burrow_tuft():
+    img = canvas(20, 20)
+    shaded_ellipse(img, (3, 6, 16, 17), FUR)
+    for x in range(4, 16, 2):
+        line(img, [(x, 8), (x + 1, 3 + (x % 3))], FUR[3])
+    for (x, y) in [(6, 12), (10, 14), (13, 11)]:
+        put(img, x, y, FUR[1])
+    return finish(img, (24, 14, 6, 255))
+
+
+def wisp_cinder():
+    img = canvas(18, 20)
+    poly(img, [(9, 1), (14, 8), (15, 13), (12, 18), (6, 18), (3, 13), (4, 8)], WISPC[2])
+    poly(img, [(9, 5), (12, 11), (11, 16), (7, 16), (6, 11)], WISPC[3])
+    poly(img, [(9, 9), (10, 13), (9, 15), (8, 13)], WISPC[4])
+    img = finish(img, (40, 16, 2, 255))
+    glow(img, WISPC[3], radius=1, strength=0.35)
+    return img
+
+
+def prism_mote():
+    img = canvas(18, 18)
+    poly(img, [(9, 1), (16, 9), (9, 16), (2, 9)], RAIN[2])
+    poly(img, [(9, 1), (16, 9), (9, 9)], RAIN[3])
+    poly(img, [(9, 1), (9, 9), (2, 9)], RAIN[4])
+    put(img, 8, 5, (255, 255, 255, 255))
+    img = finish(img, (40, 20, 60, 255))
+    glow(img, (255, 220, 255, 255), radius=1, strength=0.4)
+    return img
+
+
+def tarnished_crest():
+    img = canvas(20, 22)
+    poly(img, [(2, 2), (17, 2), (17, 10), (10, 20), (2, 10)], STEELC[2])
+    shade_by_light(img, STEELC)
+    line(img, [(10, 4), (10, 16)], (90, 70, 40, 255))
+    line(img, [(5, 8), (15, 8)], (90, 70, 40, 255))
+    for (x, y) in [(4, 4), (15, 12), (6, 13)]:
+        put(img, x, y, (110, 90, 50, 255))
+    return finish(img, (10, 10, 14, 255))
+
+
+def rime_splinter():
+    img = canvas(18, 22)
+    poly(img, [(9, 1), (13, 8), (12, 20), (8, 21), (5, 12), (6, 6)], ICEC[2])
+    shade_by_light(img, ICEC)
+    line(img, [(9, 3), (9, 18)], ICEC[4])
+    img = finish(img, (6, 20, 40, 255))
+    glow(img, ICEC[3], radius=1, strength=0.3)
+    return img
+
+
+def withered_petal():
+    img = canvas(20, 20)
+    poly(img, [(3, 17), (2, 10), (6, 4), (12, 2), (17, 5), (17, 11), (12, 16)], DRY[2])
+    shade_by_light(img, DRY)
+    line(img, [(4, 16), (9, 10), (14, 5)], DRY[1])
+    for (x, y) in [(12, 4), (15, 9), (6, 12)]:
+        put(img, x, y, PETAL[2])
+    return finish(img, (30, 16, 6, 255))
+
+
+def starshard():
+    img = canvas(20, 20)
+    pts = []
+    for k in range(10):
+        r = 9 if k % 2 == 0 else 4
+        a = -math.pi / 2 + k * math.pi / 5
+        pts.append((9.5 + math.cos(a) * r, 10 + math.sin(a) * r))
+    poly(img, pts, STARC[3])
+    shade_by_light(img, STARC)
+    put(img, 9, 8, (255, 255, 255, 255))
+    img = finish(img, (50, 30, 4, 255))
+    glow(img, STARC[3], radius=1, strength=0.4)
+    return img
+
+
+def sealed_reliquary():
+    """2x2 tile sheet (16 px tiles with 2 px padding): a stone chest bound with violet seals."""
+    art = canvas(32, 32)
+    STONE = ramp('1e1a26', '3a3446', '5a526a', '847a96', 'b0a8c0')
+    rect(art, (2, 10, 29, 31), STONE[2])
+    rect(art, (1, 6, 30, 13), STONE[3])
+    rect(art, (1, 13, 30, 14), STONE[1])
+    shade_by_light(art, STONE)
+    for x in (6, 25):
+        rect(art, (x, 6, x + 1, 31), VIOLET[3])
+    rect(art, (13, 15, 18, 22), GOLDR[3])
+    put(art, 15, 18, (20, 6, 30, 255)); put(art, 16, 18, (20, 6, 30, 255)); put(art, 15, 19, (20, 6, 30, 255))
+    for (x, y) in [(10, 9), (21, 9), (15, 8)]:
+        put(art, x, y, VIOLET[4])
+    outline(art, (10, 6, 14, 255))
+    sheet = canvas(36, 36)
+    for qx in range(2):
+        for qy in range(2):
+            sheet.alpha_composite(art.crop((qx * 16, qy * 16, qx * 16 + 16, qy * 16 + 16)), (qx * 18, qy * 18))
+    return sheet
+
+
+def main_082():
+    save(sealed_reliquary(), 'Content/Tiles/SealedReliquary')
+    save(rootknot(), D + 'Rootknot')
+    save(burrow_tuft(), D + 'BurrowTuft')
+    save(wisp_cinder(), D + 'WispCinder')
+    save(prism_mote(), D + 'PrismMote')
+    save(tarnished_crest(), D + 'TarnishedCrest')
+    save(rime_splinter(), D + 'RimeSplinter')
+    save(withered_petal(), D + 'WitheredPetal')
+    save(starshard(), D + 'Starshard')
+
+
 if __name__ == '__main__':
     main()
+    main_082()

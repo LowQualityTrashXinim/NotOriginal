@@ -39,7 +39,8 @@ namespace NotOriginal.Common.Players
 					warned = g;
 					Main.NewText(Language.GetTextValue("Mods.NotOriginal.Progression.Rejected",
 						Language.GetTextValue("Mods.NotOriginal.Progression.Gates." + g),
-						ProgressionKeys.BossName(BiomeGateSystem.KeyOf(g))), new Color(200, 90, 255));
+						ProgressionKeys.BossName(BiomeGateSystem.KeyOf(g)),
+						ProgressionKeys.SummonHint(BiomeGateSystem.KeyOf(g))), new Color(200, 90, 255));
 				}
 			}
 			else {

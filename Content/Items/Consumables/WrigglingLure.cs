@@ -5,6 +5,7 @@ using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Templates;
+using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.NPCs.Burrowmother;
 
 namespace NotOriginal.Content.Items.Consumables
@@ -20,7 +21,7 @@ namespace NotOriginal.Content.Items.Consumables
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Worm, 3).AddIngredient(ItemID.DirtBlock, 25).AddRecipeGroup(RecipeGroupID.IronBar, 3).AddTile(TileID.WorkBenches).Register();
+			CreateRecipe().AddIngredient<BurrowTuft>(3).AddIngredient(ItemID.Worm).AddIngredient(ItemID.DirtBlock, 25).AddTile(TileID.WorkBenches).Register();
 		}
 	}
 }

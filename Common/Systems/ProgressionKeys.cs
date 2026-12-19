@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using NotOriginal.Content.Items.Consumables;
 using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.NPCs.Archivist;
 using NotOriginal.Content.NPCs.Burrowmother;
@@ -92,6 +93,32 @@ namespace NotOriginal.Common.Systems
 			Key.Cartographer => Wave6Downed.Downed(W6Boss.Cartographer),
 			_ => false
 		};
+
+		/// <summary>The item that summons this key's boss.</summary>
+		public static int SummonItem(Key key) => key switch {
+			Key.Rootwarden => ModContent.ItemType<AncientAcorn>(),
+			Key.Burrowmother => ModContent.ItemType<WrigglingLure>(),
+			Key.Gloomcap => ModContent.ItemType<LuminousSporeBulb>(),
+			Key.Matriarch => ModContent.ItemType<ShimmeringScarab>(),
+			Key.Lanternkeeper => ModContent.ItemType<UnlitLantern>(),
+			Key.Cinderbell => ModContent.ItemType<TarnishedClapper>(),
+			Key.Colossus => ModContent.ItemType<MossyEffigy>(),
+			Key.Mirrin => ModContent.ItemType<DuelistsGauntlet>(),
+			Key.Cantor => ModContent.ItemType<SirenConch>(),
+			Key.Refractor => ModContent.ItemType<PrismaticLens>(),
+			Key.Rimeheart => ModContent.ItemType<FrigidLocket>(),
+			Key.Clockwork => ModContent.ItemType<WindingKey>(),
+			Key.Archivist => ModContent.ItemType<ForbiddenIndex>(),
+			Key.Heartbloom => ModContent.ItemType<WitheredBloom>(),
+			Key.Sovereign => ModContent.ItemType<CartoucheOfKings>(),
+			Key.Herald => ModContent.ItemType<HeraldsBeacon>(),
+			Key.Penumbra => ModContent.ItemType<SmokedGlass>(),
+			Key.Cartographer => ModContent.ItemType<UnchartedMap>(),
+			_ => -1
+		};
+
+		/// <summary>One line on how to summon the boss, e.g. "Use an Ancient Acorn on the forest surface by day."</summary>
+		public static string SummonHint(Key key) => Language.GetTextValue("Mods.NotOriginal.Progression.SummonHint." + key);
 
 		/// <summary>The boss's own material. Weapons made from it carry the boss's faction bonus.</summary>
 		public static int Material(Key key) => key switch {

@@ -4,6 +4,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using NotOriginal.Common.Templates;
+using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.NPCs.Rimeheart;
 
 namespace NotOriginal.Content.Items.Consumables
@@ -23,8 +24,7 @@ namespace NotOriginal.Content.Items.Consumables
 			CreateRecipe()
 				.AddIngredient(ItemID.IceBlock, 30)
 				.AddIngredient(ItemID.HallowedBar, 5)
-				.AddIngredient(ItemID.SoulofLight, 3)
-				.AddIngredient(ItemID.SoulofNight, 3)
+				.AddIngredient<RimeSplinter>(3)
 				.AddTile(TileID.MythrilAnvil)
 				.Register();
 		}

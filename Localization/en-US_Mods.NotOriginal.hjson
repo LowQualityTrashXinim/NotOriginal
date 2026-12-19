@@ -36,7 +36,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Rootwarden
-			Use on the forest surface during the day
+			Where: the forest surface
+			When: day
+			Requires: nothing, it can be your first boss
 			'''
 		WrongPlace: The acorn stays silent. It wants the open forest, under the sun.
 	}
@@ -251,9 +253,11 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Gloomcap Sovereign
-			Use in a Glowing Mushroom biome
+			Where: a Glowing Mushroom biome
+			When: any time
+			Requires: the Eye of Cthulhu
 			'''
-		WrongPlace: The bulb dims. It needs to be among the glowing mushrooms.
+		WrongPlace: The bulb dims. It needs to be among the glowing mushrooms, after the Eye of Cthulhu.
 	}
 
 	SirenConch: {
@@ -261,7 +265,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Cantor of the Deep
-			Use at the ocean in Hardmode
+			Where: the ocean
+			When: any time
+			Requires: the Wall of Flesh (Hardmode)
 			'''
 		WrongPlace: Only the sea will answer this call, and only once the world has changed.
 	}
@@ -271,7 +277,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Archivist
-			Use in the Dungeon after Plantera has been defeated
+			Where: the Dungeon
+			When: any time
+			Requires: Plantera
 			'''
 		WrongPlace: The pages stay blank. The Dungeon's keeper sleeps until the jungle's guardian falls.
 	}
@@ -590,7 +598,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons Cinderbell
-			Use in the Underworld after Skeletron has been defeated
+			Where: the Underworld
+			When: any time
+			Requires: Skeletron
 			'''
 		WrongPlace: The clapper is silent. It wants to ring in the depths of the Underworld, once the dungeon's guardian has fallen.
 	}
@@ -600,7 +610,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons Rimeheart
-			Use in the Snow biome in Hardmode
+			Where: the Snow biome
+			When: any time
+			Requires: the Wall of Flesh (Hardmode)
 			'''
 		WrongPlace: The locket won't open anywhere warm.
 	}
@@ -610,7 +622,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Starfall Herald
-			Use high in the sky after Golem has been defeated
+			Where: space, high in the sky
+			When: any time
+			Requires: Golem
 			'''
 		WrongPlace: The beacon flickers. It needs to be closer to the stars, and the sun temple's guardian must fall first.
 	}
@@ -994,7 +1008,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Mirage Matriarch
-			Use in the Desert after the Eater of Worlds or the Brain of Cthulhu has been defeated
+			Where: the Desert
+			When: any time
+			Requires: the Eater of Worlds or the Brain of Cthulhu
 			'''
 		WrongPlace: The scarab only shimmers under desert heat, once the world's corruption has been challenged.
 	}
@@ -1004,7 +1020,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Refractor
-			Use in the Hallow
+			Where: the Hallow
+			When: any time
+			Requires: the Wall of Flesh (Hardmode)
 			'''
 		WrongPlace: The lens needs the Hallow's light to split.
 	}
@@ -1014,7 +1032,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Original
-			Use at night after Mimesis has been defeated
+			Where: anywhere
+			When: night
+			Requires: Mimesis
 			'''
 		WrongPlace: The page stays blank. Only after the last copy falls, and only at night.
 	}
@@ -2960,7 +2980,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Burrowmother
-			Use underground after King Slime
+			Where: underground
+			When: any time
+			Requires: King Slime
 			'''
 		WrongPlace: It needs to be used underground, after King Slime.
 	}
@@ -2970,7 +2992,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Lanternkeeper
-			Use on the surface at night, after the Eater of Worlds or the Brain of Cthulhu
+			Where: the surface
+			When: night
+			Requires: the Eater of Worlds or the Brain of Cthulhu
 			'''
 		WrongPlace: It needs to be lit on the surface at night, after the Eater of Worlds or the Brain of Cthulhu.
 	}
@@ -2980,7 +3004,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Verdant Colossus
-			Use in the Jungle after Skeletron
+			Where: the Jungle
+			When: any time
+			Requires: Skeletron
 			'''
 		WrongPlace: It needs to be used in the Jungle, after Skeletron.
 	}
@@ -2990,7 +3016,9 @@ Items: {
 		Tooltip:
 			'''
 			Challenges Ser Mirrin
-			Use underground in Hardmode
+			Where: underground
+			When: any time
+			Requires: the Wall of Flesh (Hardmode)
 			'''
 		WrongPlace: Throw it down underground, in Hardmode.
 	}
@@ -3000,7 +3028,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons Tick and Tock
-			Use at night after a mechanical boss
+			Where: anywhere
+			When: night
+			Requires: any mechanical boss
 			'''
 		WrongPlace: It only turns at night, after a mechanical boss.
 	}
@@ -3010,7 +3040,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Heartbloom
-			Use in the Underground Jungle after Plantera
+			Where: the Underground Jungle
+			When: any time
+			Requires: Plantera
 			'''
 		WrongPlace: It needs the Underground Jungle, after Plantera.
 	}
@@ -3020,7 +3052,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Dune Sovereign
-			Use in the Desert by day, after Golem
+			Where: the Desert
+			When: day
+			Requires: Golem
 			'''
 		WrongPlace: It needs the Desert sun, after Golem.
 	}
@@ -3030,7 +3064,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons Penumbra
-			Use at night after the Lunatic Cultist
+			Where: anywhere
+			When: night
+			Requires: the Lunatic Cultist
 			'''
 		WrongPlace: Look through it at night, after the Lunatic Cultist.
 	}
@@ -3040,7 +3076,9 @@ Items: {
 		Tooltip:
 			'''
 			Summons the Cartographer
-			Use after the Celestial Pillars
+			Where: anywhere
+			When: any time
+			Requires: the Celestial Pillars
 			'''
 		WrongPlace: The map stays blank until the Celestial Pillars fall.
 	}
@@ -3050,7 +3088,9 @@ Items: {
 		Tooltip:
 			'''
 			Calls down The Unwritten
-			Use at night after The Original
+			Where: anywhere
+			When: night
+			Requires: The Original
 			'''
 		WrongPlace: Pray at night, after The Original has fallen.
 	}
@@ -4437,6 +4477,78 @@ Items: {
 		DisplayName: Eldritch Sigil
 		Tooltip: The Cultist's seal. Something on the other side is waiting
 	}
+
+	Rootknot: {
+		DisplayName: Rootknot
+		Tooltip:
+			'''
+			Used to craft the Ancient Acorn
+			Dropped by the forest creatures of this land
+			'''
+	}
+
+	BurrowTuft: {
+		DisplayName: Burrow Tuft
+		Tooltip:
+			'''
+			Used to craft the Wriggling Lure
+			Dropped by burrowing creatures underground
+			'''
+	}
+
+	WispCinder: {
+		DisplayName: Wisp Cinder
+		Tooltip:
+			'''
+			Used to craft the Unlit Lantern
+			Dropped by the wisps and candles that wander at night
+			'''
+	}
+
+	PrismMote: {
+		DisplayName: Prism Mote
+		Tooltip:
+			'''
+			Used to craft the Prismatic Lens
+			Dropped by creatures of the Hallow
+			'''
+	}
+
+	TarnishedCrest: {
+		DisplayName: Tarnished Crest
+		Tooltip:
+			'''
+			Used to craft the Duelist's Gauntlet
+			Dropped by the echoes of knights in the caverns
+			'''
+	}
+
+	RimeSplinter: {
+		DisplayName: Rime Splinter
+		Tooltip:
+			'''
+			Used to craft the Frigid Locket
+			Dropped by creatures of the Snow biome
+			'''
+	}
+
+	WitheredPetal: {
+		DisplayName: Withered Petal
+		Tooltip:
+			'''
+			Used to craft the Withered Bloom
+			Dropped by creatures of the Jungle after Plantera
+			'''
+	}
+
+	Starshard: {
+		DisplayName: Starshard
+		Tooltip:
+			'''
+			Used to craft the Herald's Beacon
+			Dropped by creatures of the sky after Golem
+			'''
+	}
 }
 
 NPCs: {
@@ -5586,7 +5698,7 @@ Buffs: {
 		Detail:
 			'''
 			You are not welcome in {0}
-			Defeat {1} first
+			Defeat {1} first: {3}
 			Losing {2}% of max life per second
 			'''
 	}
@@ -5598,6 +5710,11 @@ Tiles: {
 		NeedNight: The altar shows only your reflection. Come back at night.
 		NeedMoonLord: The altar is dull. Something greater must fall first.
 		NeedSigil: The altar needs a Mirror Sigil.
+	}
+
+	SealedReliquary: {
+		MapEntry: Sealed Reliquary
+		Sealed: It is sealed shut. It will open when the world changes.
 	}
 }
 
@@ -5678,7 +5795,7 @@ BossChecklist: {
 	}
 
 	GloomcapSovereign: {
-		SpawnInfo: Use a [i:NotOriginal/LuminousSporeBulb] in a Glowing Mushroom biome.
+		SpawnInfo: After the Eye of Cthulhu, use a [i:NotOriginal/LuminousSporeBulb] in a Glowing Mushroom biome.
 		Despawn: The Gloomcap Sovereign withdraws into the mycelium...
 	}
 
@@ -5800,10 +5917,37 @@ Resonance: {
 }
 
 Progression: {
-	Rejected: You are not welcome in {0}. Defeat {1} first.
+	Rejected: You are not welcome in {0}. Defeat {1} first: {2}
 	Death: "{0} was rejected by {1}."
 	FactionLine: "{0}'s favour: +{1}% damage to {2} creatures"
 	ClockworkName: Tick & Tock
+
+	SummonHint: {
+		Rootwarden: use an Ancient Acorn on the forest surface by day.
+		Burrowmother: use a Wriggling Lure underground.
+		Matriarch: use a Shimmering Scarab in the Desert.
+		Lanternkeeper: use an Unlit Lantern on the surface at night.
+		Refractor: use a Prismatic Lens in the Hallow.
+		Mirrin: use a Duelist's Gauntlet underground.
+		Rimeheart: use a Frigid Locket in the Snow biome.
+		Heartbloom: use a Withered Bloom in the Underground Jungle.
+		Herald: use a Herald's Beacon high in the sky.
+	}
+
+	Available: {
+		Rootwarden: The oldest roots of the forest stir. An Ancient Acorn would wake them, and a hollow shrine somewhere on the surface keeps one.
+		Burrowmother: Something large is digging beneath your feet. An old collapsed burrow lies somewhere underground.
+		Matriarch: The desert air shimmers with things that are not there. A ruin in the sand keeps a Shimmering Scarab.
+		Lanternkeeper: A cold light walks the surface at night, looking for its lantern. An abandoned graveyard keeps one.
+		Refractor: Light itself has started to think. Somewhere in the Hallow, it waits to be focused through a Prismatic Lens.
+		Mirrin: A knight who never lost a duel walks the caverns again. Throw down a Duelist's Gauntlet underground.
+		Rimeheart: A long winter's heart has started beating in the snow.
+		Heartbloom: With Plantera gone, something else has taken root in the Underground Jungle.
+		Herald: A message is falling from the stars. Climb high enough to receive it.
+	}
+
+	ReliquariesOpen: You can hear sealed chests open on the surface, somewhere inside your head.
+	WorldGen: Abandoning old shrines
 
 	Gates: {
 		Evil: the Corruption and Crimson

@@ -22,8 +22,8 @@ namespace NotOriginal.Content.Items.Consumables
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 10).AddIngredient(ItemID.SoulofLight, 4).AddIngredient(ItemID.SoulofNight, 4)
-				.AddIngredient<EchoCrystal>(2).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 10).AddIngredient<TarnishedCrest>(3)
+				.AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 }

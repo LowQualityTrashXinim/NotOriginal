@@ -23,7 +23,8 @@ namespace NotOriginal.Content.Buffs
 				tip = Language.GetTextValue("Mods.NotOriginal.Buffs.Unwelcome.Detail",
 					Language.GetTextValue("Mods.NotOriginal.Progression.Gates." + gate),
 					ProgressionKeys.BossName(BiomeGateSystem.KeyOf(gate)),
-					(int)(gp.DrainFraction * 100f));
+					(int)(gp.DrainFraction * 100f),
+					ProgressionKeys.SummonHint(BiomeGateSystem.KeyOf(gate)));
 			}
 		}
 	}

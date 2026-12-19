@@ -6,6 +6,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Templates;
+using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.NPCs.Heartbloom;
 
 namespace NotOriginal.Content.Items.Consumables
@@ -21,7 +22,7 @@ namespace NotOriginal.Content.Items.Consumables
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.ChlorophyteBar, 6).AddIngredient(ItemID.JungleRose).AddIngredient(ItemID.LifeFruit).AddTile(TileID.MythrilAnvil).Register();
+			CreateRecipe().AddIngredient(ItemID.ChlorophyteBar, 6).AddIngredient<WitheredPetal>(3).AddIngredient(ItemID.LifeFruit).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 }

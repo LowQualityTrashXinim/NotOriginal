@@ -11,7 +11,7 @@ namespace NotOriginal.Content.Items.Consumables
 	public class LuminousSporeBulb : BossSummonItem
 	{
 		protected override int BossType => ModContent.NPCType<GloomcapSovereign>();
-		protected override bool ValidSpot(Player player) => player.ZoneGlowshroom;
+		protected override bool ValidSpot(Player player) => NPC.downedBoss1 && player.ZoneGlowshroom;
 
 		public override void SetDefaults() {
 			base.SetDefaults();

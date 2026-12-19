@@ -4,6 +4,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using NotOriginal.Common.Templates;
+using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.NPCs.Refractor;
 
 namespace NotOriginal.Content.Items.Consumables
@@ -21,9 +22,9 @@ namespace NotOriginal.Content.Items.Consumables
 
 		public override void AddRecipes() {
 			CreateRecipe()
-				.AddIngredient(ItemID.CrystalShard, 10)
+				.AddIngredient<PrismMote>(3)
 				.AddIngredient(ItemID.PixieDust, 10)
-				.AddIngredient(ItemID.SoulofLight, 5)
+				.AddIngredient(ItemID.Glass, 10)
 				.AddTile(TileID.Anvils)
 				.Register();
 		}

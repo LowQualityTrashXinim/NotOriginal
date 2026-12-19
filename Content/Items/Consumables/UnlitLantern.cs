@@ -5,6 +5,7 @@ using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Templates;
+using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.NPCs.Lanternkeeper;
 
 namespace NotOriginal.Content.Items.Consumables
@@ -20,7 +21,7 @@ namespace NotOriginal.Content.Items.Consumables
 		}
 
 		public override void AddRecipes() {
-			CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 6).AddIngredient(ItemID.Glass, 5).AddIngredient(ItemID.Bone, 10).AddIngredient(ItemID.Torch, 5)
+			CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 6).AddIngredient(ItemID.Glass, 5).AddIngredient<WispCinder>(3).AddIngredient(ItemID.Torch, 5)
 				.AddTile(TileID.Anvils).Register();
 		}
 	}

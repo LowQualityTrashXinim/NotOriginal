@@ -3,6 +3,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.NPCs.Rootwarden;
 
 namespace NotOriginal.Content.Items.Consumables
@@ -70,7 +71,7 @@ namespace NotOriginal.Content.Items.Consumables
 			CreateRecipe()
 				.AddIngredient(ItemID.Acorn, 5)
 				.AddRecipeGroup(RecipeGroupID.Wood, 20)
-				.AddIngredient(ItemID.Daybloom)
+				.AddIngredient<Rootknot>(2)
 				.AddTile(TileID.WorkBenches)
 				.Register();
 		}

@@ -23,7 +23,7 @@ namespace NotOriginal.Content.Items.Consumables
 		public override void AddRecipes() {
 			CreateRecipe()
 				.AddIngredient(ItemID.FallenStar, 15)
-				.AddIngredient<EchoCrystal>(10)
+				.AddIngredient<Starshard>(3)
 				.AddIngredient(ItemID.BeetleHusk, 3)
 				.AddTile(TileID.MythrilAnvil)
 				.Register();
