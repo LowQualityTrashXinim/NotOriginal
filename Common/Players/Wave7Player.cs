@@ -26,7 +26,6 @@ namespace NotOriginal.Common.Players
 	{
 		// ---- melee
 		public int tailwind;
-		public int tailwindTime;
 		public int bark;
 		public int barkTime;
 		public bool diving;
@@ -60,9 +59,6 @@ namespace NotOriginal.Common.Players
 		public override void ResetEffects() {
 			if (diving && Player.HeldItem.ModItem is not Content.Items.Weapons.Melee.Cratermaker) {
 				diving = false;
-			}
-			if (tailwindTime > 0 && --tailwindTime == 0) {
-				tailwind = 0;
 			}
 			if (barkTime > 0 && --barkTime == 0) {
 				bark = 0;
@@ -102,13 +98,21 @@ namespace NotOriginal.Common.Players
 			Player.GetAttackSpeed(DamageClass.Melee) += 0.06f * overwind;
 		}
 
-		public override void OnHurt(Player.HurtInfo info) {
-			tailwind = 0;
+		public override void PostUpdateBuffs() {
+			if (tailwind > 0 && !Player.HasBuff<Content.Items.Weapons.Melee.TailwindBuff>()) {
+				tailwind = 0;
+			}
 		}
 
+		public override void OnHurt(Player.HurtInfo info) {
+			tailwind = 0;
+			Player.ClearBuff(ModContent.BuffType<Content.Items.Weapons.Melee.TailwindBuff>());
+		}
+
+		/// <summary>Gale Saber: one more Tailwind stack (max 5), refreshing the buff to 2 s.</summary>
 		public void AddTailwind() {
 			tailwind = Math.Min(5, tailwind + 1);
-			tailwindTime = 120;
+			Player.AddBuff(ModContent.BuffType<Content.Items.Weapons.Melee.TailwindBuff>(), 120);
 		}
 	}
 }

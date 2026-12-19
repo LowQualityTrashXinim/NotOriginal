@@ -65,6 +65,9 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 			Projectile.localNPCHitCooldown = -1;
 		}
 
+		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) =>
+			modifiers.HitDirectionOverride = target.Center.X >= Main.player[Projectile.owner].Center.X ? 1 : -1;
+
 		public override void AI() {
 			Projectile.velocity.Y = Math.Min(Projectile.velocity.Y + 0.35f, 12f);
 			Projectile.rotation += Projectile.velocity.X * 0.05f;

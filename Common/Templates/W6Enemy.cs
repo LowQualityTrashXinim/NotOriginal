@@ -125,7 +125,8 @@ namespace NotOriginal.Common.Templates
 			float baseAngle = (player.Center - NPC.Center).ToRotation();
 			for (int i = 0; i < shot.Count; i++) {
 				float a = shot.Count == 1 ? baseAngle : baseAngle - shot.Spread / 2f + shot.Spread * i / (shot.Count - 1);
-				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, a.ToRotationVector2() * shot.Speed, type, shot.Damage / 2, 0f, Main.myPlayer, shot.Color, shot.Behaviour);
+				int p = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, a.ToRotationVector2() * shot.Speed, type, shot.Damage / 2, 0f, Main.myPlayer, shot.Color, shot.Behaviour);
+				Main.projectile[p].tileCollide = !PhaseThrough; // regular enemies' shots stop at walls; ghosts' phase like they do
 			}
 		}
 
@@ -227,7 +228,8 @@ namespace NotOriginal.Common.Templates
 			int type = shards ? ModContent.ProjectileType<HShard>() : ModContent.ProjectileType<HOrb>();
 			float off = Main.rand.NextFloat(MathHelper.TwoPi);
 			for (int i = 0; i < count; i++) {
-				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, (off + MathHelper.TwoPi * i / count).ToRotationVector2() * speed, type, damage / 2, 0f, Main.myPlayer, color);
+				int p = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, (off + MathHelper.TwoPi * i / count).ToRotationVector2() * speed, type, damage / 2, 0f, Main.myPlayer, color);
+				Main.projectile[p].tileCollide = !PhaseThrough;
 			}
 		}
 

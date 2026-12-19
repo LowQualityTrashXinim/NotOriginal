@@ -81,4 +81,20 @@ namespace NotOriginal.Content.Items.Weapons.Melee
 
 		public override bool PreDraw(ref Color lightColor) => false;
 	}
+
+	/// <summary>
+	/// Gale Saber's Tailwind. Shows how many stacks you have and how long they last (each hit refreshes it to 2 s);
+	/// the stacks themselves live on <see cref="Wave7Player.tailwind"/> and are lost when the buff ends or you're hurt.
+	/// </summary>
+	public class TailwindBuff : ModBuff
+	{
+		public override void SetStaticDefaults() {
+			Main.buffNoSave[Type] = true;
+		}
+
+		public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare) {
+			int stacks = Main.LocalPlayer.GetModPlayer<Wave7Player>().tailwind;
+			tip = Description.Format(stacks, stacks * 5, stacks * 6);
+		}
+	}
 }

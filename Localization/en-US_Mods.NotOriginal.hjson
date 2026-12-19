@@ -3159,8 +3159,9 @@ Items: {
 		DisplayName: Pebblebreaker
 		Tooltip:
 			'''
-			Hits crack enemies for 3 seconds
-			The third crack shatters them in a burst of pebbles
+			Hitting an enemy cracks it
+			The third crack shatters it: a burst for 150% damage and five bouncing pebbles
+			Cracks fade if you don't hit that enemy again within 3 seconds
 			'Rock beats everything, if you swing it hard enough'
 			'''
 	}
@@ -3170,7 +3171,8 @@ Items: {
 		Tooltip:
 			'''
 			Swings send out a gust that pushes enemies away
-			Each hit gives a stack of Tailwind, up to 5: 5% faster melee and 6% faster movement per stack
+			Hits give a stack of Tailwind, up to 5
+			For each stack of Tailwind: 5% faster melee and 6% faster movement
 			Getting hurt loses all Tailwind
 			'''
 	}
@@ -3385,8 +3387,8 @@ Items: {
 		DisplayName: Farshot Sling
 		Tooltip:
 			'''
-			Slings stones that hit harder the farther they fly
-			10% more damage for every 8 tiles travelled, up to double
+			Uses Stone Pebbles as ammo
+			Pebbles hit harder the farther they fly: 10% more damage for every 8 tiles, up to double
 			'''
 	}
 
@@ -4379,6 +4381,11 @@ Items: {
 			12% more damage and 8% more critical strike chance
 			Every 10th hit calls down a godspark for triple damage
 			'''
+	}
+
+	StonePebble: {
+		DisplayName: Stone Pebble
+		Tooltip: Ammo for slings
 	}
 }
 
@@ -5512,6 +5519,15 @@ Buffs: {
 	PrimeSeedBuff: {
 		DisplayName: Prime Seed
 		Description: A seed of the first growth is fighting for you
+	}
+
+	TailwindBuff: {
+		DisplayName: Tailwind
+		Description:
+			'''
+			{0} stacks: {1}% faster melee, {2}% faster movement
+			Lost when you're hurt
+			'''
 	}
 }
 

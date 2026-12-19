@@ -38,7 +38,7 @@ namespace NotOriginal.Common.Templates
 			}
 			Vector2 idle = IdlePosition(owner);
 			KeepTidy(owner, idle);
-			Target = FindTarget(owner, Range);
+			Target = PickTarget(owner);
 			Timer++;
 			if (Target == null) {
 				Idle(owner, idle);
@@ -48,6 +48,9 @@ namespace NotOriginal.Common.Templates
 			}
 			Animate();
 		}
+
+		/// <summary>Chooses what to attack this tick (default: the commanded target, else the nearest enemy in range).</summary>
+		protected virtual NPC PickTarget(Player owner) => FindTarget(owner, Range);
 
 		protected virtual void Idle(Player owner, Vector2 idle) {
 			MoveTowards(idle, IdleSpeed, 20f);

@@ -31,6 +31,16 @@ def farshot_sling():
     line(img, [(18, 4), (12, 9)], hexc('e0e0e0'))
     ellipse(img, (10, 7, 14, 11), STONE[3])
     outline(img, DARK)
+    # Drawn upright, then turned so the fork points forward (+x): it's held out like a gun when used.
+    return img.rotate(-90, expand=True)
+
+
+def stone_pebble():
+    img = canvas(10, 10)
+    ellipse(img, (1, 2, 8, 8), STONE[2])
+    shade_by_light(img, STONE, (-1, -1))
+    put(img, 3, 4, STONE[4])
+    outline(img, DARK)
     return img
 
 
@@ -249,6 +259,7 @@ def main():
     }
     for name, img in items.items():
         save(img, D + name)
+    save(stone_pebble(), 'Content/Items/Ammo/StonePebble')
 
 
 if __name__ == '__main__':

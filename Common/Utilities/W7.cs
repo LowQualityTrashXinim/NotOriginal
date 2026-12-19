@@ -57,5 +57,39 @@ namespace NotOriginal.Common.Utilities
 			}
 			return new Vector2(p.ai[1], p.ai[2]);
 		}
+
+		/// <summary>True if there's a clear line (no solid tiles) between two points.</summary>
+		public static bool Sees(Vector2 from, Vector2 to) => Collision.CanHitLine(from, 1, 1, to, 1, 1);
+
+		/// <summary>
+		/// Finds open air with a clear line to <paramref name="target"/>, for ranged minions that lost their line of sight.
+		/// Searches rings around the target from 4 tiles out to <paramref name="maxRadius"/>, and returns the valid spot closest to
+		/// <paramref name="from"/> on the nearest ring that has one, or null if there's none.
+		/// </summary>
+		public static Vector2? FindFiringSpot(Vector2 target, Vector2 from, float maxRadius) {
+			for (float r = 64f; r <= maxRadius; r += 32f) {
+				Vector2? best = null;
+				float bestDist = float.MaxValue;
+				int samples = Math.Max(12, (int)(r / 16f));
+				for (int i = 0; i < samples; i++) {
+					Vector2 spot = target + (MathHelper.TwoPi * i / samples).ToRotationVector2() * r;
+					if (spot.X < 16 * 40 || spot.Y < 16 * 40 || spot.X > Main.maxTilesX * 16 - 16 * 40 || spot.Y > Main.maxTilesY * 16 - 16 * 40) {
+						continue;
+					}
+					if (Collision.SolidCollision(spot - new Vector2(14f), 28, 28) || !Sees(spot, target)) {
+						continue;
+					}
+					float d = Vector2.DistanceSquared(spot, from);
+					if (d < bestDist) {
+						bestDist = d;
+						best = spot;
+					}
+				}
+				if (best != null) {
+					return best;
+				}
+			}
+			return null;
+		}
 	}
 }

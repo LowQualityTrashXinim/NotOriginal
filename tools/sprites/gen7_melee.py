@@ -5,7 +5,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from pixel import *  # noqa: F401,F403,E402
-from generate import save, ramp_pick, GOLD, STEEL, DARK, WOOD, LEAF  # noqa: E402
+from generate import save, buff_icon, ramp_pick, GOLD, STEEL, DARK, WOOD, LEAF  # noqa: E402
 from generate_wave2 import SEA, CORAL, INK, PARCH, SEA_OUT, INK_OUT  # noqa: E402
 from generate_wave3 import EMBER, FIRE, ICE, STAR, NIGHT, EMBER_OUT, ICE_OUT, sparkle  # noqa: E402
 from generate_wave4 import CHLORO, MECH, hue, rainbowize  # noqa: E402
@@ -310,6 +310,17 @@ def slime_glob():
     return img
 
 
+def tailwind_symbol():
+    """Three streaming wind lines for the Tailwind buff."""
+    img = canvas(22, 22)
+    for k, (y, x0, x1) in enumerate([(5, 3, 17), (11, 1, 20), (17, 5, 16)]):
+        line(img, [(x0, y), (x1, y)], hexc('eaffff') if k == 1 else hexc('b4dce4'), 2)
+        put(img, x1 + 1, y - 1, hexc('eaffff'))
+        put(img, x1 + 2, y - 2, hexc('b4dce4'))
+    outline(img, DARK)
+    return img
+
+
 def main():
     items = {
         'Pebblebreaker': pebblebreaker(), 'GaleSaber': gale_saber(), 'TremorCleaver': tremor_cleaver(), 'Slimesplitter': slimesplitter(),
@@ -326,6 +337,7 @@ def main():
         items[spear + 'Proj'] = spear_proj(img, 64)
     for name, img in items.items():
         save(img, D + name)
+    save(buff_icon(tailwind_symbol()), D + 'TailwindBuff')
 
 
 if __name__ == '__main__':

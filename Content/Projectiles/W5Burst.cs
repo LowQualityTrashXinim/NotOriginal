@@ -62,6 +62,18 @@ namespace NotOriginal.Content.Projectiles
 
 		public override bool? CanHitNPC(NPC target) => target.whoAmI == (int)Projectile.ai[2] - 1 ? false : null;
 
+		/// <summary>
+		/// Push enemies away from the burst's centre. The burst doesn't move, so without this Terraria knocks everything to the
+		/// right, which could throw enemies into the player. An enemy right at the centre is pushed away from the owner.
+		/// </summary>
+		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) {
+			float dx = target.Center.X - Projectile.Center.X;
+			if (Math.Abs(dx) < 8f) {
+				dx = target.Center.X - Main.player[Projectile.owner].Center.X;
+			}
+			modifiers.HitDirectionOverride = dx >= 0f ? 1 : -1;
+		}
+
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => W5.ApplyStyleDebuff(target, Style);
 
 		public override bool PreDraw(ref Color lightColor) => false;
