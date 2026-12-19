@@ -5948,6 +5948,7 @@ Progression: {
 
 	ReliquariesOpen: You can hear sealed chests open on the surface, somewhere inside your head.
 	WorldGen: Abandoning old shrines
+	MapIcon: "{0}'s abandoned shrine"
 
 	Gates: {
 		Evil: the Corruption and Crimson

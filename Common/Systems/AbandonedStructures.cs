@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Generation;
@@ -23,32 +24,36 @@ namespace NotOriginal.Common.Systems
 	{
 		/// <summary>Sealed reliquaries still waiting for Hardmode, with the key whose loot they hold.</summary>
 		static readonly List<(Point16 pos, Key key)> sealedReliquaries = new List<(Point16, Key)>();
-
-		enum Ground { Forest, Desert, Snow, Jungle }
+		/// <summary>Every structure's chest cell and boss, for the map icons.</summary>
+		public static readonly List<(Point16 pos, Key key)> structures = new List<(Point16, Key)>();
 
 		public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight) {
 			int i = tasks.FindIndex(t => t.Name.Equals("Final Cleanup"));
 			tasks.Insert(i >= 0 ? i : tasks.Count, new PassLegacy("Land of Original: Abandoned Structures", Generate));
 		}
 
-		public override void ClearWorld() => sealedReliquaries.Clear();
+		public override void ClearWorld() {
+			sealedReliquaries.Clear();
+			structures.Clear();
+		}
 
 		void Generate(GenerationProgress progress, GameConfiguration config) {
 			progress.Message = Language.GetTextValue("Mods.NotOriginal.Progression.WorldGen");
 			sealedReliquaries.Clear();
-			Try(Key.Rootwarden, () => Surface(Key.Rootwarden, Ground.Forest, TileID.LivingWood, WallID.LivingWoodUnsafe, 12));
-			Try(Key.Lanternkeeper, () => Surface(Key.Lanternkeeper, Ground.Forest, TileID.GrayBrick, WallID.GrayBrick, 0, graves: true));
-			Try(Key.Matriarch, () => Surface(Key.Matriarch, Ground.Desert, TileID.SandstoneBrick, WallID.SandstoneBrick, 1));
-			Try(Key.Burrowmother, () => Burrow());
-			Try(Key.Refractor, () => Surface(Key.Refractor, Ground.Forest, TileID.Marble, WallID.MarbleBlock, -1));
-			Try(Key.Mirrin, () => Surface(Key.Mirrin, Ground.Forest, TileID.StoneSlab, WallID.StoneSlab, -1));
-			Try(Key.Rimeheart, () => Surface(Key.Rimeheart, Ground.Snow, TileID.IceBrick, WallID.IceBrick, -1));
-			Try(Key.Heartbloom, () => Surface(Key.Heartbloom, Ground.Jungle, TileID.RichMahogany, WallID.RichMaogany, -1));
-			Try(Key.Herald, () => Surface(Key.Herald, Ground.Forest, TileID.Sunplate, WallID.DiscWall, -1));
+			structures.Clear();
+			Try(Key.Rootwarden, () => Surface(Key.Rootwarden, StructureBlueprints.Rootwarden, 12));
+			Try(Key.Lanternkeeper, () => Surface(Key.Lanternkeeper, StructureBlueprints.Lanternkeeper, 0));
+			Try(Key.Matriarch, () => Surface(Key.Matriarch, StructureBlueprints.Matriarch, 1));
+			Try(Key.Burrowmother, () => Underground(Key.Burrowmother, StructureBlueprints.Burrowmother, 0));
+			Try(Key.Refractor, () => Surface(Key.Refractor, StructureBlueprints.Refractor, -1));
+			Try(Key.Mirrin, () => Surface(Key.Mirrin, StructureBlueprints.Mirrin, -1));
+			Try(Key.Rimeheart, () => Surface(Key.Rimeheart, StructureBlueprints.Rimeheart, -1));
+			Try(Key.Heartbloom, () => Surface(Key.Heartbloom, StructureBlueprints.Heartbloom, -1));
+			Try(Key.Herald, () => Surface(Key.Herald, StructureBlueprints.Herald, -1));
 		}
 
 		void Try(Key key, Func<bool> build) {
-			for (int attempt = 0; attempt < 400; attempt++) {
+			for (int attempt = 0; attempt < 1500; attempt++) {
 				if (build()) {
 					return;
 				}
@@ -56,14 +61,7 @@ namespace NotOriginal.Common.Systems
 			Mod.Logger.Warn($"No room found for the {key} structure in this world.");
 		}
 
-		// ------------------------------------------------------------------ surface structures
-
-		static ushort GroundTile(Ground g) => g switch {
-			Ground.Desert => TileID.Sand,
-			Ground.Snow => TileID.SnowBlock,
-			Ground.Jungle => TileID.JungleGrass,
-			_ => TileID.Grass
-		};
+		// ------------------------------------------------------------------ placing a blueprint
 
 		static int SurfaceY(int x) {
 			for (int y = 40; y < Main.worldSurface + 40; y++) {
@@ -78,131 +76,101 @@ namespace NotOriginal.Common.Systems
 			return -1;
 		}
 
-		/// <summary>A small ruined shrine: floor, two pillars, a broken roof and back wall, a chest or reliquary inside.</summary>
-		bool Surface(Key key, Ground ground, ushort block, ushort wall, int chestStyle, bool graves = false) {
-			const int W = 11, H = 6;
-			int x0 = WorldGen.genRand.Next(150, Main.maxTilesX - 150 - W);
-			if (Math.Abs(x0 + W / 2 - Main.spawnTileX) < 70) {
-				return false;
-			}
-			int floor = SurfaceY(x0 + W / 2);
-			if (floor < 0 || Main.tile[x0 + W / 2, floor].TileType != GroundTile(ground)) {
-				return false;
-			}
-			for (int x = x0; x < x0 + W; x++) {
-				int y = SurfaceY(x);
-				if (y < 0 || Math.Abs(y - floor) > 3) {
-					return false;
-				}
-			}
-			// The space above has to be open (grass and plants are fine), so nothing gets cut in half.
-			for (int x = x0 - 1; x <= x0 + W; x++) {
-				for (int y = floor - H - 1; y < floor; y++) {
-					Tile t = Main.tile[x, y];
-					if ((t.HasTile && !Main.tileCut[t.TileType] && t.TileType != GroundTile(ground) && t.TileType != TileID.Dirt
-						&& t.TileType != TileID.Sand && t.TileType != TileID.Mud) || t.LiquidAmount > 0) {
+		static bool Natural(ushort type) => type == TileID.Dirt || type == TileID.Stone || type == TileID.Grass || type == TileID.Sand
+			|| type == TileID.Mud || type == TileID.JungleGrass || type == TileID.SnowBlock || type == TileID.IceBlock || type == TileID.ClayBlock
+			|| type == TileID.HardenedSand || type == TileID.Sandstone || type == TileID.Copper || type == TileID.Tin || type == TileID.Iron
+			|| type == TileID.Lead || type == TileID.Silver || type == TileID.Tungsten || Main.tileCut[type];
+
+		/// <summary>True if every cell the layout touches can be replaced: natural ground, plants or air, no liquid, no built walls.</summary>
+		static bool Clear(Blueprint bp, int left, int top) {
+			for (int y = 0; y < bp.Rows.Length; y++) {
+				for (int x = 0; x < bp.Rows[y].Length; x++) {
+					if (bp.Rows[y][x] == ' ') {
+						continue;
+					}
+					int i = left + x, j = top + y;
+					if (!WorldGen.InWorld(i, j, 20)) {
+						return false;
+					}
+					Tile t = Main.tile[i, j];
+					if ((t.HasTile && !Natural(t.TileType)) || t.LiquidAmount > 0 || Main.wallHouse[t.WallType]) {
 						return false;
 					}
 				}
 			}
-			if (TooClose(x0, floor)) {
-				return false;
-			}
-
-			// Clear, then lay the floor and fill under it so it doesn't float.
-			for (int x = x0; x < x0 + W; x++) {
-				for (int y = floor - H; y < floor; y++) {
-					WorldGen.KillTile(x, y, noItem: true);
-					WorldGen.KillWall(x, y);
-				}
-				WorldGen.KillTile(x, floor, noItem: true);
-				WorldGen.PlaceTile(x, floor, block, mute: true, forced: true);
-				for (int y = floor + 1; y < floor + 8 && !Main.tile[x, y].HasTile; y++) {
-					WorldGen.PlaceTile(x, y, TileID.Dirt, mute: true, forced: true);
-				}
-			}
-			for (int y = floor - 4; y < floor; y++) {
-				WorldGen.PlaceTile(x0, y, block, mute: true, forced: true);
-				WorldGen.PlaceTile(x0 + W - 1, y, block, mute: true, forced: true);
-			}
-			for (int x = x0; x < x0 + W; x++) {
-				if (WorldGen.genRand.NextBool(4) && x != x0 && x != x0 + W - 1) {
-					continue; // fallen-in roof
-				}
-				WorldGen.PlaceTile(x, floor - 5, block, mute: true, forced: true);
-			}
-			for (int x = x0 + 1; x < x0 + W - 1; x++) {
-				for (int y = floor - 4; y < floor; y++) {
-					if (!WorldGen.genRand.NextBool(3)) {
-						WorldGen.PlaceWall(x, y, wall, mute: true);
-					}
-				}
-			}
-			int cx = x0 + W / 2 - 1;
-			if (graves) {
-				WorldGen.PlaceObject(x0 + 2, floor - 1, TileID.Tombstones, mute: true, style: 0);
-				WorldGen.PlaceObject(x0 + W - 4, floor - 1, TileID.Tombstones, mute: true, style: 1);
-			}
-			if (chestStyle >= 0) {
-				return PlaceChest(cx, floor - 1, chestStyle, key);
-			}
-			WorldGen.PlaceObject(cx, floor - 1, ModContent.TileType<SealedReliquary>(), mute: true);
-			if (Main.tile[cx, floor - 1].TileType != ModContent.TileType<SealedReliquary>()) {
-				return false;
-			}
-			sealedReliquaries.Add((new Point16(cx, floor - 1), key));
 			return true;
 		}
 
-		// ------------------------------------------------------------------ Burrowmother's collapsed burrow
-
-		bool Burrow() {
-			const int W = 16, H = 7;
-			int x0 = WorldGen.genRand.Next(200, Main.maxTilesX - 200 - W);
-			int top = WorldGen.genRand.Next((int)Main.worldSurface + 25, (int)Main.rockLayer - H - 5);
-			if (TooClose(x0, top)) {
+		bool Surface(Key key, Blueprint bp, int chestStyle) {
+			int w = bp.Width;
+			int left = WorldGen.genRand.Next(160, Main.maxTilesX - 160 - w);
+			int mid = left + w / 2;
+			if (Math.Abs(mid - Main.spawnTileX) < 80) {
 				return false;
 			}
-			// Mostly plain dirt and stone, away from the Dungeon, the Jungle, evil biomes and other structures.
-			int solid = 0;
-			for (int x = x0 - 2; x < x0 + W + 2; x++) {
-				for (int y = top - 2; y < top + H + 2; y++) {
-					Tile t = Main.tile[x, y];
-					if (Main.wallHouse[t.WallType] || t.LiquidAmount > 0) {
-						return false;
-					}
-					if (t.HasTile) {
-						if (t.TileType != TileID.Dirt && t.TileType != TileID.Stone && t.TileType != TileID.ClayBlock
-							&& t.TileType != TileID.Copper && t.TileType != TileID.Tin && t.TileType != TileID.Iron && t.TileType != TileID.Lead) {
-							return false;
-						}
+			int floor = SurfaceY(mid);
+			if (floor < 0 || Main.tile[mid, floor].TileType != bp.Ground) {
+				return false;
+			}
+			// Fairly level ground under the whole floor row.
+			for (int x = 0; x < bp.Rows[bp.FloorRow].Length; x++) {
+				if (bp.At(x, bp.FloorRow) == ' ') {
+					continue;
+				}
+				int y = SurfaceY(left + x);
+				if (y < 0 || Math.Abs(y - floor) > 4) {
+					return false;
+				}
+			}
+			if (TooClose(mid, floor) || !Clear(bp, left, floor - bp.FloorRow)) {
+				return false;
+			}
+			return Finish(key, bp.Build(left, floor), chestStyle);
+		}
+
+		bool Underground(Key key, Blueprint bp, int chestStyle) {
+			int w = bp.Width;
+			int left = WorldGen.genRand.Next(200, Main.maxTilesX - 200 - w);
+			int floor = WorldGen.genRand.Next((int)Main.worldSurface + 30, (int)Main.rockLayer - 5);
+			int top = floor - bp.FloorRow;
+			if (TooClose(left + w / 2, floor) || !Clear(bp, left, top)) {
+				return false;
+			}
+			// Mostly solid rock and dirt around it, so it reads as a dug-out den rather than part of a cave.
+			int solid = 0, cells = 0;
+			for (int x = -2; x < w + 2; x++) {
+				for (int y = -2; y < bp.Rows.Length + 2; y++) {
+					cells++;
+					if (Main.tile[left + x, top + y].HasTile) {
 						solid++;
 					}
 				}
 			}
-			if (solid < (W + 4) * (H + 4) * 3 / 4) {
+			if (solid < cells * 3 / 4) {
 				return false;
 			}
-			// Carve a flat-bottomed oval room.
-			int floor = top + H - 1;
-			for (int x = x0; x < x0 + W; x++) {
-				double dx = (x - (x0 + W / 2.0)) / (W / 2.0);
-				int height = (int)(H * Math.Sqrt(Math.Max(0, 1 - dx * dx))) + 1;
-				for (int y = floor - height; y < floor; y++) {
-					WorldGen.KillTile(x, y, noItem: true);
-					WorldGen.PlaceWall(x, y, WallID.DirtUnsafe, mute: true);
-				}
-				if (!Main.tile[x, floor].HasTile) {
-					WorldGen.PlaceTile(x, floor, TileID.Dirt, mute: true, forced: true);
+			return Finish(key, bp.Build(left, floor), chestStyle);
+		}
+
+		/// <summary>Puts the chest (or a Sealed Reliquary for a Hardmode boss) at the layout's chest cell and records the structure.</summary>
+		bool Finish(Key key, Point16 at, int chestStyle) {
+			if (at.X < 0) {
+				return false;
+			}
+			if (chestStyle >= 0) {
+				if (!PlaceChest(at.X, at.Y, chestStyle, key)) {
+					return false;
 				}
 			}
-			// Old wooden supports.
-			for (int bx = x0 + 3; bx < x0 + W - 3; bx += 5) {
-				for (int y = floor - 1; y > floor - H && !Main.tile[bx, y].HasTile; y--) {
-					WorldGen.PlaceTile(bx, y, TileID.WoodenBeam, mute: true, forced: true);
+			else {
+				WorldGen.PlaceObject(at.X, at.Y, ModContent.TileType<SealedReliquary>(), mute: true);
+				if (Main.tile[at.X, at.Y].TileType != ModContent.TileType<SealedReliquary>()) {
+					return false;
 				}
+				sealedReliquaries.Add((at, key));
 			}
-			return PlaceChest(x0 + W / 2 - 1, floor - 1, 0, Key.Burrowmother);
+			structures.Add((at, key));
+			return true;
 		}
 
 		// ------------------------------------------------------------------ chests and loot
@@ -214,8 +182,8 @@ namespace NotOriginal.Common.Systems
 					return true;
 				}
 			}
-			foreach (var (pos, _) in sealedReliquaries) {
-				if (Math.Abs(pos.X - x) < 60) {
+			foreach (var (pos, _) in structures) {
+				if (Math.Abs(pos.X - x) < 60 && Math.Abs(pos.Y - y) < 60) {
 					return true;
 				}
 			}
@@ -312,6 +280,11 @@ namespace NotOriginal.Common.Systems
 				list.Add(new TagCompound { ["x"] = pos.X, ["y"] = pos.Y, ["key"] = key.ToString() });
 			}
 			tag["reliquaries"] = list;
+			List<TagCompound> all = new List<TagCompound>();
+			foreach (var (pos, key) in structures) {
+				all.Add(new TagCompound { ["x"] = pos.X, ["y"] = pos.Y, ["key"] = key.ToString() });
+			}
+			tag["structures"] = all;
 		}
 
 		public override void LoadWorldData(TagCompound tag) {
@@ -320,6 +293,29 @@ namespace NotOriginal.Common.Systems
 				if (Enum.TryParse(t.GetString("key"), out Key key)) {
 					sealedReliquaries.Add((new Point16(t.GetShort("x"), t.GetShort("y")), key));
 				}
+			}
+			structures.Clear();
+			foreach (TagCompound t in tag.GetList<TagCompound>("structures")) {
+				if (Enum.TryParse(t.GetString("key"), out Key key)) {
+					structures.Add((new Point16(t.GetShort("x"), t.GetShort("y")), key));
+				}
+			}
+		}
+
+		public override void NetSend(BinaryWriter writer) {
+			writer.Write((byte)structures.Count);
+			foreach (var (pos, key) in structures) {
+				writer.Write(pos.X);
+				writer.Write(pos.Y);
+				writer.Write((byte)key);
+			}
+		}
+
+		public override void NetReceive(BinaryReader reader) {
+			structures.Clear();
+			int n = reader.ReadByte();
+			for (int i = 0; i < n; i++) {
+				structures.Add((new Point16(reader.ReadInt16(), reader.ReadInt16()), (Key)reader.ReadByte()));
 			}
 		}
 	}

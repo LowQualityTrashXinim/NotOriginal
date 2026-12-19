@@ -126,18 +126,21 @@ Each recipe keeps its old ingredients and adds 4–6 of the new material. The Du
 The mod now tells you who to fight and how:
 - **Gate messages** name the boss, its summon item and where to use it: *"You are not welcome in the Underworld. Defeat Burrowmother first: use a Wriggling Lure underground."* The Unwelcome debuff's tooltip says the same.
 - **Announcements:** each gate boss gets a one-time chat line when it can first be summoned (Rootwarden a few seconds into a new world, Burrowmother after King Slime, and so on). The pre-Hardmode lines hint at the boss's abandoned structure.
-- **Abandoned structures** (new worlds only), one per gate boss, each holding its summon item and the summon material for a second one, plus a few potions:
+- **Abandoned structures** (new worlds only), one per gate boss, each holding its summon item, the summon material for a second one, and a few potions. Since v0.8.3 each has its own shape and materials, and its own bright accent blocks so it stands out on the map. Once you've seen a structure's spot, the map shows the boss's summon item there; hover it for the name.
 
 | Boss | Structure | Where |
 |---|---|---|
-| Rootwarden | living wood shrine, Living Wood Chest | forest surface |
-| Lanternkeeper | grey brick shrine with two graves | forest surface |
-| Mirage Matriarch | sandstone ruin | desert surface |
-| Burrowmother | collapsed burrow with wooden supports | underground (dirt layer) |
-| Refractor, Ser Mirrin, Herald | marble, stone slab and sunplate shrines with a **Sealed Reliquary** | forest surface |
-| Rimeheart | ice brick shrine with a Sealed Reliquary | snow surface |
-| Heartbloom | mahogany shrine with a Sealed Reliquary | jungle surface |
+| Rootwarden | hollow living wood stump with a leaf crown and roots | forest surface |
+| Lanternkeeper | grey brick chapel with a bell tower, side room, fence and lamp posts | forest surface |
+| Mirage Matriarch | sandstone step pyramid with gold floor, flanked by two obelisks | desert surface |
+| Burrowmother | wide dug-out den with wooden beams and a platform | underground (dirt layer) |
+| Refractor | marble pavilion with a glass dome and a gemspark floor | forest surface |
+| Ser Mirrin | stone slab keep with two crenellated towers | forest surface |
+| Rimeheart | tall ice brick spire with a sapphire light | snow surface |
+| Heartbloom | mahogany shrine under living mahogany canopies | jungle surface |
+| Starfall Herald | sunplate observatory dome with cloud tufts | forest surface |
 
+  The layouts are drawn as text in `Common/Systems/StructureBlueprints.cs` (legend at the top of the file), so they're easy to edit.
   A Sealed Reliquary can't be opened, mined or blown up before Hardmode. When Hardmode starts, every reliquary becomes a gold chest and the chat says *"You can hear sealed chests open on the surface, somewhere inside your head."*
 - **Mob drops:** creatures of each gate boss's area drop its summon material, so old worlds and repeat fights work too (1 in 5 for this mod's creatures, 1 in 10 for vanilla ones):
 
