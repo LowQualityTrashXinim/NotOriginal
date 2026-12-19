@@ -41,7 +41,10 @@ namespace NotOriginal.Common.Systems
 			progress.Message = Language.GetTextValue("Mods.NotOriginal.Progression.WorldGen");
 			sealedReliquaries.Clear();
 			structures.Clear();
-			Try(Key.Rootwarden, () => Surface(Key.Rootwarden, StructureBlueprints.Rootwarden, 12));
+			// The first boss's shrine sits within walking distance of spawn; anywhere else only if there's no room there.
+			if (!Try(Key.Rootwarden, () => Surface(Key.Rootwarden, StructureBlueprints.Rootwarden, 12, nearSpawn: true), quiet: true)) {
+				Try(Key.Rootwarden, () => Surface(Key.Rootwarden, StructureBlueprints.Rootwarden, 12));
+			}
 			Try(Key.Lanternkeeper, () => Surface(Key.Lanternkeeper, StructureBlueprints.Lanternkeeper, 0));
 			Try(Key.Matriarch, () => Surface(Key.Matriarch, StructureBlueprints.Matriarch, 1));
 			Try(Key.Burrowmother, () => Underground(Key.Burrowmother, StructureBlueprints.Burrowmother, 0));
@@ -49,16 +52,19 @@ namespace NotOriginal.Common.Systems
 			Try(Key.Mirrin, () => Surface(Key.Mirrin, StructureBlueprints.Mirrin, -1));
 			Try(Key.Rimeheart, () => Surface(Key.Rimeheart, StructureBlueprints.Rimeheart, -1));
 			Try(Key.Heartbloom, () => Surface(Key.Heartbloom, StructureBlueprints.Heartbloom, -1));
-			Try(Key.Herald, () => Surface(Key.Herald, StructureBlueprints.Herald, -1));
+			Try(Key.Herald, () => SkyIsland(Key.Herald, StructureBlueprints.Herald, -1));
 		}
 
-		void Try(Key key, Func<bool> build) {
+		bool Try(Key key, Func<bool> build, bool quiet = false) {
 			for (int attempt = 0; attempt < 1500; attempt++) {
 				if (build()) {
-					return;
+					return true;
 				}
 			}
-			Mod.Logger.Warn($"No room found for the {key} structure in this world.");
+			if (!quiet) {
+				Mod.Logger.Warn($"No room found for the {key} structure in this world.");
+			}
+			return false;
 		}
 
 		// ------------------------------------------------------------------ placing a blueprint
@@ -101,11 +107,14 @@ namespace NotOriginal.Common.Systems
 			return true;
 		}
 
-		bool Surface(Key key, Blueprint bp, int chestStyle) {
+		/// <param name="nearSpawn">Place it 45 to 220 tiles to either side of the spawn point instead of anywhere.</param>
+		bool Surface(Key key, Blueprint bp, int chestStyle, bool nearSpawn = false) {
 			int w = bp.Width;
-			int left = WorldGen.genRand.Next(160, Main.maxTilesX - 160 - w);
-			int mid = left + w / 2;
-			if (Math.Abs(mid - Main.spawnTileX) < 80) {
+			int mid = nearSpawn
+				? Main.spawnTileX + WorldGen.genRand.Next(45, 221) * (WorldGen.genRand.NextBool() ? 1 : -1)
+				: WorldGen.genRand.Next(160 + w / 2, Main.maxTilesX - 160 - w / 2);
+			int left = mid - w / 2;
+			if (left < 160 || left + w > Main.maxTilesX - 160 || (!nearSpawn && Math.Abs(mid - Main.spawnTileX) < 80)) {
 				return false;
 			}
 			int floor = SurfaceY(mid);
@@ -126,6 +135,55 @@ namespace NotOriginal.Common.Systems
 				return false;
 			}
 			return Finish(key, bp.Build(left, floor), chestStyle);
+		}
+
+		/// <summary>Raises a new floating island of dirt, grass and cloud high above the surface and builds on top of it.</summary>
+		bool SkyIsland(Key key, Blueprint bp, int chestStyle) {
+			int w = bp.Width;
+			int radius = w / 2 + 7;
+			int cx = WorldGen.genRand.Next(250, Main.maxTilesX - 250);
+			int floor = WorldGen.genRand.Next(Math.Max(60, (int)(Main.worldSurface * 0.15)), (int)(Main.worldSurface * 0.35));
+			int depth = 12;
+			int top = floor - bp.Rows.Length;
+			// The whole box (island, structure and some margin) must be open sky, well clear of the ground and other islands.
+			for (int x = cx - radius - 6; x <= cx + radius + 6; x++) {
+				if (SurfaceY(x) is int ground && ground >= 0 && ground < floor + depth + 30) {
+					return false;
+				}
+				for (int y = top - 8; y <= floor + depth + 8; y++) {
+					if (!WorldGen.InWorld(x, y, 30) || Main.tile[x, y].HasTile || Main.tile[x, y].WallType != 0 || Main.tile[x, y].LiquidAmount > 0) {
+						return false;
+					}
+				}
+			}
+			if (TooClose(cx, floor)) {
+				return false;
+			}
+			for (int x = cx - radius; x <= cx + radius; x++) {
+				double dx = (x - cx) / (double)radius;
+				int d = (int)(depth * Math.Sqrt(Math.Max(0, 1 - dx * dx))) + WorldGen.genRand.Next(-1, 2);
+				for (int y = floor; y <= floor + d; y++) {
+					// Grass on top, dirt inside, a skin of cloud underneath and round the rim.
+					ushort type = y == floor ? TileID.Grass : (y >= floor + d - 2 || Math.Abs(dx) > 0.9 ? TileID.Cloud : TileID.Dirt);
+					WorldGen.PlaceTile(x, y, type, mute: true, forced: true);
+					if (y > floor && type == TileID.Dirt) {
+						WorldGen.PlaceWall(x, y, WallID.DirtUnsafe, mute: true);
+					}
+				}
+			}
+			// A few cloud puffs hanging off the underside.
+			for (int n = 0; n < 4; n++) {
+				int px = cx + WorldGen.genRand.Next(-radius + 4, radius - 4);
+				int py = floor + depth - 1 + WorldGen.genRand.Next(0, 3);
+				for (int x = px - 2; x <= px + 2; x++) {
+					for (int y = py; y <= py + 1; y++) {
+						if (!Main.tile[x, y].HasTile) {
+							WorldGen.PlaceTile(x, y, TileID.Cloud, mute: true, forced: true);
+						}
+					}
+				}
+			}
+			return Finish(key, bp.Build(cx - w / 2, floor), chestStyle);
 		}
 
 		bool Underground(Key key, Blueprint bp, int chestStyle) {

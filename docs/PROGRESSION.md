@@ -130,7 +130,7 @@ The mod now tells you who to fight and how:
 
 | Boss | Structure | Where |
 |---|---|---|
-| Rootwarden | hollow living wood stump with a leaf crown and roots | forest surface |
+| Rootwarden | hollow living wood stump with a leaf crown and roots | forest surface, 45–220 tiles from spawn |
 | Lanternkeeper | grey brick chapel with a bell tower, side room, fence and lamp posts | forest surface |
 | Mirage Matriarch | sandstone step pyramid with gold floor, flanked by two obelisks | desert surface |
 | Burrowmother | wide dug-out den with wooden beams and a platform | underground (dirt layer) |
@@ -138,7 +138,7 @@ The mod now tells you who to fight and how:
 | Ser Mirrin | stone slab keep with two crenellated towers | forest surface |
 | Rimeheart | tall ice brick spire with a sapphire light | snow surface |
 | Heartbloom | mahogany shrine under living mahogany canopies | jungle surface |
-| Starfall Herald | sunplate observatory dome with cloud tufts | forest surface |
+| Starfall Herald | sunplate observatory dome with cloud tufts, on its own floating island | the sky (space height, so the Herald's Beacon works right there) |
 
   The layouts are drawn as text in `Common/Systems/StructureBlueprints.cs` (legend at the top of the file), so they're easy to edit.
   A Sealed Reliquary can't be opened, mined or blown up before Hardmode. When Hardmode starts, every reliquary becomes a gold chest and the chat says *"You can hear sealed chests open on the surface, somewhere inside your head."*
