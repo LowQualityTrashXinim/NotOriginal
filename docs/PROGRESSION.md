@@ -133,7 +133,7 @@ The mod now tells you who to fight and how:
 | Rootwarden | hollow living wood stump with a leaf crown and roots | forest surface, 45–220 tiles from spawn |
 | Lanternkeeper | grey brick chapel with a bell tower, side room, fence and lamp posts | forest surface |
 | Mirage Matriarch | sandstone step pyramid with gold floor, flanked by two obelisks | desert surface |
-| Burrowmother | wide dug-out den with wooden beams and a platform | underground (dirt layer) |
+| Burrowmother | a warren: a 56-wide den with beams, platforms and topaz lamps, plus five winding tunnels running sideways and down into the caverns, each ending in a chamber with pots | straight under spawn, near the bottom of the underground layer |
 | Refractor | marble pavilion with a glass dome and a gemspark floor | forest surface |
 | Ser Mirrin | stone slab keep with two crenellated towers | forest surface |
 | Rimeheart | tall ice brick spire with a sapphire light | snow surface |

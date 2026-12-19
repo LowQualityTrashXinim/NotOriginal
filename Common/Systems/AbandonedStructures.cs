@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Generation;
@@ -47,7 +48,10 @@ namespace NotOriginal.Common.Systems
 			}
 			Try(Key.Lanternkeeper, () => Surface(Key.Lanternkeeper, StructureBlueprints.Lanternkeeper, 0));
 			Try(Key.Matriarch, () => Surface(Key.Matriarch, StructureBlueprints.Matriarch, 1));
-			Try(Key.Burrowmother, () => Underground(Key.Burrowmother, StructureBlueprints.Burrowmother, 0));
+			// Burrowmother's warren is dug straight under spawn, low in the underground layer, with tunnels into the caverns.
+			if (!Try(Key.Burrowmother, () => Warren(Key.Burrowmother, StructureBlueprints.Burrowmother, 0, force: false), quiet: true)) {
+				Try(Key.Burrowmother, () => Warren(Key.Burrowmother, StructureBlueprints.Burrowmother, 0, force: true));
+			}
 			Try(Key.Refractor, () => Surface(Key.Refractor, StructureBlueprints.Refractor, -1));
 			Try(Key.Mirrin, () => Surface(Key.Mirrin, StructureBlueprints.Mirrin, -1));
 			Try(Key.Rimeheart, () => Surface(Key.Rimeheart, StructureBlueprints.Rimeheart, -1));
@@ -186,28 +190,84 @@ namespace NotOriginal.Common.Systems
 			return Finish(key, bp.Build(cx - w / 2, floor), chestStyle);
 		}
 
-		bool Underground(Key key, Blueprint bp, int chestStyle) {
+		/// <summary>
+		/// Burrowmother's warren: the den sits under the spawn point near the bottom of the underground layer, and
+		/// winding tunnels run out of it, sideways and down into the caverns, each ending in a small chamber with pots.
+		/// </summary>
+		/// <param name="force">Build even if something other than natural ground is in the way (the last resort).</param>
+		bool Warren(Key key, Blueprint bp, int chestStyle, bool force) {
 			int w = bp.Width;
-			int left = WorldGen.genRand.Next(200, Main.maxTilesX - 200 - w);
-			int floor = WorldGen.genRand.Next((int)Main.worldSurface + 30, (int)Main.rockLayer - 5);
-			int top = floor - bp.FloorRow;
-			if (TooClose(left + w / 2, floor) || !Clear(bp, left, top)) {
+			int left = Main.spawnTileX - w / 2 + WorldGen.genRand.Next(-15, 16);
+			int floor = WorldGen.genRand.Next((int)Main.rockLayer - 25, (int)Main.rockLayer - 3);
+			int top = floor - bp.Rows.Length;
+			if (top < Main.worldSurface + 8 || (!force && !Clear(bp, left, floor - bp.FloorRow))) {
 				return false;
 			}
-			// Mostly solid rock and dirt around it, so it reads as a dug-out den rather than part of a cave.
-			int solid = 0, cells = 0;
-			for (int x = -2; x < w + 2; x++) {
-				for (int y = -2; y < bp.Rows.Length + 2; y++) {
-					cells++;
-					if (Main.tile[left + x, top + y].HasTile) {
-						solid++;
+			if (!Finish(key, bp.Build(left, floor), chestStyle)) {
+				return false;
+			}
+			int mid = floor - bp.FloorRow / 2;
+			Tunnel(left + 1, mid, -1f, 0.25f);
+			Tunnel(left + w - 2, mid, 1f, 0.25f);
+			Tunnel(left + 8, floor - 1, -0.6f, 0.8f);
+			Tunnel(left + w - 9, floor - 1, 0.6f, 0.8f);
+			Tunnel(left + w / 2 + 12, floor - 1, 0.1f, 1f);
+			return true;
+		}
+
+		/// <summary>Digs a winding 3–5 tile wide tunnel and ends it in a small chamber with pots and a torch.</summary>
+		static void Tunnel(int x, int y, float dx, float dy) {
+			Vector2 pos = new Vector2(x, y);
+			Vector2 dir = Vector2.Normalize(new Vector2(dx, dy));
+			int length = WorldGen.genRand.Next(50, 91);
+			for (int step = 0; step < length; step++) {
+				Carve((int)pos.X, (int)pos.Y, WorldGen.genRand.Next(1, 3));
+				dir = Vector2.Normalize(dir.RotatedBy(WorldGen.genRand.NextFloat(-0.35f, 0.35f)) + new Vector2(0f, 0.04f));
+				pos += dir;
+				if (!WorldGen.InWorld((int)pos.X, (int)pos.Y, 40) || pos.Y > Main.rockLayer + 60) {
+					break;
+				}
+			}
+			Chamber((int)pos.X, (int)pos.Y);
+		}
+
+		static void Carve(int cx, int cy, int r) {
+			for (int x = cx - r; x <= cx + r; x++) {
+				for (int y = cy - r; y <= cy + r; y++) {
+					if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > r * r + 1 || !WorldGen.InWorld(x, y, 30)) {
+						continue;
+					}
+					Tile t = Main.tile[x, y];
+					if (t.HasTile && !Natural(t.TileType)) {
+						continue;
+					}
+					WorldGen.KillTile(x, y, noItem: true);
+					if (t.WallType == 0) {
+						WorldGen.PlaceWall(x, y, WallID.DirtUnsafe, mute: true);
 					}
 				}
 			}
-			if (solid < cells * 3 / 4) {
-				return false;
+		}
+
+		static void Chamber(int cx, int cy) {
+			for (int x = cx - 6; x <= cx + 6; x++) {
+				for (int y = cy - 4; y <= cy + 2; y++) {
+					float ex = (x - cx) / 6f, ey = (y - cy) / 4f;
+					if (ex * ex + ey * ey <= 1f) {
+						Carve(x, y, 0);
+					}
+				}
 			}
-			return Finish(key, bp.Build(left, floor), chestStyle);
+			// Level floor under the middle, then pots on it and a torch on the wall.
+			int floorY = cy + 3;
+			for (int x = cx - 4; x <= cx + 4; x++) {
+				if (!Main.tile[x, floorY].HasTile) {
+					WorldGen.PlaceTile(x, floorY, TileID.Dirt, mute: true, forced: true);
+				}
+			}
+			WorldGen.PlacePot(cx - 3, floorY - 1, TileID.Pots, WorldGen.genRand.Next(4));
+			WorldGen.PlacePot(cx + 2, floorY - 1, TileID.Pots, WorldGen.genRand.Next(4));
+			WorldGen.PlaceTile(cx, floorY - 3, TileID.Torches, mute: true);
 		}
 
 		/// <summary>Puts the chest (or a Sealed Reliquary for a Hardmode boss) at the layout's chest cell and records the structure.</summary>
