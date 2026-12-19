@@ -43,24 +43,27 @@ namespace NotOriginal.Common.Systems
 			sealedReliquaries.Clear();
 			structures.Clear();
 			// The first boss's shrine sits within walking distance of spawn; anywhere else only if there's no room there.
-			if (!Try(Key.Rootwarden, () => Surface(Key.Rootwarden, StructureBlueprints.Rootwarden, 12, nearSpawn: true), quiet: true)) {
-				Try(Key.Rootwarden, () => Surface(Key.Rootwarden, StructureBlueprints.Rootwarden, 12));
+			if (!Stages(Key.Rootwarden, (stage, mid) => Surface(Key.Rootwarden, StructureBlueprints.Rootwarden, 12, stage, mid, nearSpawn: true), quiet: true)) {
+				Stages(Key.Rootwarden, (stage, mid) => Surface(Key.Rootwarden, StructureBlueprints.Rootwarden, 12, stage, mid));
 			}
-			Try(Key.Lanternkeeper, () => Surface(Key.Lanternkeeper, StructureBlueprints.Lanternkeeper, 0));
-			Try(Key.Matriarch, () => Surface(Key.Matriarch, StructureBlueprints.Matriarch, 1));
+			Stages(Key.Lanternkeeper, (stage, mid) => Surface(Key.Lanternkeeper, StructureBlueprints.Lanternkeeper, 0, stage, mid));
+			Stages(Key.Matriarch, (stage, mid) => Surface(Key.Matriarch, StructureBlueprints.Matriarch, 1, stage, mid));
 			// Burrowmother's warren is dug straight under spawn, low in the underground layer, with tunnels into the caverns.
 			if (!Try(Key.Burrowmother, () => Warren(Key.Burrowmother, StructureBlueprints.Burrowmother, 0, force: false), quiet: true)) {
 				Try(Key.Burrowmother, () => Warren(Key.Burrowmother, StructureBlueprints.Burrowmother, 0, force: true));
 			}
-			Try(Key.Refractor, () => Surface(Key.Refractor, StructureBlueprints.Refractor, -1));
-			Try(Key.Mirrin, () => Surface(Key.Mirrin, StructureBlueprints.Mirrin, -1));
-			Try(Key.Rimeheart, () => Surface(Key.Rimeheart, StructureBlueprints.Rimeheart, -1));
-			Try(Key.Heartbloom, () => Surface(Key.Heartbloom, StructureBlueprints.Heartbloom, -1));
-			Try(Key.Herald, () => SkyIsland(Key.Herald, StructureBlueprints.Herald, -1));
+			Mushroom(Key.Gloomcap, StructureBlueprints.Gloomcap, 0);
+			Stages(Key.Refractor, (stage, mid) => Surface(Key.Refractor, StructureBlueprints.Refractor, -1, stage, mid));
+			Stages(Key.Mirrin, (stage, mid) => Surface(Key.Mirrin, StructureBlueprints.Mirrin, -1, stage, mid));
+			Stages(Key.Rimeheart, (stage, mid) => Surface(Key.Rimeheart, StructureBlueprints.Rimeheart, -1, stage, mid));
+			Stages(Key.Heartbloom, (stage, mid) => Surface(Key.Heartbloom, StructureBlueprints.Heartbloom, -1, stage, mid));
+			if (!Try(Key.Herald, () => SkyIsland(Key.Herald, StructureBlueprints.Herald, -1, relaxed: false), quiet: true)) {
+				Try(Key.Herald, () => SkyIsland(Key.Herald, StructureBlueprints.Herald, -1, relaxed: true));
+			}
 		}
 
 		bool Try(Key key, Func<bool> build, bool quiet = false) {
-			for (int attempt = 0; attempt < 1500; attempt++) {
+			for (int attempt = 0; attempt < 3000; attempt++) {
 				if (build()) {
 					return true;
 				}
@@ -71,17 +74,64 @@ namespace NotOriginal.Common.Systems
 			return false;
 		}
 
+		/// <summary>
+		/// Keeps trying until a structure fits, loosening the rules as it goes: random spots with strict rules, then random
+		/// spots that may clear trees and accept rougher ground, then looser still, and finally every column of the world
+		/// in turn. Only if all of that fails is the structure left out (and the log says so).
+		/// </summary>
+		/// <param name="build">Takes the stage (0 to 3) and, on the last stage, the column to try (-1 = pick at random).</param>
+		bool Stages(Key key, Func<int, int, bool> build, bool quiet = false) {
+			int[] attempts = { 1500, 2500, 4000 };
+			for (int stage = 0; stage < attempts.Length; stage++) {
+				for (int n = 0; n < attempts[stage]; n++) {
+					if (build(stage, -1)) {
+						return true;
+					}
+				}
+			}
+			int start = WorldGen.genRand.Next(160, Main.maxTilesX - 160);
+			for (int k = 0; k < Main.maxTilesX; k += 3) {
+				int mid = 160 + (start - 160 + k) % (Main.maxTilesX - 320);
+				if (build(3, mid)) {
+					return true;
+				}
+			}
+			if (!quiet) {
+				Mod.Logger.Warn($"No room found for the {key} structure in this world, even with the loosest rules.");
+			}
+			return false;
+		}
+
 		// ------------------------------------------------------------------ placing a blueprint
 
+		/// <summary>
+		/// The ground's surface in a column, or -1 if it's under water. Floating islands are skipped: a solid layer with
+		/// a long drop of open air under it isn't the ground.
+		/// </summary>
 		static int SurfaceY(int x) {
-			for (int y = 40; y < Main.worldSurface + 40; y++) {
+			int y = 40;
+			while (y < Main.worldSurface + 40) {
 				Tile t = Main.tile[x, y];
-				if (t.HasTile && Main.tileSolid[t.TileType] && !Main.tileSolidTop[t.TileType]) {
-					return y;
-				}
 				if (t.LiquidAmount > 0) {
 					return -1;
 				}
+				if (t.HasTile && Main.tileSolid[t.TileType] && !Main.tileSolidTop[t.TileType]) {
+					int below = y + 1;
+					while (below < y + 60 && Main.tile[x, below].HasTile) {
+						below++;
+					}
+					int air = 0;
+					while (air < 12 && !Main.tile[x, below + air].HasTile && Main.tile[x, below + air].LiquidAmount == 0) {
+						air++;
+					}
+					// Only high up: a thin crust over a cave lower down is still the ground.
+					if (air < 12 || below >= y + 60 || y > Main.worldSurface * 0.5) {
+						return y;
+					}
+					y = below + air;
+					continue;
+				}
+				y++;
 			}
 			return -1;
 		}
@@ -89,10 +139,15 @@ namespace NotOriginal.Common.Systems
 		static bool Natural(ushort type) => type == TileID.Dirt || type == TileID.Stone || type == TileID.Grass || type == TileID.Sand
 			|| type == TileID.Mud || type == TileID.JungleGrass || type == TileID.SnowBlock || type == TileID.IceBlock || type == TileID.ClayBlock
 			|| type == TileID.HardenedSand || type == TileID.Sandstone || type == TileID.Copper || type == TileID.Tin || type == TileID.Iron
-			|| type == TileID.Lead || type == TileID.Silver || type == TileID.Tungsten || Main.tileCut[type];
+			|| type == TileID.Lead || type == TileID.Silver || type == TileID.Tungsten || type == TileID.Gold || type == TileID.Platinum
+			|| type == TileID.MushroomGrass || type == TileID.Silt || type == TileID.Slush || type == TileID.CorruptGrass
+			|| type == TileID.CrimsonGrass || Main.tileCut[type];
+
+		/// <summary>Trees, cacti and giant mushrooms: things an axe takes down.</summary>
+		static bool Tree(ushort type) => Main.tileAxe[type];
 
 		/// <summary>True if every cell the layout touches can be replaced: natural ground, plants or air, no liquid, no built walls.</summary>
-		static bool Clear(Blueprint bp, int left, int top) {
+		static bool Clear(Blueprint bp, int left, int top, bool cutTrees = false) {
 			for (int y = 0; y < bp.Rows.Length; y++) {
 				for (int x = 0; x < bp.Rows[y].Length; x++) {
 					if (bp.Rows[y][x] == ' ') {
@@ -103,7 +158,8 @@ namespace NotOriginal.Common.Systems
 						return false;
 					}
 					Tile t = Main.tile[i, j];
-					if ((t.HasTile && !Natural(t.TileType)) || t.LiquidAmount > 0 || Main.wallHouse[t.WallType]) {
+					bool removable = !t.HasTile || Natural(t.TileType) || (cutTrees && Tree(t.TileType));
+					if (!removable || t.LiquidAmount > 0 || Main.wallHouse[t.WallType]) {
 						return false;
 					}
 				}
@@ -111,47 +167,170 @@ namespace NotOriginal.Common.Systems
 			return true;
 		}
 
+		/// <summary>Removes every whole tree (or cactus) that reaches into the layout, so no stump or floating top is left.</summary>
+		static void CutTrees(Blueprint bp, int left, int top) {
+			Stack<Point16> open = new Stack<Point16>();
+			for (int y = 0; y < bp.Rows.Length; y++) {
+				for (int x = 0; x < bp.Rows[y].Length; x++) {
+					if (bp.Rows[y][x] != ' ' && Main.tile[left + x, top + y].HasTile && Tree(Main.tile[left + x, top + y].TileType)) {
+						open.Push(new Point16(left + x, top + y));
+					}
+				}
+			}
+			int budget = 4000;
+			while (open.Count > 0 && budget-- > 0) {
+				Point16 p = open.Pop();
+				Tile t = Main.tile[p.X, p.Y];
+				if (!t.HasTile || !Tree(t.TileType)) {
+					continue;
+				}
+				t.ClearTile();
+				open.Push(new Point16(p.X + 1, p.Y));
+				open.Push(new Point16(p.X - 1, p.Y));
+				open.Push(new Point16(p.X, p.Y + 1));
+				open.Push(new Point16(p.X, p.Y - 1));
+			}
+		}
+
+		/// <summary>The surface tiles that count as this layout's biome.</summary>
+		static bool GroundMatches(ushort ground, ushort type) => ground switch {
+			TileID.Grass => type == TileID.Grass,
+			TileID.Sand => type == TileID.Sand || type == TileID.HardenedSand || type == TileID.Sandstone,
+			TileID.SnowBlock => type == TileID.SnowBlock || type == TileID.IceBlock,
+			TileID.JungleGrass => type == TileID.JungleGrass || type == TileID.Mud,
+			_ => type == ground
+		};
+
+		/// <summary>A real desert, not a beach: deserts have hardened sand and sandstone under the sand.</summary>
+		static bool IsDesert(int x, int surface) {
+			int count = 0;
+			for (int dx = -12; dx <= 12; dx += 6) {
+				for (int y = surface; y < surface + 90; y++) {
+					ushort type = Main.tile[x + dx, y].TileType;
+					if (Main.tile[x + dx, y].HasTile && (type == TileID.HardenedSand || type == TileID.Sandstone)) {
+						count++;
+					}
+				}
+			}
+			return count >= 25;
+		}
+
+		/// <param name="stage">0 strict, 1 may cut trees and accept rougher ground, 2 looser still, 3 the final sweep.</param>
+		/// <param name="fixedMid">The column to try on the final sweep, or -1 for a random one.</param>
 		/// <param name="nearSpawn">Place it 45 to 220 tiles to either side of the spawn point instead of anywhere.</param>
-		bool Surface(Key key, Blueprint bp, int chestStyle, bool nearSpawn = false) {
+		bool Surface(Key key, Blueprint bp, int chestStyle, int stage, int fixedMid, bool nearSpawn = false) {
 			int w = bp.Width;
-			int mid = nearSpawn
-				? Main.spawnTileX + WorldGen.genRand.Next(45, 221) * (WorldGen.genRand.NextBool() ? 1 : -1)
+			int tolerance = stage switch { 0 => 4, 1 => 6, 2 => 10, _ => 14 };
+			bool cutTrees = stage >= 1;
+			int mid = fixedMid >= 0 ? fixedMid
+				: nearSpawn ? Main.spawnTileX + WorldGen.genRand.Next(45, 221) * (WorldGen.genRand.NextBool() ? 1 : -1)
 				: WorldGen.genRand.Next(160 + w / 2, Main.maxTilesX - 160 - w / 2);
+			if (nearSpawn && fixedMid >= 0 && Math.Abs(fixedMid - Main.spawnTileX) is < 45 or > 220) {
+				return false;
+			}
 			int left = mid - w / 2;
 			if (left < 160 || left + w > Main.maxTilesX - 160 || (!nearSpawn && Math.Abs(mid - Main.spawnTileX) < 80)) {
 				return false;
 			}
 			int floor = SurfaceY(mid);
-			if (floor < 0 || Main.tile[mid, floor].TileType != bp.Ground) {
+			if (floor < 0 || !GroundMatches(bp.Ground, Main.tile[mid, floor].TileType)) {
 				return false;
 			}
-			// Fairly level ground under the whole floor row.
+			if (bp.Ground == TileID.Sand && !IsDesert(mid, floor)) {
+				return false;
+			}
+			// Mostly the right biome and fairly level ground under the whole floor row.
+			int columns = 0, matching = 0;
 			for (int x = 0; x < bp.Rows[bp.FloorRow].Length; x++) {
 				if (bp.At(x, bp.FloorRow) == ' ') {
 					continue;
 				}
 				int y = SurfaceY(left + x);
-				if (y < 0 || Math.Abs(y - floor) > 4) {
+				if (y < 0 || Math.Abs(y - floor) > tolerance) {
 					return false;
 				}
+				columns++;
+				if (GroundMatches(bp.Ground, Main.tile[left + x, y].TileType)) {
+					matching++;
+				}
 			}
-			if (TooClose(mid, floor) || !Clear(bp, left, floor - bp.FloorRow)) {
+			if (matching * 10 < columns * (stage >= 2 ? 5 : 7)) {
 				return false;
+			}
+			int top = floor - bp.FloorRow;
+			if ((stage < 2 ? TooClose(mid, floor) : Overlaps(mid, floor, w)) || !Clear(bp, left, top, cutTrees)) {
+				return false;
+			}
+			if (cutTrees) {
+				CutTrees(bp, left, top);
 			}
 			return Finish(key, bp.Build(left, floor), chestStyle);
 		}
 
+		/// <summary>True if another structure's chest is close enough that the two would run into each other.</summary>
+		static bool Overlaps(int x, int y, int width) {
+			foreach (var (pos, _) in structures) {
+				if (Math.Abs(pos.X - x) < width + 10 && Math.Abs(pos.Y - y) < 30) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/// <summary>
+		/// Gloomcap Sovereign's mushroom house, built into a glowing mushroom biome (wherever its mushroom grass is),
+		/// trying spot after spot until one fits.
+		/// </summary>
+		bool Mushroom(Key key, Blueprint bp, int chestStyle) {
+			// Every patch of mushroom grass in the world, on a coarse grid.
+			List<Point16> spots = new List<Point16>();
+			for (int x = 200; x < Main.maxTilesX - 200; x += 4) {
+				for (int y = (int)Main.worldSurface; y < Main.maxTilesY - 220; y += 4) {
+					if (Main.tile[x, y].HasTile && Main.tile[x, y].TileType == TileID.MushroomGrass) {
+						spots.Add(new Point16(x, y));
+					}
+				}
+			}
+			int w = bp.Width;
+			for (int n = 0; n < 6000 && spots.Count > 0; n++) {
+				Point16 s = spots[WorldGen.genRand.Next(spots.Count)];
+				bool loose = n > 3000;
+				int left = s.X - w / 2, floor = s.Y + WorldGen.genRand.Next(-4, 5);
+				int top = floor - bp.FloorRow;
+				// The floor must rest mostly on mushroom grass and mud, inside the biome.
+				int ground = 0;
+				for (int x = 0; x < w; x++) {
+					Tile t = Main.tile[left + x, floor + 1];
+					if (t.HasTile && (t.TileType == TileID.MushroomGrass || t.TileType == TileID.Mud)) {
+						ground++;
+					}
+				}
+				if (ground * 10 < w * (loose ? 4 : 7) || (loose ? Overlaps(s.X, floor, w) : TooClose(s.X, floor)) || !Clear(bp, left, top, cutTrees: true)) {
+					continue;
+				}
+				CutTrees(bp, left, top);
+				if (Finish(key, bp.Build(left, floor), chestStyle)) {
+					return true;
+				}
+			}
+			Mod.Logger.Warn(spots.Count == 0
+				? $"No glowing mushroom biome found for the {key} structure."
+				: $"No room found for the {key} structure in this world's mushroom biomes.");
+			return false;
+		}
+
 		/// <summary>Raises a new floating island of dirt, grass and cloud high above the surface and builds on top of it.</summary>
-		bool SkyIsland(Key key, Blueprint bp, int chestStyle) {
+		/// <param name="relaxed">Allow a lower island and a smaller clear margin.</param>
+		bool SkyIsland(Key key, Blueprint bp, int chestStyle, bool relaxed) {
 			int w = bp.Width;
 			int radius = w / 2 + 7;
 			int cx = WorldGen.genRand.Next(250, Main.maxTilesX - 250);
-			int floor = WorldGen.genRand.Next(Math.Max(60, (int)(Main.worldSurface * 0.15)), (int)(Main.worldSurface * 0.35));
+			int floor = WorldGen.genRand.Next(Math.Max(60, (int)(Main.worldSurface * 0.15)), (int)(Main.worldSurface * (relaxed ? 0.4 : 0.35)));
 			int depth = 12;
 			int top = floor - bp.Rows.Length;
 			// The whole box (island, structure and some margin) must be open sky, well clear of the ground and other islands.
 			for (int x = cx - radius - 6; x <= cx + radius + 6; x++) {
-				if (SurfaceY(x) is int ground && ground >= 0 && ground < floor + depth + 30) {
+				if (SurfaceY(x) is int ground && ground >= 0 && ground < floor + depth + (relaxed ? 15 : 30)) {
 					return false;
 				}
 				for (int y = top - 8; y <= floor + depth + 8; y++) {
@@ -337,6 +516,9 @@ namespace NotOriginal.Common.Systems
 					break;
 				case Key.Matriarch:
 					Put(ItemID.AntlionMandible, 3); Put(ItemID.SandBlock, 25); Put(ItemID.LesserHealingPotion, 5); Put(ItemID.BuilderPotion, 2);
+					break;
+				case Key.Gloomcap:
+					Put(ItemID.GlowingMushroom, 15); Put(ItemID.Lens, 2); Put(ItemID.LesserHealingPotion, 5); Put(ItemID.SpelunkerPotion, 2);
 					break;
 				case Key.Lanternkeeper:
 					Put(ModContent.ItemType<WispCinder>(), 3); Put(ItemID.Glass, 5); Put(ItemID.Torch, 10); Put(ItemID.NightOwlPotion, 2);

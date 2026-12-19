@@ -126,7 +126,7 @@ Each recipe keeps its old ingredients and adds 4–6 of the new material. The Du
 The mod now tells you who to fight and how:
 - **Gate messages** name the boss, its summon item and where to use it: *"You are not welcome in the Underworld. Defeat Burrowmother first: use a Wriggling Lure underground."* The Unwelcome debuff's tooltip says the same.
 - **Announcements:** each gate boss gets a one-time chat line when it can first be summoned (Rootwarden a few seconds into a new world, Burrowmother after King Slime, and so on). The pre-Hardmode lines hint at the boss's abandoned structure.
-- **Abandoned structures** (new worlds only), one per gate boss, each holding its summon item, the summon material for a second one, and a few potions. Since v0.8.3 each has its own shape and materials, and its own bright accent blocks so it stands out on the map. Once you've seen a structure's spot, the map shows the boss's summon item there; hover it for the name.
+- **Abandoned structures** (new worlds only), one per gate boss plus one for Gloomcap Sovereign, each holding its summon item, the summon material for a second one, and a few potions. Since v0.8.3 each has its own shape and materials, and its own bright accent blocks so it stands out on the map. Once you've seen a structure's spot, the map shows the boss's summon item there; hover it for the name.
 
 | Boss | Structure | Where |
 |---|---|---|
@@ -134,11 +134,14 @@ The mod now tells you who to fight and how:
 | Lanternkeeper | grey brick chapel with a bell tower, side room, fence and lamp posts | forest surface |
 | Mirage Matriarch | sandstone step pyramid with gold floor, flanked by two obelisks | desert surface |
 | Burrowmother | a warren: a 56-wide den with beams, platforms and topaz lamps, plus five winding tunnels running sideways and down into the caverns, each ending in a chamber with pots | straight under spawn, near the bottom of the underground layer |
+| Gloomcap Sovereign | mushroom house under a wide mushroom cap with sapphire lights | inside a glowing mushroom biome |
 | Refractor | marble pavilion with a glass dome and a gemspark floor | forest surface |
 | Ser Mirrin | stone slab keep with two crenellated towers | forest surface |
 | Rimeheart | tall ice brick spire with a sapphire light | snow surface |
 | Heartbloom | mahogany shrine under living mahogany canopies | jungle surface |
 | Starfall Herald | sunplate observatory dome with cloud tufts, on its own floating island | the sky (space height, so the Herald's Beacon works right there) |
+
+  Placement keeps trying until each structure fits: strict rules first, then it may clear trees and accept rougher ground, then looser rules, and finally it sweeps every column of the world. Deserts are told apart from beaches by the hardened sand and sandstone under them, and floating islands are never mistaken for the ground.
 
   The layouts are drawn as text in `Common/Systems/StructureBlueprints.cs` (legend at the top of the file), so they're easy to edit.
   A Sealed Reliquary can't be opened, mined or blown up before Hardmode. When Hardmode starts, every reliquary becomes a gold chest and the chat says *"You can hear sealed chests open on the surface, somewhere inside your head."*

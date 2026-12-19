@@ -113,7 +113,7 @@ namespace NotOriginal.Common.Systems
 					if (At(x, FloorRow) == ' ') {
 						continue;
 					}
-					for (int j = floorY + 1; j < floorY + 12 && !Main.tile[left + x, j].HasTile; j++) {
+					for (int j = floorY + 1; j < floorY + 16 && !Main.tile[left + x, j].HasTile; j++) {
 						WorldGen.PlaceTile(left + x, j, TileID.Dirt, mute: true, forced: true);
 					}
 				}
@@ -352,6 +352,25 @@ namespace NotOriginal.Common.Systems
 				"     #......C......#",
 				"   ###################",
 				"  #####################"
+			}
+		};
+
+		public static readonly Blueprint Gloomcap = new Blueprint {
+			FloorRow = 9,
+			BlockA = TileID.MushroomBlock, BlockB = TileID.MushroomGrass, Accent = TileID.SapphireGemspark, AccentBare = TileID.SapphireGemspark, Leaves = TileID.MushroomBlock,
+			WallA = WallID.Mushroom, WallB = WallID.Mushroom, Fence = WallID.Mushroom, TorchStyle = 1,
+			Ground = 0,
+			Rows = new[] {
+				"      /#########\\",
+				"    /#############\\",
+				"  /#################\\",
+				" ##g####g#####g####g##",
+				"       #:::::::#",
+				"       #:t:::t:#",
+				"       #:::::::#",
+				"       #:::::::#",
+				"       .:::C:::.",
+				"  ==================="
 			}
 		};
 	}

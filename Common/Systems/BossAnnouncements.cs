@@ -19,9 +19,9 @@ namespace NotOriginal.Common.Systems
 	{
 		public static readonly Color Color = new Color(150, 200, 255);
 
-		/// <summary>The key bosses that open gates; only they are announced.</summary>
+		/// <summary>The bosses with an abandoned structure: the ones that open gates, plus Gloomcap.</summary>
 		static readonly Key[] Announced = {
-			Key.Rootwarden, Key.Burrowmother, Key.Matriarch, Key.Lanternkeeper,
+			Key.Rootwarden, Key.Burrowmother, Key.Gloomcap, Key.Matriarch, Key.Lanternkeeper,
 			Key.Refractor, Key.Mirrin, Key.Rimeheart, Key.Heartbloom, Key.Herald
 		};
 
@@ -31,6 +31,7 @@ namespace NotOriginal.Common.Systems
 		static bool Available(Key key) => key switch {
 			Key.Rootwarden => true,
 			Key.Burrowmother => NPC.downedSlimeKing,
+			Key.Gloomcap => NPC.downedBoss1,
 			Key.Matriarch or Key.Lanternkeeper => NPC.downedBoss2,
 			Key.Refractor or Key.Mirrin or Key.Rimeheart => Main.hardMode,
 			Key.Heartbloom => NPC.downedPlantBoss,
