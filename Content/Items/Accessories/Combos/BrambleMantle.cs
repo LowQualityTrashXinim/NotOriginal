@@ -11,6 +11,6 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 		protected override int[] Parts => new[] { ModContent.ItemType<CactusShell>(), ModContent.ItemType<BriarMantle>() };
 		protected override int Rarity => ItemRarityID.Orange;
 		protected override (int item, int stack) Extra => (ItemID.Stinger, 15);
-		protected override void Synergy(Player player, ComboPlayer c) { c.brambleMantle = true; player.statDefense += 6; }
+		protected override void Synergy(Player player, ComboPlayer c) { c.brambleMantle = true; player.statDefense += 4; }
 	}
 }

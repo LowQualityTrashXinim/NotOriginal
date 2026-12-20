@@ -11,6 +11,6 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 		protected override int[] Parts => new[] { ModContent.ItemType<GoldTooth>(), ModContent.ItemType<MagpieFeather>() };
 		protected override int Rarity => ItemRarityID.Blue;
 		protected override (int item, int stack) Extra => (ItemID.GoldCoin, 5);
-		protected override void Synergy(Player player, ComboPlayer c) { c.misersTooth = true; player.GetCritChance(DamageClass.Generic) += 4; }
+		protected override void Synergy(Player player, ComboPlayer c) { c.misersTooth = true; }
 	}
 }

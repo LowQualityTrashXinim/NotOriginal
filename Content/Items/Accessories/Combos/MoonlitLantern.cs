@@ -11,6 +11,6 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 		protected override int[] Parts => new[] { ModContent.ItemType<MothDustPouch>(), ModContent.ItemType<FireflyLocket>() };
 		protected override int Rarity => ItemRarityID.Cyan;
 		protected override (int item, int stack) Extra => (ItemID.FireflyinaBottle, 3);
-		protected override void Synergy(Player player, ComboPlayer c) { player.GetCritChance(DamageClass.Generic) += 10; }
+		protected override void Synergy(Player player, ComboPlayer c) { c.moonlitLantern = true; player.GetCritChance(DamageClass.Generic) += 4; }
 	}
 }

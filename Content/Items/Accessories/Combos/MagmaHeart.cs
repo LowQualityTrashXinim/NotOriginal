@@ -11,6 +11,6 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 		protected override int[] Parts => new[] { ModContent.ItemType<EmberPouch>(), ModContent.ItemType<ObsidianHeart>() };
 		protected override int Rarity => ItemRarityID.Orange;
 		protected override (int item, int stack) Extra => (ItemID.HellstoneBar, 15);
-		protected override void Synergy(Player player, ComboPlayer c) { player.statDefense += 8; player.buffImmune[BuffID.OnFire] = player.buffImmune[BuffID.Burning] = true; player.lavaMax += 120; }
+		protected override void Synergy(Player player, ComboPlayer c) { c.magmaHeart = true; player.statDefense += 6; player.buffImmune[BuffID.OnFire] = player.buffImmune[BuffID.Burning] = true; }
 	}
 }

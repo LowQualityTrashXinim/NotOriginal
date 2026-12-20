@@ -5298,8 +5298,9 @@ Items: {
 		Tooltip:
 			'''
 			Lucky Pebble and Bone Dice in one
-			+10% critical strike chance
+			+6% critical strike chance
 			Bone Dice never rolls the bad 1
+			Every hit has a 1 in 25 chance to hit the jackpot: x5 damage
 			'''
 	}
 
@@ -5308,8 +5309,11 @@ Items: {
 		Tooltip:
 			'''
 			Mushroom Charm and Rooted Sandals in one
-			+4 defense
-			+2 life regeneration per second
+			+2 defense
+			Standing still for 2s plants a hearth where you stand (one at a time)
+			Within 6 tiles of your hearth:
+			[+] +3 life regeneration per second
+			[+] +6 defense
 			'''
 	}
 
@@ -5319,7 +5323,9 @@ Items: {
 			'''
 			Gold Tooth and Magpie Feather in one
 			Gold Tooth's coin bonus rises to +60%
-			+4% critical strike chance
+			Picking up coins gilds you for 5s:
+			[+] +8% damage
+			[+] +4 defense
 			'''
 	}
 
@@ -5328,8 +5334,9 @@ Items: {
 		Tooltip:
 			'''
 			Cactus Shell and Briar Mantle in one
-			+6 defense
+			+4 defense
 			Enemies that touch you are also Poisoned for 5s
+			Getting hit throws 6 thorns around you, each dealing 25 damage (raised by your damage bonuses) (CD: 1s)
 			'''
 	}
 
@@ -5338,9 +5345,11 @@ Items: {
 		Tooltip:
 			'''
 			Ember Pouch and Obsidian Heart in one
-			+8 defense
+			+6 defense
 			Immune to On Fire! and Burning
-			+2s of lava immunity
+			Getting hit erupts in magma around you:
+			[+] Deals 3x the damage you took (at least 40, raised by your damage bonuses) to enemies within 6 tiles
+			[+] Sets them On Fire for 5s
 			'''
 	}
 
@@ -5349,9 +5358,10 @@ Items: {
 		Tooltip:
 			'''
 			Titan Grip and Venom Gland in one
-			+12% melee critical strike chance
-			If the hit is melee or whip damage type:
-			[+] Hits on enemies with Venom deal x1.2 damage
+			+8% melee critical strike chance
+			If the hit is melee or whip damage type and the enemy has Venom:
+			[+] The hit deals x1.2 damage
+			[+] 1 in 4 chance to burst, dealing 30% of the hit's damage and spreading Venom to enemies within 5 tiles
 			'''
 	}
 
@@ -5360,7 +5370,9 @@ Items: {
 		Tooltip:
 			'''
 			Gearwork Gauntlet and Gearbox in one
-			+12% attack speed
+			+8% attack speed
+			Every 20th hit overclocks you for 4s:
+			[+] +25% attack speed
 			'''
 	}
 
@@ -5369,8 +5381,9 @@ Items: {
 		Tooltip:
 			'''
 			Bandolier and Meridian Line in one
-			+15% ranged critical strike chance
+			+10% ranged critical strike chance
 			+8% ranged damage
+			Ranged hits on enemies more than 40 tiles away always crit
 			'''
 	}
 
@@ -5380,7 +5393,9 @@ Items: {
 			'''
 			Arcane Prism and Mana Thimble in one
 			+60 maximum mana
-			+10% magic critical strike chance
+			+6% magic critical strike chance
+			While your mana is full:
+			[+] Magic hits deal x1.15 damage
 			'''
 	}
 
@@ -5389,8 +5404,9 @@ Items: {
 		Tooltip:
 			'''
 			Plume Quill and Errant Quill in one
-			+12% magic damage
-			+6% critical strike chance
+			+8% magic damage
+			Magic critical hits write a footnote on the enemy
+			The 5th footnote bursts in ink, dealing 200% of the hit's damage to enemies within 5 tiles
 			'''
 	}
 
@@ -5399,7 +5415,8 @@ Items: {
 		Tooltip:
 			'''
 			Hunter's Whistle and Pollinator's Wreath in one
-			+2 minion slots
+			+1 minion slot
+			Whip hits release 3 bees, each dealing 50% of the hit's damage (CD: 0.5s)
 			'''
 	}
 
@@ -5408,8 +5425,10 @@ Items: {
 		Tooltip:
 			'''
 			Beetle Carapace and Turtle Shell Pendant in one
-			+12 defense
-			Take 10% less damage
+			+10 defense
+			Take 8% less damage
+			While below 50% life:
+			[+] Enemies that hit you take the damage you took and are knocked away
 			'''
 	}
 
@@ -5418,8 +5437,10 @@ Items: {
 		Tooltip:
 			'''
 			Feather Anklet and Pixie Charm in one
-			+20% movement speed
+			+15% movement speed
 			+2 jump speed
+			While in the air:
+			[+] +12% damage
 			'''
 	}
 
@@ -5428,9 +5449,10 @@ Items: {
 		Tooltip:
 			'''
 			Frostbite Spurs and Static Coil in one
-			+12% movement speed
+			+10% movement speed
 			While moving faster than 20 mph:
 			[+] +15% damage
+			[+] Every 1s, a static spark jumps to the nearest enemy within 25 tiles, dealing 40 damage (raised by your damage bonuses) and Chilling it for 2s
 			'''
 	}
 
@@ -5442,6 +5464,7 @@ Items: {
 			+5% critical strike chance
 			If the enemy is Chilled:
 			[+] Your hits on it deal x1.25 damage
+			[+] 1 in 6 chance to shatter, dealing 75% of the hit's damage to enemies within 4 tiles
 			'''
 	}
 
@@ -5450,8 +5473,9 @@ Items: {
 		Tooltip:
 			'''
 			Retaliation Spring and Retribution Coil in one
-			+12 defense
-			+5% damage
+			+10 defense
+			Getting hit winds the coil
+			Your next hit releases it as a shockwave, dealing 2x the damage you took (at least 50, raised by your damage bonuses) to enemies within 7 tiles
 			'''
 	}
 
@@ -5460,7 +5484,10 @@ Items: {
 		Tooltip:
 			'''
 			Sun Disk Amulet and Penumbral Shroud in one
-			+12% damage
+			+6% damage
+			Sun Disk Amulet gives both halves at all times:
+			[+] By day you also get its night bonus (+5% critical strike chance)
+			[+] At night you also get its day bonus (+10% damage)
 			'''
 	}
 
@@ -5469,7 +5496,9 @@ Items: {
 		Tooltip:
 			'''
 			Echo Charm and Tuning Peg in one
-			+12% damage
+			+8% damage
+			Hitting the same enemy 10 times in a row (each within 1s of the last) rings it:
+			[+] A burst dealing 150% of the hit's damage to enemies within 6 tiles
 			'''
 	}
 
@@ -5478,8 +5507,10 @@ Items: {
 		Tooltip:
 			'''
 			Acorn Locket and Heartbeat Drum in one
-			+30 maximum life
-			+2 life regeneration per second
+			+20 maximum life
+			Picking up a heart quickens the drum for 5s:
+			[+] +10% damage
+			[+] +4 life regeneration per second
 			'''
 	}
 
@@ -5488,8 +5519,10 @@ Items: {
 		Tooltip:
 			'''
 			Granite Core and Marble Laurel in one
-			+8 defense
-			+8% damage
+			+6 defense
+			+6% damage
+			While below 50% life: +10 defense
+			While above 90% life: +10% critical strike chance
 			'''
 	}
 
@@ -5498,8 +5531,11 @@ Items: {
 		Tooltip:
 			'''
 			Mycelial Locket and Mycelial Network in one
-			+2 life regeneration per second
-			+8% damage
+			+1 life regeneration per second
+			+6% damage
+			Killing an enemy (CD: 0.5s):
+			[+] Heals you 4 life
+			[+] Bursts into a spore cloud dealing 50 damage (raised by your damage bonuses) to enemies within 5 tiles
 			'''
 	}
 
@@ -5508,8 +5544,9 @@ Items: {
 		Tooltip:
 			'''
 			Ambusher's Veil and Mirage Cloak in one
-			+12% critical strike chance
+			+10% critical strike chance
 			+10% movement speed
+			Getting hit makes you fade: +1s of invincibility (CD: 10s)
 			'''
 	}
 
@@ -5518,8 +5555,10 @@ Items: {
 		Tooltip:
 			'''
 			Quake Boots and Sandbag Belt in one
-			+8 defense
+			+6 defense
 			+10% movement speed (cancels the Sandbag Belt's slow)
+			Landing after falling faster than 50 mph:
+			[+] +15 defense for 3s
 			'''
 	}
 
@@ -5528,7 +5567,8 @@ Items: {
 		Tooltip:
 			'''
 			Wisp in a Jar and Wisp Ward in one
-			+10% damage
+			+6% damage
+			Every 2s, a second wisp fires a homing flame at the nearest enemy within 31 tiles, dealing 40 damage (raised by your damage bonuses)
 			'''
 	}
 
@@ -5537,8 +5577,8 @@ Items: {
 		Tooltip:
 			'''
 			Bone Rattle and Puppeteer's Strings in one
-			+18% summon damage
-			+1 minion slot
+			+12% summon damage
+			Minion and sentry hits have a 1 in 10 chance to make a bone spike burst under the enemy, dealing 100% of the hit's damage
 			'''
 	}
 
@@ -5547,7 +5587,9 @@ Items: {
 		Tooltip:
 			'''
 			Crystal Heart Locket and Scarab Brooch in one
-			+12 defense
+			+8 defense
+			Getting hit hardens your carapace for 4s:
+			[+] +20 defense
 			'''
 	}
 
@@ -5556,7 +5598,8 @@ Items: {
 		Tooltip:
 			'''
 			Refracting Lens and Spectrum Lens in one
-			+12% ranged and magic critical strike chance
+			+8% ranged and magic critical strike chance
+			Every 3rd ranged or magic projectile hit splits into 3 homing prism bolts, each dealing 30% of the hit's damage
 			'''
 	}
 
@@ -5566,6 +5609,7 @@ Items: {
 			'''
 			Sand Timer and Gyroscope in one
 			+18% attack speed
+			Every 20s, rewind: heal 20% of the damage you took in the last 5s
 			'''
 	}
 
@@ -5574,7 +5618,9 @@ Items: {
 		Tooltip:
 			'''
 			Moth Dust Pouch and Firefly Locket in one
-			+10% critical strike chance
+			+4% critical strike chance
+			At night: +10% critical strike chance
+			Critical hits on Confused enemies deal x1.3 critical damage
 			'''
 	}
 
@@ -5583,8 +5629,9 @@ Items: {
 		Tooltip:
 			'''
 			Thorny Corsage and Sunleaf Bloom in one
-			+40 maximum life
-			+1 life regeneration per second
+			+30 maximum life
+			Healing 10 or more life at once makes you bloom for 5s:
+			[+] +12% damage
 			'''
 	}
 
@@ -5593,8 +5640,11 @@ Items: {
 		Tooltip:
 			'''
 			Tidepool Charm and Snowglobe in one
-			+10 defense
-			+6% damage
+			+6 defense
+			While in water, or outside in the rain:
+			[+] +10% damage
+			[+] +10 defense
+			[+] Every 4s, lightning strikes the nearest enemy within 30 tiles, dealing 80 damage (raised by your damage bonuses)
 			'''
 	}
 
@@ -5603,8 +5653,8 @@ Items: {
 		Tooltip:
 			'''
 			Comet Tail and Phoenix Plume in one
-			+15% movement speed
-			+6% damage
+			+10% movement speed
+			While flying with wings, every 0.5s a star falls on the nearest enemy within 37 tiles, dealing 60 damage (raised by your damage bonuses)
 			'''
 	}
 
@@ -5613,8 +5663,9 @@ Items: {
 		Tooltip:
 			'''
 			Duelist's Sash and Challenge Gauntlet in one
-			+12 defense
-			+8% damage
+			+8 defense
+			Hitting a boss builds Valor (max 10), lost 3s after your last boss hit
+			[+] +2% damage per Valor
 			'''
 	}
 
@@ -5623,7 +5674,8 @@ Items: {
 		Tooltip:
 			'''
 			Looking Glass and Lunar Compass in one
-			+12% critical strike chance
+			+8% critical strike chance
+			Every 5s, your next hit calls down a pillar of moonlight on the enemy, dealing 150% of the hit's damage
 			'''
 	}
 
@@ -5632,7 +5684,8 @@ Items: {
 		Tooltip:
 			'''
 			Primordial Ember and Godspark Locket in one
-			+12% damage
+			+6% damage
+			Your hits deal x1.06 damage for each debuff on the enemy (up to x1.3 with 5 debuffs)
 			'''
 	}
 
@@ -5651,8 +5704,9 @@ Items: {
 		Tooltip:
 			'''
 			Event Horizon and Deferred Hourglass in one
-			+14 defense
-			Take 10% less damage
+			+10 defense
+			Take 8% less damage
+			Once per second, an enemy projectile within 4 tiles has a 1 in 3 chance to collapse and vanish
 			'''
 	}
 }

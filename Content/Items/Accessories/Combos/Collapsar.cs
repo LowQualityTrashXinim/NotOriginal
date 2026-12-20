@@ -11,6 +11,6 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 		protected override int[] Parts => new[] { ModContent.ItemType<EventHorizon>(), ModContent.ItemType<DeferredHourglass>() };
 		protected override int Rarity => ItemRarityID.Red;
 		protected override (int item, int stack) Extra => (ItemID.LunarBar, 15);
-		protected override void Synergy(Player player, ComboPlayer c) { player.statDefense += 14; player.endurance += 0.1f; }
+		protected override void Synergy(Player player, ComboPlayer c) { c.collapsar = true; player.statDefense += 10; player.endurance += 0.08f; }
 	}
 }

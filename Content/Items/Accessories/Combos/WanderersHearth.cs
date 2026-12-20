@@ -11,6 +11,6 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 		protected override int[] Parts => new[] { ModContent.ItemType<MushroomCharm>(), ModContent.ItemType<RootedSandals>() };
 		protected override int Rarity => ItemRarityID.Blue;
 		protected override (int item, int stack) Extra => (ItemID.Mushroom, 30);
-		protected override void Synergy(Player player, ComboPlayer c) { player.statDefense += 4; player.lifeRegen += 4; }
+		protected override void Synergy(Player player, ComboPlayer c) { c.wanderersHearth = true; player.statDefense += 2; }
 	}
 }

@@ -11,6 +11,6 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 		protected override int[] Parts => new[] { ModContent.ItemType<GraniteCore>(), ModContent.ItemType<MarbleLaurel>() };
 		protected override int Rarity => ItemRarityID.Blue;
 		protected override (int item, int stack) Extra => (ItemID.MarbleBlock, 50);
-		protected override void Synergy(Player player, ComboPlayer c) { player.statDefense += 8; player.GetDamage(DamageClass.Generic) += 0.08f; }
+		protected override void Synergy(Player player, ComboPlayer c) { c.marbleBastion = true; player.statDefense += 6; player.GetDamage(DamageClass.Generic) += 0.06f; }
 	}
 }
