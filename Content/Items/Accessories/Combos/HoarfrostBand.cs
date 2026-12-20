@@ -10,7 +10,7 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 	{
 		protected override int[] Parts => new[] { ModContent.ItemType<FrostCorePendant>(), ModContent.ItemType<PermafrostBand>() };
 		protected override int Rarity => ItemRarityID.LightPurple;
-		protected override (int item, int stack) Extra => (ItemID.FrostCore, 1);
-		protected override void Synergy(Player player, ComboPlayer c) { c.hoarfrostBand = true; }
+		protected override (int item, int stack) Extra => (ItemID.FrostCore, 3);
+		protected override void Synergy(Player player, ComboPlayer c) { c.hoarfrostBand = true; player.GetCritChance(DamageClass.Generic) += 5; }
 	}
 }

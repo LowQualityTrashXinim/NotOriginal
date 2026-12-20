@@ -10,7 +10,7 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 	{
 		protected override int[] Parts => new[] { ModContent.ItemType<Bandolier>(), ModContent.ItemType<MeridianLine>() };
 		protected override int Rarity => ItemRarityID.Red;
-		protected override (int item, int stack) Extra => (ItemID.FragmentVortex, 8);
-		protected override void Synergy(Player player, ComboPlayer c) { player.GetCritChance(DamageClass.Ranged) += 8; }
+		protected override (int item, int stack) Extra => (ItemID.FragmentVortex, 20);
+		protected override void Synergy(Player player, ComboPlayer c) { player.GetCritChance(DamageClass.Ranged) += 15; player.GetDamage(DamageClass.Ranged) += 0.08f; }
 	}
 }

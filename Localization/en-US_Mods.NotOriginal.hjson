@@ -5298,7 +5298,7 @@ Items: {
 		Tooltip:
 			'''
 			Lucky Pebble and Bone Dice in one
-			+5% critical strike chance
+			+10% critical strike chance
 			Bone Dice never rolls the bad 1
 			'''
 	}
@@ -5308,8 +5308,8 @@ Items: {
 		Tooltip:
 			'''
 			Mushroom Charm and Rooted Sandals in one
-			+2 defense
-			+1 life regeneration per second
+			+4 defense
+			+2 life regeneration per second
 			'''
 	}
 
@@ -5318,7 +5318,8 @@ Items: {
 		Tooltip:
 			'''
 			Gold Tooth and Magpie Feather in one
-			Gold Tooth's coin bonus rises to +50%
+			Gold Tooth's coin bonus rises to +60%
+			+4% critical strike chance
 			'''
 	}
 
@@ -5327,8 +5328,8 @@ Items: {
 		Tooltip:
 			'''
 			Cactus Shell and Briar Mantle in one
-			+3 defense
-			Enemies that touch you are also Poisoned for 3s
+			+6 defense
+			Enemies that touch you are also Poisoned for 5s
 			'''
 	}
 
@@ -5337,8 +5338,9 @@ Items: {
 		Tooltip:
 			'''
 			Ember Pouch and Obsidian Heart in one
-			+4 defense
+			+8 defense
 			Immune to On Fire! and Burning
+			+2s of lava immunity
 			'''
 	}
 
@@ -5347,9 +5349,9 @@ Items: {
 		Tooltip:
 			'''
 			Titan Grip and Venom Gland in one
-			+5% melee critical strike chance
+			+12% melee critical strike chance
 			If the hit is melee or whip damage type:
-			[+] Hits on enemies with Venom deal x1.1 damage
+			[+] Hits on enemies with Venom deal x1.2 damage
 			'''
 	}
 
@@ -5358,7 +5360,7 @@ Items: {
 		Tooltip:
 			'''
 			Gearwork Gauntlet and Gearbox in one
-			+6% attack speed
+			+12% attack speed
 			'''
 	}
 
@@ -5367,7 +5369,8 @@ Items: {
 		Tooltip:
 			'''
 			Bandolier and Meridian Line in one
-			+8% ranged critical strike chance
+			+15% ranged critical strike chance
+			+8% ranged damage
 			'''
 	}
 
@@ -5376,8 +5379,8 @@ Items: {
 		Tooltip:
 			'''
 			Arcane Prism and Mana Thimble in one
-			+20 maximum mana
-			+5% magic critical strike chance
+			+60 maximum mana
+			+10% magic critical strike chance
 			'''
 	}
 
@@ -5386,8 +5389,8 @@ Items: {
 		Tooltip:
 			'''
 			Plume Quill and Errant Quill in one
-			+5% magic damage
-			+3% critical strike chance
+			+12% magic damage
+			+6% critical strike chance
 			'''
 	}
 
@@ -5396,7 +5399,7 @@ Items: {
 		Tooltip:
 			'''
 			Hunter's Whistle and Pollinator's Wreath in one
-			+1 minion slot
+			+2 minion slots
 			'''
 	}
 
@@ -5405,8 +5408,8 @@ Items: {
 		Tooltip:
 			'''
 			Beetle Carapace and Turtle Shell Pendant in one
-			+6 defense
-			Take 5% less damage
+			+12 defense
+			Take 10% less damage
 			'''
 	}
 
@@ -5415,8 +5418,8 @@ Items: {
 		Tooltip:
 			'''
 			Feather Anklet and Pixie Charm in one
-			+10% movement speed
-			+1 jump speed
+			+20% movement speed
+			+2 jump speed
 			'''
 	}
 
@@ -5425,9 +5428,9 @@ Items: {
 		Tooltip:
 			'''
 			Frostbite Spurs and Static Coil in one
-			+6% movement speed
+			+12% movement speed
 			While moving faster than 20 mph:
-			[+] +6% damage
+			[+] +15% damage
 			'''
 	}
 
@@ -5436,8 +5439,9 @@ Items: {
 		Tooltip:
 			'''
 			Frost Core Pendant and Permafrost Band in one
+			+5% critical strike chance
 			If the enemy is Chilled:
-			[+] Your hits on it deal x1.1 damage
+			[+] Your hits on it deal x1.25 damage
 			'''
 	}
 
@@ -5446,7 +5450,8 @@ Items: {
 		Tooltip:
 			'''
 			Retaliation Spring and Retribution Coil in one
-			+6 defense
+			+12 defense
+			+5% damage
 			'''
 	}
 
@@ -5455,7 +5460,7 @@ Items: {
 		Tooltip:
 			'''
 			Sun Disk Amulet and Penumbral Shroud in one
-			+5% damage
+			+12% damage
 			'''
 	}
 
@@ -5464,7 +5469,7 @@ Items: {
 		Tooltip:
 			'''
 			Echo Charm and Tuning Peg in one
-			+5% damage
+			+12% damage
 			'''
 	}
 
@@ -5473,8 +5478,8 @@ Items: {
 		Tooltip:
 			'''
 			Acorn Locket and Heartbeat Drum in one
-			+10 maximum life
-			+1 life regeneration per second
+			+30 maximum life
+			+2 life regeneration per second
 			'''
 	}
 
@@ -5483,8 +5488,8 @@ Items: {
 		Tooltip:
 			'''
 			Granite Core and Marble Laurel in one
-			+4 defense
-			+4% damage
+			+8 defense
+			+8% damage
 			'''
 	}
 
@@ -5493,8 +5498,8 @@ Items: {
 		Tooltip:
 			'''
 			Mycelial Locket and Mycelial Network in one
-			+1 life regeneration per second
-			+4% damage
+			+2 life regeneration per second
+			+8% damage
 			'''
 	}
 
@@ -5503,8 +5508,8 @@ Items: {
 		Tooltip:
 			'''
 			Ambusher's Veil and Mirage Cloak in one
-			+6% critical strike chance
-			+5% movement speed
+			+12% critical strike chance
+			+10% movement speed
 			'''
 	}
 
@@ -5513,8 +5518,8 @@ Items: {
 		Tooltip:
 			'''
 			Quake Boots and Sandbag Belt in one
-			+4 defense
-			+5% movement speed (cancels the Sandbag Belt's slow)
+			+8 defense
+			+10% movement speed (cancels the Sandbag Belt's slow)
 			'''
 	}
 
@@ -5523,7 +5528,7 @@ Items: {
 		Tooltip:
 			'''
 			Wisp in a Jar and Wisp Ward in one
-			+5% damage
+			+10% damage
 			'''
 	}
 
@@ -5532,7 +5537,8 @@ Items: {
 		Tooltip:
 			'''
 			Bone Rattle and Puppeteer's Strings in one
-			+8% summon damage
+			+18% summon damage
+			+1 minion slot
 			'''
 	}
 
@@ -5541,7 +5547,7 @@ Items: {
 		Tooltip:
 			'''
 			Crystal Heart Locket and Scarab Brooch in one
-			+6 defense
+			+12 defense
 			'''
 	}
 
@@ -5550,7 +5556,7 @@ Items: {
 		Tooltip:
 			'''
 			Refracting Lens and Spectrum Lens in one
-			+5% ranged and magic critical strike chance
+			+12% ranged and magic critical strike chance
 			'''
 	}
 
@@ -5559,7 +5565,7 @@ Items: {
 		Tooltip:
 			'''
 			Sand Timer and Gyroscope in one
-			+5% attack speed
+			+18% attack speed
 			'''
 	}
 
@@ -5568,7 +5574,7 @@ Items: {
 		Tooltip:
 			'''
 			Moth Dust Pouch and Firefly Locket in one
-			+4% critical strike chance
+			+10% critical strike chance
 			'''
 	}
 
@@ -5577,7 +5583,8 @@ Items: {
 		Tooltip:
 			'''
 			Thorny Corsage and Sunleaf Bloom in one
-			+15 maximum life
+			+40 maximum life
+			+1 life regeneration per second
 			'''
 	}
 
@@ -5586,7 +5593,8 @@ Items: {
 		Tooltip:
 			'''
 			Tidepool Charm and Snowglobe in one
-			+4 defense
+			+10 defense
+			+6% damage
 			'''
 	}
 
@@ -5595,7 +5603,8 @@ Items: {
 		Tooltip:
 			'''
 			Comet Tail and Phoenix Plume in one
-			+8% movement speed
+			+15% movement speed
+			+6% damage
 			'''
 	}
 
@@ -5604,7 +5613,8 @@ Items: {
 		Tooltip:
 			'''
 			Duelist's Sash and Challenge Gauntlet in one
-			+6 defense
+			+12 defense
+			+8% damage
 			'''
 	}
 
@@ -5613,7 +5623,7 @@ Items: {
 		Tooltip:
 			'''
 			Looking Glass and Lunar Compass in one
-			+5% critical strike chance
+			+12% critical strike chance
 			'''
 	}
 
@@ -5622,7 +5632,7 @@ Items: {
 		Tooltip:
 			'''
 			Primordial Ember and Godspark Locket in one
-			+5% damage
+			+12% damage
 			'''
 	}
 
@@ -5631,7 +5641,7 @@ Items: {
 		Tooltip:
 			'''
 			Atlas Fragment and Fragment Prism in one
-			+1 minion slot
+			+2 minion slots
 			'''
 	}
 
@@ -5640,8 +5650,8 @@ Items: {
 		Tooltip:
 			'''
 			Event Horizon and Deferred Hourglass in one
-			+6 defense
-			Take 5% less damage
+			+14 defense
+			Take 10% less damage
 			'''
 	}
 }

@@ -10,7 +10,7 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 	{
 		protected override int[] Parts => new[] { ModContent.ItemType<ThornyCorsage>(), ModContent.ItemType<SunleafBloom>() };
 		protected override int Rarity => ItemRarityID.Yellow;
-		protected override (int item, int stack) Extra => (ItemID.LifeFruit, 1);
-		protected override void Synergy(Player player, ComboPlayer c) { player.statLifeMax2 += 15; }
+		protected override (int item, int stack) Extra => (ItemID.LifeFruit, 5);
+		protected override void Synergy(Player player, ComboPlayer c) { player.statLifeMax2 += 40; player.lifeRegen += 2; }
 	}
 }

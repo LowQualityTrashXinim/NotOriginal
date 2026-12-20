@@ -17,7 +17,7 @@ namespace NotOriginal.Common.Players
 		public override void PostUpdateEquips() {
 			// 20 mph is about 3.9 pixels per tick.
 			if (stormfrostSpurs && Player.velocity.Length() > 3.9f) {
-				Player.GetDamage(DamageClass.Generic) += 0.06f;
+				Player.GetDamage(DamageClass.Generic) += 0.15f;
 			}
 		}
 
@@ -27,16 +27,16 @@ namespace NotOriginal.Common.Players
 
 		void Modify(NPC target, DamageClass type, ref NPC.HitModifiers modifiers) {
 			if (venomousGrip && target.HasBuff(BuffID.Venom) && (type.CountsAsClass(DamageClass.Melee) || type.CountsAsClass(DamageClass.SummonMeleeSpeed))) {
-				modifiers.SourceDamage *= 1.1f;
+				modifiers.SourceDamage *= 1.2f;
 			}
 			if (hoarfrostBand && target.HasBuff(ModContent.BuffType<Chilled>())) {
-				modifiers.SourceDamage *= 1.1f;
+				modifiers.SourceDamage *= 1.25f;
 			}
 		}
 
 		public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo) {
 			if (brambleMantle) {
-				npc.AddBuff(BuffID.Poisoned, 180);
+				npc.AddBuff(BuffID.Poisoned, 300);
 			}
 		}
 	}

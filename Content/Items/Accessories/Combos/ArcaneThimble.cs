@@ -10,7 +10,7 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 	{
 		protected override int[] Parts => new[] { ModContent.ItemType<ArcanePrism>(), ModContent.ItemType<ManaThimble>() };
 		protected override int Rarity => ItemRarityID.Pink;
-		protected override (int item, int stack) Extra => (ItemID.SoulofLight, 5);
-		protected override void Synergy(Player player, ComboPlayer c) { player.statManaMax2 += 20; player.GetCritChance(DamageClass.Magic) += 5; }
+		protected override (int item, int stack) Extra => (ItemID.SoulofLight, 15);
+		protected override void Synergy(Player player, ComboPlayer c) { player.statManaMax2 += 60; player.GetCritChance(DamageClass.Magic) += 10; }
 	}
 }

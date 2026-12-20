@@ -10,7 +10,7 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 	{
 		protected override int[] Parts => new[] { ModContent.ItemType<FeatherAnklet>(), ModContent.ItemType<PixieCharm>() };
 		protected override int Rarity => ItemRarityID.Pink;
-		protected override (int item, int stack) Extra => (ItemID.PixieDust, 10);
-		protected override void Synergy(Player player, ComboPlayer c) { player.moveSpeed += 0.1f; player.jumpSpeedBoost += 1f; }
+		protected override (int item, int stack) Extra => (ItemID.PixieDust, 30);
+		protected override void Synergy(Player player, ComboPlayer c) { player.moveSpeed += 0.2f; player.jumpSpeedBoost += 2f; }
 	}
 }

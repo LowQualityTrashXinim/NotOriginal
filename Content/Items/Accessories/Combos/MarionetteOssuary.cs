@@ -10,7 +10,7 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 	{
 		protected override int[] Parts => new[] { ModContent.ItemType<BoneRattle>(), ModContent.ItemType<PuppeteersStrings>() };
 		protected override int Rarity => ItemRarityID.Lime;
-		protected override (int item, int stack) Extra => (ItemID.Bone, 20);
-		protected override void Synergy(Player player, ComboPlayer c) { player.GetDamage(DamageClass.Summon) += 0.08f; }
+		protected override (int item, int stack) Extra => (ItemID.Ectoplasm, 10);
+		protected override void Synergy(Player player, ComboPlayer c) { player.GetDamage(DamageClass.Summon) += 0.18f; player.maxMinions += 1; }
 	}
 }

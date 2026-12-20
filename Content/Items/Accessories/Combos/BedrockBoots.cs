@@ -10,7 +10,7 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 	{
 		protected override int[] Parts => new[] { ModContent.ItemType<QuakeBoots>(), ModContent.ItemType<SandbagBelt>() };
 		protected override int Rarity => ItemRarityID.Green;
-		protected override (int item, int stack) Extra => (ItemID.StoneBlock, 50);
-		protected override void Synergy(Player player, ComboPlayer c) { player.statDefense += 4; player.moveSpeed += 0.05f; }
+		protected override (int item, int stack) Extra => (ItemID.Obsidian, 20);
+		protected override void Synergy(Player player, ComboPlayer c) { player.statDefense += 8; player.moveSpeed += 0.1f; }
 	}
 }
