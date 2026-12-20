@@ -11,6 +11,6 @@ namespace NotOriginal.Content.Items.Accessories.Combos
 		protected override int[] Parts => new[] { ModContent.ItemType<AtlasFragment>(), ModContent.ItemType<FragmentPrism>() };
 		protected override int Rarity => ItemRarityID.Red;
 		protected override (int item, int stack) Extra => (ItemID.LunarBar, 15);
-		protected override void Synergy(Player player, ComboPlayer c) { player.maxMinions += 2; }
+		protected override void Synergy(Player player, ComboPlayer c) { c.atlasPrism = true; }
 	}
 }

@@ -5641,7 +5641,8 @@ Items: {
 		Tooltip:
 			'''
 			Atlas Fragment and Fragment Prism in one
-			+2 minion slots
+			Every 20s, cycles +30% damage between melee, ranged, magic and summon (in that order), on top of Fragment Prism's cycle
+			Summon damage ignores 10 defense
 			'''
 	}
 
