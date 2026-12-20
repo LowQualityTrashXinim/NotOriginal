@@ -93,16 +93,16 @@ namespace NotOriginal.Common.Players
 			}
 			if (marbleLaurel) {
 				float missing = 1f - Player.statLife / (float)Player.statLifeMax2;
-				Player.GetDamage(DamageClass.Generic) += Math.Min(0.15f, (int)(missing * 20f) * 0.01f);
+				Player.GetDamage(DamageClass.Generic) += Math.Min(0.2f, (int)(missing * 20f) * 0.01f);
 			}
 			if (rageTime > 0) {
 				Player.GetDamage(DamageClass.Generic) += 0.1f;
 			}
 			if (briarMantle && Player.statLife < Player.statLifeMax2 / 2) {
-				Player.statDefense += 8;
+				Player.statDefense += 12;
 			}
 			if (pixieCharm) {
-				Player.wingTimeMax = (int)(Player.wingTimeMax * 1.2f);
+				Player.wingTimeMax = (int)(Player.wingTimeMax * 1.3f);
 			}
 			if (titanGrip) {
 				Player.GetDamage(DamageClass.Melee) += 0.12f;
@@ -114,24 +114,24 @@ namespace NotOriginal.Common.Players
 				Player.endurance += 0.15f;
 			}
 			if (tidepoolCharm && (Player.wet || Main.raining && Player.ZoneOverworldHeight)) {
-				Player.moveSpeed += 0.15f;
+				Player.moveSpeed += 0.2f;
 			}
 			if (duelistSash && EnemiesNear(480f) == 1) {
-				Player.GetDamage(DamageClass.Generic) += 0.12f;
-				Player.statDefense += 6;
+				Player.GetDamage(DamageClass.Generic) += 0.18f;
+				Player.statDefense += 8;
 			}
 			if (gearbox && Player.selectedItem != lastSelected) {
 				lastSelected = Player.selectedItem;
-				gearTime = 180;
+				gearTime = 240;
 			}
 			if (gearTime > 0) {
-				Player.GetAttackSpeed(DamageClass.Generic) += 0.08f;
+				Player.GetAttackSpeed(DamageClass.Generic) += 0.15f;
 			}
 			if (penumbralShroud) {
 				Point t = Player.Center.ToTileCoordinates();
 				if (Lighting.Brightness(t.X, t.Y) < 0.3f) {
-					Player.GetDamage(DamageClass.Generic) += 0.15f;
-					Player.GetCritChance(DamageClass.Generic) += 5f;
+					Player.GetDamage(DamageClass.Generic) += 0.18f;
+					Player.GetCritChance(DamageClass.Generic) += 8f;
 				}
 			}
 			if (lunarCompass) {
@@ -141,14 +141,15 @@ namespace NotOriginal.Common.Players
 						kinds++;
 					}
 				}
-				Player.GetDamage(DamageClass.Generic) += 0.04f * kinds;
+				Player.GetDamage(DamageClass.Generic) += 0.05f * kinds;
 			}
 			if (fragmentPrism) {
 				DamageClass[] cycle = { DamageClass.Melee, DamageClass.Ranged, DamageClass.Magic, DamageClass.Summon };
-				Player.GetDamage(cycle[(int)(Main.GameUpdateCount / 600 % 4)]) += 0.15f;
+				Player.GetDamage(cycle[(int)(Main.GameUpdateCount / 600 % 4)]) += 0.2f;
+				Player.GetDamage(DamageClass.Generic) += 0.05f;
 			}
 			if (indexCard) {
-				Player.GetDamage(DamageClass.Generic) += Math.Min(0.1f, indexed.Count * 0.02f);
+				Player.GetDamage(DamageClass.Generic) += Math.Min(0.15f, indexed.Count * 0.03f);
 			}
 			if (primordialEmber) {
 				Player.GetDamage(DamageClass.Generic) += 0.1f;
@@ -158,8 +159,8 @@ namespace NotOriginal.Common.Players
 				Player.GetCritChance(DamageClass.Generic) += 8f;
 				Player.statDefense += 6;
 			}
-			if (sandTimer && Main.GameUpdateCount % 1800 < 300) {
-				Player.GetAttackSpeed(DamageClass.Generic) += 0.2f;
+			if (sandTimer && Main.GameUpdateCount % 1200 < 360) {
+				Player.GetAttackSpeed(DamageClass.Generic) += 0.25f;
 			}
 			if (cloakTime > 0) {
 				Player.aggro -= 1500;
@@ -168,14 +169,14 @@ namespace NotOriginal.Common.Players
 
 		public override void UpdateLifeRegen() {
 			if (mushroomCharm && Player.velocity == Vector2.Zero) {
-				Player.lifeRegen += 6;
+				Player.lifeRegen += 8;
 			}
 			if (rootedSandals && Player.velocity.Y == 0f) {
 				Point below = (Player.Bottom + new Vector2(0, 8f)).ToTileCoordinates();
 				Tile t = Main.tile[below.X, below.Y];
 				if (t.HasTile && TileID.Sets.Grass[t.TileType]) {
-					Player.lifeRegen += 4;
-					Player.statDefense += 4;
+					Player.lifeRegen += 6;
+					Player.statDefense += 6;
 				}
 			}
 			if (sunleafBloom && Main.dayTime && Player.ZoneOverworldHeight) {
@@ -185,7 +186,7 @@ namespace NotOriginal.Common.Players
 				}
 			}
 			if (tidepoolCharm && (Player.wet || Main.raining && Player.ZoneOverworldHeight)) {
-				Player.lifeRegen += 4;
+				Player.lifeRegen += 6;
 			}
 		}
 
@@ -302,7 +303,8 @@ namespace NotOriginal.Common.Players
 					foreach (Projectile p in Main.ActiveProjectiles) {
 						if (p.hostile && p.damage > 0 && p.Distance(wisp) < 28f) {
 							p.Kill();
-							wardCooldown = 600;
+							wardCooldown = 420;
+							Player.AddBuff(ModContent.BuffType<WispWardCooldown>(), 420);
 							SoundEngine.PlaySound(SoundID.Item20 with { Volume = 0.5f }, wisp);
 							break;
 						}
@@ -311,7 +313,7 @@ namespace NotOriginal.Common.Players
 			}
 			// Phoenix Plume: flying leaves a trail of fire.
 			if (phoenixPlume && Player.wingsLogic > 0 && Player.velocity.Y != 0f && Player.wingTime < Player.wingTimeMax && Main.GameUpdateCount % 6 == 0) {
-				Projectile f = Projectile.NewProjectileDirect(Player.GetSource_FromThis("Phoenix"), Player.Bottom, Vector2.Zero, ModContent.ProjectileType<Content.Items.Accessories.PhoenixFlame>(), 40, 0f, Player.whoAmI);
+				Projectile f = Projectile.NewProjectileDirect(Player.GetSource_FromThis("Phoenix"), Player.Bottom, Vector2.Zero, ModContent.ProjectileType<Content.Items.Accessories.PhoenixFlame>(), 60, 0f, Player.whoAmI);
 				f.DamageType = DamageClass.Generic;
 			}
 			// Comet Tail: falling fast drops stardust.
@@ -345,8 +347,8 @@ namespace NotOriginal.Common.Players
 			}
 			// Thorny Corsage: big heals release petals.
 			if (thornyCorsage && lastLife > 0 && Player.statLife - lastLife >= 10) {
-				for (int i = 0; i < 4; i++) {
-					Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("Corsage"), Player.Center, (MathHelper.PiOver2 * i).ToRotationVector2() * 8f, ModContent.ProjectileType<StormPetal>(), 40, 1f, Player.whoAmI);
+				for (int i = 0; i < 6; i++) {
+					Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("Corsage"), Player.Center, (MathHelper.TwoPi * i / 6f).ToRotationVector2() * 8f, ModContent.ProjectileType<StormPetal>(), 60, 1f, Player.whoAmI);
 					p.DamageType = DamageClass.Generic;
 				}
 			}
@@ -356,40 +358,40 @@ namespace NotOriginal.Common.Players
 		// ------------------------------------------------------------------ attacking
 		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) {
 			Wave7NPC m = Wave7NPC.Of(target);
-			if (luckyPebble && Main.rand.Next(100) < 3) {
+			if (luckyPebble && Main.rand.Next(100) < 6) {
 				modifiers.SourceDamage *= 2f;
 			}
 			if (boneDice) {
 				int roll = Main.rand.Next(6);
 				if (roll == 5) {
-					modifiers.SourceDamage *= 1.5f;
+					modifiers.SourceDamage *= 2f;
 				}
 				else if (roll == 0) {
-					modifiers.SourceDamage *= 0.8f;
+					modifiers.SourceDamage *= 0.9f;
 				}
 			}
 			if (graniteCore && attackIdle >= 300) {
-				modifiers.SourceDamage *= 1.5f;
+				modifiers.SourceDamage *= 2f;
 				modifiers.SetCrit();
 				attackIdle = 0;
 			}
 			if (cactusShell && m.pricked > 0) {
-				modifiers.SourceDamage *= 1.08f;
+				modifiers.SourceDamage *= 1.12f;
 			}
 			if (springTime > 0) {
-				modifiers.SourceDamage *= 1.3f;
+				modifiers.SourceDamage *= 1.6f;
 				springTime = 0;
 			}
 			if (spectrumLens && ++lensCount % 3 == 0) {
-				modifiers.SourceDamage *= 1.25f;
-				modifiers.ArmorPenetration += 10;
+				modifiers.SourceDamage *= 1.35f;
+				modifiers.ArmorPenetration += 15;
 			}
 			if (permafrostBand && target.HasBuff(ModContent.BuffType<Chilled>())) {
 				modifiers.SourceDamage *= 1.12f;
 			}
 			if (lookingGlass && glassCooldown == 0) {
-				glassCooldown = 360;
-				modifiers.SourceDamage *= 2f;
+				glassCooldown = 300;
+				modifiers.SourceDamage *= 2.5f;
 				SoundEngine.PlaySound(SoundID.Item29 with { Volume = 0.4f, Pitch = 0.6f }, target.Center);
 			}
 			if (challengeGauntlet && target.boss) {
@@ -404,26 +406,26 @@ namespace NotOriginal.Common.Players
 
 		public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers) {
 			if (huntersWhistle && whistleTime > 0 && proj.IsMinionOrSentryRelated) {
-				modifiers.SourceDamage *= 1.1f;
+				modifiers.SourceDamage *= 1.15f;
 			}
 			if (meridianLine && Vector2.Distance(Wave7AmmoProjectile.Of(proj).spawnPos, proj.Center) > 25 * 16f) {
-				modifiers.SourceDamage *= 1.2f;
+				modifiers.SourceDamage *= 1.3f;
 			}
 		}
 
 		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
 			if (huntersWhistle && ProjectileID.Sets.IsAWhip[proj.type]) {
-				whistleTime = 180;
+				whistleTime = 240;
 			}
 			if (pollinatorWreath && proj.IsMinionOrSentryRelated && pollinateCooldown == 0) {
 				pollinateCooldown = 60;
-				Player.Heal(1);
+				Player.Heal(2);
 			}
 			if (arcanePrism && target.life <= 0 && proj.CountsAsClass(DamageClass.Magic) && Player.HeldItem.mana > 0) {
-				Player.statMana = Math.Min(Player.statManaMax2, Player.statMana + Player.HeldItem.mana / 2);
+				Player.statMana = Math.Min(Player.statManaMax2, Player.statMana + Player.HeldItem.mana);
 			}
 			if (plumeQuill && hit.Crit && proj.CountsAsClass(DamageClass.Magic) && Player.whoAmI == Main.myPlayer) {
-				W6Shoot.Bolt(Player.GetSource_FromThis("Plume"), Player.Center, (target.Center - Player.Center).SafeNormalize(Vector2.UnitY) * 12f, Math.Max(1, damageDone / 2), 0f, Player.whoAmI, 6, 1);
+				W6Shoot.Bolt(Player.GetSource_FromThis("Plume"), Player.Center, (target.Center - Player.Center).SafeNormalize(Vector2.UnitY) * 12f, Math.Max(1, damageDone * 3 / 4), 0f, Player.whoAmI, 6, 1);
 			}
 		}
 
@@ -446,14 +448,14 @@ namespace NotOriginal.Common.Players
 				W5.Burst(src, target.Center, 40f, Math.Max(1, damageDone / 2), 2f, Player.whoAmI, W5Style.Electric, DamageClass.Generic, target.whoAmI);
 			}
 			if (fireflyLocket && hit.Crit) {
-				W6Shoot.Bolt(src, target.Center, Main.rand.NextVector2CircularEdge(6f, 6f), Math.Max(1, damageDone * 2 / 5), 0f, Player.whoAmI, 6, 1);
+				W6Shoot.Bolt(src, target.Center, Main.rand.NextVector2CircularEdge(6f, 6f), Math.Max(1, damageDone * 3 / 5), 0f, Player.whoAmI, 6, 1);
 			}
-			if (heartbeatDrum && ++drumHits >= 15) {
+			if (heartbeatDrum && ++drumHits >= 10) {
 				drumHits = 0;
-				Player.Heal(5);
+				Player.Heal(6);
 			}
 			if (goldTooth && target.life <= 0 && target.value > 0 && !target.SpawnedFromStatue) {
-				int[] coins = Utils.CoinsSplit((long)(target.value * 0.25f));
+				int[] coins = Utils.CoinsSplit((long)(target.value * 0.4f));
 				int[] ids = { ItemID.CopperCoin, ItemID.SilverCoin, ItemID.GoldCoin, ItemID.PlatinumCoin };
 				for (int i = 0; i < 4; i++) {
 					if (coins[i] > 0) {
@@ -464,6 +466,9 @@ namespace NotOriginal.Common.Players
 			if (mycelialNetwork) {
 				m.spores = Math.Min(5, m.spores + 1);
 				m.sporeTime = 180;
+			}
+			if (emberPouch && target.life > 0 && Main.rand.NextBool(4)) {
+				target.AddBuff(BuffID.OnFire, 180);
 			}
 			if (emberPouch && target.life <= 0 && (target.onFire || target.onFire2 || target.onFire3)) {
 				foreach (NPC n in Main.ActiveNPCs) {
@@ -476,16 +481,16 @@ namespace NotOriginal.Common.Players
 				}
 			}
 			if (briarMantle && Player.statLife < Player.statLifeMax2 / 2) {
-				target.AddBuff(BuffID.Poisoned, 180);
+				target.AddBuff(BuffID.Poisoned, 300);
 			}
-			if (acornLocket && target.life <= 0 && Main.rand.NextBool(10) && !target.SpawnedFromStatue) {
+			if (acornLocket && target.life <= 0 && Main.rand.NextBool(6) && !target.SpawnedFromStatue) {
 				Item.NewItem(target.GetSource_Death(), target.Hitbox, ItemID.Heart);
 			}
 			if (venomGland && (hit.DamageType.CountsAsClass(DamageClass.Melee) || hit.DamageType.CountsAsClass(DamageClass.SummonMeleeSpeed))) {
-				target.AddBuff(BuffID.Venom, 120);
+				target.AddBuff(BuffID.Venom, 240);
 			}
-			if (echoCharm && Main.rand.NextBool(7) && echoes.Count < 20) {
-				echoes.Add((target.whoAmI, Math.Max(1, damageDone * 2 / 5), 20));
+			if (echoCharm && Main.rand.NextBool(5) && echoes.Count < 20) {
+				echoes.Add((target.whoAmI, Math.Max(1, damageDone / 2), 20));
 			}
 			if (permafrostBand && !target.HasBuff(ModContent.BuffType<Chilled>()) && !m.chilledOnce) {
 				m.chilledOnce = true;
@@ -515,12 +520,12 @@ namespace NotOriginal.Common.Players
 				pegTime = 60;
 			}
 			if (errantQuill && hit.Crit) {
-				Projectile b = Projectile.NewProjectileDirect(src, target.Center, Vector2.Zero, ModContent.ProjectileType<DelayedBurst>(), Math.Max(1, damageDone / 2), 2f, Player.whoAmI, 60, 50f, (int)W5Style.Ink);
+				Projectile b = Projectile.NewProjectileDirect(src, target.Center, Vector2.Zero, ModContent.ProjectileType<DelayedBurst>(), Math.Max(1, damageDone * 3 / 4), 2f, Player.whoAmI, 60, 50f, (int)W5Style.Ink);
 				b.DamageType = DamageClass.Generic;
 			}
 		}
 
-		public override bool CanConsumeAmmo(Item weapon, Item ammo) => !(bandolier && Main.rand.Next(100) < 15);
+		public override bool CanConsumeAmmo(Item weapon, Item ammo) => !(bandolier && Main.rand.Next(100) < 25);
 
 		public override void ModifyManaCost(Item item, ref float reduce, ref float mult) {
 			if (manaThimble && manaIdle >= 180) {
@@ -532,7 +537,7 @@ namespace NotOriginal.Common.Players
 
 		// ------------------------------------------------------------------ getting hit
 		public override bool FreeDodge(Player.HurtInfo info) {
-			if (ectoplasmVeil && info.DamageSource.SourceProjectileType > 0 && Main.rand.Next(100) < 10) {
+			if (ectoplasmVeil && info.DamageSource.SourceProjectileType > 0 && Main.rand.Next(100) < 15) {
 				Player.SetImmuneTimeForAllTypes(Player.longInvince ? 80 : 40);
 				for (int i = 0; i < 10; i++) {
 					Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.DungeonSpirit, 0, 0, 100, default, 1.2f).noGravity = true;
@@ -586,16 +591,17 @@ namespace NotOriginal.Common.Players
 				rageTime = 120;
 			}
 			if (mirageCloak) {
-				cloakTime = 120;
+				cloakTime = 180;
 				for (int i = 0; i < 15; i++) {
 					Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Sand, 0, 0, 150, default, 1.2f).noGravity = true;
 				}
 			}
 			if (crystalHeart && crystalCooldown == 0) {
-				crystalCooldown = 1200;
+				crystalCooldown = 900;
+				Player.AddBuff(ModContent.BuffType<CrystalHeartCooldown>(), 900);
 				SoundEngine.PlaySound(SoundID.Shatter, Player.Center);
 				for (int i = 0; i < 6; i++) {
-					Projectile s = Projectile.NewProjectileDirect(src, Player.Center, (MathHelper.TwoPi * i / 6f).ToRotationVector2() * 9f, ProjectileID.CrystalShard, 40, 1f, Player.whoAmI);
+					Projectile s = Projectile.NewProjectileDirect(src, Player.Center, (MathHelper.TwoPi * i / 6f).ToRotationVector2() * 9f, ProjectileID.CrystalShard, 50, 1f, Player.whoAmI);
 					s.DamageType = DamageClass.Generic;
 				}
 			}
@@ -612,8 +618,8 @@ namespace NotOriginal.Common.Players
 				SoundEngine.PlaySound(SoundID.Item37, Player.Center);
 			}
 			if (scarabBrooch) {
-				for (int i = 0; i < 3; i++) {
-					W6Shoot.Bolt(src, Player.Center, Main.rand.NextVector2CircularEdge(7f, 7f), 80, 1f, Player.whoAmI, 6, 1);
+				for (int i = 0; i < 4; i++) {
+					W6Shoot.Bolt(src, Player.Center, Main.rand.NextVector2CircularEdge(7f, 7f), 100, 1f, Player.whoAmI, 6, 1);
 				}
 			}
 		}

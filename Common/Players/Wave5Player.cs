@@ -251,7 +251,7 @@ namespace NotOriginal.Common.Players
 			}
 
 			if (watcherEye && Player.ownedProjectileCounts[ModContent.ProjectileType<WatcherEye>()] == 0) {
-				Projectile.NewProjectile(src, Player.Center, Vector2.Zero, ModContent.ProjectileType<WatcherEye>(), 60, 0f, Player.whoAmI);
+				Projectile.NewProjectile(src, Player.Center, Vector2.Zero, ModContent.ProjectileType<WatcherEye>(), 90, 0f, Player.whoAmI);
 			}
 			if (twinSoul && Player.ownedProjectileCounts[ModContent.ProjectileType<TwinShadow>()] == 0) {
 				Projectile.NewProjectile(src, Player.Center, Vector2.Zero, ModContent.ProjectileType<TwinShadow>(), 90, 2f, Player.whoAmI);
@@ -318,8 +318,10 @@ namespace NotOriginal.Common.Players
 					source = Main.npc[lastAttacker];
 				}
 				source ??= TargetingHelper.ClosestTarget(Player.Center, 700f);
+				// Halve it on you, and give it back for twice as long.
+				Player.buffTime[i] = Math.Max(1, Player.buffTime[i] / 2);
 				if (source != null) {
-					source.AddBuff(type, Math.Min(Player.buffTime[i], 600));
+					source.AddBuff(type, Math.Min(Player.buffTime[i] * 4, 1200));
 					for (int k = 0; k < 10; k++) {
 						Dust.NewDustPerfect(Vector2.Lerp(Player.Center, source.Center, k / 10f), DustID.PinkTorch, Vector2.Zero, 100, default, 1f).noGravity = true;
 					}
@@ -327,6 +329,15 @@ namespace NotOriginal.Common.Players
 			}
 			lastDebuffs.Clear();
 			lastDebuffs.UnionWith(now);
+		}
+
+		private static bool HasDebuff(NPC npc) {
+			for (int i = 0; i < NPC.maxBuffs; i++) {
+				if (npc.buffType[i] > 0 && npc.buffTime[i] > 0 && Main.debuff[npc.buffType[i]]) {
+					return true;
+				}
+			}
+			return false;
 		}
 
 		private bool MimicIgnores(int type) {
@@ -344,6 +355,9 @@ namespace NotOriginal.Common.Players
 
 		private void ModifyAnyHit(NPC target, ref NPC.HitModifiers modifiers, Projectile proj) {
 			lifeBeforeHit = target.life;
+			if (mimicMask && HasDebuff(target)) {
+				modifiers.SourceDamage *= 1.1f;
+			}
 			if (IsEffectProjectile(proj)) {
 				return;
 			}
@@ -382,7 +396,7 @@ namespace NotOriginal.Common.Players
 				Wave5NPC g = target.GetGlobalNPC<Wave5NPC>();
 				if (!g.tinderedByMe) {
 					g.tinderedByMe = true;
-					target.AddBuff(BuffID.OnFire, 240);
+					target.AddBuff(BuffID.OnFire, 360);
 				}
 			}
 			if (ripple && rippleCooldown <= 0 && hit.Damage >= 4) {
@@ -403,16 +417,16 @@ namespace NotOriginal.Common.Players
 			}
 			if (lampOil && oilCooldown <= 0 && (target.onFire || target.onFire2 || target.onFire3 || target.shadowFlame || target.daybreak)) {
 				oilCooldown = 30;
-				W5.Burst(src, target.Center, 70f, Math.Max(8, (int)(hit.Damage * 0.4f)), 2f, Player.whoAmI, W5Style.Fire, DamageClass.Generic);
+				W5.Burst(src, target.Center, 70f, Math.Max(8, (int)(hit.Damage * 0.6f)), 2f, Player.whoAmI, W5Style.Fire, DamageClass.Generic);
 			}
 			if (meteorAnklet && Player.Bottom.Y < target.Top.Y && !target.boss && target.knockBackResist > 0f && !target.HasBuff<Slammed>()) {
 				target.AddBuff(ModContent.BuffType<Slammed>(), 90);
 				Projectile.NewProjectile(src, target.Center, Vector2.Zero, ModContent.ProjectileType<SlamTracker>(), Math.Max(20, hit.Damage), 0f, Player.whoAmI, target.whoAmI);
 			}
-			if (abacus && ++abacusCount >= 100) {
+			if (abacus && ++abacusCount >= 50) {
 				abacusCount = 0;
 				Vector2 top = target.Center - new Vector2(0, 700);
-				W5.Beam(src, top, target.Center + new Vector2(0, 120), 400, Player.whoAmI, W5Style.Lunar, DamageClass.Generic, 30);
+				W5.Beam(src, top, target.Center + new Vector2(0, 120), 600, Player.whoAmI, W5Style.Lunar, DamageClass.Generic, 30);
 				SoundEngine.PlaySound(SoundID.Item122, target.Center);
 			}
 			if (pointOfOrigin && originCooldown <= 0) {
@@ -425,10 +439,10 @@ namespace NotOriginal.Common.Players
 					if (next != null) {
 						boneCooldown = 30;
 						Projectile.NewProjectile(src, next.Bottom + new Vector2(0, 40), new Vector2(0, -7f), ModContent.ProjectileType<BoneHand>(),
-							Math.Max(20, hit.Damage / 2), 8f, Player.whoAmI);
+							Math.Max(30, hit.Damage), 8f, Player.whoAmI);
 					}
 				}
-				if (puppeteer && !target.boss && !NPCID.Sets.ShouldBeCountedAsBoss[target.type] && Main.rand.NextBool(5)
+				if (puppeteer && !target.boss && !NPCID.Sets.ShouldBeCountedAsBoss[target.type] && Main.rand.NextBool(3)
 					&& Player.ownedProjectileCounts[ModContent.ProjectileType<PuppetGhost>()] < 3) {
 					int dmg = Math.Clamp(target.defDamage * 2, 10, 250);
 					Projectile.NewProjectile(src, target.Center, Vector2.Zero, ModContent.ProjectileType<PuppetGhost>(), dmg, 2f, Player.whoAmI, target.type);

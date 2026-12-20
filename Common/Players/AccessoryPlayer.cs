@@ -53,6 +53,8 @@ namespace NotOriginal.Common.Players
 		private int ledgerTimer;
 		private int lastClass = -1;
 		private int lastClassTick;
+		/// <summary>Polymath's Spark: when each class (melee, ranged, magic, summon) last hit.</summary>
+		private readonly int[] classTicks = new int[4];
 		private int sparkCooldown;
 
 		public const int TollingCharmCooldown = 8 * 60;
@@ -195,7 +197,7 @@ namespace NotOriginal.Common.Players
 						gyroCooldown = 120;
 						SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.3f }, Player.Center);
 						Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("Gyroscope"), Player.Center, Vector2.Zero,
-							ModContent.ProjectileType<ReverbShockwave>(), (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(70), 6f, Player.whoAmI);
+							ModContent.ProjectileType<ReverbShockwave>(), (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(120), 6f, Player.whoAmI);
 						p.DamageType = DamageClass.Generic;
 					}
 					lastFastDir = dir;
@@ -209,7 +211,7 @@ namespace NotOriginal.Common.Players
 				NPC target = Player.GetModPlayer<WeaponStatePlayer>().RecentTarget;
 				if (target != null && ledgerDamage > 0) {
 					Projectile.NewProjectile(Player.GetSource_FromThis("EchoLedger"), target.Center, Vector2.Zero, ModContent.ProjectileType<PointStrike>(),
-						System.Math.Max(1, ledgerDamage / 10), 0f, Player.whoAmI);
+						System.Math.Max(1, ledgerDamage * 3 / 20), 0f, Player.whoAmI);
 					for (int i = 0; i < 12; i++) {
 						Dust.NewDustPerfect(target.Center, DustID.GoldFlame, Main.rand.NextVector2Circular(4, 4), 0, default, 1f).noGravity = true;
 					}
@@ -234,10 +236,14 @@ namespace NotOriginal.Common.Players
 		public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers) => ModifyAnyHit(target, ref modifiers);
 
 		private void ModifyAnyHit(NPC target, ref NPC.HitModifiers modifiers) {
+			if (thornheart && thornCharges > 0) {
+				modifiers.SourceDamage *= 1.25f;
+			}
 			if (ambushReady) {
 				ambushReady = false;
 				idleTicks = 0;
-				modifiers.SourceDamage *= 2f;
+				modifiers.SourceDamage *= 2.5f;
+				modifiers.SetCrit();
 			}
 			if (appraiserMonocle && target.HasBuff<Appraised>()) {
 				modifiers.SourceDamage *= 1.15f;
@@ -249,8 +255,8 @@ namespace NotOriginal.Common.Players
 				|| proj.type == ModContent.ProjectileType<EchoStrike>() || proj.type == ModContent.ProjectileType<FriendlyAnt>() || proj.type == ModContent.ProjectileType<SoulBolt>());
 			if (target.life <= 0) {
 				if (antJar && !helper) {
-					int damage = (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(8);
-					for (int i = 0; i < 2; i++) {
+					int damage = (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(12);
+					for (int i = 0; i < 3; i++) {
 						Projectile.NewProjectile(Player.GetSource_FromThis("AntJar"), target.Center, new Vector2(Main.rand.NextFloat(-3f, 3f), -3f),
 							ModContent.ProjectileType<FriendlyAnt>(), damage, 0f, Player.whoAmI);
 					}
@@ -265,10 +271,10 @@ namespace NotOriginal.Common.Players
 			if (echoLedger) {
 				ledgerDamage += damageDone;
 			}
-			if (refractingLens && proj != null && !proj.IsMinionOrSentryRelated && Main.rand.NextFloat() < 0.1f) {
+			if (refractingLens && proj != null && !proj.IsMinionOrSentryRelated && Main.rand.NextFloat() < 0.15f) {
 				for (int i = 0; i < 2; i++) {
 					Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("RefractingLens"), target.Center, Main.rand.NextVector2CircularEdge(11f, 11f),
-						ModContent.ProjectileType<FriendlyPrismBolt>(), System.Math.Max(1, (int)(hit.SourceDamage * 0.3f)), 0f, Player.whoAmI, 0f, Main.rand.Next(3));
+						ModContent.ProjectileType<FriendlyPrismBolt>(), System.Math.Max(1, (int)(hit.SourceDamage * 0.4f)), 0f, Player.whoAmI, 0f, Main.rand.Next(3));
 					p.DamageType = DamageClass.Generic;
 				}
 			}
@@ -280,14 +286,29 @@ namespace NotOriginal.Common.Players
 			if (polymathSpark) {
 				int cls = ClassIndex(damageClass);
 				if (cls != -1) {
-					if (lastClass != -1 && cls != lastClass && (int)Main.GameUpdateCount - lastClassTick < 180 && sparkCooldown <= 0) {
+					int now = (int)Main.GameUpdateCount;
+					// Switching class: strike again for the full hit, and gain Polymath Focus.
+					if (lastClass != -1 && cls != lastClass && now - lastClassTick < 180 && sparkCooldown <= 0) {
 						sparkCooldown = 30;
 						Projectile.NewProjectile(Player.GetSource_FromThis("PolymathSpark"), target.Center, Vector2.Zero, ModContent.ProjectileType<EchoStrike>(),
-							System.Math.Max(1, hit.SourceDamage / 2), 0f, Player.whoAmI, target.whoAmI);
+							System.Math.Max(1, hit.SourceDamage), 0f, Player.whoAmI, target.whoAmI);
+						Player.AddBuff(ModContent.BuffType<PolymathFocus>(), 300);
 						CombatText.NewText(Player.getRect(), new Color(255, 240, 150), "!", false, true);
 					}
 					lastClass = cls;
-					lastClassTick = (int)Main.GameUpdateCount;
+					lastClassTick = now;
+					classTicks[cls] = now;
+					// All four classes within 8 seconds: a burst for 300% of the hit.
+					bool all = true;
+					foreach (int t in classTicks) {
+						all &= t > 0 && now - t < 480;
+					}
+					if (all && !Player.HasBuff<PolymathCooldown>()) {
+						Player.AddBuff(ModContent.BuffType<PolymathCooldown>(), 480);
+						W5.Burst(Player.GetSource_FromThis("PolymathSpark"), target.Center, 240f, System.Math.Max(1, hit.SourceDamage * 3), 6f, Player.whoAmI,
+							W5Style.Lunar, DamageClass.Generic);
+						System.Array.Clear(classTicks);
+					}
 				}
 			}
 		}
@@ -447,7 +468,7 @@ namespace NotOriginal.Common.Players
 			}
 
 			if (mycelialLocket && target.life <= 0 && !fromAccessory) {
-				int damage = (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(15) + hit.SourceDamage / 6;
+				int damage = (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(25) + hit.SourceDamage / 4;
 				Projectile.NewProjectile(Player.GetSource_FromThis("MycelialLocket"), target.Center, Main.rand.NextVector2CircularEdge(4f, 4f),
 					ModContent.ProjectileType<SeekerSpore>(), damage, 1f, Player.whoAmI);
 			}
@@ -477,11 +498,11 @@ namespace NotOriginal.Common.Players
 					forkTarget = target.whoAmI;
 					forkStreak = 1;
 				}
-				if (forkStreak >= 5) {
+				if (forkStreak >= 4) {
 					forkStreak = 0;
 					SoundEngine.PlaySound(SoundID.Item29 with { Volume = 0.5f, Pitch = 0.3f }, target.Center);
 					Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis("TuningFork"), target.Center, Vector2.Zero, shockwave,
-						System.Math.Max(10, (int)(hit.SourceDamage * 0.5f)), 3f, Player.whoAmI);
+						System.Math.Max(10, (int)(hit.SourceDamage * 0.75f)), 3f, Player.whoAmI);
 					p.DamageType = DamageClass.Generic;
 				}
 			}
@@ -499,7 +520,7 @@ namespace NotOriginal.Common.Players
 				return;
 			}
 			if (thornheart) {
-				thornCharges = 3;
+				thornCharges = 5;
 			}
 			if (pressureValve) {
 				pressure += info.Damage;

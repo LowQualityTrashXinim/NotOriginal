@@ -71,14 +71,14 @@ namespace NotOriginal.Common.Players
 			}
 			if (eclipseScale) {
 				if (eclipseTimer / 480 % 2 == 0) {
-					Player.GetDamage(DamageClass.Generic) += 0.12f;
+					Player.GetDamage(DamageClass.Generic) += 0.15f;
 				}
 				else {
-					Player.statDefense += 12;
+					Player.statDefense += 15;
 				}
 			}
 			if (bloomSeed && Player.statLife < Player.statLifeMax2 / 2) {
-				Player.lifeRegen += 6;
+				Player.lifeRegen += 8;
 			}
 			if (ecosystem) Player.maxMinions += 1;
 			if (thornguard) {
@@ -87,7 +87,11 @@ namespace NotOriginal.Common.Players
 			}
 			if (vigil) Player.GetDamage(DamageClass.Generic) += 0.08f;
 			if (grandLedger) Player.GetCritChance(DamageClass.Generic) += 5;
-			if (burrowlingPaw) Player.pickSpeed -= 0.25f;
+			if (burrowlingPaw) {
+				Player.pickSpeed -= 0.35f;
+				Player.tileRangeX += 2;
+				Player.tileRangeY += 2;
+			}
 			if (gearworkGauntlet) Player.GetAttackSpeed(DamageClass.Melee) += 0.08f;
 			if (knightsCrest) Player.statDefense += 8;
 			if (sunDisk) {
@@ -123,47 +127,47 @@ namespace NotOriginal.Common.Players
 			if (keepersWick || wispJar) {
 				Lighting.AddLight(Player.Center, 0.4f, 0.9f, 0.75f);
 			}
-			if (sporeSac && ++sporeTimer >= 240) {
+			if (sporeSac && ++sporeTimer >= 180) {
 				sporeTimer = 0;
-				Projectile p = Projectile.NewProjectileDirect(Src, Player.Center, Vector2.Zero, ModContent.ProjectileType<FriendlySporeCloud>(), 30, 0f, Player.whoAmI, 1.2f);
+				Projectile p = Projectile.NewProjectileDirect(Src, Player.Center, Vector2.Zero, ModContent.ProjectileType<FriendlySporeCloud>(), 40, 0f, Player.whoAmI, 1.2f);
 				p.DamageType = DamageClass.Generic;
 			}
-			if (prismCore && ++prismTimer >= 300) {
+			if (prismCore && ++prismTimer >= 240) {
 				NPC t = TargetingHelper.ClosestTarget(Player.Center, 600f, true);
 				if (t != null) {
 					prismTimer = 0;
-					W5.Beam(Src, Player.Center, t.Center + (t.Center - Player.Center).SafeNormalize(Vector2.UnitX) * 80f, 60, Player.whoAmI, W5Style.Light, DamageClass.Generic);
+					W5.Beam(Src, Player.Center, t.Center + (t.Center - Player.Center).SafeNormalize(Vector2.UnitX) * 80f, 90, Player.whoAmI, W5Style.Light, DamageClass.Generic);
 				}
 			}
-			if (loamHeart && Player.velocity.Y == 0f && ++tremorTimer >= 240) {
+			if (loamHeart && Player.velocity.Y == 0f && ++tremorTimer >= 180) {
 				tremorTimer = 0;
-				W5.Burst(Src, Player.Bottom, 140f, 25, 8f, Player.whoAmI, W5Style.Sand, DamageClass.Generic);
+				W5.Burst(Src, Player.Bottom, 140f, 40, 8f, Player.whoAmI, W5Style.Sand, DamageClass.Generic);
 			}
-			if (sovereignsCartouche && ++cartoucheTimer >= 360 && TargetingHelper.ClosestTarget(Player.Center, 200f) != null) {
+			if (sovereignsCartouche && ++cartoucheTimer >= 240 && TargetingHelper.ClosestTarget(Player.Center, 200f) != null) {
 				cartoucheTimer = 0;
-				W5.Burst(Src, Player.Center, 160f, 80, 4f, Player.whoAmI, W5Style.Sand, DamageClass.Generic);
+				W5.Burst(Src, Player.Center, 160f, 120, 4f, Player.whoAmI, W5Style.Sand, DamageClass.Generic);
 			}
-			if (cartographersCompass && ++compassTimer >= 300) {
+			if (cartographersCompass && ++compassTimer >= 240) {
 				compassTimer = 0;
 				Vector2 cell = new Vector2(MathF.Round(Main.MouseWorld.X / 150f) * 150f, MathF.Round(Main.MouseWorld.Y / 150f) * 150f);
-				Projectile p = Projectile.NewProjectileDirect(Src, cell, Vector2.Zero, ModContent.ProjectileType<DelayedBurst>(), 150, 3f, Player.whoAmI, 30, 75f, (int)W5Style.Star);
+				Projectile p = Projectile.NewProjectileDirect(Src, cell, Vector2.Zero, ModContent.ProjectileType<DelayedBurst>(), 300, 3f, Player.whoAmI, 30, 75f, (int)W5Style.Star);
 				p.DamageType = DamageClass.Generic;
 			}
-			if (wispJar && ++wispTimer >= 90) {
+			if (wispJar && ++wispTimer >= 60) {
 				NPC t = TargetingHelper.ClosestTarget(Player.Center, 500f, true);
 				if (t != null) {
 					wispTimer = 0;
-					Bolt(Player.Center, (t.Center - Player.Center).SafeNormalize(Vector2.UnitY) * 6f, 18, HColor.Wisp, 1, false);
+					Bolt(Player.Center, (t.Center - Player.Center).SafeNormalize(Vector2.UnitY) * 6f, 24, HColor.Wisp, 1, false);
 				}
 			}
-			if (bloomSeed && Player.statLife < Player.statLifeMax2 / 2 && ++petalTimer >= 120) {
+			if (bloomSeed && Player.statLife < Player.statLifeMax2 / 2 && ++petalTimer >= 90) {
 				NPC t = TargetingHelper.ClosestTarget(Player.Center, 500f);
 				if (t != null) {
 					petalTimer = 0;
-					Bolt(Player.Center, (t.Center - Player.Center).SafeNormalize(Vector2.UnitY) * 9f, 70, HColor.Petal);
+					Bolt(Player.Center, (t.Center - Player.Center).SafeNormalize(Vector2.UnitY) * 9f, 90, HColor.Petal);
 				}
 			}
-			if (mainspring && !mainspringReady && ++mainspringTimer >= 600) {
+			if (mainspring && !mainspringReady && ++mainspringTimer >= 360) {
 				mainspringTimer = 0;
 				mainspringReady = true;
 				SoundEngine.PlaySound(SoundID.Item35 with { Pitch = 0.5f }, Player.Center);
@@ -172,7 +176,7 @@ namespace NotOriginal.Common.Players
 				featherCooldown = 120;
 				for (int i = -1; i <= 1; i++) {
 					Vector2 from = Player.Center + new Vector2(i * 90f, -500f);
-					Bolt(from, new Vector2(0, 16f), 60, HColor.Star, 2).tileCollide = false;
+					Bolt(from, new Vector2(0, 16f), 120, HColor.Star, 2).tileCollide = false;
 				}
 			}
 			if (gale && Player.justJumped && galeCooldown <= 0) {
@@ -239,6 +243,9 @@ namespace NotOriginal.Common.Players
 		private void ModifyAnyHit(NPC target, ref NPC.HitModifiers modifiers, Projectile proj) {
 			if (Wave5Player.IsEffectProjectile(proj)) {
 				return;
+			}
+			if (mothDust && target.confused) {
+				modifiers.CritDamage *= 1.1f;
 			}
 			if (keepersWick && Vector2.Distance(target.Center, Player.Center) < 250f) {
 				modifiers.FinalDamage *= 1.08f;
@@ -326,7 +333,7 @@ namespace NotOriginal.Common.Players
 			if (killed) {
 				if (pollenSachet && healCooldown <= 0) {
 					healCooldown = 30;
-					Heal(2);
+					Heal(4);
 				}
 				if (reapersLedger && target.life <= 0 && hit.InstantKill) {
 					Heal(10);
@@ -361,7 +368,7 @@ namespace NotOriginal.Common.Players
 			if (dodgeCooldown > 0 || !Mine) {
 				return false;
 			}
-			int chance = matriarchVeil ? 12 : mirageShard ? 8 : 0;
+			int chance = matriarchVeil ? 15 : mirageShard ? 10 : 0;
 			if (chance > 0 && Main.rand.Next(100) < chance) {
 				dodgeCooldown = 60;
 				Player.SetImmuneTimeForAllTypes(Player.longInvince ? 90 : 60);
@@ -385,11 +392,11 @@ namespace NotOriginal.Common.Players
 				return;
 			}
 			if (riposteCharm) {
-				riposteCrits = 3;
+				riposteCrits = 4;
 			}
 			if (crackedBell) {
 				for (int i = 0; i < 8; i++) {
-					Bolt(Player.Center, (MathHelper.TwoPi * i / 8f).ToRotationVector2() * 9f, 40, HColor.Brass, 0);
+					Bolt(Player.Center, (MathHelper.TwoPi * i / 8f).ToRotationVector2() * 9f, 60, HColor.Brass, 0);
 				}
 			}
 			if (knightsCrest) {
@@ -419,7 +426,7 @@ namespace NotOriginal.Common.Players
 				return;
 			}
 			NPC near = TargetingHelper.ClosestTarget(Player.Center, 900f);
-			if (hollowMirror && Main.rand.NextBool(4) && near != null) {
+			if (hollowMirror && Main.rand.Next(100) < 35 && near != null) {
 				Bolt(Player.Center, (near.Center - Player.Center).SafeNormalize(Vector2.UnitX) * 14f, hurtInfo.Damage * 2, HColor.Steel, 1);
 			}
 			if (spite && near != null) {

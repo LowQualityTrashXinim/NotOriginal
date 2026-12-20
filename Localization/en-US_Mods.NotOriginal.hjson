@@ -893,8 +893,8 @@ Items: {
 		DisplayName: Blink Potion
 		Tooltip:
 			'''
-			Double-tap left or right to blink up to 10 tiles
-			Doesn't work while a dash accessory is equipped
+			Double-tap left or right to blink up to 10 tiles in that direction (CD: 1.5s)
+			Doesn't work while a dash accessory is equipped or while mounted
 			'''
 	}
 
@@ -928,7 +928,7 @@ Items: {
 
 	MycelialLocket: {
 		DisplayName: Mycelial Locket
-		Tooltip: Enemies you kill release a spore that hunts down another enemy
+		Tooltip: Killing an enemy releases a spore that hunts another enemy, dealing 25 damage (raised by your damage bonuses) + 25% of the killing hit's damage
 	}
 
 	TollingCharm: {
@@ -951,12 +951,17 @@ Items: {
 
 	ResonantTuningFork: {
 		DisplayName: Resonant Tuning Fork
-		Tooltip: Hitting the same enemy five times in a row makes the fifth hit resonate through enemies around it
+		Tooltip: Every 4th hit in a row on the same enemy resonates, dealing 75% of the hit's damage (at least 10) to it and the enemies around it
 	}
 
 	FrostbiteSpurs: {
 		DisplayName: Frostbite Spurs
-		Tooltip: Your footsteps leave frost that chills enemies walking over it
+		Tooltip:
+			'''
+			+8% movement speed
+			While running on the ground, leave a frost patch every 1/6s that lasts 2s
+			Enemies that walk over a frost patch are Chilled (slowed) for 2s
+			'''
 	}
 
 	MarginaliaBookmark: {
@@ -970,7 +975,13 @@ Items: {
 
 	CometTail: {
 		DisplayName: Comet Tail
-		Tooltip: Falling fast leaves a trail of stardust that seeks out enemies
+		Tooltip:
+			'''
+			While moving faster than 45 mph:
+			[+] Leave stardust behind you every 0.07s, each dealing 45 damage (raised by your damage bonuses)
+			While falling faster than 40 mph:
+			[+] Every 0.08s, release a homing star shard dealing 70 damage
+			'''
 	}
 
 	DeferredHourglass: {
@@ -1453,12 +1464,16 @@ Items: {
 
 	AntColonyJar: {
 		DisplayName: Ant Colony Jar
-		Tooltip: Enemies you kill release two ants that bite nearby enemies
+		Tooltip: Killing an enemy releases 3 ants that bite nearby enemies, each dealing 12 damage (raised by your damage bonuses)
 	}
 
 	AmbushersVeil: {
 		DisplayName: Ambusher's Veil
-		Tooltip: After 3 seconds without attacking, your next hit deals double damage
+		Tooltip:
+			'''
+			After 3s of not attacking:
+			[+] Your next hit is a critical hit and deals x2.5 damage
+			'''
 	}
 
 	GraveLantern: {
@@ -1472,7 +1487,7 @@ Items: {
 
 	RefractingLens: {
 		DisplayName: Refracting Lens
-		Tooltip: Your projectile hits have a 10% chance to split into two prism bolts
+		Tooltip: Your projectile hits (not minions or sentries) have a 15% chance to split into 2 prism bolts, each dealing 40% of the hit's damage
 	}
 
 	AppraisersMonocle: {
@@ -1495,22 +1510,41 @@ Items: {
 
 	Thornheart: {
 		DisplayName: Thornheart
-		Tooltip: After you are hit, your next three hits poison and envenom
+		Tooltip:
+			'''
+			+4 defense
+			Getting hit gives you 5 thorn charges
+			Each of your next hits uses 1 charge:
+			[+] Inflicts Poisoned for 4s and Venom for 3s
+			[+] Deals x1.25 damage
+			'''
 	}
 
 	Gyroscope: {
 		DisplayName: Gyroscope
-		Tooltip: Reversing direction while moving fast releases a spin slash
+		Tooltip:
+			'''
+			+8% movement speed
+			Turning around while running faster than 20 mph releases a spin slash, dealing 120 damage (raised by your damage bonuses) (CD: 2s)
+			'''
 	}
 
 	EchoLedger: {
 		DisplayName: Echo Ledger
-		Tooltip: Every 5 seconds, 10% of the damage you dealt strikes your last target again
+		Tooltip: Every 5s, strike your most recent target for 15% of all the damage you dealt in those 5s
 	}
 
 	PolymathsSpark: {
 		DisplayName: Polymath's Spark
-		Tooltip: Hitting with a different class than your last hit echoes it for 50% damage
+		Tooltip:
+			'''
+			Hitting an enemy with a different damage class than your previous hit (within 3s):
+			[+] Strike that enemy again for 100% of the hit's damage (CD: 0.5s)
+			[+] Gain Polymath Focus: +15% damage for 5s
+			After hitting with all 4 damage classes (melee, ranged, magic, summon) within 8s:
+			[+] Release a burst dealing 300% of the hit's damage to enemies within 15 tiles
+			(CD: 8s, shown as a debuff)
+			'''
 	}
 
 	HeartwoodSplitter: {
@@ -1942,7 +1976,7 @@ Items: {
 
 	TinderBox: {
 		DisplayName: Tinder Box
-		Tooltip: Your first hit on each enemy sets it on fire
+		Tooltip: Your first hit on each enemy inflicts On Fire! for 6s
 	}
 
 	MagpieFeather: {
@@ -1992,7 +2026,7 @@ Items: {
 
 	BoneRattle: {
 		DisplayName: Bone Rattle
-		Tooltip: Kills raise a skeletal hand that punches up under the nearest enemy
+		Tooltip: Killing an enemy raises a bone hand under the nearest other enemy within 28 tiles, dealing 100% of the killing hit's damage (at least 30) (CD: 0.5s)
 	}
 
 	DuelistsGlove: {
@@ -2006,7 +2040,7 @@ Items: {
 
 	LampOilFlask: {
 		DisplayName: Lamp Oil Flask
-		Tooltip: Hitting a burning enemy makes the fire flare up in a small burst
+		Tooltip: Hitting a burning enemy makes the fire flare up in a small burst, dealing 60% of the hit's damage (at least 8) (CD: 0.5s)
 	}
 
 	FrozenTear: {
@@ -2030,12 +2064,20 @@ Items: {
 
 	PuppeteersStrings: {
 		DisplayName: Puppeteer's Strings
-		Tooltip: Enemies you kill sometimes rise as a ghostly puppet that fights for you for 5 seconds
+		Tooltip:
+			'''
+			Killing a non-boss enemy has a 1 in 3 chance to raise it as a ghostly puppet that fights for you for 5s
+			The puppet deals 2x the enemy's contact damage (10 to 250); up to 3 puppets at once
+			'''
 	}
 
 	ErrataSlip: {
 		DisplayName: Errata Slip
-		Tooltip: Your shots that run out without hitting anything are fired again at the nearest enemy
+		Tooltip:
+			'''
+			+5% damage
+			A projectile of yours that runs out without hitting anything is shot again from you at the nearest enemy within 50 tiles, with the same damage (CD: 0.17s)
+			'''
 	}
 
 	MeteorAnklet: {
@@ -2049,17 +2091,21 @@ Items: {
 
 	WatchersEye: {
 		DisplayName: Watcher's Eye
-		Tooltip: An eye circles you and shoots the enemy nearest the cursor while you're not attacking
+		Tooltip: An eye circles you and, while you are not attacking, shoots the enemy nearest your cursor within 44 tiles every 0.5s, dealing 90 damage
 	}
 
 	CelestialAbacus: {
 		DisplayName: Celestial Abacus
-		Tooltip: Every 100th hit calls a pillar of lunar light down on the target
+		Tooltip: Every 50th hit calls a pillar of lunar light down on the target, dealing 600 damage
 	}
 
 	EventHorizon: {
 		DisplayName: Event Horizon
-		Tooltip: Enemy projectiles near you slow to a crawl
+		Tooltip:
+			'''
+			+8 defense
+			Enemy projectiles within 10 tiles of you move 60% slower
+			'''
 	}
 
 	TwinSoul: {
@@ -2073,7 +2119,14 @@ Items: {
 
 	MimicsMask: {
 		DisplayName: Mimic's Mask
-		Tooltip: Debuffs enemies give you are given back to them
+		Tooltip:
+			'''
+			When you get a new debuff (not Potion Sickness and similar):
+			[+] Its duration on you is halved
+			[+] It is copied onto the enemy that caused it (or the nearest enemy within 44 tiles) for 2x its original duration (up to 20s)
+			If the enemy has any debuff:
+			[+] Your hits on it deal x1.1 damage
+			'''
 	}
 
 	PointOfOrigin: {
@@ -2555,17 +2608,21 @@ Items: {
 
 	SporeSac: {
 		DisplayName: Spore Sac
-		Tooltip: Releases a spore cloud around you every 4 seconds
+		Tooltip: Every 3s, release a spore cloud around you that deals 40 damage to enemies inside it
 	}
 
 	MatriarchsVeil: {
 		DisplayName: Matriarch's Veil
-		Tooltip: 12% chance to dodge a hit in a puff of sand
+		Tooltip: Getting hit has a 15% chance to dodge it in a puff of sand (CD: 1s)
 	}
 
 	CrackedBell: {
 		DisplayName: Cracked Bell
-		Tooltip: Getting hurt sends out a ring of embers
+		Tooltip:
+			'''
+			+4 defense
+			Getting hit sends out 8 brass shards in a ring, each dealing 60 damage
+			'''
 	}
 
 	SirensHeart: {
@@ -2579,7 +2636,7 @@ Items: {
 
 	PrismCore: {
 		DisplayName: Prism Core
-		Tooltip: Every 5 seconds, fires a beam of light at the nearest enemy
+		Tooltip: Every 4s, fire a beam of light at the nearest enemy within 37 tiles, dealing 90 damage
 	}
 
 	FrozenHeart: {
@@ -2593,27 +2650,35 @@ Items: {
 
 	AnnotatedCodex: {
 		DisplayName: Annotated Codex
-		Tooltip: Your magic and ranged shots sometimes fire an extra copy
+		Tooltip:
+			'''
+			If weapon is magic or ranged damage type:
+			[+] Shooting has a 1 in 7 chance to shoot an additional copy of the projectile, dealing 50% weapon damage (CD: 0.33s)
+			'''
 	}
 
 	HeraldsFeather: {
 		DisplayName: Herald's Feather
-		Tooltip: Jumping calls three falling stars down around you
+		Tooltip: Jumping calls 3 falling stars down around you, each dealing 120 damage (CD: 2s)
 	}
 
 	HollowMirror: {
 		DisplayName: Hollow Mirror
-		Tooltip: 25% chance that a projectile hitting you fires a mirror shard back for twice the damage
+		Tooltip: Getting hit by a projectile has a 35% chance to fire a mirror shard at the nearest enemy, dealing x2 the damage you took
 	}
 
 	FirstPage: {
 		DisplayName: First Page
-		Tooltip: Your first hit on each enemy deals triple damage
+		Tooltip: Your first hit on each enemy deals x3 damage
 	}
 
 	LoamHeart: {
 		DisplayName: Loam Heart
-		Tooltip: While you're on the ground, a tremor knocks nearby enemies back every 4 seconds
+		Tooltip:
+			'''
+			+4 defense
+			While on the ground, every 3s a tremor knocks back enemies within 9 tiles, dealing 40 damage
+			'''
 	}
 
 	KeepersWick: {
@@ -2627,37 +2692,53 @@ Items: {
 
 	ColossusBark: {
 		DisplayName: Colossus Bark
-		Tooltip: While standing still, you take 20% less damage and attackers take thorn damage
+		Tooltip:
+			'''
+			+6 defense
+			While standing still:
+			[+] Take 20% less damage
+			[+] Enemies that hit you take 50% of the damage back (thorns)
+			'''
 	}
 
 	RiposteCharm: {
 		DisplayName: Riposte Charm
-		Tooltip: After you're hit, your next three hits are critical
+		Tooltip: After getting hit, your next 4 hits are critical hits
 	}
 
 	Mainspring: {
 		DisplayName: Mainspring
-		Tooltip: Winds up every 10 seconds; your next shot fires twice
+		Tooltip: Every 6s, the next shot of your weapon fires an extra copy of its projectile, dealing 100% weapon damage
 	}
 
 	BloomSeed: {
 		DisplayName: Bloom Seed
-		Tooltip: Below half life: +6 life regeneration, and a homing petal flies out every 2 seconds
+		Tooltip:
+			'''
+			While below 50% life:
+			[+] +4 life regeneration per second
+			[+] Every 1.5s, shoot a homing petal at the nearest enemy within 31 tiles, dealing 90 damage
+			'''
 	}
 
 	SovereignsCartouche: {
 		DisplayName: Sovereign's Cartouche
-		Tooltip: Every 6 seconds, if enemies are close, a sand burst erupts around you
+		Tooltip: Every 4s, if an enemy is within 12 tiles, a sand burst erupts around you, dealing 120 damage to enemies within 10 tiles
 	}
 
 	EclipseScale: {
 		DisplayName: Eclipse Scale
-		Tooltip: Turns every 8 seconds: day gives 12% more damage, night gives 12 defense
+		Tooltip:
+			'''
+			Switches every 8s between:
+			[+] +15% damage
+			[+] +15 defense
+			'''
 	}
 
 	CartographersCompass: {
 		DisplayName: Cartographer's Compass
-		Tooltip: Every 5 seconds, the map square under the cursor detonates
+		Tooltip: Every 4s, the map square under your cursor (about 9 tiles wide) detonates 0.5s later, dealing 300 damage
 	}
 
 	HaloOfTheForsaken: {
@@ -2684,6 +2765,10 @@ Items: {
 			'''
 			Seedling Pouch and Ant Colony Jar in one
 			+1 minion slot
+			After standing still and not attacking for 1.5s, plant a sapling next to you (one at a time)
+			[+] The sapling shoots a seed at the nearest enemy within 31 tiles every 0.33s, dealing 12 damage (raised by your damage bonuses)
+			[+] It withers when you are more than 9 tiles away from it or take this off
+			Killing an enemy releases 3 ants that bite nearby enemies, each dealing 12 damage (raised by your damage bonuses)
 			'''
 	}
 
@@ -2692,7 +2777,12 @@ Items: {
 		Tooltip:
 			'''
 			Tolling Charm and Siren's Lullaby in one
-			Sleeping enemies take 20% more damage
+			Every 8s, your next hit rings a bell:
+			[+] A shockwave around the enemy deals 40% of the hit's damage (at least 20)
+			[+] Non-boss enemies within 10 tiles are Dazed (slowed) for 1.5s
+			Every 15s, non-boss enemies within 25 tiles are Lulled (stop moving) for 3s; hitting a Lulled enemy wakes it up
+			If the enemy is Lulled:
+			[+] Your hit on it deals x1.2 damage
 			'''
 	}
 
@@ -2761,12 +2851,20 @@ Items: {
 
 	BurrowlingPaw: {
 		DisplayName: Burrowling Paw
-		Tooltip: 25% faster mining
+		Tooltip:
+			'''
+			+35% mining speed
+			+2 tile reach
+			'''
 	}
 
 	WispInAJar: {
 		DisplayName: Wisp in a Jar
-		Tooltip: You glow, and a wisp fires at nearby enemies
+		Tooltip:
+			'''
+			You glow
+			Every 1s, a wisp fires at the nearest enemy within 31 tiles, dealing 24 damage
+			'''
 	}
 
 	GearworkGauntlet: {
@@ -2780,7 +2878,7 @@ Items: {
 
 	MirageMirrorShard: {
 		DisplayName: Mirage Mirror Shard
-		Tooltip: 8% chance to dodge a hit
+		Tooltip: Getting hit has a 10% chance to dodge it (CD: 1s)
 	}
 
 	EchoKnightsCrest: {
@@ -2794,7 +2892,7 @@ Items: {
 
 	PollenSachet: {
 		DisplayName: Pollen Sachet
-		Tooltip: Kills heal you 2 life
+		Tooltip: Killing an enemy heals you 4 life (CD: 0.5s)
 	}
 
 	SunDiskAmulet: {
@@ -2808,7 +2906,13 @@ Items: {
 
 	MothDustPouch: {
 		DisplayName: Moth Dust Pouch
-		Tooltip: Critical hits confuse enemies that aren't bosses
+		Tooltip:
+			'''
+			+5% critical strike chance
+			A critical hit on a non-boss enemy inflicts Confused for 2s
+			If the enemy is Confused:
+			[+] Your critical hits on it deal x1.1 critical damage
+			'''
 	}
 
 	AtlasFragment: {
@@ -4071,7 +4175,7 @@ Items: {
 
 	LuckyPebble: {
 		DisplayName: Lucky Pebble
-		Tooltip: 3% chance for any hit to deal double damage
+		Tooltip: Hitting an enemy has a 6% chance to deal x2 damage
 	}
 
 	FeatherAnklet: {
@@ -4094,22 +4198,40 @@ Items: {
 
 	Bandolier: {
 		DisplayName: Bandolier
-		Tooltip: 15% chance not to consume ammo
+		Tooltip:
+			'''
+			+5% ranged damage
+			If weapon uses ammo:
+			[+] Has a 25% chance not to consume ammo
+			'''
 	}
 
 	ManaThimble: {
 		DisplayName: Mana Thimble
-		Tooltip: Your first spell after 3 seconds without casting costs no mana
+		Tooltip:
+			'''
+			+20 maximum mana
+			After 3s without using mana:
+			[+] Your next spell costs no mana
+			'''
 	}
 
 	HuntersWhistle: {
 		DisplayName: Hunter's Whistle
-		Tooltip: Whip hits make your summons deal 10% more damage for 3 seconds
+		Tooltip:
+			'''
+			+5% summon damage
+			Hitting an enemy with a whip gives your minions and sentries x1.15 damage for 4s
+			'''
 	}
 
 	MushroomCharm: {
 		DisplayName: Mushroom Charm
-		Tooltip: +3 life regeneration while standing still
+		Tooltip:
+			'''
+			+2 defense
+			While standing still: +4 life regeneration per second
+			'''
 	}
 
 	SandbagBelt: {
@@ -4123,17 +4245,26 @@ Items: {
 
 	FireflyLocket: {
 		DisplayName: Firefly Locket
-		Tooltip: Critical hits release a firefly that seeks out another enemy
+		Tooltip:
+			'''
+			+3% critical strike chance
+			A critical hit releases a firefly that seeks another enemy, dealing 60% of the hit's damage
+			'''
 	}
 
 	BoneDice: {
 		DisplayName: Bone Dice
-		Tooltip: Every hit rolls a die: a six deals 50% more damage, a one deals 20% less
+		Tooltip:
+			'''
+			Every hit rolls a die:
+			[+] On a 6 (1 in 6 chance), the hit deals x2 damage
+			[-] On a 1 (1 in 6 chance), the hit deals x0.9 damage
+			'''
 	}
 
 	HeartbeatDrum: {
 		DisplayName: Heartbeat Drum
-		Tooltip: Every 15th hit heals you 5 life
+		Tooltip: Every 10th hit heals you 6 life
 	}
 
 	ObsidianHeart: {
@@ -4147,32 +4278,56 @@ Items: {
 
 	GraniteCore: {
 		DisplayName: Granite Core
-		Tooltip: After 5 seconds without attacking, your next hit is a critical hit for 50% more damage
+		Tooltip:
+			'''
+			+4 defense
+			After 5s of not attacking:
+			[+] Your next hit is a critical hit and deals x2 damage
+			'''
 	}
 
 	CactusShell: {
 		DisplayName: Cactus Shell
-		Tooltip: Enemies that touch you are pricked: you deal 8% more damage to them for 4 seconds
+		Tooltip:
+			'''
+			+4 defense
+			An enemy that touches you is Pricked for 4s
+			If the enemy is Pricked:
+			[+] Your hits on it deal x1.12 damage
+			'''
 	}
 
 	GoldTooth: {
 		DisplayName: Gold Tooth
-		Tooltip: Enemies you kill drop 25% more coins
+		Tooltip: Enemies you kill drop 40% more coins
 	}
 
 	MarbleLaurel: {
 		DisplayName: Marble Laurel
-		Tooltip: 1% more damage for every 5% of life you're missing, up to 15%
+		Tooltip:
+			'''
+			+4 defense
+			+1% damage for every 5% of life you're missing (up to +20%)
+			'''
 	}
 
 	RootedSandals: {
 		DisplayName: Rooted Sandals
-		Tooltip: While standing on grass: +2 life regeneration and +4 defense
+		Tooltip:
+			'''
+			While standing on grass:
+			[+] +3 life regeneration per second
+			[+] +6 defense
+			'''
 	}
 
 	AcornLocket: {
 		DisplayName: Acorn Locket
-		Tooltip: Kills have a 10% chance to drop a heart
+		Tooltip:
+			'''
+			+10 maximum life
+			Killing an enemy has a 1 in 6 chance to drop a heart
+			'''
 	}
 
 	QuakeBoots: {
@@ -4195,37 +4350,69 @@ Items: {
 
 	WispWard: {
 		DisplayName: Wisp Ward
-		Tooltip: A wisp circles you and burns away one enemy projectile every 10 seconds
+		Tooltip:
+			'''
+			A wisp circles you and burns away the first enemy projectile it touches
+			(CD: 7s, shown as a debuff)
+			'''
 	}
 
 	MirageCloak: {
 		DisplayName: Mirage Cloak
-		Tooltip: After you're hurt, enemies lose track of you for 2 seconds
+		Tooltip:
+			'''
+			+8% movement speed
+			Getting hit makes enemies lose track of you for 3s
+			'''
 	}
 
 	EmberPouch: {
 		DisplayName: Ember Pouch
-		Tooltip: Burning enemies that die spread hellfire to the enemies around them
+		Tooltip:
+			'''
+			Hitting an enemy has a 1 in 4 chance to inflict On Fire! for 3s
+			Killing a burning enemy spreads Hellfire for 4s to every enemy within 8 tiles of it
+			'''
 	}
 
 	BriarMantle: {
 		DisplayName: Briar Mantle
-		Tooltip: Below half life: +8 defense, and your hits poison enemies
+		Tooltip:
+			'''
+			While below 50% life:
+			[+] +12 defense
+			[+] Hitting an enemy inflicts Poisoned for 5s
+			'''
 	}
 
 	CrystalHeartLocket: {
 		DisplayName: Crystal Heart Locket
-		Tooltip: Once every 20 seconds, a hit on you is halved and shatters into crystal shards
+		Tooltip:
+			'''
+			Getting hit:
+			[+] Take 50% less damage from that hit
+			[+] Shatter into 6 crystal shards, each dealing 50 damage
+			(CD: 15s, shown as a debuff)
+			'''
 	}
 
 	PixieCharm: {
 		DisplayName: Pixie Charm
-		Tooltip: 20% longer flight time
+		Tooltip:
+			'''
+			+5% movement speed
+			+30% wing flight time
+			'''
 	}
 
 	VenomGland: {
 		DisplayName: Venom Gland
-		Tooltip: Melee and whip hits inflict Venom
+		Tooltip:
+			'''
+			+5% melee damage
+			If the hit is melee or whip damage type:
+			[+] Inflicts Venom for 4s
+			'''
 	}
 
 	TitanGrip: {
@@ -4239,12 +4426,17 @@ Items: {
 
 	RetaliationSpring: {
 		DisplayName: Retaliation Spring
-		Tooltip: After you're hurt, your next hit within 3 seconds deals 30% more damage
+		Tooltip: After getting hit, your next hit within 3s deals x1.6 damage
 	}
 
 	ArcanePrism: {
 		DisplayName: Arcane Prism
-		Tooltip: Killing an enemy with magic refunds half the mana cost of your weapon
+		Tooltip:
+			'''
+			+8% magic damage
+			If weapon is magic damage type:
+			[+] Killing an enemy refunds the weapon's full mana cost
+			'''
 	}
 
 	FrostCorePendant: {
@@ -4258,12 +4450,17 @@ Items: {
 
 	PhoenixPlume: {
 		DisplayName: Phoenix Plume
-		Tooltip: While flying, you leave a trail of fire
+		Tooltip: While flying with wings, leave a trail of fire every 0.1s; each flame deals 60 damage and inflicts Hellfire for 2s
 	}
 
 	SunleafBloom: {
 		DisplayName: Sunleaf Bloom
-		Tooltip: +3 life regeneration in bright daylight on the surface
+		Tooltip:
+			'''
+			During the day, on the surface, while standing in bright light:
+			[+] +3 life regeneration per second
+			(Shade, darkness, underground and night turn it off)
+			'''
 	}
 
 	TurtleShellPendant: {
@@ -4277,7 +4474,7 @@ Items: {
 
 	EctoplasmVeil: {
 		DisplayName: Ectoplasm Veil
-		Tooltip: 10% chance for an enemy projectile to pass through you harmlessly
+		Tooltip: Getting hit by a projectile has a 15% chance to take no damage
 	}
 
 	BeetleCarapace: {
@@ -4291,22 +4488,36 @@ Items: {
 
 	LunarCompass: {
 		DisplayName: Lunar Compass
-		Tooltip: 4% more damage for each class of weapon you've hit with in the last 5 seconds
+		Tooltip: +5% damage for each damage class (melee, ranged, magic, summon) you hit with in the last 5s (up to +20%)
 	}
 
 	FragmentPrism: {
 		DisplayName: Fragment Prism
-		Tooltip: Every 10 seconds the light shifts: 15% more melee, then ranged, then magic, then summon damage
+		Tooltip:
+			'''
+			+5% damage
+			Every 10s, cycles +20% damage between melee, ranged, magic and summon (in that order)
+			'''
 	}
 
 	TidepoolCharm: {
 		DisplayName: Tidepool Charm
-		Tooltip: In water or rain: 15% faster movement and +2 life regeneration
+		Tooltip:
+			'''
+			While in water, or outside in the rain:
+			[+] +20% movement speed
+			[+] +3 life regeneration per second
+			'''
 	}
 
 	DuelistsSash: {
 		DisplayName: Duelist's Sash
-		Tooltip: While only one enemy is within 30 tiles: 12% more damage and +6 defense
+		Tooltip:
+			'''
+			While exactly one enemy is within 30 tiles:
+			[+] +18% damage
+			[+] +8 defense
+			'''
 	}
 
 	ChallengeGauntlet: {
@@ -4320,17 +4531,17 @@ Items: {
 
 	SpectrumLens: {
 		DisplayName: Spectrum Lens
-		Tooltip: Every third hit is prismatic: 25% more damage and ignores 10 defense
+		Tooltip: Every 3rd hit is prismatic: it deals x1.35 damage and ignores 15 defense
 	}
 
 	Gearbox: {
 		DisplayName: Gearbox
-		Tooltip: 8% faster attacks for 3 seconds after you switch weapons
+		Tooltip: Switching to another hotbar item gives +15% attack speed for 4s
 	}
 
 	EchoCharm: {
 		DisplayName: Echo Charm
-		Tooltip: Hits have a 1 in 7 chance to echo a moment later for 40% damage
+		Tooltip: Hitting an enemy has a 1 in 5 chance to echo 0.33s later, dealing 50% of the hit's damage again
 	}
 
 	TuningPeg: {
@@ -4362,52 +4573,70 @@ Items: {
 
 	IndexCard: {
 		DisplayName: Index Card
-		Tooltip: 2% more damage for each kind of enemy you've hit in the last 10 seconds, up to 10%
+		Tooltip: +3% damage for each different kind of enemy you hit in the last 10s (up to +15%)
 	}
 
 	ErrantQuill: {
 		DisplayName: Errant Quill
-		Tooltip: Critical hits leave an ink glyph that bursts a second later for 50% damage
+		Tooltip:
+			'''
+			+5% critical strike chance
+			A critical hit leaves an ink glyph that bursts 1s later, dealing 75% of the hit's damage
+			'''
 	}
 
 	PollinatorsWreath: {
 		DisplayName: Pollinator's Wreath
-		Tooltip: Your summons' hits heal you 1 life, once per second
+		Tooltip:
+			'''
+			+5% summon damage
+			Your minions and sentries hitting an enemy heals you 2 life (CD: 1s)
+			'''
 	}
 
 	ThornyCorsage: {
 		DisplayName: Thorny Corsage
-		Tooltip: Healing 10 or more life at once throws out four petals
+		Tooltip: Healing 10 or more life at once throws out 6 petals around you, each dealing 60 damage
 	}
 
 	ScarabBrooch: {
 		DisplayName: Scarab Brooch
-		Tooltip: Getting hurt sends three golden scarabs after your enemies
+		Tooltip: Getting hit sends 4 homing golden scarabs after your enemies, each dealing 100 damage
 	}
 
 	SandTimer: {
 		DisplayName: Sand Timer
-		Tooltip: Every 30 seconds, your attacks are 20% faster for 5 seconds
+		Tooltip: Every 20s, gain +25% attack speed for 6s
 	}
 
 	PlumeQuill: {
 		DisplayName: Plume Quill
-		Tooltip: Magic critical hits throw a homing star
+		Tooltip:
+			'''
+			+5% magic critical strike chance
+			If weapon is magic damage type:
+			[+] A critical hit throws a homing star, dealing 75% of the hit's damage
+			'''
 	}
 
 	PenumbralShroud: {
 		DisplayName: Penumbral Shroud
-		Tooltip: While you stand in darkness: 15% more damage and 5% more critical strike chance
+		Tooltip:
+			'''
+			While standing in darkness:
+			[+] +18% damage
+			[+] +8% critical strike chance
+			'''
 	}
 
 	MeridianLine: {
 		DisplayName: Meridian Line
-		Tooltip: Projectiles that have travelled more than 25 tiles deal 20% more damage
+		Tooltip: Your projectiles that have travelled more than 25 tiles deal x1.3 damage
 	}
 
 	LookingGlass: {
 		DisplayName: Looking Glass
-		Tooltip: Every 6 seconds, your next hit lands twice as hard
+		Tooltip: Every 5s, your next hit deals x2.5 damage
 	}
 
 	PrimordialEmber: {
@@ -4559,9 +4788,10 @@ Items: {
 		DisplayName: Ember Tuning Fork
 		Tooltip:
 			'''
-			Resonant Line, key 1 of 3
-			Keep it in your inventory to craft the Siren Conch (it isn't used up)
-			Next: Cantor of the Deep, at the ocean in Hardmode
+			Resonant Line, key 1 of 3 (dropped by Cinderbell)
+			While it's in your inventory:
+			[+] You can craft the Siren Conch (the key is not used up)
+			Next boss: Cantor of the Deep, summoned at the ocean in Hardmode
 			'''
 	}
 
@@ -4569,9 +4799,10 @@ Items: {
 		DisplayName: Drowned Hymnal
 		Tooltip:
 			'''
-			Resonant Line, key 2 of 3
-			Keep it in your inventory to craft the Frigid Locket (it isn't used up)
-			Next: Rimeheart, in the Snow biome after a mechanical boss
+			Resonant Line, key 2 of 3 (dropped by Cantor of the Deep)
+			While it's in your inventory:
+			[+] You can craft the Frigid Locket (the key is not used up)
+			Next boss: Rimeheart, summoned in the Snow biome after a mechanical boss
 			'''
 	}
 
@@ -4579,9 +4810,9 @@ Items: {
 		DisplayName: Frozen Echo
 		Tooltip:
 			'''
-			Resonant Line, key 3 of 3
-			Next: Tick & Tock, at night after a mechanical boss (Winding Key)
-			Keep all three Resonant keys to craft with the Perfect Pitch
+			Resonant Line, key 3 of 3 (dropped by Rimeheart)
+			Next boss: Tick & Tock, summoned with a Winding Key at night after a mechanical boss (no key needed)
+			Keep it: crafting Resonant Line rewards needs all 3 Resonant keys in your inventory (not used up)
 			'''
 	}
 
@@ -4589,9 +4820,11 @@ Items: {
 		DisplayName: Perfect Pitch
 		Tooltip:
 			'''
-			Resonant Line core
-			With all three Resonant keys in your inventory, craft at a Mythril Anvil:
-			Bellringer, Harmonic Repeater, Score of Hours, Metronome Lash or the Resonant Attunement
+			Resonant Line core (dropped by Tick & Tock, 1 each)
+			Crafting at a Mythril Anvil uses 1 Perfect Pitch and 8 Cog Alloy (3 for the Attunement):
+			[+] Bellringer, Harmonic Repeater, Score of Hours, Metronome Lash or Resonant Attunement
+			Crafting also needs all 3 Resonant keys in your inventory (not used up):
+			[+] Ember Tuning Fork, Drowned Hymnal, Frozen Echo
 			'''
 	}
 
@@ -4599,9 +4832,10 @@ Items: {
 		DisplayName: Mirage Page
 		Tooltip:
 			'''
-			Recorded Line, key 1 of 3
-			Keep it in your inventory to craft the Forbidden Index (it isn't used up)
-			Next: the Archivist, in the Dungeon after Plantera
+			Recorded Line, key 1 of 3 (dropped by the Mirage Matriarch)
+			While it's in your inventory:
+			[+] You can craft the Forbidden Index (the key is not used up)
+			Next boss: the Archivist, summoned in the Dungeon after Plantera
 			'''
 	}
 
@@ -4609,9 +4843,10 @@ Items: {
 		DisplayName: Annotated Index
 		Tooltip:
 			'''
-			Recorded Line, key 2 of 3
-			Keep it in your inventory to craft the Cartouche of Kings (it isn't used up)
-			Next: the Dune Sovereign, in the Desert by day after Golem
+			Recorded Line, key 2 of 3 (dropped by the Archivist)
+			While it's in your inventory:
+			[+] You can craft the Cartouche of Kings (the key is not used up)
+			Next boss: the Dune Sovereign, summoned in the Desert by day after Golem
 			'''
 	}
 
@@ -4619,9 +4854,9 @@ Items: {
 		DisplayName: Royal Seal
 		Tooltip:
 			'''
-			Recorded Line, key 3 of 3
-			Next: the Cartographer, after the Celestial Pillars (Uncharted Map)
-			Keep all three Recorded keys to craft with the Last Page
+			Recorded Line, key 3 of 3 (dropped by the Dune Sovereign)
+			Next boss: the Cartographer, summoned with an Uncharted Map after the Celestial Pillars (no key needed)
+			Keep it: crafting Recorded Line rewards needs all 3 Recorded keys in your inventory (not used up)
 			'''
 	}
 
@@ -4629,9 +4864,11 @@ Items: {
 		DisplayName: Last Page
 		Tooltip:
 			'''
-			Recorded Line core
-			With all three Recorded keys in your inventory, craft at the Ancient Manipulator:
-			Final Chapter, Redacted Rifle, Last Edition, Bookbinder's Lash or the Recorded Attunement
+			Recorded Line core (dropped by the Cartographer, 2 per kill)
+			Crafting at the Ancient Manipulator uses 1 Last Page and 8 Starchart Vellum (3 for the Attunement):
+			[+] Final Chapter, Redacted Rifle, Last Edition, Bookbinder's Lash or Recorded Attunement
+			Crafting also needs all 3 Recorded keys in your inventory (not used up):
+			[+] Mirage Page, Annotated Index, Royal Seal
 			'''
 	}
 
@@ -4639,9 +4876,10 @@ Items: {
 		DisplayName: Spore Heart
 		Tooltip:
 			'''
-			Wild Line, key 1 of 2
-			Keep it in your inventory to craft the Mossy Effigy (it isn't used up)
-			Next: Verdant Colossus, in the Jungle after Skeletron
+			Wild Line, key 1 of 2 (dropped by the Gloomcap Sovereign)
+			While it's in your inventory:
+			[+] You can craft the Mossy Effigy (the key is not used up)
+			Next boss: Verdant Colossus, summoned in the Jungle after Skeletron
 			'''
 	}
 
@@ -4649,9 +4887,9 @@ Items: {
 		DisplayName: Moss Heartstone
 		Tooltip:
 			'''
-			Wild Line, key 2 of 2
-			Next: Penumbra, at night after the Lunatic Cultist (Smoked Glass)
-			Keep both Wild keys to craft with the Wild Heart
+			Wild Line, key 2 of 2 (dropped by Verdant Colossus)
+			Next boss: Penumbra, summoned with Smoked Glass at night after the Lunatic Cultist (no key needed)
+			Keep it: crafting Wild Line rewards needs both Wild keys in your inventory (not used up)
 			'''
 	}
 
@@ -4659,9 +4897,11 @@ Items: {
 		DisplayName: Wild Heart
 		Tooltip:
 			'''
-			Wild Line core
-			With both Wild keys in your inventory, craft at the Ancient Manipulator:
-			Mothwing Scythe, Sporestorm Bow, Overgrowth Codex, Mothsilk Lash or the Wild Attunement
+			Wild Line core (dropped by Penumbra, 2 per kill)
+			Crafting at the Ancient Manipulator uses 1 Wild Heart and 8 Penumbral Silk (3 for the Attunement):
+			[+] Mothwing Scythe, Sporestorm Bow, Overgrowth Codex, Mothsilk Lash or Wild Attunement
+			Crafting also needs both Wild keys in your inventory (not used up):
+			[+] Spore Heart, Moss Heartstone
 			'''
 	}
 
@@ -5396,30 +5636,12 @@ Projectiles: {
 	MossheartClaymoreSlash.DisplayName: Mossheart Claymore
 	UmbraEdgeSlash.DisplayName: Umbra Edge
 	ClockhandBladeSlash.DisplayName: Clockhand Blade
-
-	BellringerSlash: {
-		DisplayName: Bellringer
-	}
-
-	FinalChapterSlash: {
-		DisplayName: Final Chapter
-	}
-
-	MothwingScytheSlash: {
-		DisplayName: Mothwing Scythe
-	}
-
-	MetronomeLashProjectile: {
-		DisplayName: Metronome Lash
-	}
-
-	BookbindersLashProjectile: {
-		DisplayName: Bookbinder's Lash
-	}
-
-	MothsilkLashProjectile: {
-		DisplayName: Mothsilk Lash
-	}
+	BellringerSlash.DisplayName: Bellringer
+	FinalChapterSlash.DisplayName: Final Chapter
+	MothwingScytheSlash.DisplayName: Mothwing Scythe
+	MetronomeLashProjectile.DisplayName: Metronome Lash
+	BookbindersLashProjectile.DisplayName: Bookbinder's Lash
+	MothsilkLashProjectile.DisplayName: Mothsilk Lash
 }
 
 Buffs: {
@@ -6002,6 +6224,26 @@ Buffs: {
 		DisplayName: Annotated
 		Description: Takes 8% more damage from whoever marked it
 	}
+
+	CrystalHeartCooldown: {
+		DisplayName: Crystal Heart Recharging
+		Description: Crystal Heart Locket can't protect you yet
+	}
+
+	WispWardCooldown: {
+		DisplayName: Wisp Ward Recharging
+		Description: Your wisp can't burn a projectile yet
+	}
+
+	PolymathCooldown: {
+		DisplayName: Polymath Burst Recharging
+		Description: Polymath's Spark can't release its burst yet
+	}
+
+	PolymathFocus: {
+		DisplayName: Polymath Focus
+		Description: +15% damage
+	}
 }
 
 Tiles: {
@@ -6255,25 +6497,25 @@ Progression: {
 	Lines: {
 		Holding: "{0} in your inventory"
 		HoldingAll: Every {0} key in your inventory
-		Attuned: "Attuned: {0}"
+		Attuned: Attuned: {0}
 
 		Resonant: {
 			Name: Resonant
-			Perk: "Rhythm: every 4th hit rings a shockwave"
+			Perk: Rhythm: every 4th hit rings a shockwave
 		}
 
 		Recorded: {
 			Name: Recorded
-			Perk: "Annotate: hits mark enemies, who take 8% more damage from you"
+			Perk: Annotate: hits mark enemies, who take 8% more damage from you
 		}
 
 		Wild: {
 			Name: Wild
-			Perk: "Spore: kills burst into a spore cloud and heal you"
+			Perk: Spore: kills burst into a spore cloud and heal you
 		}
 
 		Attune: {
-			Unlocked: "Attuned! {0}"
+			Unlocked: Attuned! {0}
 			On: "{0}: on"
 			Off: "{0}: off"
 		}
