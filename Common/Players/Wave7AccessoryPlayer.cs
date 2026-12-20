@@ -366,7 +366,7 @@ namespace NotOriginal.Common.Players
 				if (roll == 5) {
 					modifiers.SourceDamage *= 2f;
 				}
-				else if (roll == 0) {
+				else if (roll == 0 && !Player.GetModPlayer<ComboPlayer>().gamblersKit) {
 					modifiers.SourceDamage *= 0.9f;
 				}
 			}
@@ -455,7 +455,7 @@ namespace NotOriginal.Common.Players
 				Player.Heal(6);
 			}
 			if (goldTooth && target.life <= 0 && target.value > 0 && !target.SpawnedFromStatue) {
-				int[] coins = Utils.CoinsSplit((long)(target.value * 0.4f));
+				int[] coins = Utils.CoinsSplit((long)(target.value * (Player.GetModPlayer<ComboPlayer>().misersTooth ? 0.5f : 0.4f)));
 				int[] ids = { ItemID.CopperCoin, ItemID.SilverCoin, ItemID.GoldCoin, ItemID.PlatinumCoin };
 				for (int i = 0; i < 4; i++) {
 					if (coins[i] > 0) {

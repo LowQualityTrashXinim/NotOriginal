@@ -1,4 +1,4 @@
-Items: {
+﻿Items: {
 	Note: {
 		DisplayName: Note
 		Tooltip:
@@ -5292,6 +5292,181 @@ Items: {
 			Wild Line reward
 			'''
 	}
+
+	GamblersKit: {
+		DisplayName: Gambler's Kit
+		Tooltip:
+			'''
+			Lucky Pebble and Bone Dice in one
+			+5% critical strike chance
+			Bone Dice never rolls the bad 1
+			'''
+	}
+
+	WanderersHearth: {
+		DisplayName: Wanderer's Hearth
+		Tooltip:
+			'''
+			Mushroom Charm and Rooted Sandals in one
+			+2 defense
+			+1 life regeneration per second
+			'''
+	}
+
+	MisersTooth: {
+		DisplayName: Miser's Tooth
+		Tooltip:
+			'''
+			Gold Tooth and Magpie Feather in one
+			Gold Tooth's coin bonus rises to +50%
+			'''
+	}
+
+	BrambleMantle: {
+		DisplayName: Bramble Mantle
+		Tooltip:
+			'''
+			Cactus Shell and Briar Mantle in one
+			+3 defense
+			Enemies that touch you are also Poisoned for 3s
+			'''
+	}
+
+	MagmaHeart: {
+		DisplayName: Magma Heart
+		Tooltip:
+			'''
+			Ember Pouch and Obsidian Heart in one
+			+4 defense
+			Immune to On Fire! and Burning
+			'''
+	}
+
+	VenomousGrip: {
+		DisplayName: Venomous Grip
+		Tooltip:
+			'''
+			Titan Grip and Venom Gland in one
+			+5% melee critical strike chance
+			If the hit is melee or whip damage type:
+			[+] Hits on enemies with Venom deal x1.1 damage
+			'''
+	}
+
+	ClockworkGauntlet: {
+		DisplayName: Clockwork Gauntlet
+		Tooltip:
+			'''
+			Gearwork Gauntlet and Gearbox in one
+			+6% attack speed
+			'''
+	}
+
+	LongshotBandolier: {
+		DisplayName: Longshot Bandolier
+		Tooltip:
+			'''
+			Bandolier and Meridian Line in one
+			+8% ranged critical strike chance
+			'''
+	}
+
+	ArcaneThimble: {
+		DisplayName: Arcane Thimble
+		Tooltip:
+			'''
+			Arcane Prism and Mana Thimble in one
+			+20 maximum mana
+			+5% magic critical strike chance
+			'''
+	}
+
+	ScriveningQuills: {
+		DisplayName: Scrivening Quills
+		Tooltip:
+			'''
+			Plume Quill and Errant Quill in one
+			+5% magic damage
+			+3% critical strike chance
+			'''
+	}
+
+	BeekeepersWhistle: {
+		DisplayName: Beekeeper's Whistle
+		Tooltip:
+			'''
+			Hunter's Whistle and Pollinator's Wreath in one
+			+1 minion slot
+			'''
+	}
+
+	Shellguard: {
+		DisplayName: Shellguard
+		Tooltip:
+			'''
+			Beetle Carapace and Turtle Shell Pendant in one
+			+6 defense
+			Take 5% less damage
+			'''
+	}
+
+	ZephyrCharm: {
+		DisplayName: Zephyr Charm
+		Tooltip:
+			'''
+			Feather Anklet and Pixie Charm in one
+			+10% movement speed
+			+1 jump speed
+			'''
+	}
+
+	StormfrostSpurs: {
+		DisplayName: Stormfrost Spurs
+		Tooltip:
+			'''
+			Frostbite Spurs and Static Coil in one
+			+6% movement speed
+			While moving faster than 20 mph:
+			[+] +6% damage
+			'''
+	}
+
+	HoarfrostBand: {
+		DisplayName: Hoarfrost Band
+		Tooltip:
+			'''
+			Frost Core Pendant and Permafrost Band in one
+			If the enemy is Chilled:
+			[+] Your hits on it deal x1.1 damage
+			'''
+	}
+
+	VengeanceCoil: {
+		DisplayName: Vengeance Coil
+		Tooltip:
+			'''
+			Retaliation Spring and Retribution Coil in one
+			+6 defense
+			'''
+	}
+
+	TwilightAmulet: {
+		DisplayName: Twilight Amulet
+		Tooltip:
+			'''
+			Sun Disk Amulet and Penumbral Shroud in one
+			+5% damage
+			'''
+	}
+
+	ResonantPeg: {
+		DisplayName: Resonant Peg
+		Tooltip:
+			'''
+			Echo Charm and Tuning Peg in one
+			+5% damage
+			'''
+	}
 }
 
 NPCs: {
@@ -6740,6 +6915,7 @@ Misc: {
 	DeferredDeath: "{0}'s debt came due."
 	Parry: Parried!
 	Enraged: "{0} is enraged! Return to its home to calm it."
+	ComboShift: Hold Shift to see what it combines
 	TrophyBonus: Trophy bonus: +6% damage and +4 defense
 	Forsaken: Not yet.
 	Verdict0: Thou
