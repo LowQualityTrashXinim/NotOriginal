@@ -85,8 +85,8 @@ Items: {
 		DisplayName: Thornlash
 		Tooltip:
 			'''
-			Each swing flings a thorn seed
-			Seeds that land take root, then burst into thorns a moment later
+			Swinging flings a thorn seed dealing 60% weapon damage
+			Seeds that land take root, then burst into thorns 0.67s later, dealing 60% weapon damage
 			'''
 	}
 
@@ -94,46 +94,44 @@ Items: {
 		DisplayName: Barkbow
 		Tooltip:
 			'''
-			Turns wooden arrows into splinter arrows that burst on impact
-			Every fifth shot is a heavy log arrow: double damage, pierces, and bursts into seven splinters
+			Wooden arrows become splinter arrows that burst into 3 splinters on impact, each dealing 40% of the arrow's damage
+			Every 5th shot is a heavy log arrow:
+			[+] Deals 200% weapon damage and pierces 3 enemies
+			[+] Bursts into 7 splinters instead of 3
 			'''
 	}
 
 	SproutlingStaff: {
 		DisplayName: Sproutling Staff
-		Tooltip: Summons a sproutling that spits seeds at your enemies
+		Tooltip: Summon a sproutling that spits a seed at your enemies every 0.75s, dealing 100% weapon damage
 	}
 
 	EchoCleaver: {
 		DisplayName: Echo Cleaver
-		Tooltip: Every hit echoes, striking the same enemy again a moment later for half damage
+		Tooltip: Every hit echoes, striking the enemy again for 50% of the hit's damage
 	}
 
 	TwinRefrain: {
 		DisplayName: Twin Refrain
-		Tooltip:
-			'''
-			Every shot is followed by a homing echo bullet
-			The echo deals 60% damage
-			'''
+		Tooltip: Every shot is followed by a homing echo bullet dealing 60% weapon damage
 	}
 
 	ResonanceTome: {
 		DisplayName: Resonance Tome
-		Tooltip: Casts resonant bolts that split into two homing echoes on impact
+		Tooltip: Cast resonant bolts that split into 2 homing echoes on impact, each dealing 50% of the bolt's damage
 	}
 
 	ParadoxLens: {
 		DisplayName: Paradox Lens
-		Tooltip: Fires a lens that shatters into three mirrored pairs of homing shards
+		Tooltip: Fire a lens that shatters into 3 mirrored pairs of homing shards, each dealing 55% weapon damage
 	}
 
 	Doppelganger: {
 		DisplayName: Doppelganger
 		Tooltip:
 			'''
-			Every bullet is also fired from the opposite side of your cursor
 			33% chance not to consume ammo
+			Every bullet is also fired from the opposite side of your cursor (if your cursor is within 44 tiles)
 			'"Which one of you is real?"'
 			'''
 	}
@@ -142,52 +140,53 @@ Items: {
 		DisplayName: Mirrorbreaker
 		Tooltip:
 			'''
-			Swings throw a shattering blade
-			Hits call down mirror shards on the target from three angles
+			Swinging throws a shattering blade dealing 70% weapon damage
+			Hitting an enemy calls down mirror shards from 3 angles, each dealing 30% of the hit's damage
 			'''
 	}
 
 	ReflectionScepter: {
 		DisplayName: Reflection Scepter
-		Tooltip: Summons a mirror shard that dashes through enemies, leaving damaging afterimages
+		Tooltip: Summon a mirror shard that dashes through enemies, leaving damaging afterimages
 	}
 
 	HeartwoodMask: {
 		DisplayName: Heartwood Mask
-		Tooltip: 3% increased damage
+		Tooltip: +3% damage
 		SetBonus:
 			'''
-			Thornskin: enemies that touch you take damage
-			Increased life regeneration
+			Thornskin:
+			[+] Enemies that touch you take 40% of the damage back (thorns)
+			[+] +1 life regeneration per second
 			'''
 	}
 
 	HeartwoodTunic: {
 		DisplayName: Heartwood Tunic
-		Tooltip: 3% increased damage
+		Tooltip: +3% damage
 	}
 
 	HeartwoodLeggings: {
 		DisplayName: Heartwood Leggings
-		Tooltip: 3% increased damage
+		Tooltip: +3% damage
 	}
 
 	ResonantVisor: {
 		DisplayName: Resonant Visor
 		Tooltip:
 			'''
-			7% increased damage
-			5% increased critical strike chance
+			+7% damage
+			+5% critical strike chance
 			'''
-		SetBonus: Resonance: your hits have a 20% chance to echo, striking again for 40% damage
+		SetBonus: Resonance: hitting an enemy has a 20% chance to echo, striking it again for 40% of the hit's damage (CD: 0.1s)
 	}
 
 	ResonantChestplate: {
 		DisplayName: Resonant Chestplate
 		Tooltip:
 			'''
-			7% increased damage
-			5% increased critical strike chance
+			+7% damage
+			+5% critical strike chance
 			'''
 	}
 
@@ -195,8 +194,8 @@ Items: {
 		DisplayName: Resonant Greaves
 		Tooltip:
 			'''
-			6% increased damage
-			6% increased movement speed
+			+6% damage
+			+6% movement speed
 			'''
 	}
 
@@ -204,13 +203,13 @@ Items: {
 		DisplayName: Mimetic Mask
 		Tooltip:
 			'''
-			12% increased damage
-			10% increased critical strike chance
+			+12% damage
+			+10% critical strike chance
 			'''
 		SetBonus:
 			'''
-			Mirror Ward: every 25 seconds, the next hit you take is negated
-			and shatters into shards that seek nearby enemies
+			Mirror Ward: the next hit you take is negated (CD: 25s, shown as a debuff)
+			[+] It shatters into 8 shards that seek nearby enemies, each dealing 150 damage (raised by your damage bonuses)
 			'''
 	}
 
@@ -218,9 +217,9 @@ Items: {
 		DisplayName: Mimetic Plate
 		Tooltip:
 			'''
-			12% increased damage
-			10% increased critical strike chance
-			5% damage reduction
+			+12% damage
+			+10% critical strike chance
+			Take 5% less damage
 			'''
 	}
 
@@ -228,8 +227,8 @@ Items: {
 		DisplayName: Mimetic Greaves
 		Tooltip:
 			'''
-			10% increased damage
-			12% increased movement speed
+			+10% damage
+			+12% movement speed
 			'''
 	}
 
@@ -320,8 +319,8 @@ Items: {
 		DisplayName: Thornpike
 		Tooltip:
 			'''
-			Poisons enemies it pierces
-			Tipper: hits near the full reach of the thrust deal 50% more
+			Hitting an enemy Poisons it for 3s
+			Tipper: hits near the full reach of the thrust (more than 4 tiles away) deal x1.5 damage
 			'''
 	}
 
@@ -329,9 +328,10 @@ Items: {
 		DisplayName: Acorn Slingshot
 		Tooltip:
 			'''
-			Fires acorns that bounce twice
-			No ammo needed
-			Trick shots: each bounce before the hit adds 40% damage
+			Needs no ammo
+			Shoot acorns that bounce off the ground twice
+			Every bounce before hitting an enemy:
+			[+] +40% damage
 			'''
 	}
 
@@ -339,8 +339,10 @@ Items: {
 		DisplayName: Verdant Wand
 		Tooltip:
 			'''
-			Casts leaves that drift toward enemies
-			Four leaves on one enemy within 3 seconds make it bloom: a burst of leaves, and 2 life for you
+			Cast leaves that drift toward enemies
+			4 leaves on one enemy within 3s make it bloom:
+			[+] A burst of leaves dealing 100% weapon damage
+			[+] Heal 2 life
 			'''
 	}
 
@@ -349,22 +351,24 @@ Items: {
 		Tooltip:
 			'''
 			{$CommonItemTooltip.Whips}
-			Your summons deal 3 extra damage to struck enemies
-			Hits shed two splinters at nearby enemies
+			3 summon tag damage
+			Whip hits shed 2 splinters at nearby enemies, each dealing 33% of the hit's damage
 			'''
 	}
 
 	Mycelium: {
 		DisplayName: Mycelium
-		Tooltip: Leaves a trail of damaging spore puffs
+		Tooltip: While spinning, every 0.4s leave a spore puff dealing 40% weapon damage
 	}
 
 	Shroomshot: {
 		DisplayName: Shroomshot
 		Tooltip:
 			'''
-			Turns Musket Balls into spore rounds that burst into three spores
-			Every eighth round is a giant spore round that leaves a spore cloud
+			Musket Balls become spore rounds that burst into 3 spores
+			Every 8th round is a giant spore round:
+			[+] Deals 150% weapon damage
+			[+] Leaves a spore cloud dealing 50% of its damage
 			'''
 	}
 
@@ -372,63 +376,68 @@ Items: {
 		DisplayName: Spore Wand
 		Tooltip:
 			'''
-			Grows a lingering spore cloud at your cursor
-			Casting while standing in your own spore cloud consumes it: five seeking spores burst out
+			Grow a lingering spore cloud at your cursor (up to 26 tiles away) for 2.5s
+			Casting while standing in your own spore cloud consumes it:
+			[+] 5 seeking spores burst out, each dealing 100% weapon damage
 			'''
 	}
 
 	GlowcapStaff: {
 		DisplayName: Glowcap Staff
-		Tooltip: Summons a floating glowcap that shoots spores at your enemies
+		Tooltip: Summon a floating glowcap that shoots a spore at your enemies every 0.63s, dealing 100% weapon damage
 	}
 
 	Tidebreaker: {
 		DisplayName: Tidebreaker
 		Tooltip:
 			'''
-			Swings send out a piercing wave of water
-			Every third swing is a tidal crash: three waves fan out instead of one
+			Swinging sends out a piercing wave of water dealing 70% weapon damage
+			Every 3rd swing is a tidal crash: 3 waves fan out instead of 1
 			'''
 	}
 
 	SirensCall: {
 		DisplayName: Siren's Call
-		Tooltip: Turns arrows into piercing sonic arrows
+		Tooltip: Arrows become sonic arrows that pierce 3 enemies
 	}
 
 	TidalHymn: {
 		DisplayName: Tidal Hymn
 		Tooltip:
 			'''
-			Sings a bubble that grows as it drifts
-			Bigger bubbles hit harder, then pop into droplets
+			Sing a bubble that grows as it drifts
+			Bigger bubbles hit harder (damage scales with size), then pop into 6 droplets, each dealing 35% of its damage
 			'''
 	}
 
 	CoralSpireStaff: {
 		DisplayName: Coral Spire Staff
-		Tooltip: Summons a coral spire sentry that fires water bolts
+		Tooltip: Summon a coral spire sentry that fires a water bolt every 0.67s, dealing 100% weapon damage
 	}
 
 	LexiconGlaive: {
 		DisplayName: Lexicon Glaive
 		Tooltip:
 			'''
-			Up to two can be thrown at once
-			Hits echo for 40% damage
+			Throw up to 2 glaives at once
+			Every hit echoes, dealing 40% of the hit's damage
 			'''
 	}
 
 	QuillRepeater: {
 		DisplayName: Quill Repeater
-		Tooltip: Turns arrows into ink quills that splash enemies on hit
+		Tooltip:
+			'''
+			Arrows become ink quills that pierce 2 enemies
+			Hitting an enemy splashes ink, dealing 50% of the quill's damage
+			'''
 	}
 
 	UnfinishedManuscript: {
 		DisplayName: Unfinished Manuscript
 		Tooltip:
 			'''
-			Three pages circle you, then fly to your cursor
+			3 pages circle you, then fly to your cursor, each dealing 100% weapon damage (pierce 2 enemies)
 			'It was never meant to be finished'
 			'''
 	}
@@ -438,31 +447,32 @@ Items: {
 		Tooltip:
 			'''
 			{$CommonItemTooltip.Whips}
-			Your summons deal 12 extra damage to struck enemies
-			The whip's hit echoes for half damage
+			12 summon tag damage
+			The whip's hit echoes, dealing 50% of the hit's damage
 			'''
 	}
 
 	ReverbHammer: {
 		DisplayName: Reverb Hammer
-		Tooltip: Hits release a shockwave that damages nearby enemies
+		Tooltip: Hitting an enemy releases a shockwave, dealing 50% of the hit's damage to nearby enemies
 	}
 
 	Encore: {
 		DisplayName: Encore
-		Tooltip: Every fourth shot also fires a volley of five homing echo arrows
+		Tooltip: Every 4th shot also fires a volley of 5 homing echo arrows, each dealing 60% weapon damage
 	}
 
 	ConductorsBaton: {
 		DisplayName: Conductor's Baton
-		Tooltip: Summons a chorister that sings piercing notes at your enemies
+		Tooltip: Summon a chorister that sings a piercing note at your enemies every 0.4s, dealing 100% weapon damage
 	}
 
 	LastWord: {
 		DisplayName: Last Word
 		Tooltip:
 			'''
-			Marks your cursor with a glyph that detonates, then detonates again as an echo
+			Mark your cursor with a glyph that detonates 0.5s later, dealing 100% weapon damage to enemies within 11 tiles
+			0.37s later, it detonates again as an echo, dealing 50% weapon damage
 			'Have the last word'
 			'''
 	}
@@ -471,18 +481,22 @@ Items: {
 		DisplayName: Sporeweave Hood
 		Tooltip:
 			'''
-			6% increased magic damage
-			Increases maximum mana by 20
+			+6% magic damage
+			+20 maximum mana
 			'''
-		SetBonus: Spore Bloom: magic hits sometimes release a lingering spore cloud
+		SetBonus:
+			'''
+			Spore Bloom: if the hit is magic damage type:
+			[+] Has a 1 in 4 chance to release a lingering spore cloud dealing 30% of the hit's damage (CD: 0.33s)
+			'''
 	}
 
 	SporeweaveRobe: {
 		DisplayName: Sporeweave Robe
 		Tooltip:
 			'''
-			6% increased magic damage
-			6% reduced mana cost
+			+6% magic damage
+			-6% mana cost
 			'''
 	}
 
@@ -490,23 +504,27 @@ Items: {
 		DisplayName: Sporeweave Pants
 		Tooltip:
 			'''
-			5% increased magic critical strike chance
-			5% increased movement speed
+			+5% magic critical strike chance
+			+5% movement speed
 			'''
 	}
 
 	TidecallerHelm: {
 		DisplayName: Tidecaller Helm
-		Tooltip: 8% increased melee damage
-		SetBonus: Undertow: every sixth melee hit sends out a tidal wave
+		Tooltip: +8% melee damage
+		SetBonus:
+			'''
+			Undertow: if the hit is melee damage type:
+			[+] Every 6th hit sends out a tidal wave in front of you, dealing 60 melee damage (raised by your melee damage bonuses)
+			'''
 	}
 
 	TidecallerBreastplate: {
 		DisplayName: Tidecaller Breastplate
 		Tooltip:
 			'''
-			7% increased melee speed
-			4% increased melee critical strike chance
+			+7% melee attack speed
+			+4% melee critical strike chance
 			'''
 	}
 
@@ -514,8 +532,8 @@ Items: {
 		DisplayName: Tidecaller Greaves
 		Tooltip:
 			'''
-			5% increased melee damage
-			8% increased movement speed
+			+5% melee damage
+			+8% movement speed
 			'''
 	}
 
@@ -523,13 +541,14 @@ Items: {
 		DisplayName: Scrivener Hood
 		Tooltip:
 			'''
-			Increases your max number of minions by 1
-			10% increased summon damage
+			+1 minion slot
+			+10% summon damage
 			'''
 		SetBonus:
 			'''
-			Annotate: your minions inscribe the enemies they hit
-			Your summons deal 10 extra damage to inscribed enemies
+			Annotate: your minions' hits Inscribe enemies for 4s
+			If the enemy is Inscribed:
+			[+] Your minions and sentries deal +10 flat damage to it (summon tag)
 			'''
 	}
 
@@ -537,8 +556,8 @@ Items: {
 		DisplayName: Scrivener Robe
 		Tooltip:
 			'''
-			Increases your max number of minions by 1
-			10% increased summon damage
+			+1 minion slot
+			+10% summon damage
 			'''
 	}
 
@@ -546,38 +565,38 @@ Items: {
 		DisplayName: Scrivener Leggings
 		Tooltip:
 			'''
-			Increases your max number of minions by 1
-			15% increased whip range
+			+1 minion slot
+			+15% whip range
 			'''
 	}
 
 	EcholocationPotion: {
 		DisplayName: Echolocation Potion
-		Tooltip: Every few seconds, a pulse reveals nearby enemies, even in darkness
+		Tooltip: Every 3s, release a pulse that reveals enemies within 94 tiles for 3.3s, even through walls and darkness
 	}
 
 	QuakestepPotion: {
 		DisplayName: Quakestep Potion
 		Tooltip:
 			'''
-			Prevents fall damage
-			Landing after a long fall releases a damaging shockwave
+			You take no fall damage
+			Landing after falling 15 tiles or more releases a shockwave, dealing 20 damage + 4 for each tile beyond 15 (up to 200, raised by your damage bonuses)
 			'''
 	}
 
 	SporeburstPotion: {
 		DisplayName: Sporeburst Potion
-		Tooltip: Enemies you kill burst into damaging spore clouds
+		Tooltip: Killing an enemy bursts it into a spore cloud, dealing 20 damage (raised by your damage bonuses) + 25% of the killing hit's damage
 	}
 
 	MirrorglassPotion: {
 		DisplayName: Mirrorglass Potion
-		Tooltip: Gives a 15% chance to deflect enemy projectiles and send a shard back
+		Tooltip: Getting hit by a projectile has a 15% chance to deflect it: you take no damage, and a mirror shard flies back at the nearest enemy, dealing 2x the hit's damage (at least 30)
 	}
 
 	EncorePotion: {
 		DisplayName: Encore Potion
-		Tooltip: Once every 2 minutes, a fatal blow leaves you at 25% life instead
+		Tooltip: A hit that would kill you leaves you at 25% life instead, and you are invincible for 2s (CD: 2 minutes, shown as a debuff)
 	}
 
 	EmberBronze: {
@@ -666,8 +685,8 @@ Items: {
 		DisplayName: Ember Rapier
 		Tooltip:
 			'''
-			Sets enemies on fire
-			Every fifth hit bursts into embers
+			Hitting an enemy sets it On Fire for 3s
+			Every 5th hit bursts into 5 embers, each dealing 50% weapon damage
 			'''
 	}
 
@@ -675,9 +694,9 @@ Items: {
 		DisplayName: Rhythm Blade
 		Tooltip:
 			'''
-			Swing again right as a swing ends to keep the rhythm
-			Each beat in a row adds 6% damage, up to 5 beats
-			Miss the beat and the rhythm resets
+			Swinging again within 0.2s of a swing ending keeps the rhythm:
+			[+] +6% damage per beat in a row (max 5 beats)
+			[-] Missing the beat resets the rhythm
 			'''
 	}
 
@@ -685,8 +704,10 @@ Items: {
 		DisplayName: Rimecleaver
 		Tooltip:
 			'''
-			Chills enemies
-			Hitting a chilled enemy shatters the chill for 50% bonus damage and ice shards
+			Hitting an enemy Chills it for 3s
+			Hitting a Chilled enemy shatters the chill (consumes Chilled):
+			[+] The hit deals x1.5 damage
+			[+] Shoot 4 ice shards, each dealing 25% of the hit's damage
 			'''
 	}
 
@@ -694,8 +715,8 @@ Items: {
 		DisplayName: Starsplitter
 		Tooltip:
 			'''
-			Each swing calls three stars down at your cursor
-			Every fourth swing calls a star down on every enemy near the cursor
+			Swinging calls 3 stars down at your cursor, each dealing 50% weapon damage
+			Every 4th swing also calls a star down on every enemy near your cursor, each dealing 60% weapon damage
 			'''
 	}
 
@@ -703,8 +724,9 @@ Items: {
 		DisplayName: Coda
 		Tooltip:
 			'''
-			Each swing releases a fan of five notes
-			Four swings without a break build to the finale: nine piercing notes
+			Swinging releases a fan of 5 notes, each dealing 40% weapon damage
+			Every 4th swing in a row (no pause between swings), release the finale instead:
+			[+] 9 notes, each dealing 40% weapon damage and piercing 3 enemies
 			'The last movement'
 			'''
 	}
@@ -714,7 +736,8 @@ Items: {
 		Tooltip:
 			'''
 			Uses seeds and darts as ammo
-			Fires bramble darts that poison and shed splinters
+			Shoot bramble darts that Poison for 4s
+			Hitting an enemy sheds 2 splinters, each dealing 35% of the dart's damage
 			'''
 	}
 
@@ -722,8 +745,8 @@ Items: {
 		DisplayName: Bellmouth Blunderbuss
 		Tooltip:
 			'''
-			Fires a spread of four bullets and a molten slug
-			Point blank: pellets deal 50% more to enemies close to the muzzle
+			Shoot a spread of 4 bullets and a molten slug dealing 150% weapon damage that inflicts Hellfire for 3s
+			Point blank: hits on enemies within 9 tiles of the muzzle deal x1.5 damage
 			'''
 	}
 
@@ -731,8 +754,8 @@ Items: {
 		DisplayName: Hailstorm Repeater
 		Tooltip:
 			'''
-			Turns arrows into icicles that split into ice shards on hit
-			Every sixth arrow also calls a column of hail down on the cursor
+			Arrows become icicles that split into ice shards on hit
+			Every 6th arrow also calls a column of hail down on your cursor, each hailstone dealing 50% weapon damage
 			'''
 	}
 
@@ -740,8 +763,8 @@ Items: {
 		DisplayName: Astrolabe Rifle
 		Tooltip:
 			'''
-			Hits leave a star point
-			Each new point links to the last one with a line that damages enemies
+			Hitting an enemy leaves a star point for 3s (max 5)
+			Every new point links to the previous one with a line dealing 40% weapon damage to enemies crossing it
 			'''
 	}
 
@@ -749,58 +772,64 @@ Items: {
 		DisplayName: Metronome
 		Tooltip:
 			'''
-			Fires faster the longer you hold the trigger, up to four times as fast
 			25% chance not to consume ammo
+			The longer you hold the trigger, the faster it fires (up to x4 speed)
+			Speed drops off quickly when you stop firing
 			'''
 	}
 
 	FireflyJar: {
 		DisplayName: Firefly Jar
-		Tooltip: Releases fireflies that seek out enemies
+		Tooltip: Release 3 fireflies that seek out enemies within 25 tiles
 	}
 
 	MoltenChime: {
 		DisplayName: Molten Chime
-		Tooltip: Hangs a chime at your cursor that tolls three times
+		Tooltip:
+			'''
+			Hang a chime at your cursor (up to 31 tiles away) that tolls 3 times, every 0.5s
+			Every toll sends out a shockwave dealing 100% weapon damage
+			'''
 	}
 
 	ShatterglassWand: {
 		DisplayName: Shatterglass Wand
 		Tooltip:
 			'''
-			Fires an ice crystal that deals double damage on a direct hit
-			Shatters into five shards when it hits a wall
+			Fire an ice crystal:
+			[+] A direct hit deals x2 damage
+			[+] Hitting a wall shatters it into 5 shards, each dealing 60% weapon damage
 			'''
 	}
 
 	OrreryStaff: {
 		DisplayName: Orrery Staff
-		Tooltip: Sets a planet orbiting the point you cast it at
+		Tooltip: Set a planet orbiting the point you cast it at for 3s, dealing 100% weapon damage
 	}
 
 	Requiem: {
 		DisplayName: Requiem
-		Tooltip: Sings five notes that converge on your cursor
+		Tooltip: Sing 5 notes that converge on your cursor, each dealing 100% weapon damage (pierce 2 enemies)
 	}
 
 	LanternMothStaff: {
 		DisplayName: Lantern Moth Staff
-		Tooltip: Summons a lantern moth that circles enemies and swoops through them
+		Tooltip: Summon a lantern moth that circles enemies and swoops through them every 1s
 	}
 
 	FrostlingStaff: {
 		DisplayName: Frostling Staff
-		Tooltip: Summons a frostling that dashes through enemies and chills them
+		Tooltip: Summon a frostling that dashes through enemies and Chills them for 2s
 	}
 
 	CinderChimeRod: {
 		DisplayName: Cinder Chime Rod
-		Tooltip: Hangs a sentry bell in the air that tolls a shockwave when enemies come close
+		Tooltip: Hang a sentry bell in the air that tolls a shockwave every 1.33s when enemies come close, dealing 100% weapon damage
 	}
 
 	GrandPendulumStaff: {
 		DisplayName: Grand Pendulum
-		Tooltip: Hangs a giant pendulum in the air that swings through enemies below it
+		Tooltip: Hang a giant pendulum in the air that swings through enemies below it
 	}
 
 	StarlaceWhip: {
@@ -808,42 +837,46 @@ Items: {
 		Tooltip:
 			'''
 			{$CommonItemTooltip.Whips}
-			Your summons' hits on struck enemies call down small stars
+			Your summons' hits on a struck enemy call down a small star, dealing 30 damage (CD: 0.5s)
 			'''
 	}
 
 	EmberBronzeHelm: {
 		DisplayName: Ember Bronze Helm
-		Tooltip: 5% increased melee damage
-		SetBonus: Toll: every tenth melee hit sends a shockwave out from you
+		Tooltip: +5% melee damage
+		SetBonus: Toll: every 10th melee hit sends a shockwave out from you, dealing 40 melee damage (raised by your melee damage bonuses)
 	}
 
 	EmberBronzeMail: {
 		DisplayName: Ember Bronze Mail
-		Tooltip: 6% increased melee speed
+		Tooltip: +6% melee attack speed
 	}
 
 	EmberBronzeGreaves: {
 		DisplayName: Ember Bronze Greaves
-		Tooltip: 4% increased melee critical strike chance
+		Tooltip: +4% melee critical strike chance
 	}
 
 	RimeglassHood: {
 		DisplayName: Rimeglass Hood
 		Tooltip:
 			'''
-			10% increased magic damage
-			Increases maximum mana by 40
+			+10% magic damage
+			+40 maximum mana
 			'''
-		SetBonus: Shatter: magic critical hits burst into three ice shards
+		SetBonus:
+			'''
+			Shatter: if the hit is magic damage type:
+			[+] A critical hit bursts into 3 ice shards, each dealing 30% of the hit's damage (CD: 0.17s)
+			'''
 	}
 
 	RimeglassRobe: {
 		DisplayName: Rimeglass Robe
 		Tooltip:
 			'''
-			8% increased magic critical strike chance
-			10% reduced mana cost
+			+8% magic critical strike chance
+			-10% mana cost
 			'''
 	}
 
@@ -851,8 +884,8 @@ Items: {
 		DisplayName: Rimeglass Leggings
 		Tooltip:
 			'''
-			7% increased magic damage
-			8% increased movement speed
+			+7% magic damage
+			+8% movement speed
 			'''
 	}
 
@@ -860,17 +893,21 @@ Items: {
 		DisplayName: Starfall Visor
 		Tooltip:
 			'''
-			12% increased ranged damage
-			6% increased ranged critical strike chance
+			+12% ranged damage
+			+6% ranged critical strike chance
 			'''
-		SetBonus: Starfall: every fifth ranged hit calls a falling star onto the target
+		SetBonus:
+			'''
+			Starfall: if the hit is ranged damage type:
+			[+] Every 5th hit calls a falling star onto the target, dealing 80 ranged damage (raised by your ranged damage bonuses)
+			'''
 	}
 
 	StarfallPlate: {
 		DisplayName: Starfall Plate
 		Tooltip:
 			'''
-			10% increased ranged damage
+			+10% ranged damage
 			20% chance not to consume ammo
 			'''
 	}
@@ -879,14 +916,14 @@ Items: {
 		DisplayName: Starfall Greaves
 		Tooltip:
 			'''
-			8% increased ranged critical strike chance
-			12% increased movement speed
+			+8% ranged critical strike chance
+			+12% movement speed
 			'''
 	}
 
 	HarvestPotion: {
 		DisplayName: Harvest Potion
-		Tooltip: Enemies you kill have a 15% chance to drop a heart
+		Tooltip: Killing an enemy has a 15% chance to drop a heart
 	}
 
 	BlinkPotion: {
@@ -902,27 +939,32 @@ Items: {
 		DisplayName: Bounty Potion
 		Tooltip:
 			'''
-			Marks a nearby enemy with a bounty
-			Killing it pays out bonus coins, and a new bounty is posted
+			A random non-boss enemy within 75 tiles is marked with a bounty
+			Killing the marked enemy pays out 3x its coin value (at least 20 silver), and a new bounty is posted
 			'''
 	}
 
 	RicochetPotion: {
 		DisplayName: Ricochet Potion
-		Tooltip: Your ranged projectiles bounce off walls once
+		Tooltip:
+			'''
+			If the projectile is ranged damage type:
+			[+] It bounces off walls once instead of breaking
+			'''
 	}
 
 	StormlinkPotion: {
 		DisplayName: Stormlink Potion
-		Tooltip: Critical hits arc lightning to another nearby enemy for half damage
+		Tooltip: A critical hit arcs lightning to another enemy within 25 tiles, dealing 50% of the hit's damage (CD: 0.13s)
 	}
 
 	SeedlingPouch: {
 		DisplayName: Seedling Pouch
 		Tooltip:
 			'''
-			Standing still for a moment plants a sapling that shoots seeds at enemies
-			The sapling withers if you walk away
+			After standing still and not attacking for 1.5s, plant a sapling next to you (one at a time)
+			[+] The sapling shoots a seed at the nearest enemy within 31 tiles every 0.33s, dealing 12 damage (raised by your damage bonuses)
+			[+] It withers when you are more than 9 tiles away from it or take this off
 			'''
 	}
 
@@ -935,8 +977,9 @@ Items: {
 		DisplayName: Tolling Charm
 		Tooltip:
 			'''
-			Every 8 seconds, your next hit tolls
-			A toll makes a shockwave and briefly dazes nearby non-boss enemies
+			Every 8s, your next hit rings a bell:
+			[+] A shockwave around the enemy deals 40% of the hit's damage (at least 20)
+			[+] Non-boss enemies within 10 tiles are Dazed (slowed) for 1.5s
 			'''
 	}
 
@@ -944,8 +987,8 @@ Items: {
 		DisplayName: Siren's Lullaby
 		Tooltip:
 			'''
-			Every 15 seconds, sing nearby non-boss enemies to sleep for 3 seconds
-			Sleeping enemies wake up when hurt
+			Every 15s, non-boss enemies within 25 tiles are Lulled (stop moving) for 3s
+			Hitting a Lulled enemy wakes it up
 			'''
 	}
 
@@ -968,8 +1011,8 @@ Items: {
 		DisplayName: Marginalia Bookmark
 		Tooltip:
 			'''
-			Every fourth weapon use is repeated a moment later at half damage
-			Doesn't work with summons, spears, yoyos, whips or channelled weapons
+			Every 4th weapon use is repeated 0.3s later, dealing 50% weapon damage
+			Doesn't work with summon weapons, spears, yoyos, whips or channelled weapons
 			'''
 	}
 
@@ -988,8 +1031,10 @@ Items: {
 		DisplayName: Deferred Hourglass
 		Tooltip:
 			'''
-			Only half of each hit lands right away; the rest comes due 3 seconds later
-			Land three hits before then and the debt is forgiven
+			Taken damage is split:
+			[+] Only 50% of each hit lands right away
+			[-] The other 50% lands 3s later
+			[+] Landing 3 hits on enemies before then cancels what is owed
 			'''
 	}
 
@@ -997,8 +1042,8 @@ Items: {
 		DisplayName: Fractured Self
 		Tooltip:
 			'''
-			Your reflection, across your cursor, copies your shots at 30% damage
-			Doesn't work with summons, spears, yoyos, whips or channelled weapons
+			Your reflection, mirrored across your cursor (up to 44 tiles away), copies every projectile you shoot, dealing 30% weapon damage
+			Doesn't work with summon weapons, spears, yoyos, whips or channelled weapons
 			'''
 	}
 
@@ -1087,8 +1132,9 @@ Items: {
 		DisplayName: Sickle Pair
 		Tooltip:
 			'''
-			Every other swing throws a sickle that comes back to you
-			Every third throw, with both sickles in hand, sends them out together in a crossing X
+			Every other swing throws a sickle that returns to you
+			Every 3rd throw, if no sickle is out:
+			[+] Throw both sickles in a crossing X, each dealing 120% weapon damage
 			'''
 	}
 
@@ -1096,9 +1142,9 @@ Items: {
 		DisplayName: Mirage Khopesh
 		Tooltip:
 			'''
-			Each swing leaves a sand crescent behind
-			The crescent appears a moment later and flies forward
-			Swinging while moving fast leaves a row of three crescents along your path
+			Swinging leaves a sand crescent that flies forward 0.3s later, dealing 70% weapon damage (pierces 3 enemies)
+			If you are moving fast:
+			[+] Leave 3 crescents in a row along your path instead
 			'''
 	}
 
@@ -1106,8 +1152,8 @@ Items: {
 		DisplayName: Prism Lance
 		Tooltip:
 			'''
-			Hits split into three coloured bolts
-			Every fourth thrust also fires a long prism ray
+			Hitting an enemy splits into 3 coloured bolts, each dealing 35% weapon damage
+			Every 4th thrust also fires a long prism ray dealing 100% weapon damage
 			'''
 	}
 
@@ -1115,8 +1161,9 @@ Items: {
 		DisplayName: Reverberating Chakram
 		Tooltip:
 			'''
-			Bounces between up to four enemies, then returns to you
-			Right-click while the chakram is out to make it reverberate: a ring of sound bursts from it, once per throw
+			Bounces between up to 4 enemies, then returns to you
+			Right-click while it is out to make it reverberate:
+			[+] A ring of sound bursts from it, dealing 150% weapon damage to enemies within 8 tiles (once per throw)
 			'''
 	}
 
@@ -1124,8 +1171,8 @@ Items: {
 		DisplayName: Overgrowth
 		Tooltip:
 			'''
-			Hits make vines erupt from the ground under the target
-			Three vines on one enemy within 2 seconds snare it in place
+			Hitting an enemy makes a vine erupt from the ground under it, dealing 60% of the hit's damage (max 3 vines)
+			Hitting one enemy with 3 vines within 2s Snares it in place for 1s
 			'''
 	}
 
@@ -1133,8 +1180,8 @@ Items: {
 		DisplayName: Epilogue
 		Tooltip:
 			'''
-			Hits write chapters
-			At five chapters, your next swing releases a giant wave
+			Hitting an enemy writes 1 Chapter (max 5)
+			At 5 Chapters, your next swing consumes all Chapters to release a giant wave dealing 300% weapon damage (pierces all enemies)
 			'''
 	}
 
@@ -1142,8 +1189,8 @@ Items: {
 		DisplayName: The First Blade
 		Tooltip:
 			'''
-			Every swing releases a rainbow energy slash that cuts everything it passes through
-			Each swing also fires 2 to 5 signature attacks of the swords that came after it
+			Every swing releases a rainbow energy slash that cuts through everything it passes
+			Every swing also fires 2 to 5 signature attacks of the swords that came after it, each dealing up to 40% weapon damage
 			'Every other blade is a copy of this one'
 			'''
 	}
@@ -1152,24 +1199,31 @@ Items: {
 		DisplayName: Sap Flinger
 		Tooltip:
 			'''
-			Lobs sticky sap that slows enemies
-			No ammo needed
-			Globs that land leave a sticky puddle that slows enemies, up to three
+			Needs no ammo
+			Lob sticky sap that inflicts Sapped (slowed) for 3s
+			Globs that land leave a sticky puddle that Saps enemies and deals 33% weapon damage (max 3 puddles)
 			'''
 	}
 
 	MirageLongbow: {
 		DisplayName: Mirage Longbow
-		Tooltip: Arrows split into three mirage arrows mid-flight
+		Tooltip:
+			'''
+			Arrows become mirage arrows that split in flight:
+			[+] 2 extra arrows, each dealing 50% of the arrow's damage
+			'''
 	}
 
 	SpectrumRepeater: {
 		DisplayName: Spectrum Repeater
 		Tooltip:
 			'''
-			Bullets cycle through red, green and blue
-			Red burns, green poisons, blue chills
-			Hit one enemy with all three colours within 2 seconds for a burst of white light
+			Bullets cycle Red, Green and Blue:
+			[+] Red sets enemies On Fire for 3s
+			[+] Green Poisons for 4s
+			[+] Blue Chills for 3s
+			Hitting one enemy with all 3 colours within 2s:
+			[+] A burst of white light dealing 300% of the bullet's damage to enemies within 5 tiles
 			'''
 	}
 
@@ -1177,8 +1231,9 @@ Items: {
 		DisplayName: Thunderhead Launcher
 		Tooltip:
 			'''
-			Fires a storm cloud that drifts above your cursor and rains lightning
-			Right-click to conduct: every cloud you have out strikes the enemy nearest the cursor at once, then fades
+			Fire a storm cloud that drifts above your cursor for 3s (max 2)
+			Clouds rain a lightning bolt every 0.17s, dealing 100% weapon damage
+			Right-click to conduct: every cloud strikes the enemy nearest your cursor, dealing 300% weapon damage, then fades
 			'''
 	}
 
@@ -1186,9 +1241,9 @@ Items: {
 		DisplayName: Spiral Shot
 		Tooltip:
 			'''
-			Fires two bullets that spiral around each other
-			Firing without a pause widens the helix, up to three times
-			Each widening adds 15% damage
+			Shoot 2 bullets that spiral around each other
+			Firing without a pause widens the helix (max 2 widenings):
+			[+] +15% damage per widening
 			'''
 	}
 
@@ -1196,9 +1251,10 @@ Items: {
 		DisplayName: Crescendo
 		Tooltip:
 			'''
-			Each hit in a row adds 5% damage, up to 50%
-			A bullet that hits nothing resets the crescendo
 			33% chance not to consume ammo
+			Every hit in a row:
+			[+] +5% damage (max +50%)
+			[-] A bullet that hits nothing resets the crescendo
 			'''
 	}
 
@@ -1206,8 +1262,8 @@ Items: {
 		DisplayName: Primordial Bow
 		Tooltip:
 			'''
-			Each shot looses 3 to 5 random arrows from the bows that came after it
-			Every one of those arrows that hits calls two more arrows down from the sky
+			Every shot looses 3 to 5 random arrows from the bows that came after it
+			Every one of those arrows that hits calls 2 more arrows down from the sky, each dealing 50% of the arrow's damage
 			'''
 	}
 
@@ -1215,8 +1271,8 @@ Items: {
 		DisplayName: Morning Dew Wand
 		Tooltip:
 			'''
-			Fires dewdrops
-			Hits sometimes heal you for 1 life
+			Fire dewdrops
+			Hitting an enemy has a 1 in 3 chance to heal you 1 life
 			'''
 	}
 
@@ -1224,8 +1280,10 @@ Items: {
 		DisplayName: Dune Tome
 		Tooltip:
 			'''
-			Raises a sand tornado at your cursor that pulls in enemies
-			Tornadoes grow with every new enemy they grind: wider, stronger and pulling from further
+			Raise a sand tornado at your cursor (up to 30 tiles away) that pulls in enemies for 2.5s (max 2)
+			Every new enemy it grinds (max 6):
+			[+] +8% damage
+			[+] Wider and pulls from further
 			'''
 	}
 
@@ -1233,8 +1291,10 @@ Items: {
 		DisplayName: Refraction Staff
 		Tooltip:
 			'''
-			Fires a beam that bounces off walls up to three times
-			Each wall bounce adds 25% damage and fires a prism bolt at the nearest enemy
+			Fire a beam that bounces off walls up to 3 times
+			Every wall bounce:
+			[+] +25% damage
+			[+] Fires a prism bolt at the nearest enemy, dealing 50% of the beam's damage
 			'''
 	}
 
@@ -1242,8 +1302,10 @@ Items: {
 		DisplayName: Soul Lantern
 		Tooltip:
 			'''
-			Sets a lantern circling you that fires soul bolts at enemies for 5 seconds
-			Enemies you kill while the lantern circles you feed it: one more second and a burst of soul bolts
+			Set a lantern circling you for 5s that fires a soul bolt at enemies every 0.5s, dealing 100% weapon damage (max 1)
+			Killing an enemy while it circles you feeds it:
+			[+] +1s duration
+			[+] A burst of soul bolts
 			'''
 	}
 
@@ -1251,8 +1313,9 @@ Items: {
 		DisplayName: Chain Codex
 		Tooltip:
 			'''
-			Casts a bolt that chains between up to five enemies
-			The last link of a chain bursts; the longer the chain, the bigger the burst
+			Cast a bolt that chains between up to 5 enemies, dealing 85% of the previous link's damage each jump
+			The last link bursts; the longer the chain, the bigger the burst:
+			[+] Deals 50% of the bolt's damage + 40% per link
 			'''
 	}
 
@@ -1260,8 +1323,8 @@ Items: {
 		DisplayName: Bloom Sceptre
 		Tooltip:
 			'''
-			Plants a bud at your cursor that bursts into homing petals
-			Casting on one of your buds feeds it instead, up to twice: four more petals each time
+			Plant a bud at your cursor that bursts into homing petals, each dealing 60% weapon damage
+			Casting on one of your buds feeds it instead (max 2 feeds): +4 petals per feed
 			'''
 	}
 
@@ -1269,8 +1332,8 @@ Items: {
 		DisplayName: Aria
 		Tooltip:
 			'''
-			Each note adds a verse to the enemy it hits
-			The fourth verse detonates
+			Every note adds a verse to the enemy it hits
+			The 4th verse detonates, dealing 300% weapon damage to nearby enemies
 			'''
 	}
 
@@ -1278,8 +1341,9 @@ Items: {
 		DisplayName: Codex of Firsts
 		Tooltip:
 			'''
-			Calls spectral copies of the tomes and staves that came after it, three or four at a time
-			Each copy casts its own spell at the cursor twice, then hurls itself after it and breaks into a ring of that spell
+			Call 3 or 4 spectral copies of the tomes and staves that came after it
+			Each copy casts its own spell at your cursor twice, dealing 35% weapon damage
+			Then it hurls itself after the spell and breaks into a ring of it, each piece dealing 20% weapon damage
 			'''
 	}
 
@@ -1287,14 +1351,14 @@ Items: {
 		DisplayName: Pinecone Sentry Staff
 		Tooltip:
 			'''
-			Plants a little pine that lobs pinecones at enemies
-			Every fifth pinecone is a cluster that bursts into four
+			Plant a little pine that lobs a pinecone at enemies every 0.83s, dealing 100% weapon damage
+			Every 5th pinecone is a cluster dealing 200% weapon damage that bursts into 4 pinecones, each dealing 67% weapon damage
 			'''
 	}
 
 	ScarabStaff: {
 		DisplayName: Scarab Staff
-		Tooltip: Summons a scarab that charges through your enemies
+		Tooltip: Summon a scarab that charges through your enemies
 	}
 
 	PrismWhip: {
@@ -1302,21 +1366,21 @@ Items: {
 		Tooltip:
 			'''
 			{$CommonItemTooltip.Whips}
-			Your summons' hits on struck enemies fire a prism bolt at another enemy
+			Your summons' hits on a struck enemy fire a prism bolt at another enemy within 31 tiles, dealing 22 damage (CD: 0.33s)
 			'''
 	}
 
 	GyroDroneStaff: {
 		DisplayName: Gyro Drone Staff
-		Tooltip: Summons a drone that circles you and fires lasers
+		Tooltip: Summon a drone that circles you and fires a laser every 0.42s, dealing 100% weapon damage
 	}
 
 	MandrakeStaff: {
 		DisplayName: Mandrake Staff
 		Tooltip:
 			'''
-			Plants a mandrake that screams at nearby enemies
-			The scream dazes non-boss enemies
+			Plant a mandrake that screams every 2s when enemies are within 17.5 tiles
+			The scream sends out a shockwave dealing 100% weapon damage and Dazes non-boss enemies within 17.5 tiles for 1.5s
 			'''
 	}
 
@@ -1325,42 +1389,47 @@ Items: {
 		Tooltip:
 			'''
 			{$CommonItemTooltip.Whips}
-			Your summons deal 15 extra damage to struck enemies and set them ablaze
+			15 summon tag damage
+			Your summons' hits on a struck enemy inflict Hellfire for 3s
 			'''
 	}
 
 	EchoLegionStaff: {
 		DisplayName: Echo Legion Staff
-		Tooltip: Summons an echo knight that attacks whatever you last hit
+		Tooltip: Summon an echo knight that attacks whatever you last hit
 	}
 
 	FirstSummoning: {
 		DisplayName: First Summoning
 		Tooltip:
 			'''
-			Summons a small copy of The Original that fights your enemies with the boss's own attacks
-			It uses two attacks at once and throws homing shards after each
-			Uses two minion slots
+			Uses 2 minion slots
+			Summon a small copy of The Original that fights your enemies with the boss's own attacks (60% to 110% weapon damage each)
+			It uses 2 attacks at once, then throws 8 homing shards, each dealing 30% weapon damage
 			'''
 	}
 
 	MirageHood: {
 		DisplayName: Mirage Hood
-		Tooltip: 6% increased ranged damage
-		SetBonus: Mirage Shot: every sixth ranged shot is fired twice
+		Tooltip: +6% ranged damage
+		SetBonus:
+			'''
+			Mirage Shot: if weapon is ranged damage type and not channelled:
+			[+] Every 6th shot shoots an additional copy of the projectile, dealing 100% weapon damage
+			'''
 	}
 
 	MirageWraps: {
 		DisplayName: Mirage Wraps
-		Tooltip: 5% increased ranged critical strike chance
+		Tooltip: +5% ranged critical strike chance
 	}
 
 	MirageSandals: {
 		DisplayName: Mirage Sandals
 		Tooltip:
 			'''
-			4% increased ranged damage
-			8% increased movement speed
+			+4% ranged damage
+			+8% movement speed
 			'''
 	}
 
@@ -1368,18 +1437,18 @@ Items: {
 		DisplayName: Prism Crown
 		Tooltip:
 			'''
-			Increases your max number of minions by 1
-			8% increased summon damage
+			+1 minion slot
+			+8% summon damage
 			'''
-		SetBonus: Prismatic: every 4 seconds, each of your minions fires a prism bolt
+		SetBonus: Prismatic: every 4s, each of your minions fires a prism bolt at the nearest enemy within 37 tiles, dealing 30 summon damage (raised by your summon damage bonuses)
 	}
 
 	PrismMantle: {
 		DisplayName: Prism Mantle
 		Tooltip:
 			'''
-			Increases your max number of minions by 1
-			8% increased summon damage
+			+1 minion slot
+			+8% summon damage
 			'''
 	}
 
@@ -1387,8 +1456,8 @@ Items: {
 		DisplayName: Prism Leggings
 		Tooltip:
 			'''
-			6% increased summon damage
-			10% increased whip speed
+			+6% summon damage
+			+10% whip speed
 			'''
 	}
 
@@ -1396,13 +1465,16 @@ Items: {
 		DisplayName: Primordial Helm
 		Tooltip:
 			'''
-			14% increased damage
-			8% increased critical strike chance
+			+14% damage
+			+8% critical strike chance
 			'''
 		SetBonus:
 			'''
-			Origin: every 8 seconds, your next hit triggers a burst from every class:
-			a wave, a volley of arrows, a paradox orb and an echo
+			Origin: every 8s, your next hit fires a burst from every class, each dealing 50% of the hit's damage (at least 50):
+			[+] A tidal wave (melee)
+			[+] 3 echo arrows at half that damage (ranged)
+			[+] A paradox orb (magic)
+			[+] An echo strike on the target (summon)
 			'''
 	}
 
@@ -1410,9 +1482,9 @@ Items: {
 		DisplayName: Primordial Plate
 		Tooltip:
 			'''
-			14% increased damage
-			8% increased critical strike chance
-			8% damage reduction
+			+14% damage
+			+8% critical strike chance
+			Take 8% less damage
 			'''
 	}
 
@@ -1420,26 +1492,22 @@ Items: {
 		DisplayName: Primordial Greaves
 		Tooltip:
 			'''
-			12% increased damage
-			15% increased movement speed
+			+12% damage
+			+15% movement speed
 			'''
 	}
 
 	SecondWindPotion: {
 		DisplayName: Second Wind Potion
-		Tooltip:
-			'''
-			When a hit leaves you below 25% life, you get a burst of fast regeneration
-			Can happen once every 30 seconds
-			'''
+		Tooltip: A hit that leaves you below 25% life gives you Second Wind: fast life regeneration for 2s (CD: 30s, shown as a debuff)
 	}
 
 	EquilibriumPotion: {
 		DisplayName: Equilibrium Potion
 		Tooltip:
 			'''
-			Hearts you pick up also restore 20 mana
-			Mana stars you pick up also heal 10 life
+			Picking up a heart also restores 20 mana
+			Picking up a mana star also heals 10 life
 			'''
 	}
 
@@ -1452,14 +1520,15 @@ Items: {
 		DisplayName: Recoil Potion
 		Tooltip:
 			'''
-			Firing ranged weapons pushes you backward
-			Aim down to rocket-jump
+			If weapon is ranged damage type:
+			[+] Firing pushes you away from where you aim (slower weapons push harder)
+			[+] Aim down to rocket-jump
 			'''
 	}
 
 	AfterimagePotion: {
 		DisplayName: Afterimage Potion
-		Tooltip: Getting hurt leaves an afterimage that explodes a second later
+		Tooltip: Getting hit leaves an afterimage that explodes 1s later, dealing 30 + 2x the damage you took (raised by your damage bonuses) (CD: 1s)
 	}
 
 	AntColonyJar: {
@@ -1480,8 +1549,8 @@ Items: {
 		DisplayName: Grave Lantern
 		Tooltip:
 			'''
-			Enemies that die near you leave a soul that orbits you, up to five
-			Every 2 seconds, each soul fires a homing bolt
+			An enemy that dies within 25 tiles of you leaves a soul that orbits you for 20s (up to 5 souls)
+			Every 2s, each soul fires a homing bolt dealing 20 damage (raised by your damage bonuses)
 			'''
 	}
 
@@ -1494,8 +1563,9 @@ Items: {
 		DisplayName: Appraiser's Monocle
 		Tooltip:
 			'''
-			Hover your cursor over an enemy for a second to mark it
-			You deal 15% more damage to the marked enemy
+			Hovering your cursor over an enemy for 1s marks it as Appraised for 10s (one enemy at a time)
+			If the enemy is Appraised:
+			[+] Your hits on it deal x1.15 damage
 			'''
 	}
 
@@ -1503,8 +1573,8 @@ Items: {
 		DisplayName: Pressure Valve
 		Tooltip:
 			'''
-			Damage you take builds pressure
-			At 120 pressure, it vents as a steam explosion
+			Taken damage builds pressure
+			At 120 pressure, it vents as a steam explosion around you, dealing 100 damage (raised by your damage bonuses), and resets
 			'''
 	}
 
@@ -1551,8 +1621,8 @@ Items: {
 		DisplayName: Heartwood Splitter
 		Tooltip:
 			'''
-			The longer you wait between swings, the harder the next one hits
-			Up to double damage after 2 seconds
+			The longer you wait between swings, the harder the next one hits:
+			[+] Up to x2 damage after 2s
 			'''
 	}
 
@@ -1560,8 +1630,9 @@ Items: {
 		DisplayName: Glowcap Mace
 		Tooltip:
 			'''
-			Hits knock loose a glowing mushroom that bounces along the ground
-			Swing through a bouncing cap to bat it at the nearest enemy for double damage
+			Hitting an enemy knocks loose a bouncing glowing mushroom, dealing 60% of the hit's damage (pierces 3 enemies)
+			Swing through a bouncing mushroom to bat it at the nearest enemy:
+			[+] Its damage is doubled
 			'''
 	}
 
@@ -1569,8 +1640,8 @@ Items: {
 		DisplayName: Sandstride Scimitar
 		Tooltip:
 			'''
-			Each swing lunges you forward
-			Hits during the lunge deal 30% more damage
+			Every swing lunges you forward
+			Hits during the lunge (0.23s) deal x1.3 damage
 			'''
 	}
 
@@ -1578,8 +1649,9 @@ Items: {
 		DisplayName: Forgebrand
 		Tooltip:
 			'''
-			Hits heat the blade
-			At full heat, the next swing hurls a molten arc
+			Hitting an enemy sets it On Fire for 2s and grants 1 Heat (max 6)
+			At 6 Heat, your next swing consumes all Heat to hurl a molten arc:
+			[+] Deals 150% weapon damage (pierces 5 enemies) and inflicts Hellfire for 4s
 			'''
 	}
 
@@ -1587,8 +1659,10 @@ Items: {
 		DisplayName: Riptide Trident
 		Tooltip:
 			'''
-			Hits open a whirlpool that drags enemies in
-			Every third thrust rides the riptide: you surge forward with it, briefly untouchable
+			Hitting an enemy opens a whirlpool that drags enemies in, dealing 33% weapon damage
+			Every 3rd thrust rides the riptide:
+			[+] You surge forward and are immune for 0.3s
+			[+] The thrust deals 130% weapon damage
 			'''
 	}
 
@@ -1596,8 +1670,8 @@ Items: {
 		DisplayName: Glimmer Saber
 		Tooltip:
 			'''
-			Each swing adds a pixie mote that circles you, up to 5
-			With 5 motes, the next swing launches them all at the cursor
+			Swinging adds a pixie mote that circles you, dealing 50% weapon damage (max 5)
+			At 5 motes, your next swing launches them all at your cursor, each dealing 100% weapon damage
 			'''
 	}
 
@@ -1605,50 +1679,53 @@ Items: {
 		DisplayName: Hoarfrost
 		Tooltip:
 			'''
-			Leaves icicles hanging in the air
-			Icicles drop on enemies that pass beneath them
+			Hitting an enemy Chills it for 1.5s
+			While spinning, every 0.5s leave an icicle hanging in the air (max 6)
+			Icicles drop on enemies that pass beneath them, dealing 80% weapon damage
 			'''
 	}
 
 	ReturningRefrain: {
 		DisplayName: Returning Refrain
-		Tooltip: When it comes back, an echo of it flies the same throw again
+		Tooltip: When it comes back to you, an echo of it flies the same throw again, dealing 70% weapon damage
 	}
 
 	Palimpsest: {
 		DisplayName: Palimpsest
 		Tooltip:
 			'''
-			Kills ink the blade
-			The next 3 swings send out ink waves
+			Killing an enemy inks the blade
+			Your next 3 swings each send out an ink wave dealing 80% weapon damage (pierces 3 enemies) that inflicts Inked for 2s
 			'''
 	}
 
 	SkyfallMaul: {
 		DisplayName: Skyfall Maul
-		Tooltip:
-			'''
-			Hurls the maul into the sky
-			It crashes down on the cursor like a meteor
-			'''
+		Tooltip: Hurl the maul into the sky; it crashes down on your cursor like a meteor, dealing 100% weapon damage
 	}
 
 	Eventide: {
 		DisplayName: Eventide
-		Tooltip: Fires sun discs by day and crescent moons by night
+		Tooltip:
+			'''
+			Shoot a projectile dealing 80% weapon damage:
+			[+] Day: a sun disc that inflicts Daybreak for 3s (pierces 3 enemies)
+			[+] Night: a crescent moon that Chills for 2s (pierces 6 enemies)
+			'''
 	}
 
 	Mirrorpike: {
 		DisplayName: Mirrorpike
-		Tooltip: Every thrust is mirrored behind you
+		Tooltip: Every thrust is mirrored behind you, dealing 100% weapon damage
 	}
 
 	Genesis: {
 		DisplayName: Genesis
 		Tooltip:
 			'''
-			Swings leave points of light at the cursor
-			Every third swing joins them into a burning triangle
+			Swinging leaves a point of light at your cursor (up to 38 tiles away), dealing 33% weapon damage to enemies touching it
+			Points last 6s. When 3 points are out, they join into a burning triangle (consumes the points):
+			[+] Each side deals 200% weapon damage
 			'''
 	}
 
@@ -1656,8 +1733,10 @@ Items: {
 		DisplayName: Woodpecker Repeater
 		Tooltip:
 			'''
-			Fires 3-arrow bursts
-			Each hit in a row on the same target deals 2 more damage, up to 10
+			Fire 3-arrow bursts
+			Every hit in a row on the same enemy:
+			[+] +2 damage (max +10)
+			[-] Hitting a different enemy resets the bonus
 			'''
 	}
 
@@ -1665,8 +1744,10 @@ Items: {
 		DisplayName: Spore Mortar
 		Tooltip:
 			'''
-			Lobs bouncing mushroom bombs that burst into spores
 			Needs no ammo
+			Lob bouncing mushroom bombs that burst on enemies:
+			[+] A spore cloud dealing 33% of the bomb's damage
+			[+] Spores dealing 50% of the bomb's damage
 			Right-click to detonate every bomb you have out
 			'''
 	}
@@ -1675,8 +1756,10 @@ Items: {
 		DisplayName: Sidewinder
 		Tooltip:
 			'''
-			Arrows become sand serpents that weave as they fly
-			Three serpent bites on one enemy within 3 seconds constrict it: slowed, with a crushing burst of sand
+			Arrows become sand serpents that weave as they fly (pierce 3 enemies)
+			3 serpent bites on one enemy within 3s constrict it:
+			[+] Slowed for 3s
+			[+] A crushing burst of sand dealing 200% of the arrow's damage
 			'''
 	}
 
@@ -1684,9 +1767,9 @@ Items: {
 		DisplayName: Cinderspitter
 		Tooltip:
 			'''
-			Uses gel for ammo
-			Sprays sticky embers that keep burning on the ground
+			Uses gel as ammo
 			66% chance not to consume ammo
+			Spray sticky embers that keep burning on the ground for 2.3s and set enemies On Fire for 3s
 			'''
 	}
 
@@ -1694,8 +1777,9 @@ Items: {
 		DisplayName: Leviathan Harpoon
 		Tooltip:
 			'''
-			The harpoon sticks in an enemy, then rips back out for a second hit
-			Ripping it out drags the enemy toward you
+			The harpoon sticks in an enemy for 1s, then rips back out:
+			[+] The rip deals x1.25 damage
+			[+] Drags the enemy toward you
 			'''
 	}
 
@@ -1703,8 +1787,9 @@ Items: {
 		DisplayName: Kaleidoscope
 		Tooltip:
 			'''
-			Fires three bullets in a turning triangle that meet at the cursor
-			If all three bullets of a volley hit the same enemy, they burst into a prism
+			Shoot 3 bullets in a turning triangle that meet at your cursor
+			If all 3 bullets of a volley hit the same enemy:
+			[+] They burst into a prism, dealing 300% of a bullet's damage to enemies within 6 tiles
 			'''
 	}
 
@@ -1712,14 +1797,16 @@ Items: {
 		DisplayName: Frostbore Rifle
 		Tooltip:
 			'''
-			Bullets leave a frozen trail that chills enemies crossing it
-			A bullet that crosses another bullet's frozen trail is frostbitten: 35% more damage, and it freezes what it hits
+			Bullets leave a frozen trail that Chills enemies crossing it, dealing 25% of the bullet's damage
+			A bullet that crosses another bullet's frozen trail is frostbitten:
+			[+] It deals x1.35 damage
+			[+] It inflicts Frostbite and Chilled for 3s
 			'''
 	}
 
 	EchoChamber: {
 		DisplayName: Echo Chamber
-		Tooltip: When a bullet kills, a copy of it bursts out toward the nearest enemy
+		Tooltip: When a bullet kills an enemy, a copy of it bursts out toward the nearest enemy within 38 tiles (up to 2 copies in a chain)
 	}
 
 	Typesetter: {
@@ -1727,7 +1814,9 @@ Items: {
 		Tooltip:
 			'''
 			Arrows become letters
-			Every fifth shot is a heavy full stop that explodes
+			Every 5th shot is a heavy full stop:
+			[+] Deals 250% weapon damage
+			[+] Explodes, dealing its damage to enemies within 6 tiles
 			'''
 	}
 
@@ -1735,33 +1824,39 @@ Items: {
 		DisplayName: Comet Caller
 		Tooltip:
 			'''
-			Arrows fly up out of sight and fall on the cursor as comets
-			Comets that land where the last one did build a chain, widening the crater
-			The fourth comet in a chain calls down three more
+			Arrows fly up out of sight and fall on your cursor as comets
+			A comet landing within 8 tiles of the last one within 2s builds a chain:
+			[+] Its crater is wider and deals more damage
+			The 4th comet in a chain calls down 3 more comets
 			'''
 	}
 
 	Overture: {
 		DisplayName: Overture
-		Tooltip: After a short pause, your next shot is a huge piercing blast
+		Tooltip: After 1s without firing, your next shot is a huge piercing blast dealing 400% weapon damage
 	}
 
 	SevenYears: {
 		DisplayName: Seven Years
-		Tooltip: Pellets that hit a wall shatter into shards that seek enemies
+		Tooltip: Pellets that hit a wall shatter into 3 shards that seek enemies, each dealing 50% of the pellet's damage
 	}
 
 	Firstlight: {
 		DisplayName: Firstlight
-		Tooltip: Arrows become light that grows faster, larger and stronger the farther it flies
+		Tooltip:
+			'''
+			Arrows become light that speeds up as it flies
+			The farther it flies, the larger it grows:
+			[+] +10% damage for every 5 tiles flown (max x2.5)
+			'''
 	}
 
 	DandelionWand: {
 		DisplayName: Dandelion Wand
 		Tooltip:
 			'''
-			Casts a drifting dandelion puff
-			It bursts into seeds when an enemy comes near
+			Cast a drifting dandelion puff that lasts 6s (max 4)
+			When an enemy comes near, it bursts into 6 seeds, each dealing 100% weapon damage
 			'''
 	}
 
@@ -1769,7 +1864,7 @@ Items: {
 		DisplayName: Lumen Lamp
 		Tooltip:
 			'''
-			Hold to shine a cone of light that burns enemies
+			Hold to shine a cone of light (19 tiles long) that burns enemies inside
 			Drains mana while held
 			'''
 	}
@@ -1778,9 +1873,11 @@ Items: {
 		DisplayName: Hourglass of Sand
 		Tooltip:
 			'''
-			Pours a stream of sand down from above the cursor
-			Grains that land pile up as sand
-			Right-click to turn the hourglass, collapsing the pile into a sandstorm at the cursor
+			Pour a stream of sand down from above your cursor
+			Grains that land pile up as Sand
+			With at least 10 Sand, right-click to turn the hourglass (consumes all Sand):
+			[+] A sandstorm at your cursor dealing 200% weapon damage + 100% per 6 Sand
+			[+] Its radius grows with the Sand used
 			'''
 	}
 
@@ -1788,8 +1885,8 @@ Items: {
 		DisplayName: Kindling Tome
 		Tooltip:
 			'''
-			Sets enemies on fire
-			Killing a burning enemy makes it explode and spread the fire
+			Bolts set enemies On Fire for 5s
+			Killing a burning enemy makes it explode, dealing 100% weapon damage to enemies within 7 tiles and spreading the fire
 			'''
 	}
 
@@ -1797,10 +1894,10 @@ Items: {
 		DisplayName: Bubble Prison
 		Tooltip:
 			'''
-			Traps enemies in bubbles that float them away
-			The bubble pops when it ends
-			Bosses can't be trapped
-			A bubble that hits an already trapped enemy pops it at once, three times as hard
+			Trap non-boss enemies in a bubble that floats them away for 2s
+			When the bubble ends, it pops, dealing 100% weapon damage to enemies within 4 tiles
+			A bubble that hits an already trapped enemy pops it at once:
+			[+] Deals 300% weapon damage to enemies within 7 tiles
 			'''
 	}
 
@@ -1808,22 +1905,24 @@ Items: {
 		DisplayName: Stasis Shard
 		Tooltip:
 			'''
-			Creates a frozen zone at the cursor
-			It chills enemies inside and sends out ice shards
+			Create a frozen zone at your cursor for 3s, dealing 50% weapon damage
+			Enemies within 7.5 tiles of it are Chilled
+			Every 0.5s, it sends out 6 ice shards
 			'''
 	}
 
 	RecallScepter: {
 		DisplayName: Recall Scepter
-		Tooltip: Each bolt is fired again a second later, from where you were standing
+		Tooltip: Every bolt is fired again 1s later, from where you were standing
 	}
 
 	Inkwell: {
 		DisplayName: Inkwell
 		Tooltip:
 			'''
-			Throws a pot of ink that leaves a sticky, damaging puddle
-			A pot that lands on one of your puddles feeds it instead: wider, stronger and refreshed, up to three times
+			Throw a pot of ink that leaves a sticky puddle for 4s, dealing 50% weapon damage and inflicting Inked for 1.5s
+			A pot that lands on one of your puddles feeds it instead (max 3 feeds):
+			[+] Wider, stronger and refreshed
 			'''
 	}
 
@@ -1831,33 +1930,41 @@ Items: {
 		DisplayName: Nova Tome
 		Tooltip:
 			'''
-			Casts a star that swells as it flies, then goes supernova
-			Two of your stars that touch fuse into one bigger, stronger star
+			Cast a star that swells as it flies, then goes supernova
+			The supernova deals 60% of the star's damage, scaled by its size, to enemies around it
+			Two of your stars that touch fuse into one:
+			[+] Bigger, and +50% of the other star's damage
 			'''
 	}
 
 	GravityWell: {
 		DisplayName: Gravity Well
-		Tooltip: Opens a black hole at the cursor that pulls in enemies and crushes them
+		Tooltip:
+			'''
+			Open a black hole at your cursor for 4s
+			It pulls in non-boss enemies and crushes everything inside, dealing 33% weapon damage
+			'''
 	}
 
 	ShardStorm: {
 		DisplayName: Shard Storm
-		Tooltip: Eight mirror shards ring the cursor, then collapse inward
+		Tooltip: 8 mirror shards ring your cursor, then collapse inward, each dealing 100% weapon damage (pierce 3 enemies)
 	}
 
 	ExNihilo: {
 		DisplayName: Ex Nihilo
 		Tooltip:
 			'''
-			Opens a void at the cursor that swallows enemy projectiles
-			It explodes harder for each one it ate
+			Open a void at your cursor that swallows enemy projectiles within 11 tiles, then explodes after 2.5s (max 1)
+			For every projectile it ate (max 8):
+			[+] +50% explosion damage
+			[+] A wider explosion
 			'''
 	}
 
 	OwletStaff: {
 		DisplayName: Owlet Staff
-		Tooltip: Summons an owlet that swoops at enemies
+		Tooltip: Summon an owlet that swoops at enemies
 	}
 
 	MycelialLash: {
@@ -1865,23 +1972,23 @@ Items: {
 		Tooltip:
 			'''
 			4 summon tag damage
-			Your summons' hits on the target shed homing spores
+			Your summons' hits on a tagged enemy shed 2 homing spores toward other enemies, each dealing 12 damage (CD: 0.5s)
 			'''
 	}
 
 	SunObeliskRod: {
 		DisplayName: Sun Obelisk Rod
-		Tooltip: Summons an obelisk that sweeps a beam of sunlight across enemies
+		Tooltip: Summon an obelisk that sweeps a 32-tile beam of sunlight across enemies
 	}
 
 	EmberBatStaff: {
 		DisplayName: Ember Bat Staff
-		Tooltip: Summons an ember bat that sets enemies on fire
+		Tooltip: Summon an ember bat that sets enemies On Fire for 3s
 	}
 
 	JellyfishStaff: {
 		DisplayName: Jellyfish Staff
-		Tooltip: Summons a jellyfish that zaps everything around it
+		Tooltip: Summon a jellyfish that zaps everything within 6 tiles of it every 0.67s, dealing 100% weapon damage
 	}
 
 	ChorusLash: {
@@ -1889,23 +1996,27 @@ Items: {
 		Tooltip:
 			'''
 			8 summon tag damage
-			Your summons' hits on the target also strike another enemy for half damage
+			Your summons' hits on a tagged enemy also echo onto another enemy within 25 tiles, dealing 50% of the hit's damage
 			'''
 	}
 
 	CryoTotemRod: {
 		DisplayName: Cryo Totem Rod
-		Tooltip: Summons a totem that sends out freezing pulses
+		Tooltip:
+			'''
+			Summon a totem that sends out a freezing pulse every 1s while enemies are within 14 tiles
+			Pulses deal 100% weapon damage to enemies within 12.5 tiles and Chill them for 2s
+			'''
 	}
 
 	PaperCraneStaff: {
 		DisplayName: Paper Crane Staff
-		Tooltip: Summons a paper crane that flies in formation and dives at enemies
+		Tooltip: Summon a paper crane that flies in formation and dives at enemies every 1.5s
 	}
 
 	StarlingStaff: {
 		DisplayName: Starling Staff
-		Tooltip: Summons a starling that leaves a trail of stardust
+		Tooltip: Summon a starling that leaves a trail of stardust, dealing 33% weapon damage
 	}
 
 	Fortissimo: {
@@ -1913,8 +2024,8 @@ Items: {
 		Tooltip:
 			'''
 			18 summon tag damage
-			Your summons' hits build notes on the target
-			At 8 notes, a crescendo blast goes off
+			Your summons' hits build notes on a tagged enemy
+			At 8 notes, a crescendo blast goes off, dealing 160 damage to enemies within 7.5 tiles
 			'''
 	}
 
@@ -1922,8 +2033,8 @@ Items: {
 		DisplayName: Twin Mirror Staff
 		Tooltip:
 			'''
-			Summons two mirror halves that strike from opposite sides at once
-			The pair uses one minion slot
+			Summon 2 mirror halves that strike from opposite sides at once
+			The pair uses 1 minion slot
 			'''
 	}
 
@@ -1931,47 +2042,42 @@ Items: {
 		DisplayName: Progenitor Staff
 		Tooltip:
 			'''
-			Summons a progenitor that grows every 10 seconds it stays out
-			It hits harder at each of its 4 stages
+			Summon a progenitor that grows every 10s it stays out (4 stages)
+			It hits harder at each stage: x1 damage at stage 1, up to x1.9 at stage 4
 			'''
 	}
 
 	BreadcrumbPotion: {
 		DisplayName: Breadcrumb Potion
-		Tooltip:
-			'''
-			Drops a glowing breadcrumb every few steps
-			Crumbs last 2 minutes, so you can find your way back
-			'''
+		Tooltip: Every 4 tiles you travel, drop a glowing breadcrumb that lasts 2 minutes (up to 120 at once)
 	}
 
 	ShroudPotion: {
 		DisplayName: Shroud Potion
 		Tooltip:
 			'''
-			Standing still for a second fades you out
-			Enemies lose track of you until you move or attack
-			Doesn't work on bosses
+			After standing still and not attacking for 1s, you fade out
+			While faded, non-boss enemies lose track of you until you move or attack
 			'''
 	}
 
 	OverkillPotion: {
 		DisplayName: Overkill Potion
-		Tooltip: Damage beyond what it takes to kill an enemy is added to your next hit
+		Tooltip:
+			'''
+			Damage beyond what it takes to kill an enemy is stored (up to 1000)
+			Your next hit deals the stored damage as extra flat damage, and empties the store
+			'''
 	}
 
 	RipplePotion: {
 		DisplayName: Ripple Potion
-		Tooltip: Your hits splash 15% of their damage to enemies near the target
+		Tooltip: Hitting an enemy splashes 15% of the hit's damage to enemies within 5 tiles of it (CD: 0.1s)
 	}
 
 	RewindPotion: {
 		DisplayName: Rewind Potion
-		Tooltip:
-			'''
-			A hit that leaves you under 30% life rewinds you to where you were 3 seconds ago
-			45 second cooldown
-			'''
+		Tooltip: A hit that leaves you below 30% life teleports you to where you were 3s ago (CD: 45s, shown as a debuff)
 	}
 
 	TinderBox: {
@@ -1983,8 +2089,11 @@ Items: {
 		DisplayName: Magpie Feather
 		Tooltip:
 			'''
-			Picking up coins flings coin shards at nearby enemies
-			Better coins throw more shards
+			Picking up coins flings coin shards at the nearest enemy within 31 tiles (CD: 0.25s):
+			[+] Copper: 1 shard dealing 6 damage
+			[+] Silver: 2 shards dealing 10 damage each
+			[+] Gold: 3 shards dealing 18 damage each
+			[+] Platinum: 4 shards dealing 30 damage each
 			'''
 	}
 
@@ -1992,36 +2101,29 @@ Items: {
 		DisplayName: Bouncecap
 		Tooltip:
 			'''
-			Land on an enemy while falling to stomp it and bounce back up
-			Hold jump to bounce higher
+			Falling onto an enemy stomps it and bounces you back up
+			[+] The stomp deals 20 damage + up to 20 more the faster you fall
+			[+] Hold jump to bounce higher
 			'''
 	}
 
 	HuntersSnare: {
 		DisplayName: Hunter's Snare
-		Tooltip:
-			'''
-			Every 10 seconds, the next enemy that hurts you is snared in place for 2 seconds
-			Doesn't work on bosses
-			'''
+		Tooltip: The next non-boss enemy that hurts you is Snared in place for 2s (CD: 10s)
 	}
 
 	ChainlinkSash: {
 		DisplayName: Chainlink Sash
 		Tooltip:
 			'''
-			Your last two targets are linked
-			When you hit one, the other takes 20% of the damage
+			Your last two targets are linked by a chain
+			Hitting one of them strikes the other for 20% of the hit's damage (CD: 0.1s)
 			'''
 	}
 
 	ExecutionScroll: {
 		DisplayName: Execution Scroll
-		Tooltip:
-			'''
-			Hitting an enemy below 8% life finishes it off
-			Doesn't work on bosses
-			'''
+		Tooltip: Hitting a non-boss enemy that is below 8% life kills it instantly
 	}
 
 	BoneRattle: {
@@ -2033,8 +2135,9 @@ Items: {
 		DisplayName: Duelist's Glove
 		Tooltip:
 			'''
-			Getting touched by an enemy just as you start an attack parries it and counters
-			4 second cooldown
+			Getting touched by an enemy within 0.2s of starting an attack parries it (CD: 4s):
+			[+] You take no damage and are invincible for 0.5s
+			[+] A counter-burst hits the enemy for 2x its contact damage (at least 30)
 			'''
 	}
 
@@ -2047,9 +2150,9 @@ Items: {
 		DisplayName: Frozen Tear
 		Tooltip:
 			'''
-			Taking a big hit freezes you solid for a second
-			While frozen you can't move or be hurt, and you burst into ice shards
-			20 second cooldown
+			Taking a hit of 10% of your max life or more (CD: 20s):
+			[+] Encases you in ice for 1s: you can't move and take no damage
+			[+] Bursts into 10 ice shards, each dealing 40 damage
 			'''
 	}
 
@@ -2057,8 +2160,8 @@ Items: {
 		DisplayName: Retribution Coil
 		Tooltip:
 			'''
-			Damage you take is stored
-			Your next hit within 3 seconds deals twice that as bonus damage
+			Taken damage is stored (up to 400)
+			Your next hit within 3s of getting hit deals 2x the stored damage as extra flat damage, and empties the store
 			'''
 	}
 
@@ -2084,8 +2187,8 @@ Items: {
 		DisplayName: Meteor Anklet
 		Tooltip:
 			'''
-			Hitting an enemy from above slams it into the ground
-			Doesn't work on bosses
+			Hitting a non-boss enemy from above slams it into the ground
+			[+] The slam deals 100% of the hit's damage (at least 20) when it lands (once per enemy every 1.5s)
 			'''
 	}
 
@@ -2112,8 +2215,8 @@ Items: {
 		DisplayName: Twin Soul
 		Tooltip:
 			'''
-			A shadow of you retraces your steps 1.5 seconds behind
-			It hurts enemies it passes through
+			A shadow of you retraces your steps 1.5s behind you
+			Enemies it passes through take 90 damage
 			'''
 	}
 
@@ -2133,8 +2236,8 @@ Items: {
 		DisplayName: Point of Origin
 		Tooltip:
 			'''
-			Marks where you stood 5 seconds ago
-			Each hit you land fires a beam from that point to the target
+			Marks where you stood 5s ago
+			Hitting an enemy fires a beam of light from that mark to the enemy, dealing 25% of the hit's damage (at least 10) (CD: 0.2s)
 			'''
 	}
 
@@ -2142,9 +2245,9 @@ Items: {
 		DisplayName: Clawpick
 		Tooltip:
 			'''
-			Doubles as a pickaxe
-			Swings fling pebbles that ricochet off the ground
-			Every third swing hurls a rolling boulder
+			Doubles as a pickaxe (59% pickaxe power)
+			Swinging flings 2 pebbles dealing 50% weapon damage that bounce off the ground once
+			Every 3rd swing, hurl a rolling boulder dealing 100% weapon damage instead (pierces 5 enemies)
 			'''
 	}
 
@@ -2152,8 +2255,8 @@ Items: {
 		DisplayName: Wickblade
 		Tooltip:
 			'''
-			Swings stoke up to three wisps that circle you
-			Right-click to fling them at your enemies
+			Swinging stokes a wisp that circles you, dealing 80% weapon damage (max 3)
+			Right-click to fling every wisp at your enemies; wisp hits set enemies On Fire for 3s
 			'''
 	}
 
@@ -2162,8 +2265,10 @@ Items: {
 		Tooltip:
 			'''
 			Doubles as a hammer
-			Hits send mossy shockwaves both ways, raising thorns as they go
-			Swing while falling fast to slam: bigger waves, bigger thorns
+			Hitting an enemy sends a mossy shockwave both ways, dealing 50% of the hit's damage
+			Shockwaves raise thorns as they go, dealing 25% of the hit's damage and Poisoning for 2s
+			If you are falling fast (more than 31 mph):
+			[+] Slam: shockwaves are bigger, faster and travel further
 			'''
 	}
 
@@ -2171,9 +2276,11 @@ Items: {
 		DisplayName: Riposte
 		Tooltip:
 			'''
-			Right-click to parry for a third of a second
-			A parried hit deals you no damage and is answered with a counter-slash
-			Your next blade hit after a parry ripostes for triple damage
+			Right-click to parry for 0.33s (CD: 1s)
+			Getting hit while parrying:
+			[+] You take no damage
+			[+] A counter-slash strikes the attacker, dealing 200% weapon damage (always crits)
+			[+] Your next blade hit is a riposte: x3 damage and always crits
 			'''
 	}
 
@@ -2181,8 +2288,10 @@ Items: {
 		DisplayName: Gearsaw
 		Tooltip:
 			'''
-			Throws a grinding gear that comes back to you, up to two at once
-			Right-click to detonate every gear you have out into cog shrapnel
+			Throw a grinding gear that returns to you (max 2)
+			Right-click to detonate every gear you have out:
+			[+] Each gear bursts, dealing 100% weapon damage to enemies within 4 tiles
+			[+] Each gear sprays 6 cog shrapnel dealing 50% weapon damage
 			'''
 	}
 
@@ -2190,8 +2299,9 @@ Items: {
 		DisplayName: Petalstorm
 		Tooltip:
 			'''
-			Swings scatter spiralling petals that seek enemies
-			Petal hits build bloom; at full bloom, the next swing releases a petal vortex
+			Swinging scatters 5 spiralling petals that seek enemies, each dealing 35% weapon damage
+			Every petal hit grants 1 Bloom (max 20)
+			At 20 Bloom, your next swing consumes all Bloom to release a petal vortex dealing 50% weapon damage
 			'''
 	}
 
@@ -2199,8 +2309,9 @@ Items: {
 		DisplayName: Khopesh of Kings
 		Tooltip:
 			'''
-			Swings summon spectral khopeshes that circle you, up to three
-			Right-click to hurl them all at the cursor
+			Swinging summons a spectral khopesh that circles you, dealing 70% weapon damage (max 3)
+			Khopesh hits inflict Midas for 5s
+			Right-click to hurl every khopesh at your cursor
 			'''
 	}
 
@@ -2208,7 +2319,9 @@ Items: {
 		DisplayName: Umbra Edge
 		Tooltip:
 			'''
-			Swings alternate between a slow sun disc and a fast crescent moon
+			Swings alternate, each dealing 75% weapon damage:
+			[+] A slow sun disc that inflicts Daybreak for 3s (pierces 3 enemies)
+			[+] A fast crescent moon that inflicts Shadowflame for 3s (pierces 5 enemies)
 			When a moon catches a sun, they merge into an eclipse
 			'''
 	}
@@ -2217,8 +2330,9 @@ Items: {
 		DisplayName: Meridian
 		Tooltip:
 			'''
-			Swings draw a line of starlight through the cursor, alternating across and down
-			Where two lines cross, a star node bursts into eight shards
+			Swinging draws a line of starlight through your cursor, dealing 80% weapon damage
+			Lines alternate between across and down
+			A line drawn within 1.5s of the last one crosses it, leaving a star node that bursts into 8 shards dealing 50% weapon damage
 			'''
 	}
 
@@ -2226,9 +2340,12 @@ Items: {
 		DisplayName: Apotheosis
 		Tooltip:
 			'''
-			Swings call three holy spears down on the cursor
-			Spear hits build Ascension
-			At full Ascension, right-click to call Judgment
+			Swinging calls 3 holy spears down on your cursor, each dealing 50% weapon damage
+			Spears that land burst, dealing 25% weapon damage to enemies within 4 tiles
+			Every spear hit grants 1 Ascension (max 30)
+			At 30 Ascension, right-click to call Judgment (consumes all Ascension):
+			[+] 12 spears converge on your cursor, each dealing 100% weapon damage
+			[+] A pillar of light strikes the cursor, dealing 300% weapon damage
 			'''
 	}
 
@@ -2236,8 +2353,8 @@ Items: {
 		DisplayName: Shambler's Club
 		Tooltip:
 			'''
-			Hits plant glowing spores in enemies
-			The fourth spore in one enemy bursts them all
+			Hitting an enemy plants a glowing spore in it for 5s, dealing 50% of the hit's damage
+			The 4th spore in one enemy bursts all of them, each dealing its damage to enemies within 3.5 tiles
 			'''
 	}
 
@@ -2245,8 +2362,9 @@ Items: {
 		DisplayName: Echo Knight's Blade
 		Tooltip:
 			'''
-			Hits in quick succession build a combo of up to five
-			Each hit echoes, growing stronger with the combo
+			Hitting an enemy within 1s of your last hit builds a combo (max 5)
+			Every hit echoes, dealing 20% of the hit's damage + 12% per combo
+			At 5 combo, the echo is a large slash and the combo resets
 			'''
 	}
 
@@ -2254,9 +2372,9 @@ Items: {
 		DisplayName: Pebble Shotsling
 		Tooltip:
 			'''
-			Hold to wind up, release to fling two to six pebbles
-			A full wind-up adds a heavy stone that shatters into gravel
 			Needs no ammo
+			Hold to wind up, release to fling 2 to 6 pebbles (more with a longer wind-up)
+			A full wind-up (0.83s) also flings a heavy stone dealing 300% weapon damage that shatters into gravel
 			'''
 	}
 
@@ -2264,8 +2382,10 @@ Items: {
 		DisplayName: Wispfire Bow
 		Tooltip:
 			'''
-			Arrows become wispfire arrows that brand enemies
-			The third brand on one enemy detonates and frees three wisp motes
+			Arrows become wispfire arrows that brand enemies and set them On Fire for 3s
+			The 3rd brand on one enemy detonates (consumes all brands):
+			[+] A burst dealing 100% of the arrow's damage to enemies within 4 tiles
+			[+] 3 wisp motes that seek enemies, each dealing 50% of the arrow's damage
 			'''
 	}
 
@@ -2273,8 +2393,9 @@ Items: {
 		DisplayName: Thornspitter
 		Tooltip:
 			'''
-			Bullets become seeds that grow thorn bushes where they land
-			Bushes near each other lash vines between them
+			Bullets become seeds that grow thorn bushes where they land, for 4s
+			Bushes Poison enemies for 3s
+			Every 0.5s, bushes near each other lash vines between them, dealing 100% of the bush's damage
 			'''
 	}
 
@@ -2282,8 +2403,9 @@ Items: {
 		DisplayName: Duelist's Longbow
 		Tooltip:
 			'''
-			Stand still to focus
-			A focused shot fires a piercing duel arrow that always crits
+			Stand still for 1s to focus
+			A focused shot fires a duel arrow instead:
+			[+] Deals 200% weapon damage, always crits and pierces 5 enemies
 			'''
 	}
 
@@ -2291,9 +2413,10 @@ Items: {
 		DisplayName: Escapement
 		Tooltip:
 			'''
-			Shots on the beat deal double damage and wind the spring
-			Four on-beat shots in a row fire a ricocheting round that sheds gears
-			Watch for the ticking sparks
+			Shots on the beat (every 0.67s, shown by ticking sparks):
+			[+] Deal x2 damage
+			[+] Wind the spring
+			After 4 on-beat shots in a row, the next on-beat shot fires a ricocheting round that pierces 5 enemies and sheds gears
 			'''
 	}
 
@@ -2301,10 +2424,10 @@ Items: {
 		DisplayName: Pollen Cannon
 		Tooltip:
 			'''
-			Lobs pollen shells that plant flowers, up to three
-			Flowers shoot petals at nearby enemies
-			Right-click to detonate them
 			Needs no ammo
+			Lob pollen shells that plant a flower where they land (max 3)
+			Flowers shoot petals at nearby enemies every 0.3s, each dealing 50% weapon damage
+			Right-click to detonate every flower, each dealing 150% weapon damage to enemies within 6 tiles
 			'''
 	}
 
@@ -2312,8 +2435,10 @@ Items: {
 		DisplayName: Sunbarge Bow
 		Tooltip:
 			'''
-			Hold to draw
-			A full draw looses a sun arrow that calls sunbeams down along its flight
+			Hold to draw (full draw after 0.75s): 60% to 150% weapon damage
+			A full draw looses a sun arrow instead:
+			[+] Pierces 4 enemies and inflicts Daybreak for 3s
+			[+] Calls a sunbeam down along its flight every 0.23s, dealing 33% of its damage
 			'''
 	}
 
@@ -2321,8 +2446,12 @@ Items: {
 		DisplayName: Corona Rifle
 		Tooltip:
 			'''
-			Firing heats the rifle; hot rounds burn in a ring on hit
-			At full heat it overheats, bursting in a nova around you and locking for a moment
+			Firing heats the rifle; heat cools while you aren't firing
+			At 70 heat or more:
+			[+] Shots deal x1.25 damage, inflict Daybreak for 2s and burst in a ring dealing 50% of the hit's damage
+			At 100 heat, the rifle overheats:
+			[+] A nova bursts around you, dealing 300% weapon damage to enemies within 10 tiles
+			[-] The rifle locks for 1.5s
 			'''
 	}
 
@@ -2330,8 +2459,8 @@ Items: {
 		DisplayName: Sextant Gun
 		Tooltip:
 			'''
-			Bullets bounce on to the next nearest enemy
-			A bullet that strikes three enemies joins them in a triangle of starlight
+			Bullets bounce on to the next nearest enemy (up to 3 enemies)
+			A bullet that strikes 3 enemies joins them in a triangle of starlight, each side dealing 100% of the bullet's damage
 			'''
 	}
 
@@ -2339,8 +2468,8 @@ Items: {
 		DisplayName: Last Rites
 		Tooltip:
 			'''
-			Bullets become holy shards that split on impact
-			Every seventh shot is a bell of light that tolls three times
+			Bullets become holy shards that split into 3 on impact, each dealing 50% of the shard's damage
+			Every 7th shot is a bell of light that tolls 3 times, each toll dealing 100% weapon damage to enemies around it
 			'''
 	}
 
@@ -2348,23 +2477,24 @@ Items: {
 		DisplayName: Jackal Fangs
 		Tooltip:
 			'''
-			Throws three fangs that lodge in enemies
-			Right-click to rip every lodged fang out for extra damage and bleeding
 			Needs no ammo
+			Throw 3 fangs that lodge in enemies for 8s
+			Right-click to rip every lodged fang out:
+			[+] Each fang deals 150% of its damage and inflicts Bleeding for 4s
 			'''
 	}
 
 	HollowLongbow: {
 		DisplayName: Hollow Longbow
-		Tooltip: Each shot is replayed twice by echo arrows from where you stood
+		Tooltip: Every shot is replayed twice by echo arrows from where you stood, 0.25s and 0.5s later, each dealing 50% weapon damage
 	}
 
 	GeodeWand: {
 		DisplayName: Geode Wand
 		Tooltip:
 			'''
-			Crystals shatter into seeking shards when they hit an enemy
-			On walls they embed as clusters that shoot shards for 5 seconds
+			Crystals that hit an enemy shatter into 4 seeking shards, each dealing 50% weapon damage
+			Crystals that hit a wall embed as a cluster for 5s, shooting a shard dealing 50% weapon damage every 0.67s
 			'''
 	}
 
@@ -2372,8 +2502,8 @@ Items: {
 		DisplayName: Wisp Lantern
 		Tooltip:
 			'''
-			Hold to gather up to five wisps around the cursor, costing mana for each
-			Release to send them hunting
+			Hold to gather a wisp around your cursor every 0.3s (max 5), costing 4 mana each
+			Release to send them hunting; wisps set enemies On Fire for 3s and pierce 2 enemies
 			'''
 	}
 
@@ -2381,8 +2511,8 @@ Items: {
 		DisplayName: Wildgrowth Tome
 		Tooltip:
 			'''
-			A vine crawls along the ground toward the cursor
-			It plants three blooms that burst when enemies come near
+			A vine crawls along the ground toward your cursor, dealing 50% weapon damage and Poisoning for 3s
+			It plants 3 blooms that last 8s and burst when enemies come near, each dealing 100% weapon damage
 			'''
 	}
 
@@ -2390,9 +2520,9 @@ Items: {
 		DisplayName: Feint Tome
 		Tooltip:
 			'''
-			Casts gather blades around the cursor, up to six
-			Right-click to launch them all at the enemy nearest the cursor
-			Each blade in the volley adds 10% damage
+			Every cast gathers a blade around your cursor (max 6)
+			Right-click to launch them all at the enemy nearest your cursor:
+			[+] +10% damage per blade in the volley
 			'''
 	}
 
@@ -2400,8 +2530,10 @@ Items: {
 		DisplayName: Chrono Spark
 		Tooltip:
 			'''
-			Bolts fly out, then rewind back along their path
-			On the way back they hit again for double damage and slow
+			Bolts fly out for 0.5s, then rewind back along their path
+			On the way back:
+			[+] They can hit again for x2 damage
+			[+] They Slow enemies for 2s
 			'''
 	}
 
@@ -2410,8 +2542,9 @@ Items: {
 		Tooltip:
 			'''
 			Petals heal you 1 life when they hit
-			At full life they store overgrowth instead
-			Right-click to release it as a bloom burst
+			At full life, they store Overgrowth instead
+			With at least 10 Overgrowth, right-click to release it as a bloom burst (consumes all Overgrowth):
+			[+] Deals 20% weapon damage per Overgrowth
 			'''
 	}
 
@@ -2419,8 +2552,8 @@ Items: {
 		DisplayName: Book of the Dead
 		Tooltip:
 			'''
-			Bandaged hands burst from the ground under the cursor
-			Enemies they kill rise as mummies that fight for you, up to three
+			Bandaged hands burst from the ground under your cursor
+			Enemies they kill rise as mummies that fight for you for 8s, dealing 50% weapon damage (max 3)
 			'''
 	}
 
@@ -2428,8 +2561,11 @@ Items: {
 		DisplayName: Duskflare Tome
 		Tooltip:
 			'''
-			Casts alternate between dawn and dusk flares
-			An enemy struck by both within 2 seconds is eclipsed for a heavy hit
+			Casts alternate between Dawn and Dusk flares
+			A Dawn flare bursts, dealing 50% weapon damage to enemies around it
+			A Dusk flare releases 2 moths that seek enemies, each dealing 33% weapon damage
+			An enemy hit by both within 2s is eclipsed:
+			[+] A burst dealing 300% weapon damage to enemies within 7 tiles
 			'''
 	}
 
@@ -2437,8 +2573,9 @@ Items: {
 		DisplayName: Atlas of Elsewhere
 		Tooltip:
 			'''
-			Right-click to open a portal at the cursor, up to two
-			Bolts that enter one portal leave the other, aimed at an enemy and 60% stronger
+			Right-click to open a portal at your cursor (max 2)
+			Bolts that enter one portal leave the other, aimed at an enemy:
+			[+] x1.6 damage
 			'''
 	}
 
@@ -2446,9 +2583,11 @@ Items: {
 		DisplayName: Scripture of Silence
 		Tooltip:
 			'''
-			Writes a sigil at the cursor
-			Casting on a sigil adds a verse instead, up to five
-			It goes off 1.5 seconds after its last verse, stronger with each
+			Write a sigil at your cursor
+			Casting on a sigil adds a verse instead (max 5)
+			1.5s after its last verse, it goes off:
+			[+] A burst dealing 100% weapon damage + 60% per extra verse, wider with each verse
+			[+] At 5 verses, a pillar of light also strikes it, dealing 200% weapon damage
 			'''
 	}
 
@@ -2456,8 +2595,8 @@ Items: {
 		DisplayName: Twigsnap Wand
 		Tooltip:
 			'''
-			Twigs snap in two when they hit an enemy
-			On the ground they become snares that snap at whatever crosses them
+			Twigs that hit an enemy snap in two, each half dealing 50% weapon damage
+			Twigs that land become snares for 15s that snap at whatever crosses them, dealing 200% weapon damage
 			'''
 	}
 
@@ -2465,8 +2604,8 @@ Items: {
 		DisplayName: Phantom Quill
 		Tooltip:
 			'''
-			Quills pass through walls
-			Half a second after a quill ends, the line it wrote strikes along its whole length
+			Quills pass through walls, pierce 2 enemies and Confuse for 1s
+			0.5s after a quill ends, the line it wrote strikes along its whole length, dealing 100% weapon damage
 			'''
 	}
 
@@ -2475,7 +2614,8 @@ Items: {
 		Tooltip:
 			'''
 			Hold to grow a sun at the staff's tip; mana drains while it grows
-			Release to fling it: bigger suns hit harder and wider
+			Release to fling it; bigger suns hit harder and wider:
+			[+] Its burst deals 40% weapon damage, up to 140% at full size
 			'''
 	}
 
@@ -2483,8 +2623,8 @@ Items: {
 		DisplayName: Burrowling Staff
 		Tooltip:
 			'''
-			Summons a burrowling that bursts up beneath enemies
-			Each eruption flings dirt clods
+			Summon a burrowling that bursts up beneath enemies every 1.17s
+			Every eruption flings 3 dirt clods, each dealing 50% weapon damage
 			'''
 	}
 
@@ -2492,8 +2632,8 @@ Items: {
 		DisplayName: Keeper's Censer
 		Tooltip:
 			'''
-			Places a lantern that shoots homing flames
-			Its glow sets nearby enemies alight
+			Place a lantern that shoots a homing flame every 0.75s, dealing 100% weapon damage and setting enemies On Fire for 3s
+			Its glow sets enemies within 11 tiles On Fire
 			'''
 	}
 
@@ -2501,8 +2641,8 @@ Items: {
 		DisplayName: Mossling Staff
 		Tooltip:
 			'''
-			Summons a poisonous mossling
-			Every fourth bite spits a moss glob that roots its target
+			Summon a mossling whose bites Poison for 2s
+			Every 4th bite spits a moss glob dealing 100% weapon damage that Slows for 3s and Poisons for 4s
 			'''
 	}
 
@@ -2510,8 +2650,9 @@ Items: {
 		DisplayName: Squire's Banner
 		Tooltip:
 			'''
-			Summons a squire that charges with a lance
-			When you hit an enemy yourself, your squires rally and all charge it at once, harder
+			Summon a squire that charges with a lance
+			When you hit an enemy yourself, your squires rally and all charge it at once:
+			[+] Their lances deal 150% weapon damage
 			'''
 	}
 
@@ -2519,8 +2660,9 @@ Items: {
 		DisplayName: Clockwork Sentry Rod
 		Tooltip:
 			'''
-			Places a clockwork sentry that fires brass bolts
-			On every fourth beat, all your clock sentries fire a synchronized volley
+			Place a clockwork sentry that fires a brass bolt every 0.5s, dealing 100% weapon damage
+			Every 2s, on the 4th beat, all your clock sentries fire a synchronized volley:
+			[+] Each bolt deals 130% weapon damage
 			'''
 	}
 
@@ -2528,8 +2670,8 @@ Items: {
 		DisplayName: Pod Staff
 		Tooltip:
 			'''
-			Places a pod sentry that stockpiles seed pods while nothing is near, up to six
-			It fires the whole stock as a salvo at the first enemy
+			Place a pod sentry that stockpiles a seed pod every 0.67s while nothing is near (max 6)
+			It fires the whole stock as a salvo at the first enemy, each seed dealing 100% weapon damage
 			'''
 	}
 
@@ -2537,8 +2679,9 @@ Items: {
 		DisplayName: Canopic Staff
 		Tooltip:
 			'''
-			Places a canopic jar that lobs seeking curse orbs
-			Enemies that die near it fill it with souls; at four, it releases a homing spirit
+			Place a canopic jar that lobs a seeking curse orb every 0.67s, dealing 100% weapon damage and Cursing for 1s
+			Enemies that die near it fill it with souls
+			At 4 souls, it releases a homing spirit dealing 400% weapon damage, which bursts for 50% of its damage
 			'''
 	}
 
@@ -2546,8 +2689,9 @@ Items: {
 		DisplayName: Mothlight Staff
 		Tooltip:
 			'''
-			Summons a moth that changes form every few seconds
-			Sun moths shed burning scales; eclipse moths dive through enemies
+			Summon a moth that changes form every 3s:
+			[+] Sun moth: sheds a burning scale every 0.4s, dealing 100% weapon damage and setting enemies On Fire for 2s
+			[+] Eclipse moth: dives through enemies, inflicting Shadowflame for 2s
 			'''
 	}
 
@@ -2555,7 +2699,7 @@ Items: {
 		DisplayName: Compass Rose Staff
 		Tooltip:
 			'''
-			Places a compass that fires four needles of light
+			Place a compass that fires 4 needles of light every 1.33s, each dealing 100% weapon damage
 			The needles swing round to converge on its target
 			'''
 	}
@@ -2564,8 +2708,10 @@ Items: {
 		DisplayName: Choir of the Forsaken
 		Tooltip:
 			'''
-			Summons an angel that sings notes at enemies
-			Every 3 seconds your angels sing together: a hymn ring that grows with the choir
+			Summon an angel that sings a note at enemies every 0.67s, dealing 100% weapon damage
+			Every 3s, your angels sing together: a hymn ring that grows with the choir:
+			[+] Deals 100% weapon damage + 50% per 2 angels
+			[+] Radius of 4 tiles + 1.5 tiles per angel
 			'''
 	}
 
@@ -2573,8 +2719,9 @@ Items: {
 		DisplayName: Wraithbell
 		Tooltip:
 			'''
-			Places a bell that tolls when enemies come close
-			Each toll adds a knell; the third knell dooms an enemy for a heavy hit
+			Place a bell that tolls every 1s when enemies are within 16 tiles, dealing 100% weapon damage in a ring
+			Every toll adds a knell to enemies it hits (knells fade after 5s)
+			The 3rd knell dooms the enemy, dealing 400% weapon damage
 			'''
 	}
 
@@ -2582,9 +2729,9 @@ Items: {
 		DisplayName: Drone Remote
 		Tooltip:
 			'''
-			Summons a drone that fires lasers
-			Right-click to mark the enemy nearest the cursor
-			Drones focus a marked enemy and fire joined beams at it
+			Summon a drone that fires a laser every 0.42s, dealing 100% weapon damage
+			Right-click to mark the enemy nearest your cursor for 10s (costs no mana)
+			Drones focus a marked enemy, and every 3s fire joined beams at it, each dealing 200% weapon damage
 			'''
 	}
 
@@ -2592,8 +2739,10 @@ Items: {
 		DisplayName: Shade Whip
 		Tooltip:
 			'''
-			Hits add a shade to the enemy
-			The third hit within 2 seconds tears the shades loose in a burst
+			25 summon tag damage
+			Your summons' hits on a tagged enemy have a 1 in 4 chance to echo, dealing 50% of the hit's damage
+			Whip hits add a shade to the enemy
+			The 3rd whip hit within 2s tears the shades loose in a burst dealing 150% of the hit's damage
 			'''
 	}
 
@@ -2601,8 +2750,8 @@ Items: {
 		DisplayName: Heartwood Seed
 		Tooltip:
 			'''
-			+2 life regeneration on the surface during the day
-			Every 6th hit makes roots burst up under the target
+			During the day on the surface: +1 life regeneration per second
+			Every 6th hit makes roots burst up under the target, dealing 33% of the hit's damage (at least 10)
 			'''
 	}
 
@@ -2629,8 +2778,8 @@ Items: {
 		DisplayName: Siren's Heart
 		Tooltip:
 			'''
-			Lets you breathe and swim freely underwater
-			15% more damage while in water
+			You can breathe underwater and swim
+			While in water: +15% damage
 			'''
 	}
 
@@ -2644,7 +2793,7 @@ Items: {
 		Tooltip:
 			'''
 			+6 defense
-			Enemies that touch you are chilled
+			Non-boss enemies that touch you are Chilled (slowed) for 3s
 			'''
 	}
 
@@ -2686,7 +2835,7 @@ Items: {
 		Tooltip:
 			'''
 			You glow with wisp light
-			Enemies close to you take 8% more damage from you
+			Your hits on enemies within 15 tiles of you deal x1.08 damage
 			'''
 	}
 
@@ -2743,11 +2892,7 @@ Items: {
 
 	HaloOfTheForsaken: {
 		DisplayName: Halo of the Forsaken
-		Tooltip:
-			'''
-			Once every 3 minutes, a fatal hit leaves you at 1 life instead
-			You're briefly invincible afterwards
-			'''
+		Tooltip: A hit that would kill you leaves you at 1 life instead, and you are invincible for 5s (CD: 3 minutes)
 	}
 
 	PyromancersKit: {
@@ -2755,7 +2900,8 @@ Items: {
 		Tooltip:
 			'''
 			Tinder Box and Lamp Oil Flask in one
-			You deal 10% more damage to burning enemies
+			If the enemy is burning:
+			[+] Your hits on it deal x1.1 damage
 			'''
 	}
 
@@ -2791,7 +2937,7 @@ Items: {
 		Tooltip:
 			'''
 			Bouncecap and Meteor Anklet in one
-			Hitting an enemy while falling onto it bursts into stars
+			Hitting an enemy while falling onto it bursts into stars, dealing 100% of the hit's damage (at least 20) to enemies within 7 tiles
 			'''
 	}
 
@@ -2800,7 +2946,8 @@ Items: {
 		Tooltip:
 			'''
 			Hunter's Snare and Chainlink Sash in one
-			Snared enemies take 15% more damage
+			If the enemy is Snared:
+			[+] Your hits on it deal x1.15 damage
 			'''
 	}
 
@@ -2809,7 +2956,7 @@ Items: {
 		Tooltip:
 			'''
 			Execution Scroll and Grave Lantern in one
-			Executions heal you 10 life
+			Killing an enemy with an execution heals you 10 life
 			'''
 	}
 
@@ -2818,7 +2965,8 @@ Items: {
 		Tooltip:
 			'''
 			Duelist's Glove and Thornheart in one
-			+4 defense, and attackers take thorn damage
+			+4 defense
+			Enemies that hit you take 100% of the damage back (thorns)
 			'''
 	}
 
@@ -2827,7 +2975,8 @@ Items: {
 		Tooltip:
 			'''
 			Frozen Tear and Pressure Valve in one
-			Chilled enemies take 10% more damage
+			If the enemy is Chilled:
+			[+] Your hits on it deal x1.1 damage
 			'''
 	}
 
@@ -2836,7 +2985,7 @@ Items: {
 		Tooltip:
 			'''
 			Watcher's Eye and Twin Soul in one
-			8% more damage
+			+8% damage
 			'''
 	}
 
@@ -2845,7 +2994,7 @@ Items: {
 		Tooltip:
 			'''
 			Echo Ledger, Marginalia Bookmark and Celestial Abacus in one
-			5% more critical strike chance
+			+5% critical strike chance
 			'''
 	}
 
@@ -2871,8 +3020,9 @@ Items: {
 		DisplayName: Gearwork Gauntlet
 		Tooltip:
 			'''
-			8% faster melee
-			Every 6th melee hit fires a gear at another enemy
+			+8% melee attack speed
+			If the hit is melee damage type:
+			[+] Every 6th hit fires a gear at another enemy within 31 tiles, dealing 50% of the hit's damage (at least 10)
 			'''
 	}
 
@@ -2886,7 +3036,7 @@ Items: {
 		Tooltip:
 			'''
 			+8 defense
-			Getting hurt sends out four echo blades
+			Getting hit sends out 4 echo blades diagonally, each dealing 50 damage
 			'''
 	}
 
@@ -2899,8 +3049,8 @@ Items: {
 		DisplayName: Sun Disk Amulet
 		Tooltip:
 			'''
-			10% more damage during the day
-			5% more critical strike chance at night
+			During the day: +10% damage
+			At night: +5% critical strike chance
 			'''
 	}
 
@@ -2919,87 +3069,106 @@ Items: {
 		DisplayName: Atlas Fragment
 		Tooltip:
 			'''
-			+1 minion slot and +1 sentry slot
-			5% more damage
+			+1 minion slot
+			+1 sentry slot
+			+5% damage
 			'''
 	}
 
 	KindredPotion: {
 		DisplayName: Kindred Potion
-		Tooltip: Every 15 hits from your summons heal you 2 life
+		Tooltip: Every 15th hit by your minions and sentries heals you 2 life
 	}
 
 	StaticPotion: {
 		DisplayName: Static Potion
 		Tooltip:
 			'''
-			Moving builds static charge
-			When fully charged, your next hit releases a burst of lightning
+			Moving builds static charge (faster movement charges faster)
+			At full charge, your next hit releases a lightning burst, dealing 30% of the hit's damage + 20 to enemies within 6 tiles
 			'''
 	}
 
 	PinataPotion: {
 		DisplayName: Piñata Potion
-		Tooltip: Hitting enemies sometimes knocks loose a silver coin
+		Tooltip: Hitting a non-boss enemy has a 1 in 30 chance to knock loose a silver coin
 	}
 
 	LastBreathPotion: {
 		DisplayName: Last Breath Potion
-		Tooltip: When you die, you explode
+		Tooltip: When you die, you explode, dealing 500 damage to enemies within 19 tiles
 	}
 
 	GamblerPotion: {
 		DisplayName: Gambler's Potion
-		Tooltip: Each hit has a small chance to deal triple damage, and the same chance to deal a quarter
+		Tooltip:
+			'''
+			Every hit rolls:
+			[+] 1 in 15 chance to deal x3 damage
+			[-] 1 in 15 chance to deal x0.25 damage
+			'''
 	}
 
 	VampirePotion: {
 		DisplayName: Vampire Potion
-		Tooltip: Kills heal you 2 life (once a second)
+		Tooltip: Killing an enemy heals you 2 life (CD: 1s)
 	}
 
 	ChillAuraPotion: {
 		DisplayName: Chill Aura Potion
-		Tooltip: Enemies near you are chilled
+		Tooltip: Non-boss enemies within 9 tiles of you are Chilled (slowed)
 	}
 
 	GuardPotion: {
 		DisplayName: Guard Potion
-		Tooltip: After 10 seconds without being hurt, the next hit you take is halved
+		Tooltip:
+			'''
+			After 10s of not getting hit:
+			[+] The next hit you take deals 50% less damage
+			'''
 	}
 
 	HomingPotion: {
 		DisplayName: Homing Potion
-		Tooltip: Your ranged and magic projectiles gently home in on enemies
+		Tooltip:
+			'''
+			If the projectile is ranged or magic damage type (not minions, sentries or boomerangs):
+			[+] It gently homes in on enemies within 19 tiles
+			'''
 	}
 
 	BloodlustPotion: {
 		DisplayName: Bloodlust Potion
 		Tooltip:
 			'''
-			Kills send you into a 3 second frenzy
-			During a frenzy, your hits throw blood sparks
+			Killing an enemy sends you into a frenzy for 3s
+			During a frenzy:
+			[+] Hitting an enemy throws a blood spark at a random angle, dealing 25% of the hit's damage (CD: 0.17s)
 			'''
 	}
 
 	ProspectorPotion: {
 		DisplayName: Prospector Potion
-		Tooltip: Enemies you kill underground sometimes drop ore
+		Tooltip: Killing an enemy underground has a 1 in 8 chance to drop 2 to 4 ore (Hardmode ores in Hardmode)
 	}
 
 	LuminaPotion: {
 		DisplayName: Lumina Potion
-		Tooltip: Your projectiles light up their surroundings
+		Tooltip: Your damaging projectiles give off light
 	}
 
 	StormcallPotion: {
 		DisplayName: Stormcall Potion
-		Tooltip: While it rains, lightning strikes the nearest enemy every 3 seconds
+		Tooltip:
+			'''
+			While it rains and you are on the surface:
+			[+] Every 3s, lightning strikes the nearest enemy within 44 tiles, dealing 60 damage
+			'''
 	}
 
 	AnglersLuckPotion: {
 		DisplayName: Angler's Luck Potion
-		Tooltip: 25% chance to catch two fish at once
+		Tooltip: Catching a fish has a 1 in 4 chance to catch two
 	}
 
 	ReboundPotion: {
@@ -3009,27 +3178,27 @@ Items: {
 
 	EchoPotion: {
 		DisplayName: Echo Potion
-		Tooltip: Every 6th hit echoes for half damage
+		Tooltip: Every 6th hit echoes, striking the enemy again for 50% of the hit's damage
 	}
 
 	QuickdrawPotion: {
 		DisplayName: Quickdraw Potion
-		Tooltip: Your first hit after switching weapons deals double damage
+		Tooltip: Your first hit after switching to another weapon deals x2 damage
 	}
 
 	SpitePotion: {
 		DisplayName: Spite Potion
-		Tooltip: Getting hurt fires a homing spite bolt back for three times the damage
+		Tooltip: Getting hit fires a homing spite bolt back at the attacker (or the nearest enemy), dealing 3x the damage you took
 	}
 
 	GalePotion: {
 		DisplayName: Gale Potion
-		Tooltip: Jumping releases a gust that blows nearby enemies away
+		Tooltip: Jumping releases a gust that blows away enemies within 7 tiles, dealing 10 damage (CD: 1s)
 	}
 
 	FusePotion: {
 		DisplayName: Fuse Potion
-		Tooltip: Every 8th shot also leaves a delayed bomb at the cursor
+		Tooltip: Every 8th shot also places a bomb at your cursor that explodes 0.67s later, dealing 150% weapon damage to enemies within 7 tiles
 	}
 
 	Loamhide: {
@@ -3308,10 +3477,10 @@ Items: {
 		DisplayName: Pebblebreaker
 		Tooltip:
 			'''
-			Hitting an enemy cracks it
-			The third crack shatters it: a burst for 150% damage and five bouncing pebbles
-			Cracks fade if you don't hit that enemy again within 3 seconds
-			'Rock beats everything, if you swing it hard enough'
+			Hitting an enemy cracks it (cracks fade after 3s without a hit)
+			The 3rd crack shatters it:
+			[+] A burst dealing 150% weapon damage
+			[+] Shoot 5 bouncing pebbles dealing 50% weapon damage
 			'''
 	}
 
@@ -3319,10 +3488,12 @@ Items: {
 		DisplayName: Gale Saber
 		Tooltip:
 			'''
-			Swings send out a gust that pushes enemies away
-			Hits give a stack of Tailwind, up to 5
-			For each stack of Tailwind: 5% faster melee and 6% faster movement
-			Getting hurt loses all Tailwind
+			Swinging sends a gust dealing 60% weapon damage that pushes non-boss enemies away
+			Hitting an enemy (swing or gust) grants 1 Tailwind (max 5) for 2s, refreshed on every hit
+			For each Tailwind:
+			[+] +5% melee speed
+			[+] +6% movement speed
+			[-] Getting hit loses all Tailwind
 			'''
 	}
 
@@ -3330,7 +3501,7 @@ Items: {
 		DisplayName: Tremor Cleaver
 		Tooltip:
 			'''
-			Hits send tremors along the ground both ways from the target
+			Hitting an enemy sends tremors along the ground both ways, dealing 67% weapon damage (CD: 0.5s)
 			Tremors throw light enemies into the air
 			'''
 	}
@@ -3339,8 +3510,8 @@ Items: {
 		DisplayName: Slimesplitter
 		Tooltip:
 			'''
-			Hits have a 50% chance to split off a slime glob that hops to another enemy
-			Kills split off two
+			Hitting an enemy has a 1 in 2 chance to split off a slime glob that hops to another enemy, dealing 50% weapon damage
+			Killing an enemy splits off 2
 			'''
 	}
 
@@ -3348,8 +3519,8 @@ Items: {
 		DisplayName: Bramblespin
 		Tooltip:
 			'''
-			A yoyo that scatters thorn caltrops as it spins
-			Up to 6 caltrops lie on the ground at once
+			While spinning, every 0.4s drop a thorn caltrop dealing 50% weapon damage (max 6)
+			Caltrops sit on the ground for 3s, pricking enemies that touch them twice a second
 			'''
 	}
 
@@ -3357,9 +3528,10 @@ Items: {
 		DisplayName: Cratermaker
 		Tooltip:
 			'''
-			Hits deal up to double damage while you are falling, scaling with your speed
-			Right-click in midair to dive; landing blasts out a crater
-			You take no fall damage while diving
+			While falling, hits deal up to x2 damage (scaling with fall speed, x2 at 82 mph, reached while diving)
+			Right-click in midair to dive:
+			[+] You take no fall damage while diving
+			[+] Landing blasts a crater, dealing 200% weapon damage to enemies within 7 tiles
 			'''
 	}
 
@@ -3367,8 +3539,8 @@ Items: {
 		DisplayName: Waxwick Dirk
 		Tooltip:
 			'''
-			Hits light a wick on the enemy
-			The third wick sets it ablaze and sends four wisp flames at other enemies
+			Hitting an enemy lights a wick on it
+			The 3rd wick sets it On Fire for 4s and sends 4 homing wisp flames at other enemies, each dealing 75% weapon damage
 			'''
 	}
 
@@ -3376,8 +3548,11 @@ Items: {
 		DisplayName: Brimstone Disc
 		Tooltip:
 			'''
-			Throws a returning disc that heats up with every enemy it cuts
-			Each hit makes it 15% stronger; the fifth hit makes it erupt and come back
+			Throw a disc that returns to you (max 1)
+			Every enemy it hits gives it 1 Heat (max 5):
+			[+] +15% damage per Heat
+			[+] Sets enemies On Fire for 1s + 0.67s per Heat
+			At 5 Heat, it erupts, dealing 200% weapon damage to enemies within 5 tiles, then returns
 			'''
 	}
 
@@ -3385,8 +3560,8 @@ Items: {
 		DisplayName: Ossuary Pike
 		Tooltip:
 			'''
-			Hits have a 25% chance to make a bone hand burst up under another enemy
-			Kills raise three
+			Hitting an enemy has a 1 in 4 chance to make a bone hand burst up under another enemy within 26 tiles, dealing 75% weapon damage
+			Killing an enemy raises 3 bone hands
 			'''
 	}
 
@@ -3394,8 +3569,10 @@ Items: {
 		DisplayName: Barkbiter
 		Tooltip:
 			'''
-			Hits grow bark on you: +2 defense per layer, up to 5 layers
-			With 5 layers, your next swing sheds them as a spray of bark shards
+			Hitting an enemy grows 1 bark layer (max 5) for 4s
+			[+] +2 defense per bark layer
+			At 5 layers, your next swing sheds all of them:
+			[+] Shoot 6 bark shards dealing 75% weapon damage
 			'''
 	}
 
@@ -3403,22 +3580,24 @@ Items: {
 		DisplayName: Undertow
 		Tooltip:
 			'''
-			Swings send out a wave that drags enemies back toward you as it returns
-			Enemies caught in the undertow take 25% more damage from the blade for 2 seconds
+			Swinging sends out a wave dealing 50% weapon damage that drags enemies back toward you as it returns
+			Enemies caught in the undertow for the next 2s:
+			[+] Take x1.25 damage from the blade
 			'''
 	}
 
 	CoralHalberd: {
 		DisplayName: Coral Halberd
-		Tooltip: Thrusts make a coral spike burst up out of the ground under the target
+		Tooltip: Hitting an enemy makes a coral spike burst out of the ground under it, dealing 100% weapon damage
 	}
 
 	SpectrumKatana: {
 		DisplayName: Spectrum Katana
 		Tooltip:
 			'''
-			Each swing cycles red, green and blue
-			Hit an enemy with all three colours within 2 seconds to cut a prismatic star through it for double damage
+			Swings cycle Red, Green and Blue
+			Hitting an enemy with all 3 colours within 2s cuts a prismatic star through it:
+			[+] 3 rays, each dealing 67% weapon damage
 			'''
 	}
 
@@ -3426,9 +3605,11 @@ Items: {
 		DisplayName: Clockhand Blade
 		Tooltip:
 			'''
-			Swings alternate: a quick tick, then a heavy tock for 150% damage
-			A tock hit right after a tick hit winds the blade: 6% faster melee per wind, up to 4
-			At 4 winds, the next tock hit springs out eight cog shards
+			Swings alternate:
+			[+] Tick: a quick swing
+			[+] Tock: a slow swing dealing x1.5 damage
+			Landing a tock within 0.75s of landing a tick winds the blade (max 4 winds)
+			At 4 winds, your next tock hit releases 8 cog shrapnel dealing 50% weapon damage, and resets the winds
 			'''
 	}
 
@@ -3436,8 +3617,8 @@ Items: {
 		DisplayName: Penitent Blade
 		Tooltip:
 			'''
-			Hits pass judgment on an enemy for 2 seconds
-			When the judgment ends, a blade of light falls on it for 30% of all the damage you dealt it in that time
+			Hitting an enemy starts a 2s Judgment on it
+			When the Judgment ends, a blade of light falls on it, dealing 30% of all the damage you dealt it during the Judgment
 			'''
 	}
 
@@ -3445,9 +3626,12 @@ Items: {
 		DisplayName: Glacier Maul
 		Tooltip:
 			'''
-			Hits build frost; the fourth freezes the enemy solid for 2 seconds
-			Hitting a frozen enemy shatters the ice for double damage around it
-			Bosses can't be frozen and take a frost burst instead
+			Hitting an enemy builds 1 Frost (lost after 3s without a hit)
+			At 4 Frost, the enemy is frozen solid for 2s and inflicts Frostbite for 3s
+			Hitting a frozen enemy shatters the ice:
+			[+] Deals 200% weapon damage to enemies within 6 tiles
+			[+] Shoot 6 ice shards dealing 33% weapon damage
+			Bosses can't be frozen: at 4 Frost they shatter at once for half the damage
 			'''
 	}
 
@@ -3455,8 +3639,8 @@ Items: {
 		DisplayName: Mossheart Claymore
 		Tooltip:
 			'''
-			Swings toss two moss seeds that root where they land
-			Rooted seeds grow into thorny brambles for 4 seconds, up to 6 at once
+			Swinging tosses 2 moss seeds dealing 50% weapon damage
+			Seeds that land grow into thorny brambles for 4s, damaging enemies that touch them (max 6)
 			'''
 	}
 
@@ -3464,8 +3648,9 @@ Items: {
 		DisplayName: Footnote
 		Tooltip:
 			'''
-			Hits write a footnote on the enemy, up to 5
-			Right-click to cite every footnote on screen: each enemy bursts in ink for 40% damage per footnote
+			Hitting an enemy writes 1 Footnote on it (max 5)
+			Right-click to cite every Footnote within 75 tiles (consumes all Footnotes):
+			[+] Each marked enemy bursts in ink, dealing 40% weapon damage per Footnote
 			'''
 	}
 
@@ -3473,8 +3658,10 @@ Items: {
 		DisplayName: Thornbloom Scythe
 		Tooltip:
 			'''
-			Hold to spin the scythe around you, faster the longer you hold
-			At full speed, it throws petals with every turn
+			Hold to spin the scythe around you, faster the longer you hold (full speed after 2s)
+			At full speed:
+			[+] Hits land twice as often
+			[+] Every 0.33s throw 2 petals dealing 50% weapon damage
 			'''
 	}
 
@@ -3482,8 +3669,8 @@ Items: {
 		DisplayName: Wraith Reaver
 		Tooltip:
 			'''
-			Hits reap a soul that circles you, up to 5
-			Right-click to release every soul as a homing spirit
+			Hitting an enemy reaps a soul that circles you (max 5)
+			Right-click to release every soul as a homing spirit, each dealing 100% weapon damage
 			'''
 	}
 
@@ -3491,23 +3678,27 @@ Items: {
 		DisplayName: Sunspear
 		Tooltip:
 			'''
-			By day, each thrust fires a ray of sunlight
-			By night, each thrust throws three moon shards
+			Day: every thrust fires a ray of sunlight dealing 60% weapon damage
+			Night: every thrust throws 3 piercing moon shards, each dealing 50% weapon damage
 			'''
 	}
 
 	LihzahrdCrusher: {
 		DisplayName: Lihzahrd Crusher
-		Tooltip: Hits shake loose three temple spike balls around the target
+		Tooltip: Hitting an enemy shakes loose 3 temple spike balls around it, each dealing 50% weapon damage (CD: 0.5s)
 	}
 
 	CoronalEdge: {
 		DisplayName: Coronal Edge
 		Tooltip:
 			'''
-			Hits build heat; at full heat, swings fire solar crescents
-			Right-click with at least 40% heat to vent it as a solar flare around you
-			The flare grows with the heat you vent
+			Hitting an enemy inflicts Daybreak for 2s and grants 8 Heat (max 100)
+			Heat drains after 2s without hitting
+			At 100 Heat:
+			[+] Swinging also fires a solar crescent dealing 70% weapon damage (pierces 3 enemies)
+			Right-click with at least 40 Heat to vent all of it as a solar flare around you:
+			[+] Deals 100% weapon damage + 25% per 10 Heat vented
+			[+] Radius of 7.5 tiles + 0.75 tiles per 10 Heat vented
 			'''
 	}
 
@@ -3515,9 +3706,10 @@ Items: {
 		DisplayName: Eclipse Rend
 		Tooltip:
 			'''
-			Swings alternate between dark and light
-			Dark hits leave an eclipse mark, up to 3
-			Light hits on a marked enemy break the marks for 80% damage per mark
+			Swings alternate between Dark and Light
+			Dark hits leave 1 Eclipse mark on the enemy (max 3)
+			Light hits on a marked enemy break all marks:
+			[+] Deals 80% weapon damage per mark to enemies around it
 			'''
 	}
 
@@ -3525,10 +3717,10 @@ Items: {
 		DisplayName: Unwritten Verdict
 		Tooltip:
 			'''
-			Every swing writes the next word of a sentence
-			'Thou' cuts a line of light toward the cursor
-			'Shalt' bursts a ring of stars at the cursor
-			'Not' freezes nearby enemies in place and brings down five pillars of judgment
+			Every swing writes the next word of a sentence:
+			[+] 'Thou': a 48-tile line of light toward your cursor, dealing 60% weapon damage
+			[+] 'Shalt': a ring of stars at your cursor, dealing 80% weapon damage to enemies within 9 tiles
+			[+] 'Not': freezes non-boss enemies within 33 tiles for 1.5s and drops 5 pillars of light at your cursor, each dealing 150% weapon damage
 			'''
 	}
 
@@ -3537,7 +3729,8 @@ Items: {
 		Tooltip:
 			'''
 			Uses Stone Pebbles as ammo
-			Pebbles hit harder the farther they fly: 10% more damage for every 8 tiles, up to double
+			Pebbles hit harder the farther they fly:
+			[+] +10% damage for every 8 tiles flown (max +100%)
 			'''
 	}
 
@@ -3545,23 +3738,27 @@ Items: {
 		DisplayName: Gelshot Blaster
 		Tooltip:
 			'''
-			Uses gel for ammo
-			Gel shots stick to enemies and slow them
-			Every fifth shot is a spark that sets them on fire and burns the stuck gel for 20% bonus damage per glob
+			Uses gel as ammo
+			Gel shots stick to enemies and Slow them for 2s
+			Every 5th shot is a spark:
+			[+] +20% damage per stuck gel glob
+			[+] Sets the enemy On Fire for 2s + 0.5s per stuck gel glob
 			'''
 	}
 
 	BurrowBow: {
 		DisplayName: Burrow Bow
-		Tooltip: Arrows that hit the ground burrow through it and burst out under the nearest enemy
+		Tooltip: An arrow that hits the ground burrows through it and bursts up out of the ground under the nearest enemy within 30 tiles
 	}
 
 	Swarmstring: {
 		DisplayName: Swarmstring
 		Tooltip:
 			'''
-			Arrows sting enemies, up to 5 stings: each sting makes your arrows deal 4% more to it
-			Arrow hits have a 50% chance to release a bee
+			Arrows sting enemies for 3s (max 5 stings)
+			Per sting on the enemy:
+			[+] Your arrows deal +4% damage to it
+			Arrow hits have a 1 in 2 chance to release a bee dealing 33% of the arrow's damage
 			'''
 	}
 
@@ -3569,8 +3766,8 @@ Items: {
 		DisplayName: Candlelight Pistol
 		Tooltip:
 			'''
-			Bullets drop wisp embers along their path
-			Embers float for a moment, then seek out enemies
+			Bullets drop a wisp ember every 0.13s along their path, dealing 30% of the bullet's damage
+			Embers float for 0.67s, then seek out enemies
 			'''
 	}
 
@@ -3578,8 +3775,8 @@ Items: {
 		DisplayName: Tinkerer's Scattergun
 		Tooltip:
 			'''
-			Fires four pellets
-			Pellets deal 50% more damage to enemies within 10 tiles of you
+			Shoot 4 pellets
+			Pellets deal x1.5 damage to enemies within 10 tiles of you
 			'''
 	}
 
@@ -3587,9 +3784,12 @@ Items: {
 		DisplayName: Bellows Cannon
 		Tooltip:
 			'''
-			Right-click to pump the bellows, up to 5 times
-			Fires an ember slug that deals 30% more damage per pump
-			At 3 pumps or more, the slug bursts into flame on impact
+			Needs no ammo
+			Right-click to pump the bellows (max 5 pumps)
+			Shoot an ember slug that sets enemies On Fire for 3s:
+			[+] +30% damage per pump (consumes all pumps)
+			If it has 3 pumps or more:
+			[+] The slug bursts on impact, dealing 50% of its damage to enemies within 5 tiles
 			'''
 	}
 
@@ -3597,8 +3797,8 @@ Items: {
 		DisplayName: Magma Repeater
 		Tooltip:
 			'''
-			Wooden arrows turn into fire arrows
-			Arrows that hit the ground leave a pool of magma for 2 seconds
+			Wooden arrows become fire arrows
+			Arrows that hit the ground leave a pool of magma for 2s, dealing 33% of the arrow's damage and inflicting Hellfire for 2s
 			'''
 	}
 
@@ -3606,8 +3806,9 @@ Items: {
 		DisplayName: Briarlash Crossbow
 		Tooltip:
 			'''
-			Bolts that hit an enemy with a wall right behind it pin it in place for 1 second and deal 50% more damage
-			Bosses can't be pinned
+			If a wall is within 3 tiles behind the enemy you hit:
+			[+] The bolt deals x1.5 damage
+			[+] Non-boss enemies are pinned in place for 1s
 			'''
 	}
 
@@ -3615,9 +3816,9 @@ Items: {
 		DisplayName: Frostbite Blowgun
 		Tooltip:
 			'''
-			Uses seeds for ammo
-			Darts chill enemies; the third hit within 3 seconds freezes them for 1 second
-			Bosses can't be frozen
+			Uses seeds as ammo
+			Darts Chill enemies
+			Hitting one enemy 3 times within 3s freezes it for 1s (not bosses)
 			'''
 	}
 
@@ -3625,8 +3826,9 @@ Items: {
 		DisplayName: Nightjar Rifle
 		Tooltip:
 			'''
-			20% more damage at night
-			At night, every sixth shot is a moon bullet that seeks out enemies
+			At night:
+			[+] +20% damage
+			[+] Every 6th shot also fires a moon bullet that seeks out enemies, dealing 100% weapon damage
 			'''
 	}
 
@@ -3634,9 +3836,10 @@ Items: {
 		DisplayName: Riptide Speargun
 		Tooltip:
 			'''
-			Fires a tethered harpoon that sticks in enemies
-			Right-click to reel in: light enemies are dragged to you and take double damage
-			Against heavy enemies and bosses, you are pulled to them instead
+			Fire a tethered harpoon that sticks in enemies
+			Right-click to reel in:
+			[+] Light enemies are dragged to you and take 200% of the harpoon's damage
+			[+] Against heavy enemies and bosses, you are pulled to them instead
 			'''
 	}
 
@@ -3644,8 +3847,8 @@ Items: {
 		DisplayName: Refraction Longbow
 		Tooltip:
 			'''
-			Right-click to set a prism at the cursor for 10 seconds
-			Arrows that fly through the prism split into three coloured bolts
+			Right-click to set a prism at your cursor for 10s
+			Arrows that fly through the prism split into 3 coloured bolts, each dealing 70% of the arrow's damage
 			'''
 	}
 
@@ -3653,8 +3856,9 @@ Items: {
 		DisplayName: Gatling Crank
 		Tooltip:
 			'''
-			Fires faster and faster the longer you hold the trigger, up to four times as fast
-			After 6 seconds of firing it overheats and stops for 2 seconds
+			33% chance not to consume ammo
+			The longer you hold the trigger, the faster it fires (up to x4 speed after 3s)
+			[-] After 6s of non-stop firing, it overheats and can't fire for 2s
 			'''
 	}
 
@@ -3662,9 +3866,9 @@ Items: {
 		DisplayName: Pocketwatch Revolver
 		Tooltip:
 			'''
-			Six shots, then a short reload
-			Shots fired on the tick of the watch are critical hits
-			The sixth shot pierces
+			Fire 6 shots, then reload for 0.67s
+			Shots fired on the tick of the watch (every 0.5s) always crit
+			The 6th shot pierces 4 enemies
 			'''
 	}
 
@@ -3672,8 +3876,10 @@ Items: {
 		DisplayName: Avalanche Launcher
 		Tooltip:
 			'''
-			Launches a snow shell that breaks into five snowballs
-			The snowballs roll along the ground, growing bigger and stronger as they go
+			Launch a snow shell that breaks into 5 snowballs, each dealing 50% weapon damage
+			Snowballs roll along the ground, growing bigger as they go:
+			[+] Damage scales with their size
+			[+] Inflict Frostburn for 2s (pierce 4 enemies)
 			'''
 	}
 
@@ -3681,8 +3887,9 @@ Items: {
 		DisplayName: Seraph Longbow
 		Tooltip:
 			'''
-			Arrows crown enemies with halos
-			The third halo calls down a pillar of light for 150% damage
+			Arrows crown enemies with a halo
+			The 3rd halo on one enemy calls down a pillar of light (consumes all halos):
+			[+] Deals 150% of the arrow's damage
 			'''
 	}
 
@@ -3690,8 +3897,9 @@ Items: {
 		DisplayName: Overgrowth Shotgun
 		Tooltip:
 			'''
-			Fires five pellets that plant seeds in enemies
-			Two seconds later the seeds sprout in a thorny burst, stronger for every seed planted
+			Shoot 5 pellets that plant seeds in enemies (max 15 seeds)
+			2s after the last seed, the seeds sprout in a thorny burst:
+			[+] Deals 40% of the damage of every hit that planted a seed
 			'''
 	}
 
@@ -3699,8 +3907,8 @@ Items: {
 		DisplayName: Marginalia Crossbow
 		Tooltip:
 			'''
-			Bolts annotate enemies for 5 seconds
-			A bolt that hits an annotated enemy sends an ink note on to another annotated enemy
+			Bolts Annotate enemies for 5s
+			A bolt that hits an Annotated enemy sends an ink note to another Annotated enemy, dealing 70% of the bolt's damage
 			'''
 	}
 
@@ -3708,9 +3916,11 @@ Items: {
 		DisplayName: Nectar Sprayer
 		Tooltip:
 			'''
-			Uses gel for ammo
-			Sprays sticky nectar: coated enemies take 15% more damage from your ranged attacks
-			Nectar that lands leaves a puddle that heals you while you stand in it
+			Uses gel as ammo
+			Spray sticky nectar that coats enemies for 3s
+			Coated enemies:
+			[+] Take x1.15 damage from your ranged attacks
+			Nectar that lands can leave a puddle for 5s that heals you while you stand in it
 			'''
 	}
 
@@ -3723,8 +3933,9 @@ Items: {
 		DisplayName: Sandstorm Rifle
 		Tooltip:
 			'''
-			Bullets pack sand onto enemies, slowing them
-			At 10 layers of sand the enemy is buried for 300% damage
+			Bullets pack 1 layer of sand onto enemies, Slowing them
+			At 10 layers, the enemy is buried (consumes all layers):
+			[+] A burst dealing 300% of the bullet's damage to enemies within 5 tiles
 			'''
 	}
 
@@ -3732,8 +3943,8 @@ Items: {
 		DisplayName: Mycelial Sniper
 		Tooltip:
 			'''
-			Bullets leave a trail of spores for 2 seconds
-			Spores burst when an enemy touches them
+			Bullets leave a trail of spores for 2s
+			Spores burst when an enemy touches them, dealing 25% of the bullet's damage
 			'''
 	}
 
@@ -3741,9 +3952,9 @@ Items: {
 		DisplayName: Vortex Cascade
 		Tooltip:
 			'''
-			Bullets that hit split into two seeking vortex shards
-			The shards burst into smaller ones when they break
 			25% chance not to consume ammo
+			Bullets that hit split into 2 seeking vortex shards, each dealing 40% of the bullet's damage
+			Shards burst into smaller shards when they break
 			'''
 	}
 
@@ -3751,8 +3962,8 @@ Items: {
 		DisplayName: Longitude
 		Tooltip:
 			'''
-			Bullets plot a point on the map where they hit
-			The fourth point joins them all with burning lines of latitude for 150% damage
+			Hitting an enemy plots a point where it was hit (points fade after 6s without a hit)
+			The 4th point joins all 4 with burning lines, each dealing 150% of the bullet's damage
 			'''
 	}
 
@@ -3760,22 +3971,23 @@ Items: {
 		DisplayName: Tinderwand
 		Tooltip:
 			'''
-			Flicks bouncing sparks that set enemies on fire
-			Burning enemies take 15% more damage from the sparks
-			Enemies that die while burning scatter three more sparks
+			Flick bouncing sparks that set enemies On Fire for 3s
+			Burning enemies:
+			[+] Take x1.15 damage from the sparks
+			Enemies that die while burning scatter 3 more sparks
 			'''
 	}
 
 	GlassWand: {
 		DisplayName: Glass Wand
-		Tooltip: Fires a glass bolt that shatters into four shards when it hits anything
+		Tooltip: Fire a glass bolt that shatters into 4 shards when it hits anything, each dealing 50% weapon damage
 	}
 
 	Loamcaller: {
 		DisplayName: Loamcaller
 		Tooltip:
 			'''
-			Raises a pillar of earth from the ground under the cursor
+			Raise a pillar of earth from the ground under your cursor, dealing 100% weapon damage
 			The pillar throws light enemies into the air
 			'''
 	}
@@ -3784,8 +3996,8 @@ Items: {
 		DisplayName: Wishing Wand
 		Tooltip:
 			'''
-			Makes a wish star that circles the cursor, up to 5
-			Right-click to send every star after the nearest enemies
+			Make a wish star that circles your cursor for 8s (max 5), dealing 50% weapon damage
+			Right-click to send every star after the nearest enemies, each dealing 100% weapon damage
 			'''
 	}
 
@@ -3793,8 +4005,8 @@ Items: {
 		DisplayName: Candlelight Codex
 		Tooltip:
 			'''
-			Hold to pour out a stream of wisp fire toward the cursor
-			The stream grows longer the longer you hold it, up to 30 tiles
+			Hold to pour out a stream of wisp fire toward your cursor
+			The stream grows longer the longer you hold it (max 30 tiles)
 			'''
 	}
 
@@ -3802,9 +4014,9 @@ Items: {
 		DisplayName: Siphon Rod
 		Tooltip:
 			'''
-			Hold to latch a draining tether onto the enemy nearest the cursor
-			The drain grows from half to double damage over 3 seconds
-			Heals you 1 life every half second while latched
+			Hold to latch a draining tether onto the enemy nearest your cursor (within 20 tiles of you)
+			The drain grows from x0.5 to x2 damage over 3s
+			While latched, heal 1 life every 0.5s
 			'''
 	}
 
@@ -3812,8 +4024,8 @@ Items: {
 		DisplayName: Heatshimmer Tome
 		Tooltip:
 			'''
-			Fires a searing bolt and leaves a heat mirage of you behind
-			Half a second later the mirage casts the same bolt again from where it stands
+			Fire a searing bolt that sets enemies On Fire for 2s, and leave a heat mirage of you behind
+			0.67s later, the mirage casts the same bolt again from where it stands, dealing 100% weapon damage
 			'''
 	}
 
@@ -3821,8 +4033,8 @@ Items: {
 		DisplayName: Carillon Staff
 		Tooltip:
 			'''
-			Hangs a bell in the air at the cursor, up to 4
-			Every new bell rings all the others, each sending out a shockwave
+			Hang a bell in the air at your cursor for 6s (max 4)
+			Every new bell rings all the others: each sends out a shockwave dealing 60% weapon damage to enemies within 4 tiles
 			'''
 	}
 
@@ -3830,8 +4042,8 @@ Items: {
 		DisplayName: Necromancer's Primer
 		Tooltip:
 			'''
-			Casts a rattling skull that bounces off walls
-			Enemies killed by the skulls rise as a skull of your own that hunts for 3 seconds
+			Cast a rattling skull that bounces off walls (pierces 2 enemies)
+			Enemies killed by a skull rise as a skull of your own that hunts for 3s, dealing 100% weapon damage
 			'''
 	}
 
@@ -3839,8 +4051,9 @@ Items: {
 		DisplayName: Brimfire Censer
 		Tooltip:
 			'''
-			Swings out a cloud of brimfire that lingers for 3 seconds
-			Clouds that overlap burn hotter: 50% more damage for each cloud touching them
+			Swing out a cloud of brimfire that lingers for 3s and sets enemies On Fire for 2s
+			Clouds that overlap burn hotter:
+			[+] +50% damage for each cloud touching them
 			'''
 	}
 
@@ -3849,7 +4062,7 @@ Items: {
 		Tooltip:
 			'''
 			Casts alternate between light and dark orbs
-			When a light orb touches a dark orb, they fuse in an explosion for triple damage
+			When a light orb touches a dark orb, they fuse in an explosion dealing 300% weapon damage to enemies within 7 tiles
 			'''
 	}
 
@@ -3857,9 +4070,10 @@ Items: {
 		DisplayName: Abyssal Conch
 		Tooltip:
 			'''
-			Blows a bubble that traps light enemies and floats them up for 2 seconds
-			Trapped enemies take 20% more damage from your magic
-			Against bosses, the bubble bursts for 150% damage instead
+			Blow a bubble that traps light enemies and floats them up for 3s
+			Trapped enemies:
+			[+] Take x1.2 damage from your magic
+			Against bosses, the bubble bursts at once for x1.5 damage instead
 			'''
 	}
 
@@ -3867,8 +4081,11 @@ Items: {
 		DisplayName: Spectral Lattice
 		Tooltip:
 			'''
-			Fires a bolt of light that jumps between enemies three times
-			Each jump shifts its colour: red burns, green poisons, blue chills
+			Fire a bolt of light that jumps between enemies 3 times, dealing 85% of the previous hit's damage each jump
+			Every jump shifts its colour:
+			[+] Red inflicts Hellfire for 3s
+			[+] Green Poisons for 4s
+			[+] Blue inflicts Frostbite for 3s
 			'''
 	}
 
@@ -3876,8 +4093,8 @@ Items: {
 		DisplayName: Geomancer's Prism
 		Tooltip:
 			'''
-			Plants a crystal where you aim, up to 3
-			Crystals fire shards at nearby enemies for 5 seconds
+			Plant a crystal at your cursor for 5s (max 3)
+			Crystals fire a shard at nearby enemies every 0.5s, each dealing 100% weapon damage
 			'''
 	}
 
@@ -3885,22 +4102,23 @@ Items: {
 		DisplayName: Fairy Ring Staff
 		Tooltip:
 			'''
-			Conjures a fairy ring at the cursor that shrinks over 3 seconds
-			Enemies inside take damage, more as the ring closes in
+			Conjure a fairy ring at your cursor that shrinks over 3s
+			Enemies inside take damage, more as the ring closes in:
+			[+] x0.6 damage at the start, rising to x2 at the end
 			'''
 	}
 
 	RepeatingHymn: {
 		DisplayName: Repeating Hymn
-		Tooltip: Each cast echoes your last three casts again at half damage, in the same directions
+		Tooltip: Every cast also echoes your last 3 casts in the same directions, each dealing 50% weapon damage
 	}
 
 	BlizzardCodex: {
 		DisplayName: Blizzard Codex
 		Tooltip:
 			'''
-			Hold to call a blizzard at the cursor
-			The storm grows wider the longer you hold it and chills everything inside
+			Hold to call a blizzard at your cursor
+			The storm grows wider the longer you hold it and Chills everything inside
 			'''
 	}
 
@@ -3908,8 +4126,8 @@ Items: {
 		DisplayName: Photosynthesis Tome
 		Tooltip:
 			'''
-			Fires leaves whose damage follows the light around you
-			70% damage in darkness, up to 140% in full sunlight
+			Fire leaves whose damage follows the light around you:
+			[+] x0.7 damage in darkness, up to x1.4 in full sunlight
 			'''
 	}
 
@@ -3917,8 +4135,8 @@ Items: {
 		DisplayName: Erasure
 		Tooltip:
 			'''
-			Hold to sweep an erasing beam toward the cursor
-			Enemies in the beam have their defense rubbed out, up to 30, while it lasts
+			Hold to sweep an erasing beam toward your cursor
+			Enemies in the beam have their defense rubbed out (max 30 defense), lasting 2s after they leave it
 			'''
 	}
 
@@ -3926,8 +4144,8 @@ Items: {
 		DisplayName: Séance Tome
 		Tooltip:
 			'''
-			Casts spectral bolts that pass through walls
-			Enemies slain by your magic while you hold the tome release a vengeful spirit that hunts another
+			Cast spectral bolts that pass through walls
+			While you hold the tome, enemies killed by your magic release a vengeful spirit that hunts another enemy, dealing 100% weapon damage
 			'''
 	}
 
@@ -3935,8 +4153,10 @@ Items: {
 		DisplayName: Sun Disc Scepter
 		Tooltip:
 			'''
-			Hold to raise a sun at the cursor; it grows for up to 2 seconds
-			Release to drop it: the bigger the sun, the bigger the blast
+			Hold to raise a sun at your cursor; it grows for up to 2s
+			Release to drop it; the bigger the sun, the bigger the blast:
+			[+] 100% weapon damage, up to 300% at full size
+			[+] 4 tiles radius, up to 11 tiles at full size
 			'''
 	}
 
@@ -3944,8 +4164,8 @@ Items: {
 		DisplayName: Moth Lantern Tome
 		Tooltip:
 			'''
-			Hangs a lantern at the cursor for 4 seconds
-			Five moths swarm around the lantern and dive at enemies that come near it
+			Hang a lantern at your cursor for 4s
+			5 moths swarm around the lantern and dive at enemies that come near it, each dealing 100% weapon damage
 			'''
 	}
 
@@ -3953,8 +4173,8 @@ Items: {
 		DisplayName: Nebula Cradle
 		Tooltip:
 			'''
-			Opens a small galaxy at the cursor that drags light enemies in and grinds them for 3 seconds
-			The galaxy collapses in a blast at the end
+			Open a small galaxy at your cursor for 3s that drags light enemies in, dealing 40% weapon damage
+			At the end, it collapses in a blast dealing 250% weapon damage to enemies within 10 tiles
 			'''
 	}
 
@@ -3962,8 +4182,10 @@ Items: {
 		DisplayName: Cartographer's Quill
 		Tooltip:
 			'''
-			Hold to draw a line with the cursor
-			Release to ink it: the whole line burns for 150% damage and electrifies what it touches
+			Hold to draw a line with your cursor (costs mana as you draw)
+			Release to ink it:
+			[+] The whole line burns, dealing 150% weapon damage
+			[+] Electrifies enemies it touches for 2s
 			'''
 	}
 
@@ -3971,8 +4193,9 @@ Items: {
 		DisplayName: Amen
 		Tooltip:
 			'''
-			Speaks a verse that drifts toward the cursor
-			The verse rings out three waves of light, then ends in a final word for triple damage
+			Speak a verse that drifts toward your cursor
+			The verse rings out 3 waves of light, each dealing 100% weapon damage to enemies within 9 tiles
+			It ends in a final word dealing 300% weapon damage to enemies within 12 tiles
 			'''
 	}
 
@@ -3980,19 +4203,19 @@ Items: {
 		DisplayName: Acorn Squirrel Staff
 		Tooltip:
 			'''
-			Summons a flying squirrel that lobs acorns
-			Acorns bounce once and can hit again
+			Summon a flying squirrel that lobs acorns at enemies within 30 tiles
+			Acorns bounce once and can hit again (pierce 2 enemies)
 			'''
 	}
 
 	DragonflyStaff: {
 		DisplayName: Dragonfly Staff
-		Tooltip: Summons a dragonfly that darts straight through enemies
+		Tooltip: Summon a dragonfly that darts straight through enemies
 	}
 
 	MoleWhistle: {
 		DisplayName: Mole Whistle
-		Tooltip: Summons a mole that tunnels unseen and bursts up under enemies
+		Tooltip: Summon a mole that tunnels unseen and bursts up under enemies
 	}
 
 	LeatherLash: {
@@ -4000,7 +4223,7 @@ Items: {
 		Tooltip:
 			'''
 			4 summon tag damage
-			Your summons have a 10% chance to land critical hits on tagged enemies
+			Your summons' hits on a tagged enemy have a 10% chance to crit
 			'''
 	}
 
@@ -4008,22 +4231,23 @@ Items: {
 		DisplayName: Candle Sentry Staff
 		Tooltip:
 			'''
-			Places a floating candle that shoots wisp flames
-			It fires twice as fast while you stand within 10 tiles of it
+			Place a floating candle that shoots homing wisp flames, dealing 100% weapon damage
+			While you stand within 10 tiles of it:
+			[+] It fires x2 as fast (every 0.33s instead of 0.67s)
 			'''
 	}
 
 	ApiaryStaff: {
 		DisplayName: Apiary Staff
-		Tooltip: Places a hive that releases bees at nearby enemies
+		Tooltip: Place a hive that releases 2 bees at nearby enemies every 0.75s, each dealing 100% weapon damage
 	}
 
 	MeteorShardStaff: {
 		DisplayName: Meteor Shard Staff
 		Tooltip:
 			'''
-			Summons a burning meteor shard that crashes into enemies
-			Each crash bursts into flame
+			Summon a burning meteor shard that crashes into enemies, setting them On Fire for 2s
+			Every crash bursts into flame, dealing 50% weapon damage around the enemy
 			'''
 	}
 
@@ -4032,26 +4256,29 @@ Items: {
 		Tooltip:
 			'''
 			6 summon tag damage
-			Every fifth summon hit on a tagged enemy rings a bell, sending out a shockwave
+			Every 5th summon hit on a tagged enemy rings a bell:
+			[+] A shockwave dealing 50% of the hit's damage to enemies within 5 tiles
 			'''
 	}
 
 	SkullLanternStaff: {
 		DisplayName: Skull Lantern Staff
-		Tooltip: Summons a burning skull that charges through enemies, leaving them on fire
+		Tooltip: Summon a burning skull that charges through enemies, setting them On Fire for 3s
 	}
 
 	MagmaWispStaff: {
 		DisplayName: Magma Wisp Staff
-		Tooltip: Summons a magma wisp that hovers over enemies and rains molten drops on them
+		Tooltip: Summon a magma wisp that hovers over enemies and rains molten drops on them every 0.25s, setting them On Fire for 2s
 	}
 
 	SilkspinnerStaff: {
 		DisplayName: Silkspinner Staff
 		Tooltip:
 			'''
-			Places a spider that spits webs at enemies
-			Webbed enemies are slowed and take 15% more damage from your summons
+			Place a spider that spits a web at enemies every 0.58s, dealing 100% weapon damage
+			Webbed enemies for 3s:
+			[+] Non-boss enemies are slowed
+			[+] Take +15% damage from your summons
 			'''
 	}
 
@@ -4059,8 +4286,9 @@ Items: {
 		DisplayName: Anglerfish Staff
 		Tooltip:
 			'''
-			Summons an anglerfish that dangles a lure and bites
-			Enemies near its lure take 10% more damage from your summons
+			Summon an anglerfish that dangles a lure and bites
+			Enemies within 6 tiles of its lure:
+			[+] Take +10% damage from your summons
 			'''
 	}
 
@@ -4068,8 +4296,8 @@ Items: {
 		DisplayName: Prism Familiar Staff
 		Tooltip:
 			'''
-			Summons a floating prism that fires beams of light
-			Beams split into three smaller beams when they hit
+			Summon a floating prism that fires a beam of light every 0.5s
+			Beams split into 3 smaller beams when they hit, each dealing 40% of the beam's damage
 			'''
 	}
 
@@ -4077,14 +4305,14 @@ Items: {
 		DisplayName: Unicorn Foal Staff
 		Tooltip:
 			'''
-			Summons a unicorn foal that charges through enemies
-			It leaves a rainbow trail that hurts enemies who cross it
+			Summon a unicorn foal that charges through enemies
+			It leaves a rainbow trail for 1s that hurts enemies who cross it
 			'''
 	}
 
 	PendulumSentryStaff: {
 		DisplayName: Pendulum Sentry Staff
-		Tooltip: Places a clockwork pendulum that swings a heavy blade beneath it
+		Tooltip: Place a clockwork pendulum that swings a heavy blade beneath it
 	}
 
 	ChainmailWhip: {
@@ -4092,7 +4320,7 @@ Items: {
 		Tooltip:
 			'''
 			8 summon tag damage
-			The tag spreads to every enemy within 8 tiles of the one you hit
+			The tag spreads to every enemy within 8 tiles of the one you hit, for 4s
 			'''
 	}
 
@@ -4100,8 +4328,8 @@ Items: {
 		DisplayName: Snowman Sentry Staff
 		Tooltip:
 			'''
-			Places a snowman that throws chilling snowballs
-			Every fourth throw is a huge snowball that bursts
+			Place a snowman that throws a chilling snowball every 0.5s, dealing 100% weapon damage and Chilling for 2s
+			Every 4th throw is a huge snowball dealing 200% weapon damage that bursts, dealing 50% of its damage to enemies within 4 tiles
 			'''
 	}
 
@@ -4109,8 +4337,8 @@ Items: {
 		DisplayName: Flytrap Staff
 		Tooltip:
 			'''
-			Places a giant flytrap that snaps at enemies within reach
-			Kills heal you 5 life
+			Place a giant flytrap that snaps at enemies within reach every 0.67s
+			Killing an enemy with a snap heals you 5 life
 			'''
 	}
 
@@ -4119,21 +4347,22 @@ Items: {
 		Tooltip:
 			'''
 			10 summon tag damage
-			Summon hits on tagged enemies have a 20% chance to scatter a petal
+			Your summons' hits on a tagged enemy have a 1 in 5 chance to scatter a petal, dealing 50% of the hit's damage
 			'''
 	}
 
 	HauntedLanternStaff: {
 		DisplayName: Haunted Lantern Staff
-		Tooltip: Summons a ghost that drifts through walls and passes straight through enemies
+		Tooltip: Summon a ghost that drifts through walls and passes straight through enemies
 	}
 
 	SphinxSentryStaff: {
 		DisplayName: Sphinx Sentry Staff
 		Tooltip:
 			'''
-			Places a sphinx that fires glyphs of sand
-			Glyphs curse enemies: cursed enemies take 10% more damage from your summons
+			Place a sphinx that fires a glyph of sand every 0.42s, dealing 100% weapon damage
+			Glyphs curse enemies for 5s:
+			[+] Cursed enemies take +10% damage from your summons
 			'''
 	}
 
@@ -4141,8 +4370,9 @@ Items: {
 		DisplayName: Duskwing Staff
 		Tooltip:
 			'''
-			Summons a pair of eclipse moths, one of light and one of shadow
-			The moths strike from opposite sides; a hit from both within a second deals 50% more
+			Summon a pair of eclipse moths, one of light and one of shadow, that strike from opposite sides
+			An enemy hit by both within 1s:
+			[+] Takes x1.5 damage from the second moth
 			'''
 	}
 
@@ -4150,8 +4380,8 @@ Items: {
 		DisplayName: Constellation Staff
 		Tooltip:
 			'''
-			Summons a star that fights beside your other stars
-			Your stars are linked by constellation lines that burn enemies crossing them
+			Summon a star that fights beside your other stars, firing a shard every 0.5s dealing 60% weapon damage
+			Your stars are linked by constellation lines that damage enemies crossing them, dealing 100% weapon damage
 			'''
 	}
 
@@ -4159,8 +4389,9 @@ Items: {
 		DisplayName: Surveyor Sentry Staff
 		Tooltip:
 			'''
-			Places a surveying drone that pins enemies with survey markers
-			Pinned enemies take 15% more damage from your summons
+			Place a surveying drone that zaps enemies within 50 tiles every 0.5s, dealing 100% weapon damage
+			Zapped enemies are pinned with a survey marker for 4s:
+			[+] They take +15% damage from your summons
 			'''
 	}
 
@@ -4168,8 +4399,10 @@ Items: {
 		DisplayName: Prime Seed Staff
 		Tooltip:
 			'''
-			Summons a seed of the first growth that changes its way of fighting every 5 seconds
-			It strikes like a blade, then shoots like a bow, then bursts like a spell
+			Summon a seed of the first growth that changes its way of fighting every 5s:
+			[+] Blade: strikes enemies directly
+			[+] Bow: shoots at enemies
+			[+] Spell: bursts on enemies every 0.75s, dealing 100% weapon damage within 5.5 tiles
 			'''
 	}
 
@@ -4182,7 +4415,7 @@ Items: {
 		DisplayName: Feather Anklet
 		Tooltip:
 			'''
-			Hold Up while falling to glide down slowly
+			While falling, hold Up to glide down slowly
 			You take no fall damage while gliding
 			'''
 	}
@@ -4191,8 +4424,10 @@ Items: {
 		DisplayName: Static Coil
 		Tooltip:
 			'''
-			Running builds a static charge over 3 seconds
-			Your next hit at full charge arcs lightning to another enemy
+			Running faster than 20 mph for 3s fully charges you with static
+			At full charge, your next hit uses it up:
+			[+] Arcs lightning to another enemy within 25 tiles, dealing 50% of the hit's damage
+			[+] Bursts around the target, dealing 50% of the hit's damage to enemies nearby
 			'''
 	}
 
@@ -4239,7 +4474,7 @@ Items: {
 		Tooltip:
 			'''
 			Immune to knockback
-			5% slower movement
+			-5% movement speed
 			'''
 	}
 
@@ -4271,8 +4506,8 @@ Items: {
 		DisplayName: Obsidian Heart
 		Tooltip:
 			'''
-			Enemies that touch you catch fire
-			Getting hurt gives you 10% more damage for 2 seconds
+			Enemies that touch you are set On Fire! for 3s
+			After getting hit: +10% damage for 2s
 			'''
 	}
 
@@ -4299,7 +4534,7 @@ Items: {
 
 	GoldTooth: {
 		DisplayName: Gold Tooth
-		Tooltip: Enemies you kill drop 40% more coins
+		Tooltip: +40% coins from enemies you kill
 	}
 
 	MarbleLaurel: {
@@ -4334,8 +4569,9 @@ Items: {
 		DisplayName: Quake Boots
 		Tooltip:
 			'''
-			Landing after a fall of more than 10 tiles sends out a quake
-			The longer the fall, the bigger the quake
+			Landing after falling more than 10 tiles sends out a quake
+			[+] It deals 20 damage + 2 for each tile fallen
+			[+] Its radius is 4 tiles + 0.2 tiles for each tile fallen
 			'''
 	}
 
@@ -4343,7 +4579,7 @@ Items: {
 		DisplayName: Mycelial Network
 		Tooltip:
 			'''
-			Your hits plant spores in enemies, up to 5
+			Hitting an enemy plants a spore in it (up to 5 spores); spores last 3s after your last hit
 			Each spore deals 3 damage per second
 			'''
 	}
@@ -4419,8 +4655,9 @@ Items: {
 		DisplayName: Titan Grip
 		Tooltip:
 			'''
-			12% more melee damage and 25% more melee knockback
-			10% slower melee attacks
+			+12% melee damage
+			+25% melee knockback
+			-10% melee attack speed
 			'''
 	}
 
@@ -4443,8 +4680,9 @@ Items: {
 		DisplayName: Frost Core Pendant
 		Tooltip:
 			'''
-			Your hits have a 20% chance to chill enemies
-			Chilled enemies deal 10% less contact damage to you
+			Hitting an enemy has a 1 in 5 chance to Chill it (slowed)
+			If the enemy is Chilled:
+			[+] Its contact damage to you is x0.9
 			'''
 	}
 
@@ -4467,8 +4705,9 @@ Items: {
 		DisplayName: Turtle Shell Pendant
 		Tooltip:
 			'''
-			Falling below a quarter of your life grants 20 defense and 15% damage reduction for 5 seconds
-			Can only happen once a minute
+			+4 defense
+			Falling below 25% life (CD: 60s):
+			[+] For 5s: +20 defense and take 15% less damage
 			'''
 	}
 
@@ -4481,8 +4720,9 @@ Items: {
 		DisplayName: Beetle Carapace
 		Tooltip:
 			'''
-			Every hit you take hardens your shell: the next hits deal 15% less, stacking to 45%
-			The shell softens 5 seconds after your last hit
+			Getting hit hardens your shell by 1 stack (up to 3 stacks)
+			[+] Each stack makes you take 15% less damage (up to 45% less)
+			[-] All stacks are lost 5s after you were last hit
 			'''
 	}
 
@@ -4524,8 +4764,9 @@ Items: {
 		DisplayName: Challenge Gauntlet
 		Tooltip:
 			'''
-			Bosses take 8% more damage from you
-			You take 8% more damage from bosses, and from enemy projectiles while a boss is alive
+			Your hits on bosses deal x1.08 damage
+			[-] Bosses deal x1.08 damage to you
+			[-] While a boss is alive, enemy projectiles deal x1.08 damage to you
 			'''
 	}
 
@@ -4548,8 +4789,9 @@ Items: {
 		DisplayName: Tuning Peg
 		Tooltip:
 			'''
-			Hitting the same enemy again within a second adds 2% damage, up to 20%
-			Switching targets starts over
+			Hitting the same enemy again within 1s adds a stack (up to 10)
+			[+] Each stack makes your hits on that enemy deal x1.02 more (up to x1.2)
+			[-] Hitting a different enemy resets the stacks
 			'''
 	}
 
@@ -4557,8 +4799,9 @@ Items: {
 		DisplayName: Permafrost Band
 		Tooltip:
 			'''
-			Your first hit on each enemy chills it
-			Chilled enemies take 12% more damage from you
+			Your first hit on each enemy Chills it (slowed)
+			If the enemy is Chilled:
+			[+] Your hits on it deal x1.12 damage
 			'''
 	}
 
@@ -4566,8 +4809,9 @@ Items: {
 		DisplayName: Snowglobe
 		Tooltip:
 			'''
-			Every 15 seconds, if enemies are close, a frost nova freezes them for 1 second
-			Bosses aren't frozen, but still take the hit
+			Every 15s, if an enemy is within 12 tiles, release a frost nova:
+			[+] Deals 60 damage to enemies within 12 tiles
+			[+] Freezes non-boss enemies in place for 1s
 			'''
 	}
 
@@ -4643,8 +4887,8 @@ Items: {
 		DisplayName: Primordial Ember
 		Tooltip:
 			'''
-			10% more damage
-			Your hits have a 20% chance to inflict a random debuff
+			+10% damage
+			Hitting an enemy has a 1 in 5 chance to inflict a random debuff for 3s (Hellfire, Frostbite, Poisoned, Venom, Cursed Inferno, Ichor or Shadowflame)
 			'''
 	}
 
@@ -4652,8 +4896,10 @@ Items: {
 		DisplayName: Godspark Locket
 		Tooltip:
 			'''
-			12% more damage and 8% more critical strike chance
-			Every 10th hit calls down a godspark for triple damage
+			+12% damage
+			+8% critical strike chance
+			+6 defense
+			Every 10th hit calls down a godspark on the target, dealing 300% of the hit's damage
 			'''
 	}
 
@@ -4909,9 +5155,8 @@ Items: {
 		DisplayName: Resonant Attunement
 		Tooltip:
 			'''
-			Use it once to attune every weapon of this mod:
-			Rhythm: every 4th hit rings a shockwave for 40% of the hit
-			Use it again to switch it off or on
+			Use it once to attune every weapon of this mod (use it again to switch it off or on)
+			Rhythm: every 4th hit rings a shockwave, dealing 40% of the hit's damage to enemies within 5 tiles (CD: 0.17s)
 			'''
 	}
 
@@ -4919,9 +5164,9 @@ Items: {
 		DisplayName: Recorded Attunement
 		Tooltip:
 			'''
-			Use it once to attune every weapon of this mod:
-			Annotate: hits mark enemies for 5 seconds, and marked enemies take 8% more damage from you
-			Use it again to switch it off or on
+			Use it once to attune every weapon of this mod (use it again to switch it off or on)
+			Annotate: hitting an enemy marks it for 5s
+			[+] Marked enemies take x1.08 damage from you
 			'''
 	}
 
@@ -4929,9 +5174,10 @@ Items: {
 		DisplayName: Wild Attunement
 		Tooltip:
 			'''
-			Use it once to attune every weapon of this mod:
-			Spore: kills burst into a spore cloud for 50% of the hit and heal you 3 life
-			Use it again to switch it off or on
+			Use it once to attune every weapon of this mod (use it again to switch it off or on)
+			Spore: killing an enemy bursts it into a spore cloud (CD: 0.33s):
+			[+] Deals 50% of the killing hit's damage to enemies within 6 tiles
+			[+] Heals you 3 life
 			'''
 	}
 
@@ -4939,7 +5185,7 @@ Items: {
 		DisplayName: Bellringer
 		Tooltip:
 			'''
-			Hits ring a shockwave for half the damage around the enemy
+			Hitting an enemy rings a shockwave, dealing 50% of the hit's damage to enemies within 6 tiles (CD: 0.25s)
 			Resonant Line reward
 			'''
 	}
@@ -4948,7 +5194,7 @@ Items: {
 		DisplayName: Harmonic Repeater
 		Tooltip:
 			'''
-			Every 4th shot also fires a piercing sound beam for 75% damage
+			Every 4th shot also fires a piercing sound beam dealing 75% weapon damage
 			Resonant Line reward
 			'''
 	}
@@ -4957,7 +5203,7 @@ Items: {
 		DisplayName: Score of Hours
 		Tooltip:
 			'''
-			Plays three homing notes in a fan
+			Play 3 homing notes in a fan, each dealing 100% weapon damage
 			Resonant Line reward
 			'''
 	}
@@ -4967,7 +5213,7 @@ Items: {
 		Tooltip:
 			'''
 			8 summon tag damage
-			Every 4th minion hit on a tagged enemy is a critical hit
+			Every 4th minion hit on a tagged enemy always crits
 			Resonant Line reward
 			'''
 	}
@@ -4976,7 +5222,7 @@ Items: {
 		DisplayName: Final Chapter
 		Tooltip:
 			'''
-			Hits tear out three ink shards that seek other enemies
+			Hitting an enemy tears out 3 homing ink shards, each dealing 25% of the hit's damage (CD: 0.25s)
 			Recorded Line reward
 			'''
 	}
@@ -4985,7 +5231,7 @@ Items: {
 		DisplayName: Redacted Rifle
 		Tooltip:
 			'''
-			Every shot also strikes an ink line through everything ahead for 40% damage
+			Every shot also strikes an ink line through everything ahead (50 tiles), dealing 40% weapon damage
 			Recorded Line reward
 			'''
 	}
@@ -4994,7 +5240,7 @@ Items: {
 		DisplayName: Last Edition
 		Tooltip:
 			'''
-			Casts an ink orb that blinks behind the nearest enemy and splits into three shards
+			Cast an ink orb that blinks behind the nearest enemy and splits into 3 shards, each dealing 50% weapon damage
 			Recorded Line reward
 			'''
 	}
@@ -5004,7 +5250,8 @@ Items: {
 		Tooltip:
 			'''
 			16 summon tag damage
-			Minion hits on a tagged enemy deal 6% more damage
+			Minion hits on a tagged enemy:
+			[+] x1.06 damage
 			Recorded Line reward
 			'''
 	}
@@ -5013,7 +5260,7 @@ Items: {
 		DisplayName: Mothwing Scythe
 		Tooltip:
 			'''
-			Hits burst into a spore cloud for a third of the damage
+			Hitting an enemy bursts a spore cloud, dealing 33% of the hit's damage to enemies within 5 tiles (CD: 0.25s)
 			Wild Line reward
 			'''
 	}
@@ -5022,7 +5269,7 @@ Items: {
 		DisplayName: Sporestorm Bow
 		Tooltip:
 			'''
-			Every shot also looses two homing seeds for 35% damage each
+			Every shot also looses 2 homing seeds, each dealing 35% weapon damage
 			Wild Line reward
 			'''
 	}
@@ -5031,7 +5278,7 @@ Items: {
 		DisplayName: Overgrowth Codex
 		Tooltip:
 			'''
-			Lobs a heavy seed that bursts into four homing shards
+			Lob a heavy seed that bursts into 4 homing shards, each dealing 50% weapon damage
 			Wild Line reward
 			'''
 	}
@@ -5041,7 +5288,7 @@ Items: {
 		Tooltip:
 			'''
 			14 summon tag damage
-			Minion hits on a tagged enemy have a 15% critical strike chance
+			Minion hits on a tagged enemy have a 15% chance to crit
 			Wild Line reward
 			'''
 	}
@@ -5692,27 +5939,31 @@ Buffs: {
 
 	EcholocationBuff: {
 		DisplayName: Echolocation
-		Description: Pulses reveal nearby enemies
+		Description: Every 3s, release a pulse that reveals enemies within 94 tiles for 3.3s, even through walls and darkness
 	}
 
 	QuakestepBuff: {
 		DisplayName: Quakestep
-		Description: No fall damage; hard landings make shockwaves
+		Description:
+			'''
+			You take no fall damage
+			Landing after falling 15 tiles or more releases a shockwave, dealing 20 damage + 4 for each tile beyond 15 (up to 200, raised by your damage bonuses)
+			'''
 	}
 
 	SporeburstBuff: {
 		DisplayName: Sporeburst
-		Description: Slain enemies burst into spores
+		Description: Killing an enemy bursts it into a spore cloud, dealing 20 damage (raised by your damage bonuses) + 25% of the killing hit's damage
 	}
 
 	MirrorglassBuff: {
 		DisplayName: Mirrorglass
-		Description: You may deflect enemy projectiles
+		Description: Getting hit by a projectile has a 15% chance to deflect it: you take no damage, and a mirror shard flies back at the nearest enemy, dealing 2x the hit's damage (at least 30)
 	}
 
 	EncoreBuff: {
 		DisplayName: Encore
-		Description: A fatal blow will not end the show
+		Description: A hit that would kill you leaves you at 25% life instead, and you are invincible for 2s (CD: 2 minutes, shown as a debuff)
 	}
 
 	EncoreCooldown: {
@@ -5757,7 +6008,7 @@ Buffs: {
 
 	HarvestBuff: {
 		DisplayName: Harvest
-		Description: Kills may drop hearts
+		Description: Killing an enemy has a 15% chance to drop a heart
 	}
 
 	BlinkBuff: {
@@ -5767,17 +6018,25 @@ Buffs: {
 
 	BountyBuff: {
 		DisplayName: Bounty Hunter
-		Description: A bounty is posted on a nearby enemy
+		Description:
+			'''
+			A random non-boss enemy within 75 tiles is marked with a bounty
+			Killing the marked enemy pays out 3x its coin value (at least 20 silver), and a new bounty is posted
+			'''
 	}
 
 	RicochetBuff: {
 		DisplayName: Ricochet
-		Description: Ranged projectiles bounce once
+		Description:
+			'''
+			If the projectile is ranged damage type:
+			[+] It bounces off walls once instead of breaking
+			'''
 	}
 
 	StormlinkBuff: {
 		DisplayName: Stormlink
-		Description: Critical hits arc lightning
+		Description: A critical hit arcs lightning to another enemy within 25 tiles, dealing 50% of the hit's damage (CD: 0.13s)
 	}
 
 	Sapped: {
@@ -5822,27 +6081,36 @@ Buffs: {
 
 	SecondWindBuff: {
 		DisplayName: Second Wind
-		Description: A low-life hit triggers fast regeneration
+		Description: A hit that leaves you below 25% life gives you Second Wind: fast life regeneration for 2s (CD: 30s, shown as a debuff)
 	}
 
 	EquilibriumBuff: {
 		DisplayName: Equilibrium
-		Description: Hearts restore mana, and stars restore life
+		Description:
+			'''
+			Picking up a heart also restores 20 mana
+			Picking up a mana star also heals 10 life
+			'''
 	}
 
 	UndertowBuff: {
 		DisplayName: Undertow
-		Description: Your hits pull enemies in
+		Description: Your hits pull non-boss enemies toward you instead of pushing them away
 	}
 
 	RecoilBuff: {
 		DisplayName: Recoil
-		Description: Ranged shots push you back
+		Description:
+			'''
+			If weapon is ranged damage type:
+			[+] Firing pushes you away from where you aim (slower weapons push harder)
+			[+] Aim down to rocket-jump
+			'''
 	}
 
 	AfterimageBuff: {
 		DisplayName: Afterimage
-		Description: Getting hurt leaves an exploding afterimage
+		Description: Getting hit leaves an afterimage that explodes 1s later, dealing 30 + 2x the damage you took (raised by your damage bonuses) (CD: 1s)
 	}
 
 	SecondWindRegen: {
@@ -5927,27 +6195,35 @@ Buffs: {
 
 	BreadcrumbBuff: {
 		DisplayName: Breadcrumb
-		Description: Leaving a trail of glowing crumbs
+		Description: Every 4 tiles you travel, drop a glowing breadcrumb that lasts 2 minutes (up to 120 at once)
 	}
 
 	ShroudBuff: {
 		DisplayName: Shroud
-		Description: Stand still to fade from enemies' sight
+		Description:
+			'''
+			After standing still and not attacking for 1s, you fade out
+			While faded, non-boss enemies lose track of you until you move or attack
+			'''
 	}
 
 	OverkillBuff: {
 		DisplayName: Overkill
-		Description: Extra damage from kills carries into your next hit
+		Description:
+			'''
+			Damage beyond what it takes to kill an enemy is stored (up to 1000)
+			Your next hit deals the stored damage as extra flat damage, and empties the store
+			'''
 	}
 
 	RippleBuff: {
 		DisplayName: Ripple
-		Description: Your hits splash onto nearby enemies
+		Description: Hitting an enemy splashes 15% of the hit's damage to enemies within 5 tiles of it (CD: 0.1s)
 	}
 
 	RewindBuff: {
 		DisplayName: Rewind
-		Description: A near-fatal hit rewinds you 3 seconds
+		Description: A hit that leaves you below 30% life teleports you to where you were 3s ago (CD: 45s, shown as a debuff)
 	}
 
 	RewindCooldown: {
@@ -6002,102 +6278,128 @@ Buffs: {
 
 	KindredBuff: {
 		DisplayName: Kindred
-		Description: Your summons' hits sometimes heal you
+		Description: Every 15th hit by your minions and sentries heals you 2 life
 	}
 
 	StaticBuff: {
 		DisplayName: Static
-		Description: Moving builds static charge
+		Description:
+			'''
+			Moving builds static charge (faster movement charges faster)
+			At full charge, your next hit releases a lightning burst, dealing 30% of the hit's damage + 20 to enemies within 6 tiles
+			'''
 	}
 
 	PinataBuff: {
 		DisplayName: Piñata
-		Description: Hits sometimes knock loose a coin
+		Description: Hitting a non-boss enemy has a 1 in 30 chance to knock loose a silver coin
 	}
 
 	LastBreathBuff: {
 		DisplayName: Last Breath
-		Description: You'll explode when you die
+		Description: When you die, you explode, dealing 500 damage to enemies within 19 tiles
 	}
 
 	GamblerBuff: {
 		DisplayName: Gambler
-		Description: Your hits are a gamble
+		Description:
+			'''
+			Every hit rolls:
+			[+] 1 in 15 chance to deal x3 damage
+			[-] 1 in 15 chance to deal x0.25 damage
+			'''
 	}
 
 	VampireBuff: {
 		DisplayName: Vampire
-		Description: Kills heal you
+		Description: Killing an enemy heals you 2 life (CD: 1s)
 	}
 
 	ChillAuraBuff: {
 		DisplayName: Chill Aura
-		Description: Enemies near you are chilled
+		Description: Non-boss enemies within 9 tiles of you are Chilled (slowed)
 	}
 
 	GuardBuff: {
 		DisplayName: Guard
-		Description: The first hit after a quiet moment is halved
+		Description:
+			'''
+			After 10s of not getting hit:
+			[+] The next hit you take deals 50% less damage
+			'''
 	}
 
 	HomingBuff: {
 		DisplayName: Homing
-		Description: Your shots home in on enemies
+		Description:
+			'''
+			If the projectile is ranged or magic damage type (not minions, sentries or boomerangs):
+			[+] It gently homes in on enemies within 19 tiles
+			'''
 	}
 
 	BloodlustBuff: {
 		DisplayName: Bloodlust
-		Description: Kills send you into a frenzy
+		Description:
+			'''
+			Killing an enemy sends you into a frenzy for 3s
+			During a frenzy:
+			[+] Hitting an enemy throws a blood spark at a random angle, dealing 25% of the hit's damage (CD: 0.17s)
+			'''
 	}
 
 	ProspectorBuff: {
 		DisplayName: Prospector
-		Description: Enemies underground may drop ore
+		Description: Killing an enemy underground has a 1 in 8 chance to drop 2 to 4 ore (Hardmode ores in Hardmode)
 	}
 
 	LuminaBuff: {
 		DisplayName: Lumina
-		Description: Your projectiles glow
+		Description: Your damaging projectiles give off light
 	}
 
 	StormcallBuff: {
 		DisplayName: Stormcall
-		Description: Lightning answers you in the rain
+		Description:
+			'''
+			While it rains and you are on the surface:
+			[+] Every 3s, lightning strikes the nearest enemy within 44 tiles, dealing 60 damage
+			'''
 	}
 
 	AnglersLuckBuff: {
 		DisplayName: Angler's Luck
-		Description: Fish sometimes come in pairs
+		Description: Catching a fish has a 1 in 4 chance to catch two
 	}
 
 	ReboundBuff: {
 		DisplayName: Rebound
-		Description: Attackers are knocked back
+		Description: Enemies that touch you are knocked back hard
 	}
 
 	EchoBuff: {
 		DisplayName: Echo
-		Description: Every 6th hit echoes
+		Description: Every 6th hit echoes, striking the enemy again for 50% of the hit's damage
 	}
 
 	QuickdrawBuff: {
 		DisplayName: Quickdraw
-		Description: Your first hit after switching weapons is doubled
+		Description: Your first hit after switching to another weapon deals x2 damage
 	}
 
 	SpiteBuff: {
 		DisplayName: Spite
-		Description: Getting hurt fires back
+		Description: Getting hit fires a homing spite bolt back at the attacker (or the nearest enemy), dealing 3x the damage you took
 	}
 
 	GaleBuff: {
 		DisplayName: Gale
-		Description: Jumping makes a gust
+		Description: Jumping releases a gust that blows away enemies within 7 tiles, dealing 10 damage (CD: 1s)
 	}
 
 	FuseBuff: {
 		DisplayName: Fuse
-		Description: Every 8th shot leaves a bomb
+		Description: Every 8th shot also places a bomb at your cursor that explodes 0.67s later, dealing 150% weapon damage to enemies within 7 tiles
 	}
 
 	SquirrelBuff: {
@@ -6212,7 +6514,7 @@ Buffs: {
 
 	BookbindersLashTag: {
 		DisplayName: Bookbinder's Lash
-		Description: Minion hits deal 6% more damage
+		Description: Minion hits deal x1.06 damage
 	}
 
 	MothsilkLashTag: {
@@ -6222,7 +6524,7 @@ Buffs: {
 
 	Annotated: {
 		DisplayName: Annotated
-		Description: Takes 8% more damage from whoever marked it
+		Description: Takes x1.08 damage from whoever marked it
 	}
 
 	CrystalHeartCooldown: {
@@ -6438,7 +6740,7 @@ Misc: {
 	DeferredDeath: "{0}'s debt came due."
 	Parry: Parried!
 	Enraged: "{0} is enraged! Return to its home to calm it."
-	TrophyBonus: Trophy bonus: 6% more damage and +4 defense
+	TrophyBonus: Trophy bonus: +6% damage and +4 defense
 	Forsaken: Not yet.
 	Verdict0: Thou
 	Verdict1: Shalt
@@ -6506,7 +6808,7 @@ Progression: {
 
 		Recorded: {
 			Name: Recorded
-			Perk: Annotate: hits mark enemies, who take 8% more damage from you
+			Perk: Annotate: hits mark enemies, who take x1.08 damage from you
 		}
 
 		Wild: {
