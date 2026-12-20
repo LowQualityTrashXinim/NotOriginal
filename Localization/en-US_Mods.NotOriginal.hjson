@@ -1,4 +1,4 @@
-﻿Items: {
+Items: {
 	Note: {
 		DisplayName: Note
 		Tooltip:
@@ -5465,6 +5465,183 @@
 			'''
 			Echo Charm and Tuning Peg in one
 			+5% damage
+			'''
+	}
+
+	HeartwoodDrum: {
+		DisplayName: Heartwood Drum
+		Tooltip:
+			'''
+			Acorn Locket and Heartbeat Drum in one
+			+10 maximum life
+			+1 life regeneration per second
+			'''
+	}
+
+	MarbleBastion: {
+		DisplayName: Marble Bastion
+		Tooltip:
+			'''
+			Granite Core and Marble Laurel in one
+			+4 defense
+			+4% damage
+			'''
+	}
+
+	MycelialHeart: {
+		DisplayName: Mycelial Heart
+		Tooltip:
+			'''
+			Mycelial Locket and Mycelial Network in one
+			+1 life regeneration per second
+			+4% damage
+			'''
+	}
+
+	GhostVeil: {
+		DisplayName: Ghost Veil
+		Tooltip:
+			'''
+			Ambusher's Veil and Mirage Cloak in one
+			+6% critical strike chance
+			+5% movement speed
+			'''
+	}
+
+	BedrockBoots: {
+		DisplayName: Bedrock Boots
+		Tooltip:
+			'''
+			Quake Boots and Sandbag Belt in one
+			+4 defense
+			+5% movement speed (cancels the Sandbag Belt's slow)
+			'''
+	}
+
+	WispSanctum: {
+		DisplayName: Wisp Sanctum
+		Tooltip:
+			'''
+			Wisp in a Jar and Wisp Ward in one
+			+5% damage
+			'''
+	}
+
+	MarionetteOssuary: {
+		DisplayName: Marionette Ossuary
+		Tooltip:
+			'''
+			Bone Rattle and Puppeteer's Strings in one
+			+8% summon damage
+			'''
+	}
+
+	ScarabLocket: {
+		DisplayName: Scarab Locket
+		Tooltip:
+			'''
+			Crystal Heart Locket and Scarab Brooch in one
+			+6 defense
+			'''
+	}
+
+	SpectralRefractor: {
+		DisplayName: Spectral Refractor
+		Tooltip:
+			'''
+			Refracting Lens and Spectrum Lens in one
+			+5% ranged and magic critical strike chance
+			'''
+	}
+
+	ChronoGyre: {
+		DisplayName: Chrono Gyre
+		Tooltip:
+			'''
+			Sand Timer and Gyroscope in one
+			+5% attack speed
+			'''
+	}
+
+	MoonlitLantern: {
+		DisplayName: Moonlit Lantern
+		Tooltip:
+			'''
+			Moth Dust Pouch and Firefly Locket in one
+			+4% critical strike chance
+			'''
+	}
+
+	SunbloomCorsage: {
+		DisplayName: Sunbloom Corsage
+		Tooltip:
+			'''
+			Thorny Corsage and Sunleaf Bloom in one
+			+15 maximum life
+			'''
+	}
+
+	StormglassGlobe: {
+		DisplayName: Stormglass Globe
+		Tooltip:
+			'''
+			Tidepool Charm and Snowglobe in one
+			+4 defense
+			'''
+	}
+
+	StarfirePlume: {
+		DisplayName: Starfire Plume
+		Tooltip:
+			'''
+			Comet Tail and Phoenix Plume in one
+			+8% movement speed
+			'''
+	}
+
+	ChampionsSash: {
+		DisplayName: Champion's Sash
+		Tooltip:
+			'''
+			Duelist's Sash and Challenge Gauntlet in one
+			+6 defense
+			'''
+	}
+
+	LunarLens: {
+		DisplayName: Lunar Lens
+		Tooltip:
+			'''
+			Looking Glass and Lunar Compass in one
+			+5% critical strike chance
+			'''
+	}
+
+	EmberOfGods: {
+		DisplayName: Ember of Gods
+		Tooltip:
+			'''
+			Primordial Ember and Godspark Locket in one
+			+5% damage
+			'''
+	}
+
+	AtlasPrism: {
+		DisplayName: Atlas Prism
+		Tooltip:
+			'''
+			Atlas Fragment and Fragment Prism in one
+			+1 minion slot
+			'''
+	}
+
+	Collapsar: {
+		DisplayName: Collapsar
+		Tooltip:
+			'''
+			Event Horizon and Deferred Hourglass in one
+			+6 defense
+			Take 5% less damage
 			'''
 	}
 }

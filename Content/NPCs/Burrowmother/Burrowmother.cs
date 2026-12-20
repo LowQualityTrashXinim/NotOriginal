@@ -134,13 +134,13 @@ namespace NotOriginal.Content.NPCs.Burrowmother
 			}
 		}
 
-		// Burrowlings still alive when she digs are eaten: 5% life each (8% in Master Mode).
+		// Burrowlings still alive when she digs are eaten: 100 life each (150 in Master Mode).
 		private void EatBrood() {
 			if (!IsServer) {
 				return;
 			}
 			int type = ModContent.NPCType<Burrowling>();
-			int heal = (int)(NPC.lifeMax * (Main.masterMode ? 0.08f : 0.05f));
+			int heal = Main.masterMode ? 150 : 100;
 			foreach (NPC n in Main.ActiveNPCs) {
 				if (n.type != type) {
 					continue;
