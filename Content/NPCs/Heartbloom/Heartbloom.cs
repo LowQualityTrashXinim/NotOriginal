@@ -89,6 +89,11 @@ namespace NotOriginal.Content.NPCs.Heartbloom
 			HoverTo(player.Center + new Vector2(0, -160f), 3f, 0.03f);
 			Timer++;
 			bool late = Phase >= 2;
+			bool shielded = Shielded;
+			Regrow(shielded);
+			if (late && !shielded) {
+				FullBloom(player);
+			}
 			switch (Current) {
 				case Attack.ThornLash:
 					if (Timer == 20) {
@@ -131,6 +136,35 @@ namespace NotOriginal.Content.NPCs.Heartbloom
 			if (Main.netMode != NetmodeID.Server && Shielded && Main.rand.NextBool(3)) {
 				Vector2 off = Main.rand.NextVector2CircularEdge(80f, 80f);
 				Dust.NewDustPerfect(NPC.Center + off, DustID.PinkFairy, Vector2.Zero, 100, default, 1f).noGravity = true;
+			}
+		}
+
+		// Expert: once the pods are gone after the 66% wave, they grow back 10s later, once (twice in Master Mode).
+		private void Regrow(bool shielded) {
+			if (!Main.expertMode || Phase < 1 || shielded) {
+				NPC.localAI[1] = 0f;
+				return;
+			}
+			int max = Main.masterMode ? 2 : 1;
+			if (NPC.localAI[2] < max && ++NPC.localAI[1] >= 600f) {
+				NPC.localAI[1] = 0f;
+				NPC.localAI[2]++;
+				SpawnPods();
+			}
+		}
+
+		// Full Bloom: below 33% with no pods left, her heartbeat sends a shockwave every 1.5s, down to every 0.75s
+		// near death, and roots burst up under the player every 0.67s.
+		private void FullBloom(Player player) {
+			NPC.localAI[3]++;
+			float hp = NPC.life / (NPC.lifeMax * 0.33f);
+			int beat = (int)MathHelper.Lerp(45f, 90f, MathHelper.Clamp(hp, 0f, 1f));
+			if (NPC.localAI[3] % beat == 0) {
+				ShockRing(NPC.Center, 8f, 1100f, 70, HColor.Petal);
+				SoundEngine.PlaySound(SoundID.Item62 with { Pitch = -0.5f, Volume = 0.7f }, NPC.Center);
+			}
+			if (NPC.localAI[3] % (Main.masterMode ? 30 : 40) == 0) {
+				Zone(player.Bottom + new Vector2(player.velocity.X * 20f, 0f), 56f, 40, 70, HColor.Leaf);
 			}
 		}
 

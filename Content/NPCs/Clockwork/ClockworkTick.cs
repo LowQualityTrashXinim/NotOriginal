@@ -36,10 +36,15 @@ namespace NotOriginal.Content.NPCs.Clockwork
 					NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y - 200, PartnerType, 0, 0, 0, 0, 0, NPC.target);
 				}
 			}
-			if (!UpdateTarget(out Player player)) {
+			if (!UpdateTarget(out Player player) || WindDown(player)) {
 				return;
 			}
 			Timer++;
+			if (OnDownbeat) {
+				// Downbeat: dash at the player together with Tock's ring.
+				NPC.velocity = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitX) * 19f;
+				SoundEngine.PlaySound(SoundID.Item23 with { Pitch = 0.1f }, NPC.Center);
+			}
 			if (StateRaw == 0) {
 				// Three dashes.
 				int windup = Overwound ? 16 : 24;

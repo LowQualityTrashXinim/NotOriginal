@@ -44,10 +44,16 @@ namespace NotOriginal.Content.NPCs.Heartbloom
 			NPC.Center = parent.Center + angle.ToRotationVector2() * 150f;
 			NPC.velocity = Vector2.Zero;
 			NPC.ai[2]++;
-			if (NPC.ai[2] % 100 == NPC.ai[1] * 20 && Main.netMode != NetmodeID.MultiplayerClient) {
+			if (NPC.ai[2] % (Main.masterMode ? 50 : 100) == NPC.ai[1] * 10 && Main.netMode != NetmodeID.MultiplayerClient) {
 				Player target = Main.player[parent.target];
 				Vector2 v = (target.Center - NPC.Center).SafeNormalize(Vector2.UnitY) * 7f;
 				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, v, ModContent.ProjectileType<HOrb>(), 30, 0f, Main.myPlayer, HColor.Petal);
+			}
+		}
+
+		public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment) {
+			if (Main.masterMode) {
+				NPC.lifeMax = (int)(NPC.lifeMax * 1.5f);
 			}
 		}
 

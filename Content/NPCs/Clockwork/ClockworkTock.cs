@@ -7,6 +7,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
+using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.NPCs.Clockwork
 {
@@ -30,7 +31,7 @@ namespace NotOriginal.Content.NPCs.Clockwork
 		}
 
 		public override void AI() {
-			if (!UpdateTarget(out Player player)) {
+			if (!UpdateTarget(out Player player) || WindDown(player)) {
 				return;
 			}
 			HoverTo(player.Center + new Vector2((float)System.Math.Sin(Main.GameUpdateCount * 0.01f) * 160f, -280f), 6f, 0.04f);
@@ -45,6 +46,17 @@ namespace NotOriginal.Content.NPCs.Clockwork
 				}
 				if (Overwound) {
 					Ring(NPC.Center, 8, 6f, 44, HColor.Brass, Counter * 0.3f);
+				}
+				if (OnDownbeat) {
+					// Downbeat: a ring of 24 bolts with a 3-bolt gap, aimed at a random side of the player.
+					float gap = (player.Center - NPC.Center).ToRotation() + Main.rand.NextFloat(-0.8f, 0.8f);
+					for (int i = 0; i < 24; i++) {
+						float a = MathHelper.TwoPi * i / 24f;
+						if (System.Math.Abs(MathHelper.WrapAngle(a - gap)) < MathHelper.TwoPi * 1.6f / 24f) {
+							continue;
+						}
+						Shoot(NPC.Center, a.ToRotationVector2() * 6.5f, ModContent.ProjectileType<HOrb>(), 44, HColor.Brass, 0);
+					}
 				}
 			}
 			NPC.rotation = 0f;

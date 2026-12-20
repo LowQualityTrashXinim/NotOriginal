@@ -5558,6 +5558,7 @@ NPCs: {
 	ClockworkTock.DisplayName: Tock
 	Heartbloom.DisplayName: Heartbloom
 	PollenPod.DisplayName: Pollen Pod
+	HangingLantern.DisplayName: Hanging Lantern
 
 	DuneSovereign: {
 		DisplayName: The Dune Sovereign

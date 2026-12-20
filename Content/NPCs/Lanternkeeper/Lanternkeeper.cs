@@ -71,12 +71,15 @@ namespace NotOriginal.Content.NPCs.Lanternkeeper
 				NPC.netUpdate = true;
 				Say("Phase");
 			}
+			if (PhaseTwo) {
+				LastLight();
+			}
 			Timer++;
 			switch (Current) {
 				case Attack.WispVolley:
 					HoverTo(player.Center + new Vector2((float)System.Math.Sin(Timer * 0.04f) * 240f, -240f), 7f, 0.06f);
 					if (Timer % (PhaseTwo ? 14 : 20) == 0 && Timer < 130) {
-						Fan(NPC.Center, player.Center, 3, 0.8f, 5f, 16, HColor.Wisp, 1, false);
+						Fan(NPC.Center, player.Center, Main.expertMode ? 5 : 3, Main.expertMode ? 1.1f : 0.8f, 5f, 16, HColor.Wisp, 1, false);
 					}
 					if (Timer > 170) {
 						Next();
@@ -99,6 +102,7 @@ namespace NotOriginal.Content.NPCs.Lanternkeeper
 					NPC.velocity *= 0.9f;
 					if (Timer == 5) {
 						player.AddBuff(BuffID.Darkness, 260);
+						HangLanterns(player);
 					}
 					if (Timer % 55 == 20 && Timer < 200) {
 						// Blink to a new spot and plant three lantern flames.
@@ -120,6 +124,43 @@ namespace NotOriginal.Content.NPCs.Lanternkeeper
 			}
 			NPC.rotation = NPC.velocity.X * 0.03f;
 			Lighting.AddLight(NPC.Center + new Vector2(0, 20), 0.3f, 0.9f, 0.7f);
+		}
+
+		// Blackout: three lanterns hang around the player. While any is lit, she takes 50% less damage.
+		private void HangLanterns(Player player) {
+			int type = ModContent.NPCType<HangingLantern>();
+			if (!IsServer || NPC.AnyNPCs(type)) {
+				return;
+			}
+			for (int i = 0; i < 3; i++) {
+				Vector2 at = player.Center + (MathHelper.TwoPi * i / 3f - MathHelper.PiOver2).ToRotationVector2() * 260f;
+				NPC.NewNPC(NPC.GetSource_FromAI(), (int)at.X, (int)at.Y, type, 0, NPC.whoAmI);
+			}
+		}
+
+		public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers) {
+			if (NPC.AnyNPCs(ModContent.NPCType<HangingLantern>())) {
+				modifiers.FinalDamage *= 0.5f;
+			}
+		}
+
+		// Phase 2: a ring of light around her shrinks from 45 to 22 tiles over 12s (to 16 in Master Mode).
+		// Outside it, the local player burns.
+		private void LastLight() {
+			NPC.localAI[2] = System.Math.Min(NPC.localAI[2] + 1f, 720f);
+			float min = Main.masterMode ? 256f : 352f;
+			float radius = MathHelper.Lerp(720f, min, NPC.localAI[2] / 720f);
+			if (Main.netMode != NetmodeID.Server) {
+				for (int i = 0; i < 6; i++) {
+					Vector2 at = NPC.Center + Main.rand.NextVector2CircularEdge(radius, radius);
+					Dust.NewDustPerfect(at, DustID.IceTorch, Vector2.Zero, 100, default, 1.1f).noGravity = true;
+				}
+				Player me = Main.LocalPlayer;
+				if (me.active && !me.dead && me.DistanceSQ(NPC.Center) > radius * radius) {
+					me.AddBuff(BuffID.OnFire, 60);
+					me.AddBuff(BuffID.Darkness, 60);
+				}
+			}
 		}
 
 		public override Color? GetAlpha(Color drawColor) => Color.Lerp(drawColor, Color.White, 0.5f) * 0.92f;

@@ -67,6 +67,14 @@ namespace NotOriginal.Content.NPCs.Burrowmother
 				SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
 			}
 			Timer++;
+			if (PhaseTwo && IsServer && Main.GameUpdateCount % 90 == 0) {
+				// Phase 2: the brood throws dirt clods.
+				foreach (NPC n in Main.ActiveNPCs) {
+					if (n.type == ModContent.NPCType<Burrowling>()) {
+						Fan(n.Center, player.Center, 1, 0f, 8f, 12, HColor.Earth, 0, false);
+					}
+				}
+			}
 			switch (Current) {
 				case Attack.Tunnel:
 					TunnelAttack(player);
@@ -87,6 +95,9 @@ namespace NotOriginal.Content.NPCs.Burrowmother
 		// Dig under the player, warn, then erupt upward and spray pebbles.
 		private void TunnelAttack(Player player) {
 			int digTime = PhaseTwo ? 50 : 70;
+			if (Timer == 1 && Counter == 0) {
+				EatBrood();
+			}
 			if (Timer < digTime) {
 				HoverTo(player.Center + new Vector2(0, 260f), 12f, 0.1f);
 				NPC.rotation = NPC.velocity.X * 0.03f;
@@ -109,13 +120,49 @@ namespace NotOriginal.Content.NPCs.Burrowmother
 				NPC.rotation += 0.05f * NPC.direction;
 				if (Timer > digTime + 100) {
 					NPC.rotation = 0f;
-					if (++Counter < (PhaseTwo ? 2 : 1)) {
+					if (PhaseTwo || Main.masterMode) {
+						CaveIn(player);
+					}
+					int leaps = 1 + (PhaseTwo ? 1 : 0) + (Main.expertMode ? 1 : 0);
+					if (++Counter < leaps) {
 						Timer = digTime - 20;
 					}
 					else {
 						Next();
 					}
 				}
+			}
+		}
+
+		// Burrowlings still alive when she digs are eaten: 5% life each (8% in Master Mode).
+		private void EatBrood() {
+			if (!IsServer) {
+				return;
+			}
+			int type = ModContent.NPCType<Burrowling>();
+			int heal = (int)(NPC.lifeMax * (Main.masterMode ? 0.08f : 0.05f));
+			foreach (NPC n in Main.ActiveNPCs) {
+				if (n.type != type) {
+					continue;
+				}
+				for (int i = 0; i < 15; i++) {
+					Dust.NewDust(n.position, n.width, n.height, DustID.Blood, 0f, -2f);
+				}
+				n.active = false;
+				n.netUpdate = true;
+				NPC.life = System.Math.Min(NPC.lifeMax, NPC.life + heal);
+				NPC.HealEffect(heal);
+				NPC.netUpdate = true;
+			}
+		}
+
+		// Landing shakes the ceiling: rocks fall in a spread over the player.
+		private void CaveIn(Player player) {
+			SoundEngine.PlaySound(SoundID.Item70, player.Center);
+			int rocks = Main.masterMode ? 8 : 6;
+			for (int i = 0; i < rocks; i++) {
+				float x = player.Center.X + (i - (rocks - 1) / 2f) * 110f + Main.rand.NextFloat(-30f, 30f);
+				Falling(new Vector2(x, player.Center.Y - 420f), 45, 16, HColor.Earth);
 			}
 		}
 
