@@ -1,6 +1,6 @@
 displayName = Land of Original
 author = Claude
-version = 0.9.11
+version = 0.9.12
 homepage =
 hideCode = false
 hideResources = false

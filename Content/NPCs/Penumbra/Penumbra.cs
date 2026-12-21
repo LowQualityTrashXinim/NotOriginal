@@ -57,6 +57,15 @@ namespace NotOriginal.Content.NPCs.Penumbra
 			NPC.DeathSound = SoundID.NPCDeath52;
 		}
 
+		// Expert: safe circles are 15% smaller.
+		private float Radius => Main.expertMode ? SafeRadius * 0.85f : SafeRadius;
+
+		// Master Mode: halfway through each dark half, one circle (picked from its position, so every client agrees) goes out.
+		private bool FirstGoesOut => ((int)safeA.X & 1) == 0;
+		private float OutScale => !Main.masterMode || !dark ? 1f : MathHelper.Clamp(1f - (halfTimer - HalfLength / 2f) / 60f, 0f, 1f);
+		private float RadiusA => FirstGoesOut ? Radius * OutScale : Radius;
+		private float RadiusB => FirstGoesOut ? Radius : Radius * OutScale;
+
 		public override void SendExtraAI(BinaryWriter writer) {
 			writer.Write(dark);
 			writer.WriteVector2(safeA);
@@ -99,11 +108,17 @@ namespace NotOriginal.Content.NPCs.Penumbra
 			if (dark && Main.netMode != NetmodeID.Server) {
 				Player me = Main.LocalPlayer;
 				if (me.active && !me.dead && Vector2.Distance(me.Center, NPC.Center) < 2500f
-					&& Vector2.Distance(me.Center, safeA) > SafeRadius && Vector2.Distance(me.Center, safeB) > SafeRadius) {
+					&& Vector2.Distance(me.Center, safeA) > RadiusA && Vector2.Distance(me.Center, safeB) > RadiusB) {
 					me.AddBuff(ModContent.BuffType<Umbral>(), 2);
 				}
 			}
 
+			if (dark && Phase >= 1) {
+				// Phase 2: the safe circles slowly orbit their midpoint.
+				Vector2 mid = (safeA + safeB) / 2f;
+				safeA = mid + (safeA - mid).RotatedBy(0.004f);
+				safeB = mid + (safeB - mid).RotatedBy(0.004f);
+			}
 			Timer++;
 			if (!dark) {
 				HoverTo(player.Center + new Vector2((float)System.Math.Sin(Timer * 0.02f) * 300f, -260f), 10f, 0.05f);
@@ -115,6 +130,10 @@ namespace NotOriginal.Content.NPCs.Penumbra
 						Beam(NPC.Center, start + MathHelper.TwoPi * i / beams, 110, HColor.Eclipse, 0.01f, true, 1500f);
 					}
 				}
+				if (phaseTwo && step == 110) {
+					// Phase 2: a corona flares out between the beams and the rings.
+					ShockRing(NPC.Center, 9f, 1200f, 105, HColor.Eclipse);
+				}
 				if (step >= 140 && step <= 200 && step % 20 == 0) {
 					Ring(NPC.Center, phaseTwo ? 10 : 8, 6f, 100, HColor.Eclipse, step * 0.1f, 1);
 				}
@@ -122,7 +141,7 @@ namespace NotOriginal.Content.NPCs.Penumbra
 			else {
 				HoverTo(player.Center + new Vector2(0, -300f), 8f, 0.04f);
 				if (Timer % (phaseTwo ? 45 : 60) == 30) {
-					Fan(NPC.Center, player.Center, 7, 1.1f, 9f, 100, HColor.Eclipse);
+					Fan(NPC.Center, player.Center, Main.masterMode ? 9 : 7, 1.1f, 9f, 100, HColor.Eclipse);
 					SoundEngine.PlaySound(SoundID.Item32, NPC.Center);
 				}
 			}
@@ -135,10 +154,15 @@ namespace NotOriginal.Content.NPCs.Penumbra
 				return;
 			}
 			Color c = new Color(255, 230, 170, 0);
-			foreach (Vector2 center in new[] { safeA, safeB }) {
+			for (int k = 0; k < 2; k++) {
+				Vector2 center = k == 0 ? safeA : safeB;
+				float r = k == 0 ? RadiusA : RadiusB;
+				if (r < 2f) {
+					continue;
+				}
 				for (int i = 0; i < 48; i++) {
-					Vector2 a = center + (MathHelper.TwoPi * i / 48).ToRotationVector2() * SafeRadius;
-					Vector2 b = center + (MathHelper.TwoPi * (i + 1) / 48).ToRotationVector2() * SafeRadius;
+					Vector2 a = center + (MathHelper.TwoPi * i / 48).ToRotationVector2() * r;
+					Vector2 b = center + (MathHelper.TwoPi * (i + 1) / 48).ToRotationVector2() * r;
 					W5.DrawLine(a, b, c * 0.8f, 3f);
 				}
 				Lighting.AddLight(center, 0.8f, 0.7f, 0.4f);

@@ -10,22 +10,17 @@ namespace NotOriginal.Common.GlobalNPCs
 {
 	/// <summary>
 	/// Master Mode twists for the bosses whose own code has no Master Mode change (Burrowmother, Lanternkeeper,
-	/// Tick & Tock and Heartbloom have theirs in their own files). Each adds one extra pattern on a timer:
+	/// Tick & Tock, Heartbloom, Dune Sovereign, Verdant Colossus, Penumbra, Cartographer and The Unwritten have theirs in their own files). Each adds one extra pattern on a timer:
 	///   Rootwarden: every 5s, 3 roots burst ahead of the player
 	///   Cinderbell: every 6s, 10 embers spill from the bell and fall
 	///   GloomcapSovereign: every 5s, a spore cloud bursts on the player after 1s
 	///   SerMirrin: (see OnHit: 1 in 6 hits are countered with 3 steel shards)
-	///   VerdantColossus: every 4s, ground waves run both ways from its feet
 	///   CantorOfTheDeep: every 6s, a sonic shockwave
 	///   Rimeheart: every 5s, 4 icicles fall over the player
 	///   MirageMatriarch: every 7s, a fan of 5 sand lances from off-screen
 	///   Refractor: every 6s, a slowly turning prism beam aimed at the player
 	///   Archivist: every 5s, two ink lines cross on the player
-	///   DuneSovereign: every 6s, a circle of 6 curse glyphs closes around the player
 	///   StarfallHerald: every 4s, 3 stars fall near the player
-	///   Penumbra: every 6s, Darkness for 3s and a 16-bolt eclipse ring
-	///   Cartographer: every 6s, a gridline across and down through the player
-	///   TheUnwritten: every 5s, 5 spears of light fall over the player
 	///   TheOriginal: every 4s, alternately a 16-bolt ring or 4 falling spikes
 	///   Mimesis: every 5s, its reflection on the far side of the player fires 5 shards
 	/// </summary>
@@ -64,11 +59,6 @@ namespace NotOriginal.Common.GlobalNPCs
 					Zone(n, p.Center, 90f, 60, 18, HColor.Ice);
 				}
 			}
-			else if (npc.type == ModContent.NPCType<global::NotOriginal.Content.NPCs.VerdantColossus.VerdantColossus>()) {
-				if (++t.timer % 240 == 0) {
-					GroundWave(n, n.Bottom, 7f, 24, HColor.Leaf); GroundWave(n, n.Bottom, -7f, 24, HColor.Leaf);
-				}
-			}
 			else if (npc.type == ModContent.NPCType<global::NotOriginal.Content.NPCs.Cantor.CantorOfTheDeep>()) {
 				if (++t.timer % 360 == 0) {
 					ShockRing(n, n.Center, 7f, 900f, 44, HColor.Wisp);
@@ -94,29 +84,9 @@ namespace NotOriginal.Common.GlobalNPCs
 					Beam(n, p.Center - new Vector2(900f, 0f), 0f, 85, HColor.Ink, 0f, false, 1800f); Beam(n, p.Center - new Vector2(0f, 900f), 1.5708f, 85, HColor.Ink, 0f, false, 1800f);
 				}
 			}
-			else if (npc.type == ModContent.NPCType<global::NotOriginal.Content.NPCs.DuneSovereign.DuneSovereign>()) {
-				if (++t.timer % 360 == 0) {
-					for (int i = 0; i < 6; i++) Zone(n, p.Center + (6.2832f * i / 6f).ToRotationVector2() * 220f, 70f, 60, 80, HColor.Sand);
-				}
-			}
 			else if (npc.type == ModContent.NPCType<global::NotOriginal.Content.NPCs.Herald.StarfallHerald>()) {
 				if (++t.timer % 240 == 0) {
 					for (int i = 0; i < 3; i++) Falling(n, new Vector2(p.Center.X + Main.rand.NextFloat(-300f, 300f), p.Center.Y - 500f), 40, 85, HColor.Star);
-				}
-			}
-			else if (npc.type == ModContent.NPCType<global::NotOriginal.Content.NPCs.Penumbra.Penumbra>()) {
-				if (++t.timer % 360 == 0) {
-					p.AddBuff(BuffID.Darkness, 180); Ring(n, n.Center, 16, 6f, 100, HColor.Eclipse, Main.rand.NextFloat(6.28f));
-				}
-			}
-			else if (npc.type == ModContent.NPCType<global::NotOriginal.Content.NPCs.Cartographer.Cartographer>()) {
-				if (++t.timer % 360 == 0) {
-					Beam(n, new Vector2(p.Center.X - 1000f, p.Center.Y), 0f, 120, HColor.Star, 0f, false, 2000f); Beam(n, new Vector2(p.Center.X, p.Center.Y - 1000f), 1.5708f, 120, HColor.Star, 0f, false, 2000f);
-				}
-			}
-			else if (npc.type == ModContent.NPCType<global::NotOriginal.Content.NPCs.Unwritten.TheUnwritten>()) {
-				if (++t.timer % 300 == 0) {
-					for (int i = 0; i < 5; i++) Falling(n, new Vector2(p.Center.X + (i - 2) * 140f, p.Center.Y - 520f), 50, 190, HColor.Holy);
 				}
 			}
 			else if (npc.type == ModContent.NPCType<global::NotOriginal.Content.NPCs.Original.TheOriginal>()) {

@@ -24,7 +24,8 @@ namespace NotOriginal.Content.NPCs.DuneSovereign
 	[AutoloadBossHead]
 	public class DuneSovereign : W6BossBase
 	{
-		private enum Attack { Sandstorm, ScarabPlague, CurseGlyphs, SunJudgment }
+		private enum Attack { Sandstorm, ScarabPlague, CurseGlyphs, SunJudgment, TombSeal }
+		private Vector2 seal; // Tomb Seal centre (server only)
 
 		protected override W6Boss BossId => W6Boss.Sovereign;
 		protected override int MaterialType => ModContent.ItemType<PharaohsGilt>();
@@ -55,7 +56,7 @@ namespace NotOriginal.Content.NPCs.DuneSovereign
 			if (!IsServer) {
 				return; // the server picks the next attack and syncs it
 			}
-			int count = PhaseTwo ? 4 : 3;
+			int count = PhaseTwo ? 5 : 3;
 			SetState(((int)Current + 1) % count);
 		}
 
@@ -77,6 +78,10 @@ namespace NotOriginal.Content.NPCs.DuneSovereign
 				case Attack.Sandstorm: {
 					// Wind blows from the side the Sovereign is on; position is synced, so every client agrees.
 					int wind = NPC.Center.X < player.Center.X ? 1 : -1;
+					// Phase 2: halfway through, the wind turns and he crosses to the other side.
+					if (PhaseTwo && Timer > 120) {
+						wind = -wind;
+					}
 					HoverTo(player.Center + new Vector2(-wind * 360f, -220f), 8f, 0.05f);
 					if (Main.netMode != NetmodeID.Server && Timer < 240 && Vector2.Distance(Main.LocalPlayer.Center, NPC.Center) < 2000f) {
 						Main.LocalPlayer.velocity.X += wind * 0.12f;
@@ -109,6 +114,12 @@ namespace NotOriginal.Content.NPCs.DuneSovereign
 					else if (Timer > 90) {
 						NPC.velocity *= 0.92f;
 					}
+					else if (Timer > 60 && Main.masterMode && Timer % 4 == 0) {
+						// Master Mode: the charge sheds sand blades to both sides.
+						Vector2 side = NPC.velocity.SafeNormalize(Vector2.UnitX).RotatedBy(MathHelper.PiOver2) * 5f;
+						Shoot(NPC.Center, side, ModContent.ProjectileType<HShard>(), 78, HColor.Sand);
+						Shoot(NPC.Center, -side, ModContent.ProjectileType<HShard>(), 78, HColor.Sand);
+					}
 					if (Timer > 130) {
 						Next();
 					}
@@ -126,14 +137,35 @@ namespace NotOriginal.Content.NPCs.DuneSovereign
 
 				case Attack.SunJudgment:
 					HoverTo(player.Center + new Vector2(0, -320f), 6f, 0.05f);
-					if (Timer == 20 || Timer == 90) {
-						float offset = Timer == 20 ? 0f : 100f;
+					if (Timer == 20 || Timer == 90 || (Main.expertMode && Timer == 160)) {
+						float offset = Timer == 20 ? 0f : Timer == 90 ? 100f : 50f;
 						for (int i = -2; i <= 2; i++) {
 							Vector2 top = new Vector2(player.Center.X + i * 200f + offset, player.Center.Y - 900f);
 							Beam(top, MathHelper.PiOver2, 95, HColor.Sand, 0f, false, 1800f);
 						}
 					}
-					if (Timer > 90 + HBeam.Warning + HBeam.Active + 20) {
+					if (Timer > (Main.expertMode ? 160 : 90) + HBeam.Warning + HBeam.Active + 20) {
+						Next();
+					}
+					break;
+				case Attack.TombSeal:
+					// Four lines of sand box the player in. Get out before they light up: then the tomb fills with glyphs.
+					HoverTo(player.Center + new Vector2(0, -360f), 6f, 0.05f);
+					if (Timer == 20) {
+						seal = player.Center;
+						float w = Main.masterMode ? 240f : 300f, h = Main.masterMode ? 190f : 240f;
+						Beam(new Vector2(seal.X - w, seal.Y - 1000f), MathHelper.PiOver2, 90, HColor.Sand, 0f, false, 2000f);
+						Beam(new Vector2(seal.X + w, seal.Y - 1000f), MathHelper.PiOver2, 90, HColor.Sand, 0f, false, 2000f);
+						Beam(new Vector2(seal.X - 1000f, seal.Y - h), 0f, 90, HColor.Sand, 0f, false, 2000f);
+						Beam(new Vector2(seal.X - 1000f, seal.Y + h), 0f, 90, HColor.Sand, 0f, false, 2000f);
+						for (int x = -1; x <= 1; x++) {
+							for (int y = -1; y <= 1; y += 2) {
+								Zone(seal + new Vector2(x * w * 0.62f, y * h * 0.5f), 100f, HBeam.Warning + 20, 95, HColor.Sand);
+							}
+						}
+						SoundEngine.PlaySound(SoundID.Item45, player.Center);
+					}
+					if (Timer > 20 + HBeam.Warning + HBeam.Active + 40) {
 						Next();
 					}
 					break;

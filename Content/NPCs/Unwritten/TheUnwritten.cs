@@ -111,6 +111,11 @@ namespace NotOriginal.Content.NPCs.Unwritten
 							Vector2 top = new Vector2(player.Center.X + i * 180f + offset, player.Center.Y - 1000f);
 							Beam(top, MathHelper.PiOver2, 220, HColor.Holy, 0f, false, 2000f);
 						}
+						if (Main.masterMode) {
+							// Master Mode: two crossing lines of judgment through the player as well.
+							Beam(new Vector2(player.Center.X - 1100f, player.Center.Y - 120f), 0f, 220, HColor.Holy, 0f, false, 2200f);
+							Beam(new Vector2(player.Center.X - 1100f, player.Center.Y + 120f), 0f, 220, HColor.Holy, 0f, false, 2200f);
+						}
 					}
 					if (Timer > 15 + Speed(55) + HBeam.Warning + HBeam.Active + 20) {
 						Next();
@@ -120,7 +125,7 @@ namespace NotOriginal.Content.NPCs.Unwritten
 				case Attack.Prayers:
 					HoverTo(player.Center + new Vector2((float)System.Math.Sin(Timer * 0.03f) * 400f, -260f), 12f, 0.06f);
 					if (Timer % Speed(24) == 0 && Timer < 150) {
-						Fan(NPC.Center, player.Center, 5, 1.3f, 6f, 190, HColor.Holy, 1, false);
+						Fan(NPC.Center, player.Center, Main.masterMode ? 7 : 5, 1.3f, 6f, 190, HColor.Holy, 1, false);
 					}
 					if (Timer > 180) {
 						Next();
@@ -131,8 +136,9 @@ namespace NotOriginal.Content.NPCs.Unwritten
 					NPC.velocity *= 0.92f;
 					if (Timer % 4 == 0 && Timer < 220) {
 						float a = Timer * 0.11f;
-						for (int arm = 0; arm < (Desperate ? 3 : 2); arm++) {
-							float angle = a + MathHelper.TwoPi * arm / (Desperate ? 3 : 2);
+						int arms = (Desperate ? 3 : 2) + (Main.masterMode ? 1 : 0);
+						for (int arm = 0; arm < arms; arm++) {
+							float angle = a + MathHelper.TwoPi * arm / arms;
 							Shoot(NPC.Center, angle.ToRotationVector2() * 6.5f, ModContent.ProjectileType<HOrb>(), 190, HColor.Holy);
 						}
 					}
@@ -145,8 +151,10 @@ namespace NotOriginal.Content.NPCs.Unwritten
 					NPC.velocity *= 0.9f;
 					NPC.alpha = (int)MathHelper.Clamp(NPC.alpha + 8, 0, 230);
 					if (Timer == 30 && IsServer) {
-						for (int i = 0; i < 3; i++) {
-							Vector2 at = player.Center + (MathHelper.TwoPi * i / 3f).ToRotationVector2() * 400f;
+						// Expert: 4 shades; Master Mode: 5.
+						int shades = Main.masterMode ? 5 : Main.expertMode ? 4 : 3;
+						for (int i = 0; i < shades; i++) {
+							Vector2 at = player.Center + (MathHelper.TwoPi * i / shades).ToRotationVector2() * 400f;
 							NPC.NewNPC(NPC.GetSource_FromAI(), (int)at.X, (int)at.Y, ModContent.NPCType<UnwrittenShade>(), 0, NPC.whoAmI);
 						}
 					}

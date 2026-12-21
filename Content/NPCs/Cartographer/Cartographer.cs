@@ -25,7 +25,7 @@ namespace NotOriginal.Content.NPCs.Cartographer
 	[AutoloadBossHead]
 	public class Cartographer : W6BossBase
 	{
-		private enum Attack { Grid, Meridians, Compass }
+		private enum Attack { Grid, Meridians, Compass, Triangulation }
 
 		public const float Cell = 150f;
 
@@ -90,7 +90,7 @@ namespace NotOriginal.Content.NPCs.Cartographer
 
 				case Attack.Meridians:
 					HoverTo(player.Center + new Vector2(380f, -200f), 8f, 0.05f);
-					if (Timer == 15 || Timer == 75) {
+					if (Timer == 15 || Timer == 75 || (Main.expertMode && Timer == 135)) {
 						Vector2 at = player.Center;
 						Beam(at - new Vector2(1300f, 0), 0f, 140, HColor.Star, 0f, false, 2600f);
 						Beam(at - new Vector2(0, 1300f), MathHelper.PiOver2, 140, HColor.Star, 0f, false, 2600f);
@@ -99,7 +99,7 @@ namespace NotOriginal.Content.NPCs.Cartographer
 							Beam(at + new Vector2(1000f, -1000f), MathHelper.Pi - MathHelper.PiOver4, 140, HColor.Star, 0f, false, 2800f);
 						}
 					}
-					if (Timer > 75 + HBeam.Warning + HBeam.Active + 20) {
+					if (Timer > (Main.expertMode ? 135 : 75) + HBeam.Warning + HBeam.Active + 20) {
 						SetState((int)Attack.Compass);
 					}
 					break;
@@ -109,13 +109,34 @@ namespace NotOriginal.Content.NPCs.Cartographer
 					if (Timer == 15) {
 						float start = (player.Center - NPC.Center).ToRotation() + MathHelper.PiOver4;
 						for (int i = 0; i < 4; i++) {
-							Beam(NPC.Center, start + MathHelper.PiOver2 * i, 140, HColor.Star, PhaseTwo ? 0.018f : 0.013f, true, 1300f);
+							// Phase 2: two needles turn one way, two the other.
+							float turn = PhaseTwo ? (i % 2 == 0 ? 0.018f : -0.018f) : 0.013f;
+							Beam(NPC.Center, start + MathHelper.PiOver2 * i, 140, HColor.Star, turn, true, 1300f);
 						}
 					}
 					if (Timer % 30 == 0 && Timer > 30 && Timer < 120) {
 						Ring(NPC.Center, PhaseTwo ? 14 : 10, 5f, 120, HColor.Star, Timer * 0.05f);
 					}
 					if (Timer > 15 + HBeam.Warning + HBeam.Active + 40) {
+						SetState((int)(PhaseTwo ? Attack.Triangulation : Attack.Grid));
+					}
+					break;
+				case Attack.Triangulation:
+					// Phase 2: three survey points around the player are joined by lines, then the inside of the triangle detonates.
+					HoverTo(player.Center + new Vector2(0, -380f), 6f, 0.05f);
+					if (Timer == 20 || (Main.masterMode && Timer == 80)) {
+						float rot = Main.rand.NextFloat(MathHelper.TwoPi);
+						Vector2[] pts = new Vector2[3];
+						for (int i = 0; i < 3; i++) {
+							pts[i] = player.Center + (rot + MathHelper.TwoPi * i / 3f).ToRotationVector2() * 320f;
+						}
+						for (int i = 0; i < 3; i++) {
+							Vector2 a = pts[i], b = pts[(i + 1) % 3];
+							Beam(a, (b - a).ToRotation(), 140, HColor.Star, 0f, false, Vector2.Distance(a, b));
+						}
+						Zone(player.Center, 150f, HBeam.Warning + 20, 150, HColor.Star);
+					}
+					if (Timer > (Main.masterMode ? 80 : 20) + HBeam.Warning + HBeam.Active + 40) {
 						SetState((int)Attack.Grid);
 					}
 					break;
