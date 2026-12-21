@@ -5071,6 +5071,7 @@ Items: {
 			[+] Bellringer, Harmonic Repeater, Score of Hours, Metronome Lash or Resonant Attunement
 			Crafting also needs all 3 Resonant keys in your inventory (not used up):
 			[+] Ember Tuning Fork, Drowned Hymnal, Frozen Echo
+			'The note the Gear hums as it turns'
 			'''
 	}
 
@@ -5115,6 +5116,7 @@ Items: {
 			[+] Final Chapter, Redacted Rifle, Last Edition, Bookbinder's Lash or Recorded Attunement
 			Crafting also needs all 3 Recorded keys in your inventory (not used up):
 			[+] Mirage Page, Annotated Index, Royal Seal
+			'The last thing written before the God left'
 			'''
 	}
 
@@ -5148,6 +5150,7 @@ Items: {
 			[+] Mothwing Scythe, Sporestorm Bow, Overgrowth Codex, Mothsilk Lash or Wild Attunement
 			Crafting also needs both Wild keys in your inventory (not used up):
 			[+] Spore Heart, Moss Heartstone
+			'What grew when no one was designing it'
 			'''
 	}
 
@@ -5713,92 +5716,117 @@ Items: {
 
 NPCs: {
 	Rootwarden.DisplayName: The Rootwarden
+	Rootwarden.Lore.Spawn: Someone walks the first forest. God? My function is to guard. I will guard.
+	Rootwarden.Lore.Death: Guarded... until the end. Did I do it right?
 
 	Mimesis: {
 		DisplayName: Mimesis, the Hollow Reflection
 
 		Dialogue: {
-			Spawn: You came all this way hoping to find something new?
-			Phase2: Everything you have, I have already seen.
-			Phase3: Then show me something I have not seen. Be original.
-			Death: ...So that is what it feels like.
+			Spawn: You came back, God. While you were gone, I copied you.
+			Phase2: Everything you do, I have already done. I learned it from you.
+			Phase3: Show me something I have not seen. Show me something original.
+			Death: ...So that is what an original feels like.
 		}
 	}
 
 	GloomcapSovereign.DisplayName: Gloomcap Sovereign
+	GloomcapSovereign.Lore.Spawn: My subjects, bow. God is here.
+	GloomcapSovereign.Lore.Death: The spores will grow again. They always copy.
 	CantorOfTheDeep.DisplayName: Cantor of the Deep
+	CantorOfTheDeep.Lore.Spawn: I sing your song, God. It is the only one I know.
+	CantorOfTheDeep.Lore.Death: ...The song ends here.
 
 	Archivist: {
 		DisplayName: The Archivist
 
 		Dialogue: {
-			Spawn: You wish to borrow something? Everything here is a copy.
-			Phase2: I remember everything you just did. Let me read it back to you.
-			Desperate: Then let it all burn. Nothing here was ever the original anyway.
-			Death: ...Finally, a page I have never read.
+			Spawn: You returned. I kept the records, as you wanted. Every page is a copy.
+			Phase2: I remember everything you just did. I will write it down for you.
+			Desperate: Then let it all burn. None of these pages were ever the first.
+			Death: ...A page I have never read. Thank you, God.
 		}
 	}
 
 	Cinderbell.DisplayName: Cinderbell
+	Cinderbell.Lore.Spawn: I rang for judgement and no one came. Now you came.
+	Cinderbell.Lore.Death: The last toll... is yours.
 	Rimeheart.DisplayName: Rimeheart
+	Rimeheart.Lore.Spawn: This winter is only an echo. You are the storm, God.
+	Rimeheart.Lore.Death: The storm... has passed.
 
 	StarfallHerald: {
 		DisplayName: Starfall Herald
 
 		Dialogue: {
-			Spawn: I carry word from the stars. You will not like it.
-			Phase2: Then let the sky itself repeat the message.
-			Desperate: Then hear the last of it. Every star I have left is falling for you.
-			Death: ...The message... was always yours to write.
+			Spawn: I carry one message. It is for you, God. It was always for you.
+			Phase2: The sky repeats it. Listen.
+			Desperate: Every star I have left falls for you. Read them.
+			Death: ...The message... was never mine to finish.
 		}
 	}
 
 	MirageMatriarch.DisplayName: Mirage Matriarch
+	MirageMatriarch.Lore.Spawn: I show travellers what they want to see. What does God want to see?
+	MirageMatriarch.Lore.Death: I forgot my face. You never gave me one.
 	Refractor.DisplayName: Refractor
+	Refractor.Lore.Spawn: I break your light into colours. It is all I can do.
+	Refractor.Lore.Death: White again. As you made it.
 
 	TheOriginal: {
 		DisplayName: The Original
 
 		Dialogue: {
-			Spawn: So. You have met all of my copies.
-			Phase2: Every one of them learned from me. Watch.
-			Phase3: Nothing you have is new. Not even this.
-			Death: ...Then you are the first. Make something of it.
+			Spawn: You are back. We were the first try. Judge us.
+			Phase2: Every one of them was copied from me. I was copied from nothing.
+			Phase3: Nothing here is new. Not even this. Was it enough?
+			Death: ...Then that is the verdict. We were not enough. Make something better.
 		}
 	}
 
 	Burrowmother.DisplayName: Burrowmother
+	Burrowmother.Lore.Spawn: God walks above my nest. My function is to keep the brood.
+	Burrowmother.Lore.Death: The brood... keep them...
 
 	Lanternkeeper: {
 		DisplayName: The Lanternkeeper
 
 		Dialogue: {
-			Spawn: Who walks the dark without a light?
-			Phase: The wick burns lower. So will you.
-			Death: The lantern goes out... keep it burning for me.
+			Spawn: God? I kept the light on. You said you would come back.
+			Phase: The wick burns lower. Show me you are real.
+			Death: The lantern goes out... I waited long enough.
 		}
 	}
 
 	VerdantColossus.DisplayName: Verdant Colossus
+	VerdantColossus.Lore.Spawn: The jungle grew over me while I waited. I am awake now, God.
+	VerdantColossus.Lore.Death: Return me... to the stone.
 
 	SerMirrin: {
 		DisplayName: Ser Mirrin, the Echo Duelist
 
 		Dialogue: {
-			Spawn: Draw. I'll answer in kind.
-			Phase: Good. Now I'm taking you seriously.
+			Spawn: God. I was made to duel. Test me.
+			Phase: Good. That is how you fight. I fight that way too.
 			Parry: Too eager!
-			Death: A fine duel... I yield.
+			Death: I yield... Was I a good copy?
 		}
 	}
 
 	ClockworkTick: {
 		DisplayName: Tick
+		Lore: {
+			Spawn: Tick. Tock. We kept time for you, God. Every beat.
+			Death: Tick... stops.
+		}
 		BossChecklistIntegration.EntryName: Clockwork
 	}
 
 	ClockworkTock.DisplayName: Tock
+	ClockworkTock.Lore.Death: Tock... keeps no more time.
 	Heartbloom.DisplayName: Heartbloom
+	Heartbloom.Lore.Spawn: A heart fell here, and I grew from it. Was it yours, God?
+	Heartbloom.Lore.Death: I wilt... and grow again.
 	PollenPod.DisplayName: Pollen Pod
 	HangingLantern.DisplayName: Hanging Lantern
 
@@ -5806,8 +5834,8 @@ NPCs: {
 		DisplayName: The Dune Sovereign
 
 		Dialogue: {
-			Spawn: Kneel before the sand.
-			Phase: The sun itself serves me!
+			Spawn: God returns to my court. My function is to rule. Watch me rule.
+			Phase: The sun serves me. You made the sun. Do you see?
 			Death: My kingdom... was only ever sand.
 		}
 	}
@@ -5816,9 +5844,9 @@ NPCs: {
 		DisplayName: Penumbra, the Eclipse Moth
 
 		Dialogue: {
-			Spawn: Day and night, both at once. Choose where to stand.
-			Phase: The eclipse deepens.
-			Death: The light... comes back...
+			Spawn: You made me to stand between day and night. Choose where you stand.
+			Phase: The eclipse deepens. Is this what you wanted?
+			Death: The light... comes back... it always does.
 		}
 	}
 
@@ -5826,8 +5854,8 @@ NPCs: {
 		DisplayName: The Cartographer
 
 		Dialogue: {
-			Spawn: I have mapped every step you will take.
-			Phase: You were not on my map.
+			Spawn: God. I mapped all of it while you were gone. Every step you take is already drawn.
+			Phase: You were not on my map. You never were.
 			Death: Then the world is bigger than I drew it.
 		}
 	}
@@ -5836,11 +5864,11 @@ NPCs: {
 		DisplayName: The Unwritten
 
 		Dialogue: {
-			Spawn: You prayed, and kept praying. Very well. I have come down.
-			Abandon: I left this land once. I can leave it again.
-			Return: You are still here. Stubborn, like the ones who built my world.
-			LastPrayer: You built my creation and asked me to look. I am looking now.
-			Death: So this is what they made in my absence... Forgive me.
+			Spawn: We could not wait any longer. So we wrote our God ourselves. I am that God.
+			Abandon: Leaving is what a God does. I learned it from you.
+			Return: You are still here. The real one never stayed this long.
+			LastPrayer: I am only a copy of a prayer. But I will still be answered.
+			Death: ...Forgive us. We only knew how to copy.
 		}
 	}
 
@@ -6985,13 +7013,13 @@ Bestiary: {
 	Mimesis: It watched every battle you fought and learned them all. It has never had a single original thought.
 	GloomcapSovereign: It grew from the first spore to drift into the glowing caves, and it considers every mushroom down there one of its subjects.
 	CantorOfTheDeep: Sailors who hear its song swear it is in their own voice. They are right.
-	Archivist: The Dungeon's librarian. It has copied every book ever written there, and it writes nothing of its own.
+	Archivist: The Dungeon's librarian. It has copied every book ever written there for the day the True God comes back to read them. It writes nothing of its own.
 	Cinderbell: A bell cast in the Underworld to call the damned to judgement. Nobody answered, so it went looking for them.
 	Rimeheart: The frozen heart of a long winter. Every sound it makes is the echo of a storm that already passed.
 	StarfallHerald: It brings the same message to every world it visits. No one has ever let it finish.
 	MirageMatriarch: She has shown so many travellers what they wanted to see that she has forgotten what she looks like herself.
 	Refractor: A prism that grew a will. Everything it shoots is only light, broken into colours, and it all still hurts.
-	TheOriginal: Every guardian, every echo, every reflection in this world was copied from it. It has been waiting a very long time for someone to notice.
+	TheOriginal: The first thing the Everchanging Gear ever turned out. Every guardian, echo and reflection in this land was copied from it. It has waited a very long time to be judged.
 	Burrowmother: A mother mole the size of a cart. She tunnels under her prey and keeps her brood close.
 	Lanternkeeper: A ghost that still carries the lantern it was buried with, looking for someone to light the way for.
 	VerdantColossus: The jungle grew around an old stone giant until it could not tell where the stone ended.
@@ -7001,8 +7029,8 @@ Bestiary: {
 	Heartbloom: A flower that took root in a fallen heart. Its pods keep it safe.
 	DuneSovereign: A pharaoh whose kingdom sank beneath the sand. He still holds court.
 	Penumbra: A moth that lives at the edge of an eclipse, where light and shadow meet.
-	Cartographer: It mapped the whole world, and then began to redraw it.
-	TheUnwritten: The god the old builders prayed to. It turned away from this land long ago.
+	Cartographer: It mapped the whole empty land the True God left behind, and then began to redraw it, hoping a better map would be noticed.
+	TheUnwritten: When the True God did not return, the residents tried to write a new one. They could only copy, so the god they wrote is an imitation, and it was never finished.
 	SaplingSprite: A seedling that woke up before it learned to stand. It throws seeds at anything taller than it.
 	MossbackBeetle: Its shell is mostly moss by now. Hit it from behind; the front is far tougher than it looks.
 	Burrowling: A Burrowmother's pup. It hops out of the dirt to see who's walking on its roof.
@@ -7040,8 +7068,8 @@ Bestiary: {
 	CartographSentry: A marker the Cartographer left behind. It defends its square of the map.
 	MirrorShade: A reflection that walked out of the mirror and kept walking.
 	ShatteredEcho: Break it, and there are two. That is how echoes work.
-	UnwrittenAcolyte: One who still prays to the Unwritten, and expects an answer.
-	FallenSeraph: A servant of the god who abandoned this land. It fell when its god turned away.
+	UnwrittenAcolyte: One who prays to the Unwritten, the god the residents wrote for themselves, and still expects an answer.
+	FallenSeraph: Made by the Gear to serve a God who never came back. It fell while it was still waiting.
 	EchoKnight: The echo of a knight who never stopped fighting. It lunges at anything that comes too close.
 }
 

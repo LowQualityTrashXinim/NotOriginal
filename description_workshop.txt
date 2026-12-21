@@ -1,11 +1,18 @@
 Not Original: everything here is an echo of something older.
 
+Long ago, the True God grew tired of tending the Everlasting universe and made a small land to try out new ideas. They gave the Everchanging Gear a second turning and let it run. The residents it turned out worshipped their maker, but none of the prototypes measured up, and the True God left this land to an empty silence. Born of the Gear and not of the God's own hand, the residents can only copy, never create.
+
+Then you arrive. The most powerful of them believe the True God has come back at last. They were made to be tested, and now someone has to give them the judgement they were promised.
+
 Content:
-- 11 bosses: the Rootwarden, Gloomcap Sovereign, Mirage Matriarch, Cinderbell, Cantor of the Deep, Refractor, Rimeheart, the Archivist, the Starfall Herald, Mimesis, and the final boss, the Original
-- 80 weapons, 20 for each class, from the very start of the game to the very end
+- 20 bosses from early pre-Hardmode to past the Moon Lord, each with an abandoned shrine marked on the world map, a summon item that tells you where and when to fight, and its own Expert and Master Mode changes
+- Three progression lines (Resonant, Recorded and Wild): each boss drops the key to the next, and finishing a line unlocks a weapon for every class and a new Resonance perk
+- 292 weapons, 73 for each class
+- 176 accessories, including 47 combos made at the Tinkerer's Workshop
 - 12 armor sets, including class sets for every class
-- 15 potions with unusual effects, from echolocation and blinking to bounties and rocket-jumping
-- 20 accessories with mechanics of their own
+- Around 40 potions with unusual effects, from echolocation and blinking to bounties and rocket-jumping
 - Boss Checklist support
 
-How to start: craft an Ancient Acorn (5 Acorns, 20 Wood, 1 Daybloom at a Work Bench) and use it in the forest during the day.
+How to start: craft an Ancient Acorn (5 Acorns, 20 Wood and 2 Rootknots from the forest's creatures, at a Work Bench) and use it in the forest during the day.
+
+Land of Original is a side story to Everlasting, a mod in the works.
