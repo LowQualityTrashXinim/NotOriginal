@@ -40,6 +40,9 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 	{
 		protected override int BuffType => ModContent.BuffType<ConstellationBuff>();
 
+		// Minions only deal contact damage when this returns true (tModLoader's default is false).
+		public override bool MinionContactDamage() => true;
+
 		public override string Texture => "NotOriginal/Content/Projectiles/HOrb";
 
 		public override void SetDefaults() {

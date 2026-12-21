@@ -40,6 +40,9 @@ namespace NotOriginal.Content.Items.Weapons.Summon
 	{
 		protected override int BuffType => ModContent.BuffType<DragonflyBuff>();
 
+		// Minions only deal contact damage when this returns true (tModLoader's default is false).
+		public override bool MinionContactDamage() => true;
+
 		public override void SetStaticDefaults() {
 			base.SetStaticDefaults();
 			Main.projFrames[Type] = 2;
