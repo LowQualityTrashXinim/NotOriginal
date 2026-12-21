@@ -1167,14 +1167,6 @@ Items: {
 			'''
 	}
 
-	Overgrowth: {
-		DisplayName: Overgrowth
-		Tooltip:
-			'''
-			Hitting an enemy makes a vine erupt from the ground under it, dealing 60% of the hit's damage (max 3 vines)
-			Hitting one enemy with 3 vines within 2s Snares it in place for 1s
-			'''
-	}
 
 	Epilogue: {
 		DisplayName: Epilogue
@@ -1937,14 +1929,6 @@ Items: {
 			'''
 	}
 
-	GravityWell: {
-		DisplayName: Gravity Well
-		Tooltip:
-			'''
-			Open a black hole at your cursor for 4s
-			It pulls in non-boss enemies and crushes everything inside, dealing 33% weapon damage
-			'''
-	}
 
 	ShardStorm: {
 		DisplayName: Shard Storm
@@ -5712,9 +5696,1189 @@ Items: {
 			Once per second, an enemy projectile within 4 tiles has a 1 in 3 chance to collapse and vanish
 			'''
 	}
+
+	Fireball: {
+		DisplayName: Fireball
+		Tooltip:
+			'''
+			Shoot a fireball at your cursor that explodes on impact, dealing {0} damage to enemies within 4 tiles
+			(CD: 10s)
+			'''
+	}
+
+	FrostOrb: {
+		DisplayName: Frost Orb
+		Tooltip:
+			'''
+			Shoot a homing frost orb that bursts on impact, dealing {0} damage to enemies within 3 tiles and Chilling them
+			(CD: 10s)
+			'''
+	}
+
+	InkBomb: {
+		DisplayName: Ink Bomb
+		Tooltip:
+			'''
+			Lob an ink bomb that bursts where it lands, dealing {0} damage to enemies within 5 tiles and Inking them
+			(CD: 12s)
+			'''
+	}
+
+	StarSpread: {
+		DisplayName: Star Spread
+		Tooltip:
+			'''
+			Shoot 5 stars in a fan, each dealing {0} damage
+			(CD: 8s)
+			'''
+	}
+
+	HolyLance: {
+		DisplayName: Holy Lance
+		Tooltip:
+			'''
+			Fire a lance of light toward your cursor (up to 40 tiles, stopped by walls), dealing {0} damage to every enemy on its path
+			(CD: 8s)
+			'''
+	}
+
+	ChainLightning: {
+		DisplayName: Chain Lightning
+		Tooltip:
+			'''
+			Lightning leaps from you to the nearest enemy, then jumps between up to 5 enemies within 20 tiles
+			The first strike deals {0} damage; each jump deals 85% of the last
+			(CD: 9s)
+			'''
+	}
+
+	Meteor: {
+		DisplayName: Meteor
+		Tooltip:
+			'''
+			Call a meteor down on your cursor, dealing {0} damage to enemies within 6 tiles
+			(CD: 15s)
+			'''
+	}
+
+	Starfall: {
+		DisplayName: Starfall
+		Tooltip:
+			'''
+			8 stars fall around your cursor, each dealing {0} damage to enemies within 2 tiles
+			(CD: 14s)
+			'''
+	}
+
+	Blizzard: {
+		DisplayName: Blizzard
+		Tooltip:
+			'''
+			12 ice shards fall around your cursor, each dealing {0} damage and Chilling enemies
+			(CD: 14s)
+			'''
+	}
+
+	BoneNova: {
+		DisplayName: Bone Nova
+		Tooltip:
+			'''
+			12 bones fly out from you in every direction, each dealing {0} damage
+			(CD: 9s)
+			'''
+	}
+
+	PetalStorm: {
+		DisplayName: Petal Storm
+		Tooltip:
+			'''
+			Release 10 homing petals, each dealing {0} damage
+			(CD: 12s)
+			'''
+	}
+
+	VoidOrb: {
+		DisplayName: Void Orb
+		Tooltip:
+			'''
+			Release a slow void orb that passes through every enemy it touches, dealing {0} damage to each
+			(CD: 14s)
+			'''
+	}
+
+	Thunderclap: {
+		DisplayName: Thunderclap
+		Tooltip:
+			'''
+			Lightning strikes the 3 enemies nearest your cursor (within 30 tiles), dealing {0} damage to each
+			(CD: 12s)
+			'''
+	}
+
+	Moonbeam: {
+		DisplayName: Moonbeam
+		Tooltip:
+			'''
+			A beam of moonlight strikes down through your cursor, dealing {0} damage to every enemy in it
+			(CD: 10s)
+			'''
+	}
+
+	NoteVolley: {
+		DisplayName: Note Volley
+		Tooltip:
+			'''
+			Play 6 homing notes, each dealing {0} damage
+			(CD: 9s)
+			'''
+	}
+
+	FrostSpirits: {
+		DisplayName: Frost Spirits
+		Tooltip:
+			'''
+			4 frost spirits circle you for 8s, each dealing {0} damage on contact and Chilling enemies
+			(CD: 20s)
+			'''
+	}
+
+	FlameWheel: {
+		DisplayName: Flame Wheel
+		Tooltip:
+			'''
+			6 flames circle you for 6s, each dealing {0} damage on contact and setting enemies On Fire!
+			(CD: 18s)
+			'''
+	}
+
+	RadiantTower: {
+		DisplayName: Radiant Tower
+		Tooltip:
+			'''
+			Raise a radiant tower at your cursor for 10s
+			Every 0.5s it deals {0} damage to enemies within 7 tiles
+			(CD: 25s)
+			'''
+	}
+
+	Singularity: {
+		DisplayName: Singularity
+		Tooltip:
+			'''
+			Open a gravity well at your cursor for 4s that pulls non-boss enemies in
+			When it closes, it collapses, dealing {0} damage to enemies within 7 tiles
+			(CD: 18s)
+			'''
+	}
+
+	Execution: {
+		DisplayName: Execution
+		Tooltip:
+			'''
+			Your next hit within 5s deals {0} extra damage
+			(CD: 12s)
+			'''
+	}
+
+	StrikeSpell: {
+		DisplayName: Strike Spell
+		Tooltip:
+			'''
+			Your next 5 hits within 10s each deal {0} extra damage
+			(CD: 15s)
+			'''
+	}
+
+	Ignite: {
+		DisplayName: Ignite
+		Tooltip:
+			'''
+			Set every enemy within 20 tiles ablaze (Hellfire for 5s) and burst around you, dealing {0} damage to enemies within 6 tiles
+			(CD: 15s)
+			'''
+	}
+
+	Flashfreeze: {
+		DisplayName: Flashfreeze
+		Tooltip:
+			'''
+			Chill every enemy within 20 tiles and inflict Frostbite for 4s, then burst around you, dealing {0} damage to enemies within 6 tiles
+			(CD: 16s)
+			'''
+	}
+
+	Hex: {
+		DisplayName: Hex
+		Tooltip:
+			'''
+			Curse every enemy within 25 tiles for 8s:
+			[-] Ichor (-15 defense)
+			[-] Betsy's Curse (-40 defense)
+			(CD: 20s)
+			'''
+	}
+
+	MarkOfDeath: {
+		DisplayName: Mark of Death
+		Tooltip:
+			'''
+			Mark the enemy nearest your cursor for 10s
+			[+] Your hits on it deal x1.3 damage
+			(CD: 15s)
+			'''
+	}
+
+	PiercingArrow: {
+		DisplayName: Piercing Arrow
+		Tooltip:
+			'''
+			Shoot a fast arrow of force that pierces up to 10 enemies, dealing {0} damage to each
+			(CD: 8s)
+			'''
+	}
+
+	Boomerang: {
+		DisplayName: Boomerang Blade
+		Tooltip:
+			'''
+			Throw a blade that flies out and returns along the same path, hitting enemies both ways for {0} damage
+			(CD: 8s)
+			'''
+	}
+
+	BlinkBolt: {
+		DisplayName: Blink Bolt
+		Tooltip:
+			'''
+			Shoot a bolt that vanishes and reappears behind the nearest enemy, dealing {0} damage
+			(CD: 9s)
+			'''
+	}
+
+	Comet: {
+		DisplayName: Comet
+		Tooltip:
+			'''
+			Shoot a comet that keeps speeding up and explodes on impact, dealing {0} damage to enemies within 4 tiles
+			(CD: 12s)
+			'''
+	}
+
+	LunarCross: {
+		DisplayName: Lunar Cross
+		Tooltip:
+			'''
+			Two lines of moonlight cross at your cursor, one across and one down, each dealing {0} damage to every enemy in it
+			(CD: 14s)
+			'''
+	}
+
+	SolarFlare: {
+		DisplayName: Solar Flare
+		Tooltip:
+			'''
+			3 rays of sunfire fan out toward your cursor (up to 30 tiles), each dealing {0} damage to every enemy on it
+			(CD: 12s)
+			'''
+	}
+
+	Earthsplitter: {
+		DisplayName: Earthsplitter
+		Tooltip:
+			'''
+			The ground erupts in a line toward your cursor: 6 bursts, each dealing {0} damage to enemies within 2 tiles
+			(CD: 12s)
+			'''
+	}
+
+	BrambleSnare: {
+		DisplayName: Bramble Snare
+		Tooltip:
+			'''
+			Brambles burst at your cursor, dealing {0} damage to enemies within 5 tiles
+			The thicket stays for 5s, Poisoning and Venoming enemies inside
+			(CD: 14s)
+			'''
+	}
+
+	Overload: {
+		DisplayName: Overload
+		Tooltip:
+			'''
+			Pay 10% of your current life to release a surge around you, dealing {0} damage to enemies within 9 tiles
+			(CD: 20s)
+			'''
+	}
+
+	BloodPact: {
+		DisplayName: Blood Pact
+		Tooltip:
+			'''
+			Pay 25% of your current life
+			For 8s:
+			[+] +50% damage
+			(CD: 30s)
+			'''
+	}
+
+	Berserk: {
+		DisplayName: Berserk
+		Tooltip:
+			'''
+			For 6s:
+			[+] +40% damage
+			[+] +20% attack speed
+			[-] -20 defense
+			(CD: 30s)
+			'''
+	}
+
+	Precision: {
+		DisplayName: Precision
+		Tooltip:
+			'''
+			For 4s:
+			[+] Every hit is a critical hit
+			(CD: 40s)
+			'''
+	}
+
+	ThousandCuts: {
+		DisplayName: Thousand Cuts
+		Tooltip:
+			'''
+			20 blades burst out around your cursor and seek nearby enemies, each dealing {0} damage
+			(CD: 15s)
+			'''
+	}
+
+	Executioner: {
+		DisplayName: Executioner
+		Tooltip:
+			'''
+			For 10s:
+			[+] Hits on enemies below 25% life deal x1.5 damage
+			(CD: 25s)
+			'''
+	}
+
+	Kindling: {
+		DisplayName: Kindling
+		Tooltip:
+			'''
+			For 10s:
+			[+] Your hits inflict Hellfire for 3s
+			(CD: 20s)
+			'''
+	}
+
+	Frostbite: {
+		DisplayName: Frostbite
+		Tooltip:
+			'''
+			For 10s:
+			[+] Your hits Chill enemies for 2s
+			(CD: 20s)
+			'''
+	}
+
+	Venomtip: {
+		DisplayName: Venomtip
+		Tooltip:
+			'''
+			For 10s:
+			[+] Your hits inflict Venom for 3s
+			(CD: 20s)
+			'''
+	}
+
+	Resonance: {
+		DisplayName: Resonance
+		Tooltip:
+			'''
+			For 8s:
+			[+] Your hits have a 1 in 3 chance to echo for 33% of their damage
+			(CD: 25s)
+			'''
+	}
+
+	Focus: {
+		DisplayName: Focus
+		Tooltip:
+			'''
+			For 10s:
+			[+] +15% critical strike chance
+			(CD: 25s)
+			'''
+	}
+
+	Frenzy: {
+		DisplayName: Frenzy
+		Tooltip:
+			'''
+			For 8s:
+			[+] +25% attack speed
+			(CD: 25s)
+			'''
+	}
+
+	PrismRay: {
+		DisplayName: Prism Ray
+		Tooltip:
+			'''
+			Fire 3 rays (red, green and blue) toward your cursor (up to 35 tiles), each dealing {0} damage to every enemy on it
+			(CD: 12s)
+			'''
+	}
+
+	HealingField: {
+		DisplayName: Healing Field
+		Tooltip:
+			'''
+			Create a healing field around you for 10s
+			While you stand in it, heal 2% of your maximum life every second
+			(CD: 30s)
+			'''
+	}
+
+	Mend: {
+		DisplayName: Mend
+		Tooltip:
+			'''
+			Heal 20% of your maximum life
+			(CD: 30s)
+			'''
+	}
+
+	SecondWind: {
+		DisplayName: Second Wind
+		Tooltip:
+			'''
+			Heal 10% of your maximum life
+			For 10s:
+			[+] +8 life regeneration per second
+			(CD: 40s)
+			'''
+	}
+
+	Ward: {
+		DisplayName: Ward
+		Tooltip:
+			'''
+			For 6s:
+			[+] Take 25% less damage
+			(CD: 30s)
+			'''
+	}
+
+	Evasion: {
+		DisplayName: Evasion
+		Tooltip:
+			'''
+			Within the next 15s, the next hit you would take is dodged
+			(CD: 25s)
+			'''
+	}
+
+	Protection: {
+		DisplayName: Protection
+		Tooltip:
+			'''
+			Within the next 15s, the next hit you take deals only 1 damage
+			(CD: 30s)
+			'''
+	}
+
+	Invincibility: {
+		DisplayName: Invincibility
+		Tooltip:
+			'''
+			For 2s:
+			[+] You can't be hit
+			(CD: 60s)
+			'''
+	}
+
+	Barrier: {
+		DisplayName: Barrier
+		Tooltip:
+			'''
+			Raise a barrier around you for 6s
+			Enemy projectiles that enter it (within 6 tiles) are destroyed
+			(CD: 35s)
+			'''
+	}
+
+	Purify: {
+		DisplayName: Purify
+		Tooltip:
+			'''
+			Remove every debuff you can remove
+			(CD: 20s)
+			'''
+	}
+
+	ThornMantle: {
+		DisplayName: Thorn Mantle
+		Tooltip:
+			'''
+			For 10s:
+			[+] Enemies that hit you take the damage you took
+			(CD: 25s)
+			'''
+	}
+
+	Stoneskin: {
+		DisplayName: Stoneskin
+		Tooltip:
+			'''
+			For 8s:
+			[+] +25 defense
+			[+] Immune to knockback
+			[-] -30% movement speed
+			(CD: 25s)
+			'''
+	}
+
+	Sanctuary: {
+		DisplayName: Sanctuary
+		Tooltip:
+			'''
+			Create a sanctuary around you for 8s
+			While you stand in it:
+			[+] Take 30% less damage
+			[+] +4 life regeneration per second
+			(CD: 40s)
+			'''
+	}
+
+	FrostArmor: {
+		DisplayName: Frost Armor
+		Tooltip:
+			'''
+			For 10s:
+			[+] +10 defense
+			[+] Enemies that hit you are Chilled for 3s
+			(CD: 25s)
+			'''
+	}
+
+	ManaShield: {
+		DisplayName: Mana Shield
+		Tooltip:
+			'''
+			For 10s:
+			[+] Half of the damage you take is paid with mana instead, while you have mana
+			(CD: 30s)
+			'''
+	}
+
+	LastStand: {
+		DisplayName: Last Stand
+		Tooltip:
+			'''
+			For 15s:
+			[+] A hit that would kill you leaves you at 1 life instead (once)
+			(CD: 90s)
+			'''
+	}
+
+	Lifesteal: {
+		DisplayName: Lifesteal
+		Tooltip:
+			'''
+			For 8s:
+			[+] Your hits heal you 1 life (up to 6 per second)
+			(CD: 30s)
+			'''
+	}
+
+	AbsorbShield: {
+		DisplayName: Absorb Shield
+		Tooltip:
+			'''
+			For 10s:
+			[+] A shield absorbs damage equal to 20% of your maximum life
+			(CD: 30s)
+			'''
+	}
+
+	Repel: {
+		DisplayName: Repel
+		Tooltip:
+			'''
+			Blast non-boss enemies within 10 tiles away from you, dealing {0} damage
+			(CD: 15s)
+			'''
+	}
+
+	CounterStance: {
+		DisplayName: Counter Stance
+		Tooltip:
+			'''
+			For 3s, the next hit you would take is blocked
+			Blocking it strikes back, dealing {0} damage to enemies within 7 tiles
+			(CD: 12s)
+			'''
+	}
+
+	IceBlock: {
+		DisplayName: Ice Block
+		Tooltip:
+			'''
+			Freeze yourself in ice for 2s: you can't move and can't be hit
+			Then heal 15% of your maximum life
+			(CD: 45s)
+			'''
+	}
+
+	CrystalSkin: {
+		DisplayName: Crystal Skin
+		Tooltip:
+			'''
+			Within the next 15s, the next 3 hits you take deal 50% less damage
+			(CD: 25s)
+			'''
+	}
+
+	WardingRune: {
+		DisplayName: Warding Rune
+		Tooltip:
+			'''
+			Draw a rune at your cursor for 10s
+			Enemy projectiles that enter it (within 9 tiles) are destroyed
+			(CD: 40s)
+			'''
+	}
+
+	VampiricPylon: {
+		DisplayName: Vampiric Pylon
+		Tooltip:
+			'''
+			Place a vampiric pylon at your cursor for 8s
+			Every 0.5s it deals {0} damage to enemies within 6 tiles, and heals you a quarter of that while you stand within its range
+			(CD: 25s)
+			'''
+	}
+
+	HolyNova: {
+		DisplayName: Holy Nova
+		Tooltip:
+			'''
+			Burst with light, dealing {0} damage to enemies within 8 tiles, and heal 10% of your maximum life
+			(CD: 30s)
+			'''
+	}
+
+	FlameShield: {
+		DisplayName: Flame Shield
+		Tooltip:
+			'''
+			For 6s:
+			[+] +10 defense
+			[+] 4 flames circle you, each dealing {0} damage on contact
+			(CD: 25s)
+			'''
+	}
+
+	Obsidian: {
+		DisplayName: Obsidian Ward
+		Tooltip:
+			'''
+			Gain Obsidian Skin (immune to lava and burning) and Warmth (cold resistance) for 120s
+			(CD: 20s)
+			'''
+	}
+
+	Leap: {
+		DisplayName: Leap
+		Tooltip:
+			'''
+			For 2s:
+			[+] +300% jump speed
+			(CD: 2s)
+			'''
+	}
+
+	Blink: {
+		DisplayName: Blink
+		Tooltip:
+			'''
+			Teleport to your cursor (up to 30 tiles away, needs room to stand)
+			(CD: 6s)
+			'''
+	}
+
+	Dash: {
+		DisplayName: Dash
+		Tooltip:
+			'''
+			Dash toward your cursor
+			(CD: 3s)
+			'''
+	}
+
+	Recall: {
+		DisplayName: Recall
+		Tooltip:
+			'''
+			Return to your spawn point
+			(CD: 60s)
+			'''
+	}
+
+	Rocket: {
+		DisplayName: Rocket
+		Tooltip:
+			'''
+			Launch yourself high into the air
+			You take no fall damage for 5s
+			(CD: 5s)
+			'''
+	}
+
+	Feather: {
+		DisplayName: Feather
+		Tooltip:
+			'''
+			Gain Featherfall for 60s
+			(CD: 10s)
+			'''
+	}
+
+	GravityFlip: {
+		DisplayName: Gravity Flip
+		Tooltip:
+			'''
+			Gain Gravitation (flip gravity with Up) for 30s
+			(CD: 10s)
+			'''
+	}
+
+	WaterWalk: {
+		DisplayName: Tidecaller
+		Tooltip:
+			'''
+			Gain Water Walking, Flipper and Gills for 120s
+			(CD: 10s)
+			'''
+	}
+
+	Lantern: {
+		DisplayName: Lantern
+		Tooltip:
+			'''
+			Gain Shine and Night Owl for 180s
+			(CD: 10s)
+			'''
+	}
+
+	Spelunk: {
+		DisplayName: Spelunk
+		Tooltip:
+			'''
+			Gain Spelunker (see ores and treasure) for 120s
+			(CD: 20s)
+			'''
+	}
+
+	HuntersSight: {
+		DisplayName: Hunter's Sight
+		Tooltip:
+			'''
+			Gain Hunter and Dangersense for 120s
+			(CD: 20s)
+			'''
+	}
+
+	Swiftness: {
+		DisplayName: Swiftness
+		Tooltip:
+			'''
+			Gain Swiftness (+25% movement speed) for 60s
+			(CD: 15s)
+			'''
+	}
+
+	Miner: {
+		DisplayName: Miner
+		Tooltip:
+			'''
+			Gain Mining (+25% mining speed) and Builder (faster building, more reach) for 120s
+			(CD: 20s)
+			'''
+	}
+
+	Excavate: {
+		DisplayName: Excavate
+		Tooltip:
+			'''
+			Dig out soft blocks (dirt, stone, sand, mud, snow, ice, clay, silt, slush, ash and their grasses) within 3 tiles of your cursor
+			Ores and bricks are left alone
+			(CD: 2s)
+			'''
+	}
+
+	Lucky: {
+		DisplayName: Lucky Draw
+		Tooltip:
+			'''
+			Gain Lucky (more luck) for 120s
+			(CD: 30s)
+			'''
+	}
+
+	Angler: {
+		DisplayName: Angler's Card
+		Tooltip:
+			'''
+			Gain Fishing, Sonar and Crate for 180s
+			(CD: 30s)
+			'''
+	}
+
+	Calm: {
+		DisplayName: Calm
+		Tooltip:
+			'''
+			Gain Calm (fewer enemies spawn) for 180s
+			(CD: 20s)
+			'''
+	}
+
+	Hover: {
+		DisplayName: Hover
+		Tooltip:
+			'''
+			For 4s:
+			[+] You float, falling very slowly
+			(CD: 10s)
+			'''
+	}
+
+	Climb: {
+		DisplayName: Climb
+		Tooltip:
+			'''
+			For 30s:
+			[+] You can cling to and climb walls
+			(CD: 15s)
+			'''
+	}
+
+	CloudStep: {
+		DisplayName: Cloud Step
+		Tooltip:
+			'''
+			For 30s:
+			[+] You can double jump
+			(CD: 15s)
+			'''
+	}
+
+	RocketBoots: {
+		DisplayName: Rocket Boots
+		Tooltip:
+			'''
+			For 10s:
+			[+] Hold Jump in the air to fly briefly, like Rocket Boots
+			(CD: 20s)
+			'''
+	}
+
+	Clarity: {
+		DisplayName: Clarity
+		Tooltip:
+			'''
+			Restore 50% of your mana
+			For 10s:
+			[+] Much faster mana regeneration
+			[+] 25% less mana cost
+			(CD: 30s)
+			'''
+	}
+
+	GoldRush: {
+		DisplayName: Gold Rush
+		Tooltip:
+			'''
+			For 30s:
+			[+] Enemies you kill drop 50% more coins
+			(CD: 60s)
+			'''
+	}
+
+	Cartography: {
+		DisplayName: Cartography
+		Tooltip:
+			'''
+			Reveal the map within 100 tiles of you
+			(CD: 60s)
+			'''
+	}
+
+	Fetch: {
+		DisplayName: Fetch
+		Tooltip:
+			'''
+			Pull every dropped item within 60 tiles straight to you
+			(CD: 30s)
+			'''
+	}
+
+	Quiver: {
+		DisplayName: Quiver
+		Tooltip:
+			'''
+			For 30s:
+			[+] 25% chance not to use ammo
+			(CD: 30s)
+			'''
+	}
+
+	Ritual: {
+		DisplayName: Ritual
+		Tooltip:
+			'''
+			For 30s:
+			[+] +1 minion slot
+			(CD: 60s)
+			'''
+	}
+
+	BlinkStrike: {
+		DisplayName: Blink Strike
+		Tooltip:
+			'''
+			Teleport to your cursor (up to 25 tiles away), then burst where you land, dealing {0} damage to enemies within 4 tiles
+			(CD: 10s)
+			'''
+	}
+
+	DashStrike: {
+		DisplayName: Dash Strike
+		Tooltip:
+			'''
+			Dash toward your cursor, slashing through everything along the way for {0} damage
+			(CD: 6s)
+			'''
+	}
+
+	MeteorDive: {
+		DisplayName: Meteor Dive
+		Tooltip:
+			'''
+			Dive straight down at great speed; you take no fall damage
+			Burst on the spot you dove from and below you, dealing {0} damage to enemies within 5 tiles
+			(CD: 10s)
+			'''
+	}
+
+	Rebound: {
+		DisplayName: Rebound
+		Tooltip:
+			'''
+			Leap backward, away from your cursor, and gain 1s of invincibility
+			(CD: 10s)
+			'''
+	}
+
+	ShadowStep: {
+		DisplayName: Shadow Step
+		Tooltip:
+			'''
+			Dash toward your cursor and gain 1.5s of invincibility
+			(CD: 15s)
+			'''
+	}
+
+	SmokeBomb: {
+		DisplayName: Smoke Bomb
+		Tooltip:
+			'''
+			Vanish in smoke: gain Invisibility for 15s and 1s of invincibility
+			(CD: 30s)
+			'''
+	}
+
+	Swap: {
+		DisplayName: Swap
+		Tooltip:
+			'''
+			Swap places with the non-boss enemy nearest your cursor (within 30 tiles)
+			(CD: 10s)
+			'''
+	}
+
+	NovaLeap: {
+		DisplayName: Nova Leap
+		Tooltip:
+			'''
+			Leap upward, heal 5% of your maximum life and burst where you stood, dealing {0} damage to enemies within 6 tiles
+			(CD: 15s)
+			'''
+	}
+
+	Tempest: {
+		DisplayName: Tempest
+		Tooltip:
+			'''
+			For 6s:
+			[+] +20% movement speed
+			[+] 3 storm sparks circle you, each dealing {0} damage on contact
+			[+] Take 10% less damage
+			(CD: 25s)
+			'''
+	}
+
+	Phoenix: {
+		DisplayName: Phoenix
+		Tooltip:
+			'''
+			Burst in flame, dealing {0} damage to enemies within 8 tiles
+			Heal 25% of your maximum life
+			For 15s:
+			[+] A hit that would kill you leaves you at 1 life instead (once)
+			(CD: 60s)
+			'''
+	}
+
+	Thicket: {
+		DisplayName: Thicket
+		Tooltip:
+			'''
+			For 8s:
+			[+] +10 defense
+			[+] +4 life regeneration per second
+			[+] Brambles burst around you, dealing {0} damage to enemies within 6 tiles
+			(CD: 30s)
+			'''
+	}
+
+	Eclipse: {
+		DisplayName: Eclipse
+		Tooltip:
+			'''
+			Day and night at once:
+			[+] An eclipse bursts at your cursor, dealing {0} damage to enemies within 8 tiles
+			[+] Take 20% less damage for 8s
+			[+] +20% movement speed for 8s
+			(CD: 45s)
+			'''
+	}
+
+	WildCard: {
+		DisplayName: Wild Card
+		Tooltip:
+			'''
+			Cast the effect of a random spell card
+			(CD: 20s)
+			'''
+	}
+
+	CopyCard: {
+		DisplayName: Copy Card
+		Tooltip:
+			'''
+			Cast the last spell card you used again
+			'Even the cards here can only copy'
+			(CD: 15s)
+			'''
+	}
+
+	Gearturn: {
+		DisplayName: Gearturn
+		Tooltip:
+			'''
+			The Everchanging Gear turns once:
+			[+] Heal 10% of your maximum life
+			[+] Restore 50% of your mana
+			[+] +15% damage and +15% attack speed for 6s
+			(CD: 30s)
+			'''
+	}
+
+	Judgement: {
+		DisplayName: Judgement
+		Tooltip:
+			'''
+			5 pillars of light fall around your cursor, each dealing {0} damage to every enemy in it
+			For 5s:
+			[+] Take 15% less damage
+			(CD: 40s)
+			'''
+	}
+
+	Hourglass: {
+		DisplayName: Hourglass
+		Tooltip:
+			'''
+			Rewind: heal back 30% of your maximum life and clear your debuffs
+			(CD: 45s)
+			'''
+	}
+
+	Mirrorball: {
+		DisplayName: Mirror Ball
+		Tooltip:
+			'''
+			For 8s:
+			[+] 5 mirror shards circle you, each dealing {0} damage on contact
+			[+] Within this time, the next hit you would take is dodged
+			(CD: 20s)
+			'''
+	}
+
+	Lullaby: {
+		DisplayName: Lullaby
+		Tooltip:
+			'''
+			Non-boss enemies within 20 tiles are Confused and Slowed for 4s
+			(CD: 30s)
+			'''
+	}
+
+	Spellbreaker: {
+		DisplayName: Spellbreaker
+		Tooltip:
+			'''
+			Destroy every enemy projectile within 15 tiles, then burst around you, dealing {0} damage to enemies within 6 tiles
+			(CD: 25s)
+			'''
+	}
+
+	Waypoint: {
+		DisplayName: Waypoint
+		Tooltip:
+			'''
+			First use: mark the spot where you stand (for 180s)
+			Second use: return to the marked spot
+			(CD: 5s)
+			'''
+	}
+
+	SpellCardPacket: {
+		DisplayName: Spell Card Packet
+		Tooltip:
+			'''
+			Right-click to open
+			Contains 3 random spell cards
+			[+] Common 60%, uncommon 28%, rare 10%, legendary 2% for each card
+			Every boss drops one, and enemies have a 1 in 100 chance
+			'''
+	}
 }
 
 NPCs: {
+	Copyist: {
+		DisplayName: Copyist
+		Chat1: You are the God? Then you will know these spells. I only copied them.
+		Chat2: Every card is a copy of a spell I saw once. I cannot make a new one. I tried.
+		Chat3: The cards share one breath. Use one, and the others must wait.
+		Chat4: Bosses carry packets of cards. They keep what they cannot use.
+		Chat5: My stock changes every day. The Gear turns, and I copy what it shows me.
+		Chat6: If you die, the cards forget they were used. So do I.
+	}
 	Rootwarden.DisplayName: The Rootwarden
 	Rootwarden.Lore.Spawn: Someone walks the first forest. God? My function is to guard. I will guard.
 	Rootwarden.Lore.Death: Guarded... until the end. Did I do it right?
@@ -6992,6 +8156,16 @@ Buffs: {
 		DisplayName: Polymath Focus
 		Description: +15% damage
 	}
+
+	SpellCooldown: {
+		DisplayName: Spell Card Cooldown
+		Description: You can't use spell cards. Resets when you die
+	}
+
+	CardCharm: {
+		DisplayName: Spell Card Effects
+		Description: Spell card effects are active
+	}
 }
 
 Tiles: {
@@ -7009,6 +8183,7 @@ Tiles: {
 }
 
 Bestiary: {
+	Copyist: A resident who remembers every spell it has ever seen and copies them onto cards. It has never cast one of its own.
 	Rootwarden: The forest's first guardian. It wakes for the sun and sleeps when it sets, and it has never let an intruder pass.
 	Mimesis: It watched every battle you fought and learned them all. It has never had a single original thought.
 	GloomcapSovereign: It grew from the first spore to drift into the glowing caves, and it considers every mushroom down there one of its subjects.
@@ -7187,6 +8362,57 @@ Misc: {
 	Parry: Parried!
 	Enraged: "{0} is enraged! Return to its home to calm it."
 	ComboShift: Hold Shift to see what it combines
+	CardEnemyDrop: Dropped by ordinary enemies
+	CardType: {
+		Offensive: Offensive
+		Defensive: Defensive
+		Utility: Utility
+	}
+	CardFx: {
+		Jump: Jump boost
+		Haste: Haste
+		Fury: Fury
+		Frenzy: Frenzy
+		Focus: Focus
+		Ward: Ward
+		Evasion: Evasion
+		Protection: Protection
+		Invincible: Invincible
+		Thorns: Thorns
+		Regen: Regeneration
+		Bulwark: Bulwark
+		Stoneskin: Stoneskin
+		Strike: Strike
+		Precision: Precision
+		Mark: Mark of Death
+		Lifesteal: Lifesteal
+		ManaShield: Mana Shield
+		LastStand: Last Stand
+		Absorb: Absorb Shield
+		CrystalSkin: Crystal Skin
+		FrostArmor: Frost Armor
+		Hover: Hover
+		Glide: Glide
+		Magnet: Magnet
+		GoldRush: Gold Rush
+		Quiver: Quiver
+		Summon: Ritual
+		Berserk: Berserk
+		Rocket: Rocket Boots
+		Counter: Counter Stance
+		Climb: Climb
+		Ignite: Kindling
+		Frostbite: Frostbite
+		Venom: Venomtip
+		Echo: Resonance
+		DoubleJump: Cloud Step
+		Steadfast: Steadfast
+		ManaFlow: Clarity
+		Executioner: Executioner
+		NoFall: No fall damage
+	}
+	CardScale: Damage grows as your world progresses
+	CardShared: All spell cards share one cooldown, which resets when you die
 	TrophyBonus: Trophy bonus: +6% damage and +4 defense
 	Forsaken: Not yet.
 	Verdict0: Thou
