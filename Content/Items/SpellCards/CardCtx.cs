@@ -25,14 +25,25 @@ namespace NotOriginal.Content.Items.SpellCards
 		public readonly int Dmg;
 		public CardPlayer C => P.GetModPlayer<CardPlayer>();
 
-		public CardCtx(Player p, CardDef card) {
+		/// <summary>True for attacks made by spell card accessories rather than a card.</summary>
+		public readonly bool Gear;
+		SpellGearPlayer G => P.GetModPlayer<SpellGearPlayer>();
+
+		public CardCtx(Player p, CardDef card, bool gear = false) {
 			P = p;
 			Card = card;
+			Gear = gear;
 			Cursor = Main.MouseWorld;
 			Dir = (Cursor - p.Center).SafeNormalize(Vector2.UnitX * p.direction);
 			Src = p.GetSource_ItemUse(p.HeldItem, "SpellCard");
-			Dmg = SpellCardLoader.Scaled(card.BaseDamage) * (p.GetModPlayer<CardPlayer>().amplify ? 2 : 1);
+			Dmg = SpellCardLoader.Scaled(card.BaseDamage);
+			if (!gear) {
+				Dmg = (int)(Dmg * (p.GetModPlayer<CardPlayer>().amplify ? 2 : 1) * p.GetModPlayer<SpellGearPlayer>().castMult);
+			}
 		}
+
+		/// <summary>Radius multiplier from the Expanding Lens (cards only).</summary>
+		float A => Gear ? 1f : G.Area;
 
 		/// <summary>The cursor, pulled in to at most this many tiles from the player.</summary>
 		public Vector2 Within(float tiles) {
@@ -52,7 +63,7 @@ namespace NotOriginal.Content.Items.SpellCards
 			Vector2 aim = ((toward ?? Cursor) - start).SafeNormalize(Dir);
 			for (int i = 0; i < count; i++) {
 				float a = count == 1 ? 0f : -spread / 2f + spread * i / (count - 1);
-				Projectile p = Projectile.NewProjectileDirect(Src, start, aim.RotatedBy(a) * speed, ModContent.ProjectileType<CardBolt>(), D(mult), 3f, P.whoAmI, (int)style, behaviour, burstTiles * 16f);
+				Projectile p = Projectile.NewProjectileDirect(Src, start, aim.RotatedBy(a) * speed, ModContent.ProjectileType<CardBolt>(), D(mult), 3f, P.whoAmI, (int)style, behaviour, burstTiles * 16f * A);
 				p.penetrate = pierce;
 				if (pierce != 1) {
 					p.usesLocalNPCImmunity = true;
@@ -89,7 +100,7 @@ namespace NotOriginal.Content.Items.SpellCards
 		}
 
 		/// <summary>Deals the card's damage (times mult) straight to one enemy, as the player.</summary>
-		public void Hit(NPC n, float mult = 1f, float knockback = 0f) => P.ApplyDamageToNPC(n, D(mult), knockback, System.Math.Sign(n.Center.X - P.Center.X), false);
+		public void Hit(NPC n, float mult = 1f, float knockback = 0f) => SpellGearPlayer.DirectHit(P, n, D(mult), knockback, Gear);
 
 		/// <summary>Bolts that fall from above onto the area around a point.</summary>
 		public void Rain(W5Style style, int count, float spreadTiles, float burstTiles = 0f, float mult = 1f, Vector2? at = null) {
@@ -97,7 +108,7 @@ namespace NotOriginal.Content.Items.SpellCards
 			for (int i = 0; i < count; i++) {
 				Vector2 target = c + new Vector2(Main.rand.NextFloat(-spreadTiles, spreadTiles) * 16f, 0f);
 				Vector2 from = target + new Vector2(Main.rand.NextFloat(-60f, 60f), -560f - i * 30f);
-				Projectile p = Projectile.NewProjectileDirect(Src, from, (target - from).SafeNormalize(Vector2.UnitY) * 16f, ModContent.ProjectileType<CardBolt>(), D(mult), 2f, P.whoAmI, (int)style, 0, burstTiles * 16f);
+				Projectile p = Projectile.NewProjectileDirect(Src, from, (target - from).SafeNormalize(Vector2.UnitY) * 16f, ModContent.ProjectileType<CardBolt>(), D(mult), 2f, P.whoAmI, (int)style, 0, burstTiles * 16f * A);
 				p.tileCollide = false;
 				p.timeLeft = (int)(Vector2.Distance(from, target) / 16f) + 1; // dies (and bursts) where it lands
 			}
@@ -111,8 +122,13 @@ namespace NotOriginal.Content.Items.SpellCards
 			}
 		}
 
-		public void Burst(Vector2 at, float tiles, W5Style style, float mult = 1f, float knockback = 4f) =>
-			W5.Burst(Src, at, tiles * 16f, D(mult), knockback, P.whoAmI, style, DamageClass.Generic);
+		public void Burst(Vector2 at, float tiles, W5Style style, float mult = 1f, float knockback = 4f) {
+			W5.Burst(Src, at, tiles * 16f * A, D(mult), knockback, P.whoAmI, style, DamageClass.Generic);
+			if (!Gear && G.On(Content.Items.SpellCards.Gear.Gear.SmolderingLens)) {
+				Projectile f = Projectile.NewProjectileDirect(Src, at, Vector2.Zero, ModContent.ProjectileType<CardField>(), 0, 0f, P.whoAmI, (int)CardField.Kind.Damage, tiles * 16f * A, Math.Max(1, D(mult) / 6));
+				f.timeLeft = 180;
+			}
+		}
 
 		public void Beam(Vector2 from, Vector2 to, W5Style style, float mult = 1f) =>
 			W5.Beam(Src, from, to, D(mult), P.whoAmI, style, DamageClass.Generic, 18);
@@ -161,7 +177,7 @@ namespace NotOriginal.Content.Items.SpellCards
 		}
 
 		public void Field(CardField.Kind kind, Vector2 at, float tiles, float seconds, int power) {
-			Projectile p = Projectile.NewProjectileDirect(Src, at, Vector2.Zero, ModContent.ProjectileType<CardField>(), 0, 0f, P.whoAmI, (int)kind, tiles * 16f, power);
+			Projectile p = Projectile.NewProjectileDirect(Src, at, Vector2.Zero, ModContent.ProjectileType<CardField>(), 0, 0f, P.whoAmI, (int)kind, tiles * 16f * A, power);
 			p.timeLeft = (int)(seconds * 60f);
 		}
 
@@ -197,11 +213,11 @@ namespace NotOriginal.Content.Items.SpellCards
 
 		// ------------------------------------------------------------------ self
 
-		public void Fx(CardFx fx, float seconds, int power = 0) => C.Give(fx, (int)(seconds * 60f), power);
+		public void Fx(CardFx fx, float seconds, int power = 0) => C.Give(fx, (int)(seconds * 60f * (Gear ? 1f : G.FxDuration)), power);
 
 		public void Buff(int buff, float seconds) => P.AddBuff(buff, (int)(seconds * 60f));
 
-		public void HealPct(float fraction) => P.Heal(Math.Max(1, (int)(P.statLifeMax2 * fraction)));
+		public void HealPct(float fraction) => G.CardHeal(Math.Max(1, (int)(P.statLifeMax2 * fraction)));
 
 		public void ManaPct(float fraction) {
 			int amount = (int)(P.statManaMax2 * fraction);

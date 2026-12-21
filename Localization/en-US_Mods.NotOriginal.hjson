@@ -7743,14 +7743,6 @@ Items: {
 			'''
 	}
 
-	PocketBank: {
-		DisplayName: Pocket Bank
-		Tooltip:
-			'''
-			Open your Piggy Bank wherever you are (it stays open for 60s)
-			(CD: 30s)
-			'''
-	}
 
 	Workshop: {
 		DisplayName: Workshop
@@ -7823,6 +7815,912 @@ Items: {
 			'''
 			The next spell card you use deals double damage
 			(CD: 20s)
+			'''
+	}
+
+	Pendulum: {
+		DisplayName: Pendulum
+		Tooltip:
+			'''
+			A giant blade hangs above your cursor and swings through 3 times
+			Each swing deals {0} damage to every enemy in its path
+			(CD: 25s)
+			'''
+	}
+
+	ShufflersGlove: {
+		DisplayName: Shuffler's Glove
+		Tooltip: Spell card cooldowns are 12% shorter
+	}
+
+	SandTimerSleeve: {
+		DisplayName: Sand-Timer Sleeve
+		Tooltip: Spell cards with a cooldown of 30s or more have it 25% shorter
+	}
+
+	GamblersDie: {
+		DisplayName: Gambler's Die
+		Tooltip:
+			'''
+			Using a spell card has a 1 in 4 chance to skip its cooldown
+			Otherwise, its cooldown is 15% longer
+			'''
+	}
+
+	TallyLedger: {
+		DisplayName: Tally Ledger
+		Tooltip: Every kill by spell card damage takes 1s off the current cooldown
+	}
+
+	BattleMetronome: {
+		DisplayName: Battle Metronome
+		Tooltip: Every weapon hit takes 0.15s off the current cooldown (up to 1s per second)
+	}
+
+	StillHandCharm: {
+		DisplayName: Still-Hand Charm
+		Tooltip: The cooldown runs 50% faster while you stand still
+	}
+
+	BloodInk: {
+		DisplayName: Blood Ink
+		Tooltip:
+			'''
+			Using a spell card costs 8% of your max life (never below 1 life)
+			Its cooldown is 35% shorter
+			'''
+	}
+
+	SpareSleeve: {
+		DisplayName: Spare Sleeve
+		Tooltip:
+			'''
+			Holds 1 spare card charge: use a spell card during the cooldown by spending it
+			The charge refills 15s after the cooldown ends
+			'''
+	}
+
+	BloodContract: {
+		DisplayName: Blood Contract
+		Tooltip:
+			'''
+			You can use a spell card during the cooldown by paying 2% of your max life for each second left
+			You can't pay with your last point of life
+			'''
+	}
+
+	GunslingersHolster: {
+		DisplayName: Gunslinger's Holster
+		Tooltip: When the cooldown ends, you have 3s to use a spell card for +40% card damage
+	}
+
+	PatienceBead: {
+		DisplayName: Patience Bead
+		Tooltip:
+			'''
+			Each second a spell card stays ready and unused stores +2% card damage (up to +60%)
+			The next spell card spends it all
+			'''
+	}
+
+	TempoMantle: {
+		DisplayName: Tempo Mantle
+		Tooltip:
+			'''
+			While a spell card is ready:
+			[+] +10% movement speed
+			During the cooldown:
+			[+] +8 defense
+			'''
+	}
+
+	RechargeCoil: {
+		DisplayName: Recharge Coil
+		Tooltip: When the cooldown ends, release a shockwave dealing {0} damage to enemies within 8 tiles
+	}
+
+	FamiliarCard: {
+		DisplayName: Familiar Card
+		Tooltip: When the cooldown ends, a paper familiar fires 3 shots at nearby enemies, dealing {0} damage each
+	}
+
+	ArcaneConduit: {
+		DisplayName: Arcane Conduit
+		Tooltip: Spell card damage gains half of your highest class damage bonus
+	}
+
+	GlassSleeve: {
+		DisplayName: Glass Sleeve
+		Tooltip:
+			'''
+			+30% spell card damage
+			[-] Getting hit adds 3s to the current cooldown
+			'''
+	}
+
+	VultureQuill: {
+		DisplayName: Vulture Quill
+		Tooltip: Spell card hits deal up to +50% damage the less life the target has left
+	}
+
+	OpeningGambit: {
+		DisplayName: Opening Gambit
+		Tooltip: Spell card hits on enemies at full life deal x2 damage
+	}
+
+	OverkillSigil: {
+		DisplayName: Overkill Sigil
+		Tooltip: When spell card damage kills an enemy, the leftover damage jumps to the nearest enemy within 20 tiles
+	}
+
+	AfterimageRibbon: {
+		DisplayName: Afterimage Ribbon
+		Tooltip: Spell card hits have a 1 in 5 chance to hit again 0.5s later for 50% of the hit's damage
+	}
+
+	SplittingPrism: {
+		DisplayName: Splitting Prism
+		Tooltip: Spell card hits fire a shard at another enemy within 15 tiles for 30% of the hit's damage
+	}
+
+	TinderCase: {
+		DisplayName: Tinder Case
+		Tooltip:
+			'''
+			Spell card hits set enemies on fire for 4s
+			Spell card hits on burning enemies deal +15% damage
+			'''
+	}
+
+	RimedDeckbox: {
+		DisplayName: Rimed Deckbox
+		Tooltip:
+			'''
+			Spell card hits chill enemies for 3s
+			Every 5th spell card hit on the same enemy freezes it for 1s (not bosses)
+			'''
+	}
+
+	ExpandingLens: {
+		DisplayName: Expanding Lens
+		Tooltip: Spell card explosions and fields are 35% larger
+	}
+
+	LuckyAce: {
+		DisplayName: Lucky Ace
+		Tooltip:
+			'''
+			+20% critical strike chance for spell card hits
+			Spell card critical hits take 0.5s off the current cooldown
+			'''
+	}
+
+	GiantslayerSleeve: {
+		DisplayName: Giantslayer Sleeve
+		Tooltip: Spell card hits on bosses deal +25% damage and ignore 15 defense
+	}
+
+	ContagionQuill: {
+		DisplayName: Contagion Quill
+		Tooltip: Spell card hits copy every debuff the target has onto enemies within 6 tiles of it
+	}
+
+	HuntersBookmark: {
+		DisplayName: Hunter's Bookmark
+		Tooltip:
+			'''
+			Spell card hits mark the enemy for 5s
+			Your weapon hits on marked enemies deal +12% damage
+			'''
+	}
+
+	SpellstrikeGauntlet: {
+		DisplayName: Spellstrike Gauntlet
+		Tooltip: After using a spell card, your next 3 weapon hits deal {0} extra damage
+	}
+
+	CardThrowersBracer: {
+		DisplayName: Card Thrower's Bracer
+		Tooltip: Using a spell card also throws 3 paper cards at the nearest enemies, dealing {0} damage each
+	}
+
+	OrigamiShield: {
+		DisplayName: Origami Shield
+		Tooltip: Using a spell card gives a barrier that absorbs damage equal to 8% of your max life for 6s
+	}
+
+	LastingInk: {
+		DisplayName: Lasting Ink
+		Tooltip: Timed effects from spell cards last 40% longer
+	}
+
+	MendersBookmark: {
+		DisplayName: Mender's Bookmark
+		Tooltip:
+			'''
+			Healing from spell cards is 30% stronger
+			Healing past full life becomes a barrier for 8s (up to 15% of your max life)
+			'''
+	}
+
+	EmergencyBookmark: {
+		DisplayName: Emergency Bookmark
+		Tooltip:
+			'''
+			A hit that leaves you under 30% life ends the cooldown at once
+			(CD: 90s)
+			'''
+	}
+
+	SleightOfHand: {
+		DisplayName: Sleight of Hand
+		Tooltip:
+			'''
+			1 in 10 chance to dodge a hit
+			A dodge takes 2s off the current cooldown
+			'''
+	}
+
+	HolyWaterVial: {
+		DisplayName: Holy Water Vial
+		Tooltip: Using a Defensive spell card removes all your debuffs
+	}
+
+	ReliquarySleeve: {
+		DisplayName: Reliquary Sleeve
+		Tooltip: Using a spell card heals 2% of your max life for each 10s of its cooldown
+	}
+
+	StageCurtain: {
+		DisplayName: Stage Curtain
+		Tooltip: Using a spell card makes you immune to damage for 0.75s
+	}
+
+	CollectorsBinder: {
+		DisplayName: Collector's Binder
+		Tooltip: Enemies are 3 times as likely to drop Spell Card Packets
+	}
+
+	ErrandBook: {
+		DisplayName: Errand Book
+		Tooltip: Utility spell cards have their cooldown halved
+	}
+
+	FlourishAnklet: {
+		DisplayName: Flourish Anklet
+		Tooltip: Using a spell card dashes you a short way toward your cursor
+	}
+
+	InkwellCharm: {
+		DisplayName: Inkwell Charm
+		Tooltip: Using a spell card restores 25% of your max mana
+	}
+
+	ConductorsCufflink: {
+		DisplayName: Conductor's Cufflink
+		Tooltip:
+			'''
+			For 6s after using a spell card:
+			[+] +25% summon damage
+			'''
+	}
+
+	MixedDeck: {
+		DisplayName: Mixed Deck
+		Tooltip:
+			'''
+			A spell card that shares no type with your last card:
+			[+] +20% card damage
+			[+] Its cooldown is 15% shorter
+			'''
+	}
+
+	SignaturePin: {
+		DisplayName: Signature Pin
+		Tooltip: Using the same spell card as last time gives it +15% damage, stacking up to 3 times
+	}
+
+	HumbleSleeve: {
+		DisplayName: Humble Sleeve
+		Tooltip:
+			'''
+			Common spell cards:
+			[+] +30% card damage
+			[+] Their cooldown is 20% shorter
+			'''
+	}
+
+	DeckBox: {
+		DisplayName: Deck Box
+		Tooltip: +2% spell card damage for each different spell card in your inventory (up to +40%)
+	}
+
+	PanicButton: {
+		DisplayName: Panic Button
+		Tooltip: Getting hit has a 1 in 6 chance to cast a random Defensive spell card for free
+	}
+
+	AceUpTheSleeve: {
+		DisplayName: Ace up the Sleeve
+		Tooltip: Every 30s, your next weapon hit casts a random Offensive spell card for free
+	}
+
+	FourLeafBookmark: {
+		DisplayName: Four-Leaf Bookmark
+		Tooltip: 1 in 10 chance for a spell card to be cast twice
+	}
+
+	CroupiersGlove: {
+		DisplayName: Croupier's Glove
+		Tooltip: When a cooldown is skipped, golden chips burst out of you, dealing {0} damage to enemies within 10 tiles
+	}
+
+	WarLedger: {
+		DisplayName: War Ledger
+		Tooltip: Every 10th kill you make (with any damage) ends the cooldown at once
+	}
+
+	ZenHourglass: {
+		DisplayName: Zen Hourglass
+		Tooltip:
+			'''
+			After standing still for 2s:
+			[+] +10 defense
+			[+] Enemies within 8 tiles are slowed
+			'''
+	}
+
+	SanguineQuill: {
+		DisplayName: Sanguine Quill
+		Tooltip:
+			'''
+			Life you pay for spell cards is stored
+			Once the total reaches your max life, your next spell card deals x3 damage
+			'''
+	}
+
+	TwinHolster: {
+		DisplayName: Twin Holster
+		Tooltip: Using 2 spell cards within 2s of each other releases a blast dealing {0} damage to enemies within 12 tiles
+	}
+
+	MeditationBeads: {
+		DisplayName: Meditation Beads
+		Tooltip: While a spell card is ready, enemy projectiles within 6 tiles of you move 40% slower
+	}
+
+	StormCoil: {
+		DisplayName: Storm Coil
+		Tooltip: When the cooldown ends, lightning chains between up to 5 enemies within 20 tiles, dealing {0} damage
+	}
+
+	SpellswordConduit: {
+		DisplayName: Spellsword Conduit
+		Tooltip: Each weapon hit adds +1% damage to your next spell card (up to +50%)
+	}
+
+	ShatterglassSleeve: {
+		DisplayName: Shatterglass Sleeve
+		Tooltip: Getting hit sends 8 glass shards flying out of you, dealing {0} damage each
+	}
+
+	CarrionCrown: {
+		DisplayName: Carrion Crown
+		Tooltip: Enemies killed by spell card damage release 2 homing crows that deal {0} damage each
+	}
+
+	PrismaticRibbon: {
+		DisplayName: Prismatic Ribbon
+		Tooltip: Every 6th spell card hit fires a 20-tile beam through the target for 60% of the hit's damage
+	}
+
+	ThermalBinder: {
+		DisplayName: Thermal Binder
+		Tooltip:
+			'''
+			A spell card hit on an enemy that is both burning and chilled causes Thermal Shock:
+			an explosion dealing the hit's damage again to enemies within 5 tiles
+			Removes both debuffs
+			'''
+	}
+
+	SmolderingLens: {
+		DisplayName: Smoldering Lens
+		Tooltip: Spell card explosions leave a burning patch for 3s that hurts enemies inside
+	}
+
+	HighRoller: {
+		DisplayName: High Roller
+		Tooltip: 1 in 6 spell card critical hits deal x3 damage instead of x2
+	}
+
+	Titanbane: {
+		DisplayName: Titanbane
+		Tooltip:
+			'''
+			Each spell card hit on a boss gives +1% spell card damage against bosses (up to +30%)
+			Resets after 10s without a hit
+			'''
+	}
+
+	PlagueQuill: {
+		DisplayName: Plague Quill
+		Tooltip: When a marked enemy dies, its mark and debuffs pass to the 3 nearest enemies
+	}
+
+	BattlemageGauntlet: {
+		DisplayName: Battlemage Gauntlet
+		Tooltip: Weapon hits have a 1 in 8 chance to throw a paper card at another enemy, dealing {0} damage
+	}
+
+	PaperFortress: {
+		DisplayName: Paper Fortress
+		Tooltip: While a spell card barrier holds, enemies that touch you take {0} damage and are knocked away
+	}
+
+	IndelibleInk: {
+		DisplayName: Indelible Ink
+		Tooltip:
+			'''
+			While 3 or more spell card effects are active at once:
+			[+] +15% damage
+			[+] +8 defense
+			'''
+	}
+
+	SaintsBookmark: {
+		DisplayName: Saint's Bookmark
+		Tooltip: Healing from spell cards past full life releases a holy nova dealing x3 the extra healing to enemies within 10 tiles
+	}
+
+	EpiloguePage: {
+		DisplayName: Epilogue Page
+		Tooltip:
+			'''
+			When the Emergency Bookmark ends the cooldown:
+			[+] You are immune to damage for 2s
+			[+] Your next spell card heals 20% of your max life
+			'''
+	}
+
+	IllusionistsCape: {
+		DisplayName: Illusionist's Cape
+		Tooltip: Dodging a hit blinks you 8 tiles away from the attacker and confuses enemies within 8 tiles for 3s
+	}
+
+	PilgrimsAnklet: {
+		DisplayName: Pilgrim's Anklet
+		Tooltip:
+			'''
+			The spell card dash hits every enemy you pass through for {0} damage
+			You can't be hurt during the dash
+			'''
+	}
+
+	ScholarsInkwell: {
+		DisplayName: Scholar's Inkwell
+		Tooltip: +1% spell card damage for every 20 mana you have (up to +20%)
+	}
+
+	ConductorsWand: {
+		DisplayName: Conductor's Wand
+		Tooltip: Minion hits have a 1 in 10 chance to take 0.5s off the current cooldown
+	}
+
+	KaleidoscopeDeck: {
+		DisplayName: Kaleidoscope Deck
+		Tooltip:
+			'''
+			Using an Offensive, a Defensive and a Utility spell card within 30s grants Trifecta for 10s:
+			[+] +15% damage
+			[+] +10 defense
+			[+] +20% movement speed
+			'''
+	}
+
+	CommonersCrest: {
+		DisplayName: Commoner's Crest
+		Tooltip: Common spell cards have a 1 in 4 chance to also cast another random common card
+	}
+
+	PanicRoom: {
+		DisplayName: Panic Room
+		Tooltip: When the Panic Button casts a card, it also destroys enemy projectiles within 12 tiles
+	}
+
+	MarkedAce: {
+		DisplayName: Marked Ace
+		Tooltip:
+			'''
+			The Ace marks its target
+			Killing a marked enemy makes the Ace ready again
+			'''
+	}
+
+	CloverLedger: {
+		DisplayName: Clover Ledger
+		Tooltip: When a spell card is cast twice, it drops 2 hearts and its cooldown is 30% shorter
+	}
+
+	CinderGauntlet: {
+		DisplayName: Cinder Gauntlet
+		Tooltip:
+			'''
+			Weapon hits on burning enemies make them erupt for 25% of the hit's damage within 4 tiles
+			(CD: 1s per enemy)
+			'''
+	}
+
+	GlacialLens: {
+		DisplayName: Glacial Lens
+		Tooltip: Frozen enemies that die shatter into 6 ice shards that deal {0} damage each
+	}
+
+	HemoglassVial: {
+		DisplayName: Hemoglass Vial
+		Tooltip:
+			'''
+			While below 50% life, using a spell card releases a blood nova dealing {0} damage to enemies within 8 tiles
+			You heal 2% of your max life for each enemy it hits
+			'''
+	}
+
+	StarfallCoil: {
+		DisplayName: Starfall Coil
+		Tooltip: When the cooldown ends, 5 stars fall on the enemies nearest your cursor, dealing {0} damage each
+	}
+
+	DuelistsPin: {
+		DisplayName: Duelist's Pin
+		Tooltip: Every 20s, your next spell card hit is a Riposte: a guaranteed critical hit with +50% damage
+	}
+
+	TrappersDeck: {
+		DisplayName: Trapper's Deck
+		Tooltip:
+			'''
+			Thrown paper cards stick in enemies (up to 5 each)
+			Your weapon hits on them detonate every stuck card for {0} damage each
+			'''
+	}
+
+	GuardianDeck: {
+		DisplayName: Guardian Deck
+		Tooltip: When a spell card barrier breaks, you heal 10% of your max life
+	}
+
+	SanctumBell: {
+		DisplayName: Sanctum Bell
+		Tooltip: Using a Defensive spell card rings a bell that stuns enemies within 15 tiles for 1s (not bosses)
+	}
+
+	AfterglowHourglass: {
+		DisplayName: Afterglow Hourglass
+		Tooltip: After using a spell card with a cooldown of 30s or more, you can use 1 more spell card during the cooldown within 10s
+	}
+
+	DeadeyeAce: {
+		DisplayName: Deadeye Ace
+		Tooltip: Spell card critical hits expose the target for 4s: it takes 10% more damage from everything
+	}
+
+	GrimLedger: {
+		DisplayName: Grim Ledger
+		Tooltip: Every 15th kill by spell card damage summons 2 scythes that circle you for 8s, dealing {0} damage
+	}
+
+	MirrorDeck: {
+		DisplayName: Mirror Deck
+		Tooltip: A spell card used with the spare charge is cast twice
+	}
+
+	VampiricContract: {
+		DisplayName: Vampiric Contract
+		Tooltip: If a spell card paid for with the Blood Contract kills an enemy, the life you paid is returned
+	}
+
+	IronTempo: {
+		DisplayName: Iron Tempo
+		Tooltip: During the cooldown, every 5th weapon hit releases a shockwave dealing {0} damage to enemies within 6 tiles
+	}
+
+	QuickguardHolster: {
+		DisplayName: Quickguard Holster
+		Tooltip: When the cooldown ends, the next hit you take within 10s deals 50% less damage
+	}
+
+	WanderingLoom: {
+		DisplayName: Wandering Loom
+		Tooltip: Your spell card fields slowly drift after you
+	}
+
+	PhantomDeck: {
+		DisplayName: Phantom Deck
+		Tooltip: Each spell card you use leaves a phantom that casts it again 3s later for 50% damage
+	}
+
+	ArchivistsBinder: {
+		DisplayName: Archivist's Binder
+		Tooltip:
+			'''
+			Spell Card Packets give 4 cards instead of 3
+			Bosses drop an extra Spell Card Packet
+			'''
+	}
+
+	BountyBinder: {
+		DisplayName: Bounty Binder
+		Tooltip:
+			'''
+			Enemies killed by spell card damage drop 50% more coins
+			They have a 1 in 25 chance to drop a random spell card
+			'''
+	}
+
+	StillwaterCharm: {
+		DisplayName: Stillwater Charm
+		Tooltip:
+			'''
+			While standing still:
+			[+] Regain 4% of your max mana per second
+			[+] +5% spell card damage per second (up to +25%)
+			'''
+	}
+
+	WyrmbaneQuill: {
+		DisplayName: Wyrmbane Quill
+		Tooltip: Bosses hit by your spell cards take +2% damage from your weapons and minions for each debuff they have (up to +16%)
+	}
+
+	GhoststepAnklet: {
+		DisplayName: Ghoststep Anklet
+		Tooltip:
+			'''
+			After a spell card dash, enemies lose track of you for 3s
+			Your first hit in that time is a guaranteed critical hit
+			'''
+	}
+
+	MaestrosCufflink: {
+		DisplayName: Maestro's Cufflink
+		Tooltip: Using a spell card makes each of your minions fire a note at the nearest enemy, dealing {0} damage
+	}
+
+	StagehandsBead: {
+		DisplayName: Stagehand's Bead
+		Tooltip:
+			'''
+			If no spell card is used for 20s, your next one is a Grand Finale:
+			[+] x2 card damage
+			[+] Fireworks deal {0} damage to enemies within 15 tiles
+			'''
+	}
+
+	OracleLens: {
+		DisplayName: Oracle Lens
+		Tooltip: +4% spell card damage for each spell card effect active on you
+	}
+
+	TravelersDeck: {
+		DisplayName: Traveler's Deck
+		Tooltip: After using a Utility spell card, the next Offensive spell card within 10s deals +50% damage
+	}
+
+	EscapeButton: {
+		DisplayName: Escape Button
+		Tooltip: When the Panic Button casts a card, the cooldown also ends
+	}
+
+	AceInTheHole: {
+		DisplayName: Ace in the Hole
+		Tooltip: If you would die while the Ace is ready, the Ace is spent instead and you survive with 1 life
+	}
+
+	DavidsSling: {
+		DisplayName: David's Sling
+		Tooltip: Common spell cards deal x2 damage to bosses
+	}
+
+	Frostveil: {
+		DisplayName: Frostveil
+		Tooltip: Dodging a hit freezes enemies within 8 tiles for 1.5s (not bosses)
+	}
+
+	GrandCroupier: {
+		DisplayName: Grand Croupier
+		Tooltip:
+			'''
+			Every spell card you use spins the wheel, with a 1 in 3 chance of a prize:
+			- the cooldown is skipped
+			- you heal 15% of your max life
+			- 8 coins fly at enemies, dealing {0} damage each
+			'''
+	}
+
+	WarlordsLedger: {
+		DisplayName: Warlord's Ledger
+		Tooltip:
+			'''
+			Each kill gives a Bloodlust stack for 10s (up to 20)
+			Each stack gives +1% damage and +1% spell card damage
+			'''
+	}
+
+	MonksHourglass: {
+		DisplayName: Monk's Hourglass
+		Tooltip:
+			'''
+			While standing still, enemy projectiles that come within 6 tiles of you are destroyed
+			(CD: 0.5s)
+			'''
+	}
+
+	CrimsonCovenant: {
+		DisplayName: Crimson Covenant
+		Tooltip: Life you pay for spell cards also hits the nearest enemy for x3 that amount
+	}
+
+	SixshooterRig: {
+		DisplayName: Sixshooter Rig
+		Tooltip: Using 3 spell cards within 4s fires a final volley of 6 homing bolts, dealing {0} damage each
+	}
+
+	TempestFamiliar: {
+		DisplayName: Tempest Familiar
+		Tooltip: When the cooldown ends, a storm cloud follows you for 8s, striking a nearby enemy every second for {0} damage
+	}
+
+	SpellbladeCodex: {
+		DisplayName: Spellblade Codex
+		Tooltip: While a spell card is ready, your weapon hits fire an arcane bolt at the target for 20% of the hit's damage
+	}
+
+	MirrorglassAegis: {
+		DisplayName: Mirrorglass Aegis
+		Tooltip:
+			'''
+			The next hit you take is blocked entirely and turns into 12 glass shards
+			(CD: 15s)
+			'''
+	}
+
+	CarrionSovereign: {
+		DisplayName: Carrion Sovereign
+		Tooltip:
+			'''
+			Enemies killed by spell card damage leave a corpse that explodes 1s later
+			The explosion deals 50% of the enemy's max life (up to {0}) to enemies within 8 tiles
+			'''
+	}
+
+	SpectrumRibbon: {
+		DisplayName: Spectrum Ribbon
+		Tooltip:
+			'''
+			Spell card hits paint the target a color
+			Hitting an enemy with 3 colors makes it burst in a rainbow, dealing x2 the hit's damage to enemies within 6 tiles
+			'''
+	}
+
+	FrostfireCodex: {
+		DisplayName: Frostfire Codex
+		Tooltip: Thermal Shock leaves a frostfire vortex for 3s that pulls in and hurts enemies
+	}
+
+	PyreLens: {
+		DisplayName: Pyre Lens
+		Tooltip: Burning enemies explode when they die, dealing {0} damage to enemies within 8 tiles and setting them on fire
+	}
+
+	TitansRequiem: {
+		DisplayName: Titan's Requiem
+		Tooltip: Every 10th spell card hit on a boss calls a meteor down on it, dealing {0} damage
+	}
+
+	PestilenceCodex: {
+		DisplayName: Pestilence Codex
+		Tooltip:
+			'''
+			Enemies with 3 or more debuffs take +15% spell card damage
+			Every second, they pass one of their debuffs to the nearest enemy
+			'''
+	}
+
+	BattlemagesRegalia: {
+		DisplayName: Battlemage's Regalia
+		Tooltip: When 5 paper cards are stuck in one enemy, they detonate on their own for x1.5 damage and stun it for 1s (not bosses)
+	}
+
+	PaperCitadel: {
+		DisplayName: Paper Citadel
+		Tooltip: While a spell card barrier holds, you are immune to knockback and to new debuffs
+	}
+
+	CodexOfSeasons: {
+		DisplayName: Codex of Seasons
+		Tooltip: Spell card effects on you run out at half speed while you are in combat (hit an enemy in the last 2s)
+	}
+
+	SaintsReliquary: {
+		DisplayName: Saint's Reliquary
+		Tooltip:
+			'''
+			A killing blow instead heals you to 40% life and ends the cooldown
+			(CD: 120s)
+			'''
+	}
+
+	PhantomTroupe: {
+		DisplayName: Phantom Troupe
+		Tooltip: Dodging a hit or dashing leaves an illusion that explodes 1.5s later, dealing {0} damage to enemies within 8 tiles
+	}
+
+	PilgrimsCodex: {
+		DisplayName: Pilgrim's Codex
+		Tooltip: After you travel 100 tiles without using a spell card, your next one is cast twice
+	}
+
+	MaestrosBaton: {
+		DisplayName: Maestro's Baton
+		Tooltip: Using a spell card makes each of your minions release a burst dealing 25% of the card's damage to enemies within 6 tiles of it
+	}
+
+	KaleidoscopeCrown: {
+		DisplayName: Kaleidoscope Crown
+		Tooltip: While Trifecta is active, every spell card you use also casts a random card of another type
+	}
+
+	AceOfAces: {
+		DisplayName: Ace of Aces
+		Tooltip: When the Ace is used, a ghostly hand deals out 3 more random Offensive spell cards over 3s, at 50% damage
+	}
+
+	FortunesLedger: {
+		DisplayName: Fortune's Ledger
+		Tooltip: Spell Card Packets you open have a 1 in 4 chance to hold a Legendary card
+	}
+
+	BloodfrostVial: {
+		DisplayName: Bloodfrost Vial
+		Tooltip:
+			'''
+			While below 50% life:
+			[+] Enemies within 10 tiles are chilled
+			[+] Spell card hits heal you 1% of your max life (up to 5% per second)
+			'''
+	}
+
+	GiantKillersRapier: {
+		DisplayName: Giant-Killer's Rapier
+		Tooltip: A Riposte on a boss also deals 2% of the boss's current life (up to {0})
+	}
+
+	CathedralBell: {
+		DisplayName: Cathedral Bell
+		Tooltip:
+			'''
+			When the cooldown ends, a bell tolls:
+			[+] You heal 5% of your max life
+			[+] Enemies within 15 tiles take {0} damage and have their defense broken for 5s
+			'''
+	}
+
+	EncoreHourglass: {
+		DisplayName: Encore Hourglass
+		Tooltip: After a Grand Finale, the next 2 spell cards within 10s have their cooldowns halved and deal +25% damage
+	}
+
+	ClockworkHeart: {
+		DisplayName: Clockwork Heart
+		Tooltip: Every 30s spent in combat (hit an enemy in the last 2s) ends the cooldown at once
+	}
+
+	HermitsLoom: {
+		DisplayName: Hermit's Loom
+		Tooltip:
+			'''
+			While standing still for 2s, a 10-tile circle around you heals you 1% of your max life per second
+			Enemies inside take {0} damage per second
 			'''
 	}
 }
@@ -9386,7 +10284,6 @@ Misc: {
 		Sunder: Sunder
 		Vigor: Vigor
 		Bubble: Bubble
-		PocketBank: Pocket Bank
 		Workshop: Workshop
 		Rally: Rally
 		SoulLink: Soul Link
@@ -9404,6 +10301,9 @@ Misc: {
 	Verdict0: Thou
 	Verdict1: Shalt
 	Verdict2: Not
+	GearShift: Hold Shift to see the effects it includes
+	GearTier: Spell card accessory, level {0}
+	AnySpellCard: Any Spell Card
 }
 
 Resonance: {

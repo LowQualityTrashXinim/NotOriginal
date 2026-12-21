@@ -100,12 +100,6 @@ namespace NotOriginal.Common.Players
 					}
 				}
 			}
-			// Pocket Bank: keep the piggy bank open where you stand.
-			if (Has(CardFx.PocketBank) && Player.whoAmI == Main.myPlayer && Player.chest == -2) {
-				Point tile = Player.Center.ToTileCoordinates();
-				Player.chestX = tile.X;
-				Player.chestY = tile.Y;
-			}
 			if (Has(CardFx.Martyr) == false && martyrStored > 0 && Player.whoAmI == Main.myPlayer) {
 				W5.Burst(Player.GetSource_Misc("SpellCard"), Player.Center, 160f, martyrStored * 3, 8f, Player.whoAmI, W5Style.Void, DamageClass.Generic);
 				martyrStored = 0;

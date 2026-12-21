@@ -17,7 +17,7 @@ namespace NotOriginal.Common.Players
 		Magnet, GoldRush, Quiver, Summon, Berserk, Rocket, Counter, Climb, Ignite, Frostbite, Venom, Echo,
 		DoubleJump, Steadfast, ManaFlow, Executioner, NoFall,
 		Reflect, Phase, Hardening, SoulHarvest, GuardianAngel, DelayPain, Martyr, Reckoning, Materialize, LastResort,
-		Trail, Starcaller, ManaLeech, Retribution, KeenEdge, Sunder, Vigor, Bubble, PocketBank, Workshop,
+		Trail, Starcaller, ManaLeech, Retribution, KeenEdge, Sunder, Vigor, Bubble, Workshop,
 		Rally, SoulLink, Jinx, GlassArmor, Haunt, Cleave, Pierce, Velocity, Count
 	}
 

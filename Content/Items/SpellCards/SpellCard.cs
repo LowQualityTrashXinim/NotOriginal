@@ -63,31 +63,30 @@ namespace NotOriginal.Content.Items.SpellCards
 			Item.noMelee = true;
 		}
 
-		public override bool CanUseItem(Player player) => !player.HasBuff(ModContent.BuffType<SpellCooldown>());
+		public override bool CanUseItem(Player player) =>
+			!player.HasBuff(ModContent.BuffType<SpellCooldown>()) || player.GetModPlayer<SpellGearPlayer>().CanBypass();
 
 		public override bool? UseItem(Player player) {
 			if (player.whoAmI == Main.myPlayer) {
 				CardPlayer c = player.GetModPlayer<CardPlayer>();
 				// Meta cards (Quickdraw, Double Cast, Amplify) change the next card; they never apply to themselves.
 				bool meta = def.Name is "Quickdraw" or "DoubleCast" or "Amplify";
-				bool twice = !meta && c.doubleCast;
-				float cooldown = def.Cooldown * (!meta && c.quickdraw ? 0.5f : 1f);
-				Cast(player, def);
-				if (twice) {
-					Cast(player, def);
-				}
+				int ticks = player.GetModPlayer<SpellGearPlayer>().UseCard(def, meta, !meta && c.doubleCast, !meta && c.quickdraw);
 				if (!meta) {
 					c.quickdraw = c.doubleCast = c.amplify = false;
 				}
-				player.AddBuff(ModContent.BuffType<SpellCooldown>(), (int)(cooldown * 60f));
+				// -1: used during the cooldown (spare charge, Blood Contract...), which keeps running as it was.
+				if (ticks > 0) {
+					player.AddBuff(ModContent.BuffType<SpellCooldown>(), ticks);
+				}
 			}
 			return true;
 		}
 
-		/// <summary>Runs a card's effect (also used by the Wild Card and the Copy Card).</summary>
-		public static void Cast(Player player, CardDef card) {
+		/// <summary>Runs a card's effect (also used by the Wild Card, the Copy Card and spell card accessories).</summary>
+		public static void Cast(Player player, CardDef card, bool remember = true) {
 			card.Effect(new CardCtx(player, card));
-			if (card.Name != "CopyCard") {
+			if (remember && card.Name != "CopyCard") {
 				player.GetModPlayer<CardPlayer>().lastCard = card.Index;
 			}
 		}
