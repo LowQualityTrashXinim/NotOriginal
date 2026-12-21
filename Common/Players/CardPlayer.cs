@@ -15,14 +15,17 @@ namespace NotOriginal.Common.Players
 		Jump, Haste, Fury, Frenzy, Focus, Ward, Evasion, Protection, Invincible, Thorns, Regen, Bulwark, Stoneskin,
 		Strike, Precision, Mark, Lifesteal, ManaShield, LastStand, Absorb, CrystalSkin, FrostArmor, Hover, Glide,
 		Magnet, GoldRush, Quiver, Summon, Berserk, Rocket, Counter, Climb, Ignite, Frostbite, Venom, Echo,
-		DoubleJump, Steadfast, ManaFlow, Executioner, NoFall, Count
+		DoubleJump, Steadfast, ManaFlow, Executioner, NoFall,
+		Reflect, Phase, Hardening, SoulHarvest, GuardianAngel, DelayPain, Martyr, Reckoning, Materialize, LastResort,
+		Trail, Starcaller, ManaLeech, Retribution, KeenEdge, Sunder, Vigor, Bubble, PocketBank, Workshop,
+		Rally, SoulLink, Jinx, GlassArmor, Haunt, Cleave, Pierce, Velocity, Count
 	}
 
 	/// <summary>
 	/// Spell card state: the shared cooldown (shown as <see cref="SpellCooldown"/>, cleared on death), every timed effect
 	/// (shown together as <see cref="CardCharm"/>), and the last card used (for the Copy Card).
 	/// </summary>
-	public class CardPlayer : ModPlayer
+	public partial class CardPlayer : ModPlayer
 	{
 		public readonly int[] timer = new int[(int)CardFx.Count];
 		public readonly int[] power = new int[(int)CardFx.Count];
@@ -44,6 +47,8 @@ namespace NotOriginal.Common.Players
 		void End(CardFx fx) => timer[(int)fx] = 0;
 
 		public override void OnRespawn() {
+			delayed.Clear();
+			painPool = 0f;
 			// The shared cooldown resets on death.
 			Player.ClearBuff(ModContent.BuffType<SpellCooldown>());
 			Array.Clear(timer);
@@ -111,6 +116,7 @@ namespace NotOriginal.Common.Players
 			if (Has(CardFx.Climb)) Player.spikedBoots = 2;
 			if (Has(CardFx.NoFall)) Player.noFallDmg = true;
 			if (Has(CardFx.DoubleJump)) Player.GetJumpState(ExtraJump.CloudInABottle).Enable();
+			UpdateMore();
 			if (Has(CardFx.ManaFlow)) {
 				Player.manaRegenBonus += 100;
 				Player.manaCost -= 0.25f;
@@ -139,9 +145,11 @@ namespace NotOriginal.Common.Players
 			if (Has(CardFx.Executioner) && target.life < target.lifeMax / 4) {
 				modifiers.SourceDamage *= 1.5f;
 			}
+			ModifyMore(target, ref modifiers);
 		}
 
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+			OnHitMore(target, hit, damageDone);
 			if (Has(CardFx.Lifesteal) && lifestealThisSecond < 6) {
 				lifestealThisSecond++;
 				Player.Heal(1);
@@ -167,6 +175,14 @@ namespace NotOriginal.Common.Players
 		// ------------------------------------------------------------------ getting hit
 
 		public override bool FreeDodge(Player.HurtInfo info) {
+			if (Has(CardFx.Phase) && info.DamageSource.SourceNPCIndex >= 0 && info.DamageSource.SourceProjectileLocalIndex < 0) {
+				return true;
+			}
+			if (Has(CardFx.Jinx) && info.DamageSource.SourceNPCIndex == jinxTarget && jinxTarget >= 0 && Main.rand.NextBool()) {
+				Player.SetImmuneTimeForAllTypes(40);
+				CombatText.NewText(Player.Hitbox, Color.MediumPurple, "Jinxed", true);
+				return true;
+			}
 			if (Has(CardFx.Invincible)) {
 				return true;
 			}
@@ -189,6 +205,7 @@ namespace NotOriginal.Common.Players
 		}
 
 		public override void ModifyHurt(ref Player.HurtModifiers modifiers) {
+			HurtMore(ref modifiers);
 			if (Has(CardFx.Protection)) {
 				End(CardFx.Protection);
 				modifiers.SetMaxDamage(1);
@@ -220,6 +237,8 @@ namespace NotOriginal.Common.Players
 				};
 			}
 		}
+
+		public override void OnHurt(Player.HurtInfo info) => OnHurtMore(info);
 
 		public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo) {
 			if (Has(CardFx.Thorns) && Player.whoAmI == Main.myPlayer) {

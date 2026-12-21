@@ -31,7 +31,7 @@ namespace NotOriginal.Content.Items.SpellCards
 			Cursor = Main.MouseWorld;
 			Dir = (Cursor - p.Center).SafeNormalize(Vector2.UnitX * p.direction);
 			Src = p.GetSource_ItemUse(p.HeldItem, "SpellCard");
-			Dmg = SpellCardLoader.Scaled(card.BaseDamage);
+			Dmg = SpellCardLoader.Scaled(card.BaseDamage) * (p.GetModPlayer<CardPlayer>().amplify ? 2 : 1);
 		}
 
 		/// <summary>The cursor, pulled in to at most this many tiles from the player.</summary>
@@ -46,7 +46,8 @@ namespace NotOriginal.Content.Items.SpellCards
 		// ------------------------------------------------------------------ attacks
 
 		/// <summary>Shoots bolts toward the cursor: count in a fan of spread radians.</summary>
-		public void Bolt(W5Style style, float speed, int behaviour = 0, float burstTiles = 0f, int pierce = 1, int count = 1, float spread = 0f, float mult = 1f, Vector2? from = null, Vector2? toward = null) {
+		public System.Collections.Generic.List<Projectile> Bolt(W5Style style, float speed, int behaviour = 0, float burstTiles = 0f, int pierce = 1, int count = 1, float spread = 0f, float mult = 1f, Vector2? from = null, Vector2? toward = null) {
+			var list = new System.Collections.Generic.List<Projectile>();
 			Vector2 start = from ?? P.Center;
 			Vector2 aim = ((toward ?? Cursor) - start).SafeNormalize(Dir);
 			for (int i = 0; i < count; i++) {
@@ -57,8 +58,38 @@ namespace NotOriginal.Content.Items.SpellCards
 					p.usesLocalNPCImmunity = true;
 					p.localNPCHitCooldown = -1;
 				}
+				list.Add(p);
 			}
+			return list;
 		}
+
+		/// <summary>Spawns one of the card projectile types with ai values; damage is the card's damage times mult.</summary>
+		public Projectile Spawn<T>(Vector2 at, Vector2 velocity, float mult, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float seconds = 0f) where T : ModProjectile {
+			Projectile p = Projectile.NewProjectileDirect(Src, at, velocity, ModContent.ProjectileType<T>(), mult <= 0f ? 0 : D(mult), 2f, P.whoAmI, ai0, ai1, ai2);
+			if (seconds > 0f) {
+				p.timeLeft = (int)(seconds * 60f);
+			}
+			return p;
+		}
+
+		public void Later(float seconds, System.Action act) => C.Delay((int)(seconds * 60f), act);
+
+		public Common.Systems.CardNPC Status(NPC n) => n.GetGlobalNPC<Common.Systems.CardNPC>();
+
+		/// <summary>Every enemy that can be targeted within range of a point.</summary>
+		public System.Collections.Generic.List<NPC> Enemies(float rangeTiles, Vector2? at = null) {
+			Vector2 c = at ?? P.Center;
+			var list = new System.Collections.Generic.List<NPC>();
+			foreach (NPC n in Main.ActiveNPCs) {
+				if (n.CanBeChasedBy() && n.Distance(c) < rangeTiles * 16f) {
+					list.Add(n);
+				}
+			}
+			return list;
+		}
+
+		/// <summary>Deals the card's damage (times mult) straight to one enemy, as the player.</summary>
+		public void Hit(NPC n, float mult = 1f, float knockback = 0f) => P.ApplyDamageToNPC(n, D(mult), knockback, System.Math.Sign(n.Center.X - P.Center.X), false);
 
 		/// <summary>Bolts that fall from above onto the area around a point.</summary>
 		public void Rain(W5Style style, int count, float spreadTiles, float burstTiles = 0f, float mult = 1f, Vector2? at = null) {

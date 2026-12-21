@@ -9,8 +9,11 @@ using NotOriginal.Content.Buffs;
 namespace NotOriginal.Content.Projectiles
 {
 	/// <summary>
-	/// Spell card bolt. ai[0] = <see cref="W5Style"/>, ai[1] = behaviour (0 straight, 1 homing, 2 gravity, 3 accelerating),
-	/// ai[2] = burst radius in pixels on death (0 = none). Damage is generic; the burst deals the bolt's damage.
+	/// Spell card bolt. ai[0] = <see cref="W5Style"/>, ai[1] = behaviour, ai[2] = burst radius in pixels on death (0 = none).
+	/// Behaviours: 0 straight, 1 homing, 2 gravity, 3 accelerating, 4 ricochet (localAI[1] wall bounces), 5 fractal (splits
+	/// into 3 after 0.4s, localAI[1] generations), 6 sticky (sticks to the first enemy, bursts 2s later), 7 sniper (up to x3
+	/// damage the farther it flew), 8 gravity (drags non-boss enemies along), 9 saw (rolls along the ground, pierces),
+	/// 10 javelin (roots the enemy it hits for 3s). Damage is generic; the burst deals the bolt's damage.
 	/// </summary>
 	public class CardBolt : ModProjectile
 	{
@@ -52,15 +55,90 @@ namespace NotOriginal.Content.Projectiles
 						Projectile.velocity *= 1.04f;
 					}
 					break;
+				case 5:
+					if (Projectile.localAI[0] == 24 && Projectile.owner == Main.myPlayer) {
+						if (Projectile.localAI[1] > 0) {
+							for (int i = -1; i <= 1; i++) {
+								Projectile c = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity.RotatedBy(i * 0.5f),
+									Type, (int)(Projectile.damage * 0.7f), Projectile.knockBack, Projectile.owner, Projectile.ai[0], 5, Projectile.ai[2] * 0.7f);
+								c.localAI[1] = Projectile.localAI[1] - 1;
+							}
+							Projectile.Kill();
+						}
+					}
+					break;
+				case 6:
+					if (Projectile.localAI[2] > 0) {
+						NPC t = Main.npc[(int)Projectile.localAI[2] - 1];
+						if (!t.active) {
+							Projectile.Kill();
+							return;
+						}
+						Projectile.Center = t.Center;
+						Projectile.velocity = Vector2.Zero;
+						return;
+					}
+					break;
+				case 8:
+					foreach (NPC n in Main.ActiveNPCs) {
+						if (n.CanBeChasedBy() && !n.boss && n.knockBackResist > 0f && n.DistanceSQ(Projectile.Center) < 96f * 96f) {
+							n.velocity = Vector2.Lerp(n.velocity, Projectile.velocity, 0.2f);
+						}
+					}
+					break;
+				case 9:
+					Projectile.velocity.Y += 0.4f;
+					Projectile.rotation += Projectile.velocity.X * 0.05f;
+					break;
 			}
-			Projectile.rotation = Projectile.velocity.ToRotation();
+			if (Projectile.ai[1] != 9) {
+				Projectile.rotation = Projectile.velocity.ToRotation();
+			}
 			Lighting.AddLight(Projectile.Center, W5.ColorOf(Style).ToVector3() * 0.5f);
 			if (Main.rand.NextBool(3)) {
 				Dust.NewDustPerfect(Projectile.Center, W5.DustOf(Style), -Projectile.velocity * 0.2f, 100, default, 1.1f).noGravity = true;
 			}
 		}
 
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => W5.ApplyStyleDebuff(target, Style);
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+			W5.ApplyStyleDebuff(target, Style);
+			if (Projectile.ai[1] == 6 && Projectile.localAI[2] == 0) {
+				Projectile.localAI[2] = target.whoAmI + 1;
+				Projectile.friendly = false;
+				Projectile.timeLeft = 120;
+				Projectile.penetrate = -1;
+			}
+			if (Projectile.ai[1] == 10) {
+				target.GetGlobalNPC<Common.Systems.CardNPC>().root = 180;
+			}
+		}
+
+		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) {
+			if (Projectile.ai[1] == 7) {
+				float tiles = Projectile.localAI[0] * Projectile.velocity.Length() / 16f;
+				modifiers.SourceDamage *= 1f + System.Math.Min(2f, tiles * 0.04f);
+			}
+		}
+
+		public override bool OnTileCollide(Vector2 oldVelocity) {
+			if (Projectile.ai[1] == 9) {
+				if (Projectile.velocity.Y != oldVelocity.Y) {
+					Projectile.velocity.Y = -oldVelocity.Y * 0.3f;
+				}
+				if (Projectile.velocity.X != oldVelocity.X) {
+					Projectile.velocity.X = -oldVelocity.X;
+				}
+				return false;
+			}
+			if (Projectile.ai[1] == 4 && Projectile.localAI[1] > 0) {
+				Projectile.localAI[1]--;
+				if (Projectile.velocity.X != oldVelocity.X) Projectile.velocity.X = -oldVelocity.X;
+				if (Projectile.velocity.Y != oldVelocity.Y) Projectile.velocity.Y = -oldVelocity.Y;
+				Terraria.Audio.SoundEngine.PlaySound(SoundID.Item10, Projectile.Center);
+				return false;
+			}
+			return true;
+		}
 
 		public override void OnKill(int timeLeft) {
 			if (Projectile.ai[2] > 0f && Projectile.owner == Main.myPlayer) {
@@ -102,9 +180,27 @@ namespace NotOriginal.Content.Projectiles
 				Projectile.Kill();
 				return;
 			}
+			// localAI[1] = 1: blocker (destroys enemy projectiles it touches); 2: crown (launches outward at tick localAI[2]).
+			if (Projectile.localAI[1] == 3) {
+				return;
+			}
+			Projectile.localAI[0]++;
+			if (Projectile.localAI[1] == 2 && Projectile.localAI[0] >= Projectile.localAI[2]) {
+				Projectile.localAI[1] = 3;
+				Projectile.velocity = (Projectile.Center - owner.Center).SafeNormalize(Vector2.UnitX) * 15f;
+				Projectile.timeLeft = 60;
+				return;
+			}
 			float angle = Projectile.ai[1] + Main.GameUpdateCount * 0.08f;
 			Projectile.Center = owner.Center + angle.ToRotationVector2() * Projectile.ai[2];
 			Projectile.velocity = Vector2.Zero;
+			if (Projectile.localAI[1] == 1) {
+				foreach (Projectile p in Main.ActiveProjectiles) {
+					if (p.hostile && p.damage > 0 && p.Hitbox.Intersects(Projectile.Hitbox)) {
+						p.Kill();
+					}
+				}
+			}
 			Lighting.AddLight(Projectile.Center, W5.ColorOf(Style).ToVector3() * 0.5f);
 		}
 
@@ -122,7 +218,7 @@ namespace NotOriginal.Content.Projectiles
 	/// </summary>
 	public class CardField : ModProjectile
 	{
-		public enum Kind { Heal, Damage, Vampire, Ward, Frost, Pull, Sanctuary, Poison }
+		public enum Kind { Heal, Damage, Vampire, Ward, Frost, Pull, Sanctuary, Poison, Aura, Stasis, Light, Telegraph, Banner }
 
 		public override string Texture => "NotOriginal/Content/Projectiles/HOrb";
 		Kind K => (Kind)(int)Projectile.ai[0];
@@ -148,12 +244,36 @@ namespace NotOriginal.Content.Projectiles
 			Kind.Frost => W5Style.Ice,
 			Kind.Pull => W5Style.Void,
 			Kind.Sanctuary => W5Style.Lunar,
+			Kind.Aura => W5Style.Fire,
+			Kind.Stasis => W5Style.Brass,
+			Kind.Light => W5Style.Light,
+			Kind.Telegraph => W5Style.Light,
+			Kind.Banner => W5Style.Brass,
 			_ => W5Style.Spore,
 		};
 
 		public override void AI() {
 			Projectile.velocity = Vector2.Zero;
 			Player owner = Main.player[Projectile.owner];
+			if (K == Kind.Aura) {
+				Projectile.Center = owner.Center;
+			}
+			if (K == Kind.Light) {
+				Lighting.AddLight(Projectile.Center, 2.2f, 2.1f, 1.7f);
+			}
+			if (K == Kind.Stasis) {
+				foreach (NPC n in Main.ActiveNPCs) {
+					if (n.CanBeChasedBy() && !n.boss && n.DistanceSQ(Projectile.Center) < Radius * Radius) {
+						n.velocity *= 0.8f;
+					}
+				}
+				foreach (Projectile p in Main.ActiveProjectiles) {
+					if (p.hostile && p.DistanceSQ(Projectile.Center) < Radius * Radius) {
+						p.position -= p.velocity * 0.7f;
+						p.timeLeft++;
+					}
+				}
+			}
 			Projectile.localAI[0]++;
 			int t = (int)Projectile.localAI[0];
 			bool ownerInside = owner.active && !owner.dead && owner.DistanceSQ(Projectile.Center) < Radius * Radius;
@@ -173,6 +293,11 @@ namespace NotOriginal.Content.Projectiles
 				case Kind.Sanctuary:
 					if (ownerInside) {
 						owner.GetModPlayer<CardPlayer>().sanctuary = 2;
+					}
+					break;
+				case Kind.Banner:
+					if (ownerInside) {
+						owner.GetModPlayer<CardPlayer>().banner = 2;
 					}
 					break;
 				case Kind.Ward:
@@ -195,6 +320,7 @@ namespace NotOriginal.Content.Projectiles
 			}
 			int damage = (int)Projectile.ai[2];
 			switch (K) {
+				case Kind.Aura:
 				case Kind.Damage:
 					W5.Burst(Projectile.GetSource_FromThis(), Projectile.Center, Radius, damage, 1f, Projectile.owner, Style, DamageClass.Generic);
 					break;

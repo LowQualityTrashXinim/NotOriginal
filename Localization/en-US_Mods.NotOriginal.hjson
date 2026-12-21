@@ -6867,6 +6867,964 @@ Items: {
 			Every boss drops one, and enemies have a 1 in 100 chance
 			'''
 	}
+
+	Overgrowth: {
+		DisplayName: Overgrowth
+		Tooltip:
+			'''
+			Hitting an enemy makes a vine erupt from the ground under it, dealing 60% of the hit's damage (max 3 vines)
+			Hitting one enemy with 3 vines within 2s Snares it in place for 1s
+			'''
+	}
+
+	GravityWell: {
+		DisplayName: Gravity Well
+		Tooltip:
+			'''
+			Open a black hole at your cursor for 4s
+			It pulls in non-boss enemies and crushes everything inside, dealing 33% weapon damage
+			'''
+	}
+
+	RicochetDisc: {
+		DisplayName: Ricochet Disc
+		Tooltip:
+			'''
+			Throw a disc that bounces off walls up to 5 times and passes through 3 enemies, dealing {0} damage to each
+			(CD: 8s)
+			'''
+	}
+
+	FractalShot: {
+		DisplayName: Fractal Shot
+		Tooltip:
+			'''
+			Shoot a star that splits into 3 after 0.4s, and each of those splits into 3 again (up to 9 stars)
+			The first star deals {0} damage; each split deals 70% of the one before
+			(CD: 12s)
+			'''
+	}
+
+	StickyBomb: {
+		DisplayName: Sticky Bomb
+		Tooltip:
+			'''
+			Throw a bomb that sticks to the first enemy it hits and explodes 2s later, dealing {0} damage to enemies within 5 tiles
+			(CD: 10s)
+			'''
+	}
+
+	ClusterBomb: {
+		DisplayName: Cluster Bomb
+		Tooltip:
+			'''
+			Lob a bomb that bursts after 0.6s into 6 bomblets, each exploding where it lands for {0} damage to enemies within 3 tiles
+			(CD: 14s)
+			'''
+	}
+
+	Sawblade: {
+		DisplayName: Sawblade
+		Tooltip:
+			'''
+			Launch a saw blade that rolls along the ground for 5s, cutting every enemy it passes for {0} damage
+			(CD: 10s)
+			'''
+	}
+
+	SniperRound: {
+		DisplayName: Sniper Round
+		Tooltip:
+			'''
+			Fire a round that passes through 2 enemies
+			It deals {0} damage, up to x3 the farther it has flown (full at 50 tiles)
+			(CD: 10s)
+			'''
+	}
+
+	GravityBolt: {
+		DisplayName: Gravity Bolt
+		Tooltip:
+			'''
+			Fire a slow bolt that drags non-boss enemies along with it and passes through everything, dealing {0} damage
+			(CD: 12s)
+			'''
+	}
+
+	SnareJavelin: {
+		DisplayName: Snare Javelin
+		Tooltip:
+			'''
+			Throw a javelin that deals {0} damage and pins the enemy it hits in place for 3s (not bosses)
+			(CD: 10s)
+			'''
+	}
+
+	EchoingShot: {
+		DisplayName: Echoing Shot
+		Tooltip:
+			'''
+			Fire a note dealing {0} damage, then the same note fires again from the same spot 0.25s and 0.5s later
+			(CD: 9s)
+			'''
+	}
+
+	RocketBarrage: {
+		DisplayName: Rocket Barrage
+		Tooltip:
+			'''
+			Launch 6 rockets into the air; they hang for a moment, then dive at the nearest enemy, each dealing {0} damage
+			(CD: 14s)
+			'''
+	}
+
+	Lighthouse: {
+		DisplayName: Lighthouse
+		Tooltip:
+			'''
+			A beam of light sweeps all the way around you over 1s (30 tiles long), dealing {0} damage to every enemy it crosses
+			(CD: 15s)
+			'''
+	}
+
+	OrbitalStrike: {
+		DisplayName: Orbital Strike
+		Tooltip:
+			'''
+			Mark the spot at your cursor; 1.5s later 3 beams of light strike it, each dealing {0} damage to everything inside
+			(CD: 20s)
+			'''
+	}
+
+	MeteorShower: {
+		DisplayName: Meteor Shower
+		Tooltip:
+			'''
+			For 4s, a meteor falls somewhere within 8 tiles of the spot you aimed at every 0.4s (10 in all), each dealing {0} damage to enemies within 3 tiles
+			(CD: 22s)
+			'''
+	}
+
+	Eruption: {
+		DisplayName: Eruption
+		Tooltip:
+			'''
+			The ground at your cursor erupts, throwing 10 burning rocks into the air that fall around it, each dealing {0} damage
+			(CD: 14s)
+			'''
+	}
+
+	BladeDance: {
+		DisplayName: Blade Dance
+		Tooltip:
+			'''
+			Flash between up to 5 enemies within 20 tiles of your cursor, striking each for {0} damage
+			You can't be hit while dancing
+			(CD: 18s)
+			'''
+	}
+
+	BladeCrown: {
+		DisplayName: Blade Crown
+		Tooltip:
+			'''
+			8 blades circle you, then fly outward after 1.5s, each dealing {0} damage
+			(CD: 16s)
+			'''
+	}
+
+	Tornado: {
+		DisplayName: Tornado
+		Tooltip:
+			'''
+			Release a tornado that drifts forward for 5s, dragging non-boss enemies in and up and grinding everything it touches for {0} damage
+			(CD: 18s)
+			'''
+	}
+
+	Rampart: {
+		DisplayName: Rampart
+		Tooltip:
+			'''
+			Raise a wall 10 tiles long, 6 tiles in front of you, for 8s
+			It destroys enemy projectiles that touch it, and deals {0} damage to enemies that touch it
+			(CD: 25s)
+			'''
+	}
+
+	SpiritPack: {
+		DisplayName: Spirit Pack
+		Tooltip:
+			'''
+			Release 3 spirits that hunt enemies within 40 tiles for 8s, each dealing {0} damage as it passes through
+			(CD: 22s)
+			'''
+	}
+
+	SentryGun: {
+		DisplayName: Sentry Gun
+		Tooltip:
+			'''
+			Place a sentry at your cursor for 15s that shoots the nearest enemy within 25 tiles every 0.5s, each shot dealing {0} damage
+			(CD: 25s)
+			'''
+	}
+
+	LightningRod: {
+		DisplayName: Lightning Rod
+		Tooltip:
+			'''
+			Plant a rod at your cursor for 12s; every 0.75s lightning strikes the enemy nearest it (within 25 tiles), dealing {0} damage
+			(CD: 25s)
+			'''
+	}
+
+	PrismPylon: {
+		DisplayName: Prism Pylon
+		Tooltip:
+			'''
+			Place a prism at your cursor for 12s that fires a beam at the nearest enemy (within 25 tiles) every 0.25s, each dealing {0} damage
+			(CD: 25s)
+			'''
+	}
+
+	Drone: {
+		DisplayName: Drone
+		Tooltip:
+			'''
+			A drone follows you for 20s and shoots the nearest enemy within 25 tiles every 0.67s, each shot dealing {0} damage
+			(CD: 30s)
+			'''
+	}
+
+	Minefield: {
+		DisplayName: Minefield
+		Tooltip:
+			'''
+			Scatter 6 mines around you that last 30s
+			Each arms after 0.5s and explodes when an enemy comes within 3 tiles, dealing {0} damage to enemies within 4 tiles
+			(CD: 20s)
+			'''
+	}
+
+	WarBanner: {
+		DisplayName: War Banner
+		Tooltip:
+			'''
+			Plant a banner at your cursor for 15s
+			While you stand within 8 tiles of it:
+			[+] +20% damage
+			[+] +10% critical strike chance
+			(CD: 35s)
+			'''
+	}
+
+	Flare: {
+		DisplayName: Flare
+		Tooltip:
+			'''
+			Throw a flare that lights up the area around your cursor brightly for 90s
+			(CD: 15s)
+			'''
+	}
+
+	Chronofield: {
+		DisplayName: Chronofield
+		Tooltip:
+			'''
+			Slow time in a field at your cursor (within 10 tiles) for 6s
+			Non-boss enemies and every enemy projectile inside crawl at a fraction of their speed
+			(CD: 30s)
+			'''
+	}
+
+	SearingAura: {
+		DisplayName: Searing Aura
+		Tooltip:
+			'''
+			For 8s, a burning aura follows you, dealing {0} damage to enemies within 5 tiles every 0.5s
+			(CD: 30s)
+			'''
+	}
+
+	Uplift: {
+		DisplayName: Uplift
+		Tooltip:
+			'''
+			Fling non-boss enemies within 15 tiles into the air; 0.8s later they slam back down, each taking {0} damage where it lands
+			(CD: 15s)
+			'''
+	}
+
+	Seismic: {
+		DisplayName: Seismic
+		Tooltip:
+			'''
+			A quake hits every enemy standing on the ground within 30 tiles, bursting under each for {0} damage
+			(CD: 14s)
+			'''
+	}
+
+	Skyshatter: {
+		DisplayName: Skyshatter
+		Tooltip:
+			'''
+			Lightning strikes every enemy in the air (flying or falling) within 30 tiles, dealing {0} damage to each
+			(CD: 14s)
+			'''
+	}
+
+	Harpoon: {
+		DisplayName: Harpoon
+		Tooltip:
+			'''
+			Hook the non-boss enemy nearest your cursor (within 30 tiles), yank it to you and deal {0} damage
+			(CD: 10s)
+			'''
+	}
+
+	Dread: {
+		DisplayName: Dread
+		Tooltip:
+			'''
+			Non-boss enemies within 20 tiles flee from you for 4s
+			(CD: 25s)
+			'''
+	}
+
+	GravityCrush: {
+		DisplayName: Gravity Crush
+		Tooltip:
+			'''
+			Slam non-boss enemies within 25 tiles to the ground and weigh them down for 5s (flying enemies sink), dealing {0} damage
+			(CD: 20s)
+			'''
+	}
+
+	TimeStop: {
+		DisplayName: Time Stop
+		Tooltip:
+			'''
+			Stop time for 2.5s: every non-boss enemy and every enemy projectile freezes in place
+			(CD: 90s)
+			'''
+	}
+
+	Polymorph: {
+		DisplayName: Polymorph
+		Tooltip:
+			'''
+			Turn the non-boss enemy nearest your cursor (within 25 tiles) into a harmless bunny, if it has {0} maximum life or less
+			(CD: 20s)
+			'''
+	}
+
+	Enfeeble: {
+		DisplayName: Enfeeble
+		Tooltip:
+			'''
+			Enemies within 20 tiles deal 25% less damage to you for 8s
+			(CD: 25s)
+			'''
+	}
+
+	Jinx: {
+		DisplayName: Jinx
+		Tooltip:
+			'''
+			Jinx the enemy nearest your cursor for 15s
+			[+] Its attacks have a 1 in 2 chance to miss you
+			(CD: 20s)
+			'''
+	}
+
+	SoulLink: {
+		DisplayName: Soul Link
+		Tooltip:
+			'''
+			Link your soul to the enemy nearest your cursor for 10s
+			[+] Half of the damage you take is passed to it instead, doubled
+			(CD: 30s)
+			'''
+	}
+
+	Doom: {
+		DisplayName: Doom
+		Tooltip:
+			'''
+			Doom enemies within 8 tiles of your cursor for 5s
+			When it ends, each takes 30% of all the damage it took during those 5s again
+			(CD: 20s)
+			'''
+	}
+
+	Agony: {
+		DisplayName: Agony
+		Tooltip:
+			'''
+			For 10s, the enemy nearest your cursor loses 1% of its maximum life every second (up to {0} per second)
+			(CD: 20s)
+			'''
+	}
+
+	Plague: {
+		DisplayName: Plague
+		Tooltip:
+			'''
+			Infect the enemy nearest your cursor for 8s, dealing {0} damage per second
+			If it dies infected, the plague jumps to the 3 nearest enemies
+			(CD: 20s)
+			'''
+	}
+
+	Catalyst: {
+		DisplayName: Catalyst
+		Tooltip:
+			'''
+			Every enemy within 20 tiles takes {0} damage for each debuff on it, then loses those debuffs
+			(CD: 18s)
+			'''
+	}
+
+	Guillotine: {
+		DisplayName: Guillotine
+		Tooltip:
+			'''
+			Non-boss enemies within 6 tiles of your cursor below 15% life are killed instantly
+			Bosses below 15% life there take {0} damage instead
+			(CD: 20s)
+			'''
+	}
+
+	Shrapnel: {
+		DisplayName: Shrapnel
+		Tooltip:
+			'''
+			The enemy nearest your cursor bursts with 8 shards flying out of it, each dealing {0} damage to other enemies
+			(CD: 12s)
+			'''
+	}
+
+	MassEffect: {
+		DisplayName: Mass Effect
+		Tooltip:
+			'''
+			Burst around you, dealing {0} damage to enemies within 8 tiles, +25% for every enemy within 15 tiles (up to x3)
+			(CD: 14s)
+			'''
+	}
+
+	Momentum: {
+		DisplayName: Momentum
+		Tooltip:
+			'''
+			Burst around you, dealing {0} damage to enemies within 6 tiles, more the faster you're moving (up to x4 at 60 mph)
+			(CD: 8s)
+			'''
+	}
+
+	Overflow: {
+		DisplayName: Overflow
+		Tooltip:
+			'''
+			Spend all of your mana to fire a torrent toward your cursor (up to 40 tiles), dealing {0} damage for every 20 mana spent
+			(CD: 12s)
+			'''
+	}
+
+	CoinShot: {
+		DisplayName: Coin Shot
+		Tooltip:
+			'''
+			Pay 1 gold coin from your inventory to fire 10 homing coins, each dealing {0} damage (does nothing if you can't pay)
+			(CD: 10s)
+			'''
+	}
+
+	FinalGambit: {
+		DisplayName: Final Gambit
+		Tooltip:
+			'''
+			Drop to 1 life and burst, dealing 5 times the life you gave up to enemies within 15 tiles
+			(CD: 120s)
+			'''
+	}
+
+	Pickpocket: {
+		DisplayName: Pickpocket
+		Tooltip:
+			'''
+			Steal from the enemy nearest your cursor (within 20 tiles): it drops coins worth its own value (once per enemy)
+			(CD: 10s)
+			'''
+	}
+
+	Starcaller: {
+		DisplayName: Starcaller
+		Tooltip:
+			'''
+			Within the next 10s, each of your next 5 hits calls a star down on the enemy, dealing {0} damage to enemies within 3 tiles
+			(CD: 20s)
+			'''
+	}
+
+	KeenEdge: {
+		DisplayName: Keen Edge
+		Tooltip:
+			'''
+			For 10s:
+			[+] Your critical hits deal +50% critical damage
+			(CD: 25s)
+			'''
+	}
+
+	Sunder: {
+		DisplayName: Sunder
+		Tooltip:
+			'''
+			For 10s:
+			[+] Each hit strips 1 defense from the enemy (up to 20), for 10s
+			(CD: 20s)
+			'''
+	}
+
+	Cleave: {
+		DisplayName: Cleave
+		Tooltip:
+			'''
+			For 8s:
+			[+] Your hits also deal 25% of their damage to up to 3 other enemies within 4 tiles
+			(CD: 20s)
+			'''
+	}
+
+	Penetrator: {
+		DisplayName: Penetrator
+		Tooltip:
+			'''
+			For 10s:
+			[+] Projectiles from your weapons pierce 1 more enemy
+			(CD: 25s)
+			'''
+	}
+
+	Velocity: {
+		DisplayName: Velocity
+		Tooltip:
+			'''
+			For 15s:
+			[+] Projectiles from your weapons fly 50% faster
+			(CD: 20s)
+			'''
+	}
+
+	Retribution: {
+		DisplayName: Retribution
+		Tooltip:
+			'''
+			For 12s:
+			[+] Every hit you take gives +5% damage (up to +30%)
+			(CD: 25s)
+			'''
+	}
+
+	LastResort: {
+		DisplayName: Last Resort
+		Tooltip:
+			'''
+			For 10s:
+			[+] +1% damage for every 2% of life you're missing
+			(CD: 30s)
+			'''
+	}
+
+	DoubleOrNothing: {
+		DisplayName: Double or Nothing
+		Tooltip:
+			'''
+			Flip a coin for 10s:
+			[+] Heads: +40% damage
+			[-] Tails: -20% damage
+			(CD: 25s)
+			'''
+	}
+
+	CometTrail: {
+		DisplayName: Comet Trail
+		Tooltip:
+			'''
+			For 5s, while you move you leave a trail of fire that bursts for {0} damage
+			(CD: 25s)
+			'''
+	}
+
+	Reckoning: {
+		DisplayName: Reckoning
+		Tooltip:
+			'''
+			For 6s, every bit of damage you deal is counted
+			When it ends, 25% of the total bursts out around you (within 12 tiles)
+			(CD: 30s)
+			'''
+	}
+
+	Haunt: {
+		DisplayName: Haunt
+		Tooltip:
+			'''
+			For 15s, every enemy you kill leaves a spirit that hunts for 5s, dealing {0} damage as it passes through enemies
+			(CD: 30s)
+			'''
+	}
+
+	Lifewave: {
+		DisplayName: Lifewave
+		Tooltip:
+			'''
+			Send a wave toward your cursor (up to 30 tiles), dealing {0} damage to every enemy on it
+			Heal 2% of your maximum life for each enemy it hits (up to 10%)
+			(CD: 20s)
+			'''
+	}
+
+	Rewind: {
+		DisplayName: Rewind
+		Tooltip:
+			'''
+			Go back 3s: return to where you were then, and get back any life you've lost since
+			(CD: 30s)
+			'''
+	}
+
+	Mirror: {
+		DisplayName: Mirror
+		Tooltip:
+			'''
+			For 4s:
+			[+] Enemy projectiles that come within 4 tiles of you turn around and become yours, dealing double damage
+			(CD: 30s)
+			'''
+	}
+
+	Phase: {
+		DisplayName: Phase
+		Tooltip:
+			'''
+			For 5s:
+			[+] Enemies can't hurt you by touching you (projectiles still can)
+			(CD: 25s)
+			'''
+	}
+
+	Vigor: {
+		DisplayName: Vigor
+		Tooltip:
+			'''
+			For 30s:
+			[+] +20% maximum life
+			(CD: 40s)
+			'''
+	}
+
+	BulwarkOfStars: {
+		DisplayName: Bulwark of Stars
+		Tooltip:
+			'''
+			6 stars circle you for 10s; each destroys the enemy projectiles it touches
+			(CD: 30s)
+			'''
+	}
+
+	Materialize: {
+		DisplayName: Materialize
+		Tooltip:
+			'''
+			For 12s:
+			[+] Your hits have a 1 in 15 chance to drop a heart or a mana star
+			(CD: 30s)
+			'''
+	}
+
+	SoulHarvest: {
+		DisplayName: Soul Harvest
+		Tooltip:
+			'''
+			For 15s:
+			[+] Every enemy you kill heals you 3% of your maximum life
+			(CD: 30s)
+			'''
+	}
+
+	GuardianAngel: {
+		DisplayName: Guardian Angel
+		Tooltip:
+			'''
+			For 20s:
+			[+] No single hit can take more than 30% of your maximum life
+			(CD: 45s)
+			'''
+	}
+
+	DelayPain: {
+		DisplayName: Delay Pain
+		Tooltip:
+			'''
+			For 6s, every hit you take deals only 1 damage at first
+			The rest is taken slowly over the next 3s
+			(CD: 35s)
+			'''
+	}
+
+	Martyr: {
+		DisplayName: Martyr
+		Tooltip:
+			'''
+			For 5s, all the damage you take is stored
+			When it ends, 3 times the stored damage bursts out around you (within 10 tiles)
+			(CD: 30s)
+			'''
+	}
+
+	Hardening: {
+		DisplayName: Hardening
+		Tooltip:
+			'''
+			For 12s:
+			[+] Each hit you deal gives +1 defense (up to +20) until the effect ends
+			(CD: 25s)
+			'''
+	}
+
+	GlassArmor: {
+		DisplayName: Glass Armor
+		Tooltip:
+			'''
+			For 15s, or until the next time you're hit:
+			[+] +30 defense
+			(CD: 20s)
+			'''
+	}
+
+	Bubble: {
+		DisplayName: Bubble
+		Tooltip:
+			'''
+			Float in a bubble for 6s:
+			[+] You fall very slowly and take no fall damage
+			[+] You can breathe underwater
+			(CD: 20s)
+			'''
+	}
+
+	Exchange: {
+		DisplayName: Exchange
+		Tooltip:
+			'''
+			Swap your life and mana: each becomes the share of its maximum that the other had
+			(CD: 30s)
+			'''
+	}
+
+	SecondDose: {
+		DisplayName: Second Dose
+		Tooltip:
+			'''
+			Remove Potion Sickness and Mana Sickness
+			(CD: 120s)
+			'''
+	}
+
+	ManaLeech: {
+		DisplayName: Mana Leech
+		Tooltip:
+			'''
+			For 12s:
+			[+] Each hit you deal restores 2 mana
+			(CD: 25s)
+			'''
+	}
+
+	Wormhole: {
+		DisplayName: Wormhole
+		Tooltip:
+			'''
+			Teleport to a random place in the world, like a Teleportation Potion
+			(CD: 30s)
+			'''
+	}
+
+	Graverobber: {
+		DisplayName: Graverobber
+		Tooltip:
+			'''
+			Teleport to where you last died
+			(CD: 60s)
+			'''
+	}
+
+	EchoStep: {
+		DisplayName: Echo Step
+		Tooltip:
+			'''
+			Mark where you stand; 3s later you're pulled back to that spot
+			(CD: 12s)
+			'''
+	}
+
+	Skyhook: {
+		DisplayName: Skyhook
+		Tooltip:
+			'''
+			Fire a hook at your cursor (up to 30 tiles) and get pulled to it over 0.5s
+			(CD: 6s)
+			'''
+	}
+
+	Rainmaker: {
+		DisplayName: Rainmaker
+		Tooltip:
+			'''
+			Start the rain, or stop it if it's already raining
+			(CD: 60s)
+			'''
+	}
+
+	TimeSkip: {
+		DisplayName: Time Skip
+		Tooltip:
+			'''
+			Skip 3 hours ahead (not while a boss is alive)
+			(CD: 120s)
+			'''
+	}
+
+	Bloom: {
+		DisplayName: Bloom
+		Tooltip:
+			'''
+			Every sapling within 30 tiles grows into a tree
+			(CD: 60s)
+			'''
+	}
+
+	Drain: {
+		DisplayName: Drain
+		Tooltip:
+			'''
+			Remove all liquid within 8 tiles of your cursor
+			(CD: 10s)
+			'''
+	}
+
+	RopeCard: {
+		DisplayName: Rope Card
+		Tooltip:
+			'''
+			Hang a rope straight down from your cursor until it reaches the ground (up to 40 tiles)
+			(CD: 4s)
+			'''
+	}
+
+	Bridge: {
+		DisplayName: Bridge
+		Tooltip:
+			'''
+			Lay a wooden bridge 20 tiles long at your feet, toward your cursor
+			(CD: 10s)
+			'''
+	}
+
+	TreasureMap: {
+		DisplayName: Treasure Map
+		Tooltip:
+			'''
+			Reveal the 5 nearest chests within 200 tiles on your map
+			(CD: 60s)
+			'''
+	}
+
+	PocketBank: {
+		DisplayName: Pocket Bank
+		Tooltip:
+			'''
+			Open your Piggy Bank wherever you are (it stays open for 60s)
+			(CD: 30s)
+			'''
+	}
+
+	Workshop: {
+		DisplayName: Workshop
+		Tooltip:
+			'''
+			For 60s, any block near you also counts as a work bench, anvil, furnace, table, chair, bottle, sawmill and loom
+			(CD: 60s)
+			'''
+	}
+
+	Quartermaster: {
+		DisplayName: Quartermaster
+		Tooltip:
+			'''
+			Get 99 of the basic ammo your held weapon uses (wooden arrows, musket balls, rockets, seeds, gel or snowballs)
+			(CD: 60s)
+			'''
+	}
+
+	Rally: {
+		DisplayName: Rally
+		Tooltip:
+			'''
+			Call your minions to your side and point them at the enemy nearest your cursor
+			For 8s:
+			[+] +30% summon damage
+			(CD: 30s)
+			'''
+	}
+
+	Fortune: {
+		DisplayName: Fortune
+		Tooltip:
+			'''
+			Gain 3 random potion buffs for 90s
+			(CD: 45s)
+			'''
+	}
+
+	Extend: {
+		DisplayName: Extend
+		Tooltip:
+			'''
+			Add 60s to every potion buff you have
+			(CD: 60s)
+			'''
+	}
+
+	Quickdraw: {
+		DisplayName: Quickdraw
+		Tooltip:
+			'''
+			The next spell card you use has its cooldown halved
+			(CD: 3s)
+			'''
+	}
+
+	DoubleCast: {
+		DisplayName: Double Cast
+		Tooltip:
+			'''
+			The next spell card you use is cast twice
+			(CD: 60s)
+			'''
+	}
+
+	Amplify: {
+		DisplayName: Amplify
+		Tooltip:
+			'''
+			The next spell card you use deals double damage
+			(CD: 20s)
+			'''
+	}
 }
 
 NPCs: {
@@ -8410,6 +9368,34 @@ Misc: {
 		ManaFlow: Clarity
 		Executioner: Executioner
 		NoFall: No fall damage
+		Reflect: Mirror
+		Phase: Phase
+		Hardening: Hardening
+		SoulHarvest: Soul Harvest
+		GuardianAngel: Guardian Angel
+		DelayPain: Delay Pain
+		Martyr: Martyr
+		Reckoning: Reckoning
+		Materialize: Materialize
+		LastResort: Last Resort
+		Trail: Comet Trail
+		Starcaller: Starcaller
+		ManaLeech: Mana Leech
+		Retribution: Retribution
+		KeenEdge: Keen Edge
+		Sunder: Sunder
+		Vigor: Vigor
+		Bubble: Bubble
+		PocketBank: Pocket Bank
+		Workshop: Workshop
+		Rally: Rally
+		SoulLink: Soul Link
+		Jinx: Jinx
+		GlassArmor: Glass Armor
+		Haunt: Haunt
+		Cleave: Cleave
+		Pierce: Penetrator
+		Velocity: Velocity
 	}
 	CardScale: Damage grows as your world progresses
 	CardShared: All spell cards share one cooldown, which resets when you die

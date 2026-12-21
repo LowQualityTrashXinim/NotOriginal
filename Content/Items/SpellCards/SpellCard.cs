@@ -67,8 +67,19 @@ namespace NotOriginal.Content.Items.SpellCards
 
 		public override bool? UseItem(Player player) {
 			if (player.whoAmI == Main.myPlayer) {
+				CardPlayer c = player.GetModPlayer<CardPlayer>();
+				// Meta cards (Quickdraw, Double Cast, Amplify) change the next card; they never apply to themselves.
+				bool meta = def.Name is "Quickdraw" or "DoubleCast" or "Amplify";
+				bool twice = !meta && c.doubleCast;
+				float cooldown = def.Cooldown * (!meta && c.quickdraw ? 0.5f : 1f);
 				Cast(player, def);
-				player.AddBuff(ModContent.BuffType<SpellCooldown>(), (int)(def.Cooldown * 60f));
+				if (twice) {
+					Cast(player, def);
+				}
+				if (!meta) {
+					c.quickdraw = c.doubleCast = c.amplify = false;
+				}
+				player.AddBuff(ModContent.BuffType<SpellCooldown>(), (int)(cooldown * 60f));
 			}
 			return true;
 		}
