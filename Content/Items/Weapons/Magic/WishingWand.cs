@@ -21,7 +21,7 @@ using NotOriginal.Content.Projectiles;
 
 namespace NotOriginal.Content.Items.Weapons.Magic
 {
-	/// <summary>Stars orbit the cursor (8 s, cap 5, they hurt on contact). Right-click launches them all as homing stars.</summary>
+	/// <summary>Stars orbit the player (8 s, cap 5, they hurt on contact). Right-click launches them all as homing stars.</summary>
 	public class WishingWand : SimpleMagicWeapon
 	{
 		public override void SetStaticDefaults() => Item.staff[Type] = true;
@@ -47,7 +47,7 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			R2.Cap(player.whoAmI, type, 5);
-			Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, type, damage, knockback, player.whoAmI, 0f, Main.rand.NextFloat(MathHelper.TwoPi));
+			Projectile.NewProjectile(source, player.Center, Vector2.Zero, type, damage, knockback, player.whoAmI, 0f, Main.rand.NextFloat(MathHelper.TwoPi));
 			return false;
 		}
 
@@ -57,7 +57,7 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 		}
 	}
 
-	/// <summary>Wishing Wand star. ai[0]: 0 orbiting the cursor, 1 launched (homing). ai[1] = orbit angle.</summary>
+	/// <summary>Wishing Wand star. ai[0]: 0 orbiting the player, 1 launched (homing). ai[1] = orbit angle.</summary>
 	public class WishStar : ModProjectile
 	{
 		public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.FallingStar;
@@ -82,7 +82,7 @@ namespace NotOriginal.Content.Items.Weapons.Magic
 					Projectile.Kill();
 					return;
 				}
-				Vector2 cursor = Projectile.owner == Main.myPlayer ? Main.MouseWorld : Projectile.Center;
+				Vector2 cursor = Main.player[Projectile.owner].Center;
 				Projectile.ai[1] += 0.06f;
 				Vector2 want = cursor + Projectile.ai[1].ToRotationVector2() * 48f;
 				Projectile.velocity = (want - Projectile.Center) * 0.2f;

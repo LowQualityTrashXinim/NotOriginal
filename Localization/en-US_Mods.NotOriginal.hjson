@@ -3996,7 +3996,7 @@ Items: {
 		DisplayName: Wishing Wand
 		Tooltip:
 			'''
-			Make a wish star that circles your cursor for 8s (max 5), dealing 50% weapon damage
+			Make a wish star that circles you for 8s (max 5), dealing 50% weapon damage
 			Right-click to send every star after the nearest enemies, each dealing 100% weapon damage
 			'''
 	}
