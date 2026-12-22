@@ -116,8 +116,12 @@ namespace NotOriginal.Common.Players
 			return list;
 		}
 
+		/// <summary>
+		/// Cards an accessory may cast on its own. Never Utility cards (any card with the Utility type): a surprise
+		/// Recall, Swap or dash in the middle of a fight does more harm than good.
+		/// </summary>
 		static List<CardDef> Pool(Predicate<CardDef> match) => SpellCardLoader.Cards.FindAll(c =>
-			c.Name is not ("WildCard" or "CopyCard" or "Quickdraw" or "DoubleCast" or "Amplify") && match(c));
+			c.Name is not ("WildCard" or "CopyCard" or "Quickdraw" or "DoubleCast" or "Amplify") && !c.Types.HasFlag(CardType.Utility) && match(c));
 
 		static CardDef Pick(Predicate<CardDef> match) {
 			List<CardDef> pool = Pool(match);
