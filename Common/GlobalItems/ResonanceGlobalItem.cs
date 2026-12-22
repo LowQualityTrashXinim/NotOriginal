@@ -35,6 +35,15 @@ namespace NotOriginal.Common.GlobalItems
 					Projectile.NewProjectile(source, position, velocity.RotatedBy(Main.rand.NextBool() ? 0.14f : -0.14f), type, (int)(damage * 0.6f), knockback, player.whoAmI);
 				}
 			}
+			// Mirror: every 5th shot also fires from the other side of you, aimed at the cursor.
+			if (player.altFunctionUse != 2 && Resonance.Active(player, item.type, ResonancePerk.Mirror)) {
+				ResonancePlayer rp = player.GetModPlayer<ResonancePlayer>();
+				if (++rp.mirrorCounter % 5 == 0) {
+					Vector2 from = player.Center * 2f - position;
+					Vector2 aim = (Main.MouseWorld - from).SafeNormalize(velocity.SafeNormalize(Vector2.UnitX)) * velocity.Length();
+					Projectile.NewProjectile(source, from, aim, type, (int)(damage * 0.6f), knockback, player.whoAmI);
+				}
+			}
 			return true;
 		}
 	}

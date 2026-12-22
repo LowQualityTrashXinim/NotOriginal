@@ -46,7 +46,6 @@ namespace NotOriginal.Common.Systems
 
 		public override void PostSetupContent() {
 			RegisterArenas();
-			RegisterResonance();
 			RegisterBossChecklist();
 		}
 
@@ -79,71 +78,7 @@ namespace NotOriginal.Common.Systems
 			A<DuneSovereign>(p => p.ZoneDesert || p.ZoneUndergroundDesert);
 		}
 
-		// ------------------------------------------------------------------ resonance
-		private static void RegisterResonance() {
-			void Set(int trophy, int melee, int ranged, int magic, int summon) {
-				if (melee > 0) Resonance.Add(melee, trophy, Echo);
-				if (ranged > 0) Resonance.Add(ranged, trophy, Volley);
-				if (magic > 0) Resonance.Add(magic, trophy, Shards);
-				if (summon > 0) Resonance.Add(summon, trophy, Slots);
-			}
-
-			// Every boss weapon resonates with its boss's trophy.
-			Set(T<RootwardenTrophyItem>(), T<M.Thornlash>(), T<R.Barkbow>(), 0, T<S.SproutlingStaff>());
-			Set(T<GloomcapTrophyItem>(), T<M.Mycelium>(), T<R.Shroomshot>(), T<G.SporeWand>(), T<S.GlowcapStaff>());
-			Set(T<MatriarchTrophyItem>(), T<M.MirageKhopesh>(), T<R.MirageLongbow>(), T<G.DuneTome>(), T<S.ScarabStaff>());
-			Set(T<CinderbellTrophyItem>(), T<M.EmberRapier>(), T<R.BellmouthBlunderbuss>(), T<G.MoltenChime>(), T<S.CinderChimeRod>());
-			Set(T<CantorTrophyItem>(), T<M.Tidebreaker>(), T<R.SirensCall>(), T<G.TidalHymn>(), T<S.CoralSpireStaff>());
-			Set(T<RefractorTrophyItem>(), T<M.PrismLance>(), T<R.SpectrumRepeater>(), T<G.RefractionStaff>(), T<S.PrismWhip>());
-			Set(T<RimeheartTrophyItem>(), T<M.Rimecleaver>(), T<R.HailstormRepeater>(), T<G.ShatterglassWand>(), T<S.FrostlingStaff>());
-			Set(T<ArchivistTrophyItem>(), T<M.LexiconGlaive>(), T<R.QuillRepeater>(), T<G.UnfinishedManuscript>(), T<S.Erratum>());
-			Set(T<HeraldTrophyItem>(), T<M.Starsplitter>(), T<R.AstrolabeRifle>(), T<G.OrreryStaff>(), T<S.StarlaceWhip>());
-			Set(T<MimesisTrophyItem>(), T<M.Mirrorbreaker>(), 0, 0, T<S.ReflectionScepter>());
-			Set(T<OriginalTrophyItem>(), T<M.TheFirstBlade>(), T<R.PrimordialBow>(), T<G.CodexOfFirsts>(), T<S.FirstSummoning>());
-			Set(T<BurrowmotherTrophyItem>(), T<M.Clawpick>(), T<R.PebbleShotsling>(), T<G.GeodeWand>(), T<S.BurrowlingStaff>());
-			Set(T<LanternkeeperTrophyItem>(), T<M.Wickblade>(), T<R.WispfireBow>(), T<G.WispLantern>(), T<S.KeepersCenser>());
-			Set(T<ColossusTrophyItem>(), T<M.Mossmaul>(), T<R.Thornspitter>(), T<G.WildgrowthTome>(), T<S.MosslingStaff>());
-			Set(T<MirrinTrophyItem>(), T<M.Riposte>(), T<R.DuelistsLongbow>(), T<G.FeintTome>(), T<S.SquiresBanner>());
-			Set(T<ClockworkTrophyItem>(), T<M.Gearsaw>(), T<R.Escapement>(), T<G.ChronoSpark>(), T<S.ClockworkSentryRod>());
-			Set(T<HeartbloomTrophyItem>(), T<M.Petalstorm>(), T<R.PollenCannon>(), T<G.BloomheartStaff>(), T<S.PodStaff>());
-			Set(T<SovereignTrophyItem>(), T<M.KhopeshOfKings>(), T<R.SunbargeBow>(), T<G.BookOfTheDead>(), T<S.CanopicStaff>());
-			Set(T<PenumbraTrophyItem>(), T<M.UmbraEdge>(), T<R.CoronaRifle>(), T<G.DuskflareTome>(), T<S.MothlightStaff>());
-			Set(T<CartographerTrophyItem>(), T<M.Meridian>(), T<R.SextantGun>(), T<G.AtlasOfElsewhere>(), T<S.CompassRoseStaff>());
-			Set(T<UnwrittenTrophyItem>(), T<M.Apotheosis>(), T<R.LastRites>(), T<G.ScriptureOfSilence>(), T<S.ChoirOfTheForsaken>());
-
-			// Kindred pairs: weapons that belong together.
-			Resonance.Add(T<M.Thornlash>(), T<M.Thornpike>(), Crit);
-			Resonance.Add(T<M.Thornpike>(), T<M.Thornlash>(), Crit);
-			Resonance.Add(T<M.Eventide>(), T<M.UmbraEdge>(), Haste);
-			Resonance.Add(T<M.UmbraEdge>(), T<M.Eventide>(), Haste);
-			Resonance.Add(T<M.Mirrorbreaker>(), T<M.Mirrorpike>(), Echo);
-			Resonance.Add(T<M.Mirrorpike>(), T<M.Mirrorbreaker>(), Echo);
-			Resonance.Add(T<M.TheFirstBlade>(), T<M.Apotheosis>(), Ignite);
-			Resonance.Add(T<M.Apotheosis>(), T<M.TheFirstBlade>(), Ignite);
-			Resonance.Add(T<M.Rimecleaver>(), T<R.FrostboreRifle>(), Frost);
-			Resonance.Add(T<R.FrostboreRifle>(), T<M.Rimecleaver>(), Frost);
-			Resonance.Add(T<M.Forgebrand>(), T<M.EmberRapier>(), Ignite);
-			Resonance.Add(T<M.EmberRapier>(), T<M.Forgebrand>(), Ignite);
-			Resonance.Add(T<M.EchoKnightsBlade>(), T<R.HollowLongbow>(), Haste);
-			Resonance.Add(T<R.HollowLongbow>(), T<M.EchoKnightsBlade>(), Haste);
-			Resonance.Add(T<R.Crescendo>(), T<R.Overture>(), Crit);
-			Resonance.Add(T<R.Overture>(), T<R.Crescendo>(), Crit);
-			Resonance.Add(T<G.Aria>(), T<G.Requiem>(), Shards);
-			Resonance.Add(T<G.Requiem>(), T<G.Aria>(), Shards);
-			Resonance.Add(T<S.Fortissimo>(), T<S.ConductorsBaton>(), Slots);
-			Resonance.Add(T<G.LastWord>(), T<G.ScriptureOfSilence>(), Echo);
-			Resonance.Add(T<G.ScriptureOfSilence>(), T<G.LastWord>(), Echo);
-
-			// Enemy drops resonate with a material from the same place.
-			Resonance.Add(T<G.TwigsnapWand>(), T<Heartwood>(), Vamp);
-			Resonance.Add(T<M.ShamblersClub>(), T<GlowcapFiber>(), Haste);
-			Resonance.Add(T<R.JackalFangs>(), T<MirageSilk>(), Volley);
-			Resonance.Add(T<S.Wraithbell>(), T<EmberBronze>(), Slots);
-			Resonance.Add(T<S.DroneRemote>(), T<CogAlloy>(), Slots);
-			Resonance.Add(T<G.PhantomQuill>(), T<ArchiveFragment>(), Shards);
-			Resonance.Add(T<G.Sunstaff>(), T<PharaohsGilt>(), Ignite);
-			Resonance.Add(T<S.ShadeWhip>(), T<MirrorEssence>(), Echo);
-		}
+		// Resonance links moved to ResonanceLinks.cs.
 
 		// ------------------------------------------------------------------ boss checklist
 		private void RegisterBossChecklist() {

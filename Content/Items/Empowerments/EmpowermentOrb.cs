@@ -31,6 +31,21 @@ namespace NotOriginal.Content.Items.Empowerments
 			Item.value = Item.sellPrice(gold: 1);
 		}
 
+		int refused;
+
+		/// <summary>Below 12 power, it only works if you have defeated a boss you hadn't beaten when you last raised it.</summary>
+		public override bool CanUseItem(Player player) {
+			EmpowermentPlayer e = player.GetModPlayer<EmpowermentPlayer>();
+			if (e.power >= EmpowermentPlayer.MaxPower || e.power < e.PowerLimit) {
+				return true;
+			}
+			if (player.whoAmI == Main.myPlayer && Main.GameUpdateCount - refused > 60) {
+				refused = (int)Main.GameUpdateCount;
+				CombatText.NewText(player.Hitbox, new Color(255, 120, 110), Language.GetTextValue("Mods.NotOriginal.Empowerment.NeedBoss"));
+			}
+			return false;
+		}
+
 		public override bool? UseItem(Player player) {
 			if (player.whoAmI != Main.myPlayer) {
 				return true;
@@ -72,6 +87,9 @@ namespace NotOriginal.Content.Items.Empowerments
 		public override void ModifyTooltips(List<TooltipLine> tooltips) {
 			EmpowermentPlayer e = Main.LocalPlayer.GetModPlayer<EmpowermentPlayer>();
 			tooltips.Add(new TooltipLine(Mod, "EmpPower", Language.GetTextValue("Mods.NotOriginal.Empowerment.Power", e.Used, e.Capacity)) { OverrideColor = Color.Gray });
+			if (e.power < EmpowermentPlayer.MaxPower) {
+				tooltips.Add(new TooltipLine(Mod, "EmpLimit", Language.GetTextValue("Mods.NotOriginal.Empowerment.Limit", e.power, e.PowerLimit)) { OverrideColor = e.power < e.PowerLimit ? new Color(140, 255, 150) : new Color(255, 120, 110) });
+			}
 		}
 	}
 }

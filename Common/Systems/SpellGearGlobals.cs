@@ -101,6 +101,16 @@ namespace NotOriginal.Common.Systems
 		}
 
 		public override void OnKill(NPC npc) {
+			// Empowerment: remember the bosses each player helped defeat (raises their power limit).
+			if ((npc.boss || Terraria.ID.NPCID.Sets.ShouldBeCountedAsBoss[npc.type]) && Main.netMode != Terraria.ID.NetmodeID.Server) {
+				Player me = Main.LocalPlayer;
+				if (me.active && (Main.netMode == Terraria.ID.NetmodeID.SinglePlayer || npc.playerInteraction[me.whoAmI])) {
+					EmpowermentPlayer e = me.GetModPlayer<EmpowermentPlayer>();
+					if (e.bossesBeaten.Add(EmpowermentPlayer.BossKey(npc)) && e.power < e.PowerLimit) {
+						CombatText.NewText(me.Hitbox, new Microsoft.Xna.Framework.Color(210, 150, 255), Terraria.Localization.Language.GetTextValue("Mods.NotOriginal.Empowerment.LimitUp", e.PowerLimit));
+					}
+				}
+			}
 			int who = npc.lastInteraction;
 			if (who >= 0 && who < Main.maxPlayers && who == Main.myPlayer && Main.player[who].active) {
 				Main.player[who].GetModPlayer<SpellGearPlayer>().OnAnyKill(npc);

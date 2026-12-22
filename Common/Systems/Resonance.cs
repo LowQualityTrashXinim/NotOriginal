@@ -49,6 +49,17 @@ namespace NotOriginal.Common.Systems
 			return false;
 		}
 
+		/// <summary>Whether the weapon has this exact link (partner and effect), owned or not.</summary>
+		public static bool Linked(int weapon, int partner, ResonancePerk perk) {
+			if (weapon <= 0 || !Table.TryGetValue(weapon, out var list)) {
+				return false;
+			}
+			foreach (var (p, k) in list) {
+				if (p == partner && k == perk) return true;
+			}
+			return false;
+		}
+
 		public static bool Active(Player player, int weapon, ResonancePerk perk) {
 			if (weapon <= 0 || !Table.TryGetValue(weapon, out var list)) {
 				return false;

@@ -9544,7 +9544,8 @@ Items: {
 		DisplayName: Empowerment Orb
 		Tooltip:
 			'''
-			Use it to raise your empowerment power by 1 (up to 12)
+			Use it to raise your empowerment power by 1
+			Your power can be at most 1 + the number of different bosses you have defeated (up to 12)
 			At 12 power, it overempowers you instead: +1 power for 10 minutes
 			Right-click it for a random Empowerment
 			'''
@@ -11139,15 +11140,48 @@ Misc: {
 
 Resonance: {
 	Label: Resonance:
-	Echo: hits echo for 30% damage
-	Ignite: hits set enemies ablaze
-	Frost: hits chill enemies
-	Shards: hits release seeking shards
-	Volley: every 4th shot fires an extra one
-	Vamp: hits heal 1 life
+	Echo: hits echo 0.33s later for 30% damage
+	Ignite: hits inflict Hellfire for 3s
+	Frost: hits chill non-boss enemies for 2s
+	Shards: hits release 2 seeking shards for 35% damage each (CD: 0.33s)
+	Volley: every 4th shot fires an extra one for 60% damage
+	Vamp: hits heal 1 life (CD: 0.33s)
 	Crit: +10% critical strike chance
 	Haste: +12% attack speed
 	Slots: +1 minion slot while held
+	Flashpoint: hits on burning enemies flare up, dealing 30% of the hit's damage within 3 tiles (CD: 0.5s)
+	Shatter: +25% damage to chilled enemies, and 1 in 5 hits on them freezes them for 1s (not bosses)
+	Thornbind: every 3rd hit on the same enemy poisons it and roots it for 0.5s (not bosses)
+	Bloom: kills heal you 3 life
+	Sporeburst: hits plant a spore that bursts 1s later for 25% of the hit's damage (CD: 0.33s)
+	Contagion: hits poison the enemy and one other enemy within 8 tiles
+	Sandblast: every 5th hit erupts in sand, dealing 40% of the hit's damage within 4 tiles and confusing enemies for 1s
+	Gilded: kills drop 25% more coins
+	Undertow: hits soak enemies and drag them toward you
+	Tidal: hits soak enemies, and +10% damage to soaked enemies
+	Arc: hits arc to another enemy within 15 tiles for 25% damage (CD: 0.4s)
+	Starfall: every 6th hit drops a star on the enemy for 50% of the hit's damage
+	Comet: critical hits launch a homing comet at another enemy for 35% of the hit's damage
+	Refract: hits refract a beam to another enemy within 15 tiles for 30% damage (CD: 0.4s)
+	Radiance: critical hits heal 1 life and dazzle non-boss enemies for 1s
+	Umbral: hits inflict Shadowflame for 3s, and +8% damage to enemies with Shadowflame
+	Rift: every 8th hit opens a rift that pulls nearby enemies in for 1s
+	Sunder: every 5th hit on the same enemy breaks its armor for 4s
+	Tick: every 3rd hit deals +35% damage
+	Reaper: kills send a homing skull at another enemy for 50% of the killing hit
+	Grave: +20% damage to enemies below 25% life
+	Inkmark: hits ink the enemy for 4s: it takes +8% damage from all your attacks
+	Bounce: shots bounce off walls once
+	Sticky: hits slow non-boss enemies for 2s
+	Ascend: every 10th hit calls a pillar of light down on the enemy for 100% of the hit's damage
+	Overtune: +12% damage
+	Quake: hits on enemies standing on the ground send out a tremor for 30% of the hit's damage (CD: 0.5s)
+	Heft: +6% damage and +25% knockback
+	Mirror: every 5th shot is mirrored from the other side of you for 60% damage
+	Gale: shots fly 30% faster and deal +8% damage
+	Pierce: shots pierce 1 more enemy
+	Swarm: minion hits have a 1 in 6 chance to release a homing mote for 20% of the hit's damage
+	Duet: right after switching from the partner, your first hit deals +40% damage
 }
 
 Progression: {
@@ -11302,4 +11336,7 @@ Empowerment: {
 	Power: Power used: {0} of {1}
 	PowerUp: Power raised to {0}
 	Overpower: Overempowered!
+	Limit: Power: {0}, limit {1} (defeat a boss you haven't beaten yet to raise the limit)
+	NeedBoss: Defeat a new boss first
+	LimitUp: Empowerment limit raised to {0}
 }

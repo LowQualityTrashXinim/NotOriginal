@@ -22,6 +22,12 @@ namespace NotOriginal.Common.Players
 		/// <summary>Permanent power (1 to 12), saved with the player.</summary>
 		public int power = 1;
 
+		/// <summary>Bosses this player has helped defeat (saved). Power can only be raised to 1 + this count.</summary>
+		public readonly HashSet<string> bossesBeaten = new HashSet<string>();
+
+		/// <summary>The most power Empowerment Orbs can raise you to right now.</summary>
+		public int PowerLimit => System.Math.Min(MaxPower, 1 + bossesBeaten.Count);
+
 		readonly List<Empowerment> active = new List<Empowerment>();
 		readonly HashSet<int> activeTypes = new HashSet<int>();
 
@@ -50,9 +56,26 @@ namespace NotOriginal.Common.Players
 			}
 		}
 
-		public override void SaveData(TagCompound tag) => tag["power"] = power;
+		public override void SaveData(TagCompound tag) {
+			tag["power"] = power;
+			tag["bosses"] = new List<string>(bossesBeaten);
+		}
 
-		public override void LoadData(TagCompound tag) => power = Utils.Clamp(tag.GetInt("power"), 1, MaxPower);
+		public override void LoadData(TagCompound tag) {
+			power = Utils.Clamp(tag.GetInt("power"), 1, MaxPower);
+			bossesBeaten.Clear();
+			foreach (string b in tag.GetList<string>("bosses")) bossesBeaten.Add(b);
+		}
+
+		/// <summary>A name for each boss: segments and twins count as one boss.</summary>
+		public static string BossKey(NPC npc) {
+			int type = npc.type switch {
+				Terraria.ID.NPCID.EaterofWorldsBody or Terraria.ID.NPCID.EaterofWorldsTail => Terraria.ID.NPCID.EaterofWorldsHead,
+				Terraria.ID.NPCID.Spazmatism => Terraria.ID.NPCID.Retinazer,
+				_ => npc.realLife >= 0 && npc.realLife != npc.whoAmI ? Main.npc[npc.realLife].type : npc.type,
+			};
+			return type < Terraria.ID.NPCID.Count ? "Terraria/" + Terraria.ID.NPCID.Search.GetName(type) : NPCLoader.GetNPC(type).FullName;
+		}
 
 		// ------------------------------------------------------------------ forwarding
 
