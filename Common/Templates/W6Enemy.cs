@@ -111,7 +111,8 @@ namespace NotOriginal.Common.Templates
 			}
 		}
 
-		public override void PostAI() {
+		void BasePostAI() {
+			SnipeTick();
 			Player player = Main.player[NPC.target];
 			if (Shot is EnemyShot shot && player.active && !player.dead && Main.netMode != NetmodeID.MultiplayerClient
 				&& Timer % shot.Rate == shot.Rate - 1 && Vector2.Distance(player.Center, NPC.Center) < 800f
@@ -204,7 +205,6 @@ namespace NotOriginal.Common.Templates
 
 		public override void ModifyHitByItem(Player player, Item item, ref NPC.HitModifiers modifiers) => Armor(player.Center, ref modifiers);
 
-		public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers) => Armor(projectile.Center, ref modifiers);
 
 		private void Armor(Vector2 from, ref NPC.HitModifiers modifiers) {
 			if (FrontArmor && (from.X - NPC.Center.X) * NPC.direction > 0) {
@@ -251,10 +251,18 @@ namespace NotOriginal.Common.Templates
 
 		public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo) {
 			if (ContactDebuff > 0) target.AddBuff(ContactDebuff, ContactTicks);
+			Contact(target);
 		}
 
 		public override void OnKill() {
 			if (DeathBolts > 0) Burst(DeathBolts, 6f, NPC.damage, BoltColor, true);
+			ReturnCoins();
+			if (SplitType > 0 && Main.netMode != NetmodeID.MultiplayerClient) {
+				for (int i = 0; i < SplitCount; i++) {
+					int n = NPC.NewNPC(NPC.GetSource_Death(), (int)NPC.Center.X, (int)NPC.Center.Y, SplitType);
+					Main.npc[n].velocity = new Vector2(Main.rand.NextFloat(-4f, 4f), -4f);
+				}
+			}
 		}
 
 		public override bool PreAI() {
@@ -346,6 +354,163 @@ namespace NotOriginal.Common.Templates
 					n.netUpdate = true;
 				}
 			}
+		}
+
+		// ------------------------------------------------------------------ helpers added in v0.16
+
+		/// <summary>While true, friendly projectiles that hit it are destroyed and fired back at their owner.</summary>
+		protected virtual bool Reflecting => false;
+		/// <summary>While true, it can't be hurt (shown faded).</summary>
+		protected virtual bool Phased => false;
+		/// <summary>Below half life: moves faster and its Every() timers run 1.5x as often.</summary>
+		protected virtual bool Enrages => false;
+		/// <summary>Aura around it (0 = none): applies AuraDebuff to players inside every half second.</summary>
+		protected virtual float AuraRange => 0f;
+		protected virtual int AuraDebuff => 0;
+		/// <summary>Mana taken from the player on contact.</summary>
+		protected virtual int ManaBurn => 0;
+		/// <summary>Coins stolen on contact (copper); it flees, and drops twice as much if killed.</summary>
+		protected virtual int StealCoins => 0;
+		protected int stolen;
+
+		public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers) {
+			Armor(projectile.Center, ref modifiers);
+			if (Reflecting && projectile.friendly && !projectile.minion && projectile.penetrate != -1 && Main.netMode != NetmodeID.MultiplayerClient) {
+				modifiers.FinalDamage *= 0.1f;
+				Player owner = Main.player[projectile.owner];
+				int pr = Projectile.NewProjectile(NPC.GetSource_FromAI(), projectile.Center, (owner.Center - projectile.Center).SafeNormalize(Vector2.UnitX) * 9f,
+					ModContent.ProjectileType<HShard>(), NPC.damage / 3, 0f, Main.myPlayer, HColor.Steel);
+				Main.projectile[pr].tileCollide = false;
+				projectile.Kill();
+			}
+		}
+
+		public override bool? CanBeHitByProjectile(Projectile projectile) => Phased ? false : null;
+
+		public override bool? CanBeHitByItem(Player player, Item item) => Phased ? false : null;
+
+		public override void PostAI() {
+			BasePostAI();
+			Player player = Main.player[NPC.target];
+			if (Phased) NPC.alpha = 160;
+			else if (NPC.alpha == 160 && StealthRange <= 0f && AmbushRange <= 0f) NPC.alpha = 0;
+			if (Reflecting && Main.netMode != NetmodeID.Server && Main.rand.NextBool(3)) Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.SilverFlame).noGravity = true;
+			if (Enrages && NPC.life < NPC.lifeMax / 2) {
+				if (Timer % 2 == 0) Timer++;
+				if (Main.rand.NextBool(6)) Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.Torch).noGravity = true;
+			}
+			if (AuraRange > 0f && AuraDebuff > 0 && Timer % 30 == 0 && player.active && Vector2.Distance(player.Center, NPC.Center) < AuraRange) {
+				player.AddBuff(AuraDebuff, 60);
+			}
+			if (AuraRange > 0f && Main.netMode != NetmodeID.Server && Main.rand.NextBool(4)) {
+				Dust.NewDustPerfect(NPC.Center + Main.rand.NextVector2CircularEdge(AuraRange, AuraRange), HitDust, Vector2.Zero).noGravity = true;
+			}
+			if (stolen > 0 && player.active) {
+				NPC.velocity.X = Math.Sign(NPC.Center.X - player.Center.X) * 6f;
+				NPC.direction = NPC.spriteDirection = Math.Sign(NPC.velocity.X);
+			}
+		}
+
+		/// <summary>Hit effects shared by the contact options (debuff, mana burn, coin theft).</summary>
+		void Contact(Player target) {
+			if (ManaBurn > 0) {
+				int burn = Math.Min(target.statMana, ManaBurn);
+				target.statMana -= burn;
+				if (burn > 0) CombatText.NewText(target.Hitbox, new Color(90, 120, 255), -burn);
+			}
+			if (StealCoins > 0 && stolen == 0 && Main.netMode != NetmodeID.MultiplayerClient && target.BuyItem(StealCoins)) {
+				stolen = StealCoins;
+				CombatText.NewText(target.Hitbox, Color.Gold, "Stolen!");
+			}
+		}
+
+		/// <summary>Drops stolen coins twice over.</summary>
+		protected void ReturnCoins() {
+			if (stolen <= 0) return;
+			int value = stolen * 2;
+			int[] coin = { ItemID.PlatinumCoin, ItemID.GoldCoin, ItemID.SilverCoin, ItemID.CopperCoin };
+			int[] worth = { 1000000, 10000, 100, 1 };
+			for (int i = 0; i < 4; i++) {
+				int n = value / worth[i];
+				value %= worth[i];
+				if (n > 0) Item.NewItem(NPC.GetSource_Loot(), NPC.Hitbox, coin[i], n);
+			}
+			stolen = 0;
+		}
+
+		/// <summary>A telegraphed sniper shot: a dust line now, a fast shard `delay` ticks later.</summary>
+		protected void Snipe(Player p, int damage, int color, int delay = 40) {
+			Vector2 at = p.Center + p.velocity * 10f;
+			Vector2 dir = (at - NPC.Center).SafeNormalize(Vector2.UnitX);
+			NPC.localAI[1] = delay;
+			NPC.localAI[0] = dir.ToRotation();
+			for (int i = 0; i < 40; i++) Dust.NewDustPerfect(NPC.Center + dir * i * 16f, DustID.RedTorch, Vector2.Zero).noGravity = true;
+			snipeDamage = damage;
+			snipeColor = color;
+		}
+
+		int snipeDamage, snipeColor;
+
+		void SnipeTick() {
+			if (NPC.localAI[1] <= 0f) return;
+			if (--NPC.localAI[1] <= 0f && Main.netMode != NetmodeID.MultiplayerClient) {
+				int pr = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.localAI[0].ToRotationVector2() * 22f, ModContent.ProjectileType<HShard>(), snipeDamage / 2, 0f, Main.myPlayer, snipeColor);
+				Main.projectile[pr].tileCollide = false;
+			}
+		}
+
+		/// <summary>A tether to the nearest other enemy of the same kind (within range): players crossing it are hurt.</summary>
+		protected void Tether(float range, int damage) {
+			NPC mate = null;
+			foreach (NPC n in Main.ActiveNPCs) {
+				if (n.type == NPC.type && n.whoAmI != NPC.whoAmI && n.Distance(NPC.Center) < range) {
+					mate = n;
+					break;
+				}
+			}
+			if (mate == null || mate.whoAmI < NPC.whoAmI) return;
+			if (Main.netMode != NetmodeID.Server) {
+				for (float t = 0f; t < 1f; t += 0.08f) {
+					if (Main.rand.NextBool(3)) Dust.NewDustPerfect(Vector2.Lerp(NPC.Center, mate.Center, t), HitDust, Vector2.Zero).noGravity = true;
+				}
+			}
+			foreach (Player pl in Main.ActivePlayers) {
+				float point = 0f;
+				if (!pl.dead && pl.immuneTime <= 0 && Collision.CheckAABBvLineCollision(pl.position, pl.Size, NPC.Center, mate.Center, 8f, ref point)) {
+					pl.Hurt(Terraria.DataStructures.PlayerDeathReason.ByNPC(NPC.whoAmI), damage, 0);
+				}
+			}
+		}
+
+		/// <summary>Kamikaze: once a player is within `range`, it stops, sparks for 0.75s and blows up (dying).</summary>
+		protected void Fuse(Player p, float range, int damage, float radius, int color) {
+			if (NPC.localAI[2] == 0f && p.active && Vector2.Distance(p.Center, NPC.Center) < range) {
+				NPC.localAI[2] = 45f;
+				SoundEngine.PlaySound(SoundID.Item13, NPC.Center);
+			}
+			if (NPC.localAI[2] <= 0f) return;
+			NPC.velocity.X *= 0.85f;
+			if (Main.netMode != NetmodeID.Server) Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.Torch, 0f, -2f).noGravity = true;
+			if (--NPC.localAI[2] <= 0f && Main.netMode != NetmodeID.MultiplayerClient) {
+				Zone(NPC.Center, damage, color, radius, 10);
+				NPC.StrikeInstantKill();
+			}
+		}
+
+		/// <summary>On death, splits into this many enemies of SplitType (0 = none).</summary>
+		protected virtual int SplitType => 0;
+		protected virtual int SplitCount => 2;
+
+		/// <summary>A flier's dash straight at the player (pauses its normal flight for 0.5s).</summary>
+		protected void Dash(Player p, float speed) {
+			NPC.velocity = (p.Center - NPC.Center).SafeNormalize(Vector2.UnitX) * speed;
+			NPC.ai[1] = 30;
+			NPC.netUpdate = true;
+		}
+
+		/// <summary>A row of falling hazards centred on the player.</summary>
+		protected void FallRow(Player p, int count, float spacing, int damage, int color, int warn = 50) {
+			for (int i = 0; i < count; i++) Fall(p.Center.X + (i - (count - 1) / 2f) * spacing, p.Center.Y, damage, color, warn + i * 6);
 		}
 
 		/// <summary>Summons an enemy of type T unless `max` of them are already nearby.</summary>

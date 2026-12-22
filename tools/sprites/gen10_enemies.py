@@ -23,12 +23,19 @@ RAIN = ramp('2a1a4a', '5a3a8a', 'a070d8', 'f0a0ff', 'ffffff')
 PIXIE = ramp('5a2a5a', '9a4a9a', 'e07ae0', 'ffb0ff', 'fff0ff')
 CULT = ramp('061a1a', '0e3a3a', '1a6a6a', '3aa8a0', 'a0fff0')
 VORTEX = ramp('06201e', '0e4a40', '1e8a74', '40d0b0', 'a8fff0')
+GRANITE = ramp('0e1020', '1e2240', '30386a', '4a5aa0', '8a9ad8')
+MARBLE = ramp('6a6a70', '9a9aa4', 'c8c8d0', 'e8e8f0', 'ffffff')
 P = dict(globals())
 for k in dir(g):
     if k.isupper() and k not in P: P[k] = getattr(g, k)
 RED = hexc('ff4040')
 
-def pal(n): return P[n]
+def pal(n):
+    v = P[n]
+    if isinstance(v, tuple) and v and isinstance(v[0], int):
+        return v  # a single colour (outlines)
+    p = list(v)
+    return p + [p[-1]] * (5 - len(p))
 
 def hum(w, h, i, body, head, out, hood=False):
     return humanoid(w, h, i, pal(body), pal(head), pal(out), hood=hood)
@@ -49,7 +56,7 @@ def slime(w, h, i, r, out, crown=False):
     img = canvas(w, h)
     sq = 2 if i else 0
     ellipse(img, (2 - sq, 6 + sq, w - 3 + sq, h - 1), with_alpha(pal(r)[3], 220))
-    ellipse(img, (5, 9 + sq, w // 2, h // 2 + 2), with_alpha(pal(r)[4], 200))
+    ellipse(img, (5, min(9 + sq, h // 2), w // 2, max(h // 2 + 2, min(9 + sq, h // 2) + 1)), with_alpha(pal(r)[4], 200))
     put(img, w // 2 - 4, h // 2 + 2, DARK)
     put(img, w // 2 + 3, h // 2 + 2, DARK)
     if crown:

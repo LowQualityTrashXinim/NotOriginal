@@ -10160,6 +10160,526 @@ NPCs: {
 	OverseerUnit: {
 		DisplayName: Overseer Unit
 	}
+
+	Sapwalker: {
+		DisplayName: Sapwalker
+	}
+
+	Gnatcloud: {
+		DisplayName: Gnatcloud
+	}
+
+	Squirrelthief: {
+		DisplayName: Squirrel Thief
+	}
+
+	Nightcrawler: {
+		DisplayName: Nightcrawler
+	}
+
+	Starsnatcher: {
+		DisplayName: Starsnatcher
+	}
+
+	Moonmoth: {
+		DisplayName: Moonmoth
+	}
+
+	StalactiteBat: {
+		DisplayName: Stalactite Bat
+	}
+
+	GemBeetle: {
+		DisplayName: Gem Beetle
+	}
+
+	FuseMiner: {
+		DisplayName: Fuse Miner
+	}
+
+	GraniteSentinel: {
+		DisplayName: Granite Sentinel
+	}
+
+	GraniteWisp: {
+		DisplayName: Granite Wisp
+	}
+
+	Monolith: {
+		DisplayName: Monolith
+	}
+
+	Hoplite: {
+		DisplayName: Hoplite
+	}
+
+	GorgonBust: {
+		DisplayName: Gorgon Bust
+	}
+
+	MarblePillar: {
+		DisplayName: Marble Pillar
+	}
+
+	Mourner: {
+		DisplayName: Mourner
+	}
+
+	Gravedigger: {
+		DisplayName: Gravedigger
+	}
+
+	RestlessCorpse: {
+		DisplayName: Restless Corpse
+	}
+
+	Hemomancer: {
+		DisplayName: Hemomancer
+	}
+
+	Gorehound: {
+		DisplayName: Gorehound
+	}
+
+	Clotspawn: {
+		DisplayName: Clotspawn
+	}
+
+	Clotling: {
+		DisplayName: Clotling
+	}
+
+	Puddlejumper: {
+		DisplayName: Puddlejumper
+	}
+
+	Stormcrow: {
+		DisplayName: Stormcrow
+	}
+
+	Rainwraith: {
+		DisplayName: Rainwraith
+	}
+
+	Snowroller: {
+		DisplayName: Snowroller
+	}
+
+	Frostkite: {
+		DisplayName: Frostkite
+	}
+
+	DriftLurker: {
+		DisplayName: Drift Lurker
+	}
+
+	DuneBurrower: {
+		DisplayName: Dune Burrower
+	}
+
+	Scorpling: {
+		DisplayName: Scorpling
+	}
+
+	MirageNest: {
+		DisplayName: Mirage Nest
+	}
+
+	Sandling: {
+		DisplayName: Sandling
+	}
+
+	PitcherTrap: {
+		DisplayName: Pitcher Trap
+	}
+
+	HornetArcher: {
+		DisplayName: Hornet Archer
+	}
+
+	SporeMother: {
+		DisplayName: Spore Mother
+	}
+
+	ShieldSkeleton: {
+		DisplayName: Shield Skeleton
+	}
+
+	SpectralLibrarian: {
+		DisplayName: Spectral Librarian
+	}
+
+	ChainWraith: {
+		DisplayName: Chain Wraith
+	}
+
+	MagmaFuse: {
+		DisplayName: Magma Fuse
+	}
+
+	AshWraith: {
+		DisplayName: Ash Wraith
+	}
+
+	BrimstoneTotem: {
+		DisplayName: Brimstone Totem
+	}
+
+	Cloudray: {
+		DisplayName: Cloudray
+	}
+
+	HarpyThief: {
+		DisplayName: Harpy Thief
+	}
+
+	GustSpirit: {
+		DisplayName: Gust Spirit
+	}
+
+	CapHopper: {
+		DisplayName: Cap Hopper
+	}
+
+	Capling: {
+		DisplayName: Capling
+	}
+
+	DizzySporePod: {
+		DisplayName: Dizzy Spore Pod
+	}
+
+	HermitCrab: {
+		DisplayName: Hermit Crab
+	}
+
+	GullBomber: {
+		DisplayName: Gull Bomber
+	}
+
+	TidepoolLurker: {
+		DisplayName: Tidepool Lurker
+	}
+
+	CrystalBurrower: {
+		DisplayName: Crystal Burrower
+	}
+
+	GeodeGolem: {
+		DisplayName: Geode Golem
+	}
+
+	SonarBat: {
+		DisplayName: Sonar Bat
+	}
+
+	BlizzardElemental: {
+		DisplayName: Blizzard Elemental
+	}
+
+	YetiStomper: {
+		DisplayName: Yeti Stomper
+	}
+
+	FrozenSentinel: {
+		DisplayName: Frozen Sentinel
+	}
+
+	SandstormDjinn: {
+		DisplayName: Sandstorm Djinn
+	}
+
+	GhoulRaider: {
+		DisplayName: Ghoul Raider
+	}
+
+	AntlionPit: {
+		DisplayName: Antlion Pit
+	}
+
+	MirrorUnicorn: {
+		DisplayName: Mirror Unicorn
+	}
+
+	PixieSwarm: {
+		DisplayName: Pixie Swarm
+	}
+
+	PixieMote: {
+		DisplayName: Pixie Mote
+	}
+
+	Lightbearer: {
+		DisplayName: Lightbearer
+	}
+
+	CursedMaw: {
+		DisplayName: Cursed Maw
+	}
+
+	RotFly: {
+		DisplayName: Rot Fly
+	}
+
+	IchorLobber: {
+		DisplayName: Ichor Lobber
+	}
+
+	FleshTether: {
+		DisplayName: Flesh Tether
+	}
+
+	BloodClotMass: {
+		DisplayName: Blood Clot Mass
+	}
+
+	HellforgedKnight: {
+		DisplayName: Hellforged Knight
+	}
+
+	InfernalTotem: {
+		DisplayName: Infernal Totem
+	}
+
+	DemonScribe: {
+		DisplayName: Demon Scribe
+	}
+
+	AbyssalAngler: {
+		DisplayName: Abyssal Angler
+	}
+
+	TidalWraith: {
+		DisplayName: Tidal Wraith
+	}
+
+	WyvernHatchling: {
+		DisplayName: Wyvern Hatchling
+	}
+
+	SkySentinel: {
+		DisplayName: Sky Sentinel
+	}
+
+	Mantrap: {
+		DisplayName: Mantrap
+	}
+
+	HornetMatron: {
+		DisplayName: Hornet Matron
+	}
+
+	Stinglet: {
+		DisplayName: Stinglet
+	}
+
+	VineStrangler: {
+		DisplayName: Vine Strangler
+	}
+
+	Nightmare: {
+		DisplayName: Nightmare
+	}
+
+	SoulThief: {
+		DisplayName: Soul Thief
+	}
+
+	ShadeSniper: {
+		DisplayName: Shade Sniper
+	}
+
+	BloodShaman: {
+		DisplayName: Blood Shaman
+	}
+
+	GoreFuse: {
+		DisplayName: Gore Fuse
+	}
+
+	VampireBat: {
+		DisplayName: Vampire Bat
+	}
+
+	NecromancerAdept: {
+		DisplayName: Necromancer Adept
+	}
+
+	SpectralPaladin: {
+		DisplayName: Spectral Paladin
+	}
+
+	EctoWisp: {
+		DisplayName: Ecto Wisp
+	}
+
+	LihzahrdSniper: {
+		DisplayName: Lihzahrd Sniper
+	}
+
+	SunTotem: {
+		DisplayName: Sun Totem
+	}
+
+	TrapGolem: {
+		DisplayName: Trap Golem
+	}
+
+	ShadowReaper: {
+		DisplayName: Shadow Reaper
+	}
+
+	UmbralMirror: {
+		DisplayName: Umbral Mirror
+	}
+
+	SwampStalker: {
+		DisplayName: Swamp Stalker
+	}
+
+	StarbornTitan: {
+		DisplayName: Starborn Titan
+	}
+
+	NebulaLeech: {
+		DisplayName: Nebula Leech
+	}
+
+	VortexSniper: {
+		DisplayName: Vortex Sniper
+	}
+
+	SolarFuse: {
+		DisplayName: Solar Fuse
+	}
+
+	StardustWeaver: {
+		DisplayName: Stardust Weaver
+	}
+
+	StardustMote: {
+		DisplayName: Stardust Mote
+	}
+
+	Thornmother: {
+		DisplayName: Thornmother
+	}
+
+	TheGravekeeper: {
+		DisplayName: The Gravekeeper
+	}
+
+	GraniteColossus: {
+		DisplayName: Granite Colossus
+	}
+
+	MarbleMedusa: {
+		DisplayName: Marble Medusa
+	}
+
+	BloodMatriarch: {
+		DisplayName: Blood Matriarch
+	}
+
+	SandTyrant: {
+		DisplayName: Sand Tyrant
+	}
+
+	FrostMatron: {
+		DisplayName: Frost Matron
+	}
+
+	HiveOverseer: {
+		DisplayName: Hive Overseer
+	}
+
+	BoneWarden: {
+		DisplayName: Bone Warden
+	}
+
+	EmberTyrant: {
+		DisplayName: Ember Tyrant
+	}
+
+	StormHerald: {
+		DisplayName: Storm Herald
+	}
+
+	ShroomKing: {
+		DisplayName: Shroom King
+	}
+
+	ReefTyrant: {
+		DisplayName: Reef Tyrant
+	}
+
+	NightTerror: {
+		DisplayName: Night Terror
+	}
+
+	CavernWarlord: {
+		DisplayName: Cavern Warlord
+	}
+
+	CrystalHydra: {
+		DisplayName: Crystal Hydra
+	}
+
+	CursedJuggernaut: {
+		DisplayName: Cursed Juggernaut
+	}
+
+	IchorSovereign: {
+		DisplayName: Ichor Sovereign
+	}
+
+	PyreKnight: {
+		DisplayName: Pyre Knight
+	}
+
+	LeviathanCalf: {
+		DisplayName: Leviathan Calf
+	}
+
+	SkyTyrant: {
+		DisplayName: Sky Tyrant
+	}
+
+	GlacialTitan: {
+		DisplayName: Glacial Titan
+	}
+
+	DjinnSultan: {
+		DisplayName: Djinn Sultan
+	}
+
+	NightSovereign: {
+		DisplayName: Night Sovereign
+	}
+
+	JungleBehemoth: {
+		DisplayName: Jungle Behemoth
+	}
+
+	LichLord: {
+		DisplayName: Lich Lord
+	}
+
+	SunIdol: {
+		DisplayName: Sun Idol
+	}
+
+	EclipseReaper: {
+		DisplayName: Eclipse Reaper
+	}
+
+	CelestialTitan: {
+		DisplayName: Celestial Titan
+	}
+
+	VoidLeviathan: {
+		DisplayName: Void Leviathan
+	}
 }
 
 Projectiles: {
@@ -11434,6 +11954,136 @@ Bestiary: {
 	MechHound: A hunting machine built in the mechanical bosses' image. It leaps at you.
 	RocketDrone: It fires rockets that start slow and keep speeding up.
 	OverseerUnit: A command eye that builds probes and points its laser where they should go.
+	Sapwalker: A sapling that walks. Cut it badly and the sap boils: it speeds up.
+	Gnatcloud: A cloud of biting gnats. Standing in it poisons you.
+	Squirrelthief: It grabs a few coins and runs. Catch it and it drops twice what it took.
+	Nightcrawler: It lies flat in the grass and waits for footsteps.
+	Starsnatcher: A little bird that steals shiny things. Your coins count.
+	Moonmoth: Every few seconds it fades into moonlight, and weapons pass through it.
+	StalactiteBat: It hangs still from the ceiling until you walk under it.
+	GemBeetle: When its gem shell glints, projectiles bounce back at you. Wait it out or hit it up close.
+	FuseMiner: A miner with a lit fuse. Back away when it starts sparking.
+	GraniteSentinel: Armored in front and, at times, all around: its glow throws projectiles back.
+	GraniteWisp: Two of them join with a crackling line. Don't cross it.
+	Monolith: It aims a line of light at you, then fires along it.
+	Hoplite: A marble soldier that charges behind its shield.
+	GorgonBust: A floating stone head. Its touch turns you to stone for a moment.
+	MarblePillar: It brings down columns of stone from the cave roof.
+	Mourner: It weeps over the dead, and they get back up stronger.
+	Gravedigger: It digs up company: restless corpses that follow it.
+	RestlessCorpse: Dug up and not happy about it. Its touch makes you weak.
+	Hemomancer: A blood mage that throws homing blood and feeds its allies.
+	Gorehound: A hound that gets faster the more it bleeds, and makes you bleed too.
+	Clotspawn: A blob of blood that splits into three when it dies.
+	Clotling: A small piece of a Clotspawn.
+	Puddlejumper: A frog that splashes out ripples every time it lands.
+	Stormcrow: It marks a line through the rain, then sends lightning down it.
+	Rainwraith: A ghost of a storm that drops heavy rain on you.
+	Snowroller: A snowball that grows faster as it gets smaller.
+	Frostkite: The cold around it slows you down.
+	DriftLurker: It looks like a snowdrift until it jumps out of one.
+	DuneBurrower: It waits under the sand and bursts out when you step close.
+	Scorpling: A young scorpion that jumps to sting.
+	MirageNest: A hole in the sand that keeps sending out Sandlings. Break it first.
+	Sandling: A small sand creature from a Mirage Nest.
+	PitcherTrap: A pitcher plant. Anything that lingers near it gets swallowed.
+	HornetArcher: A hornet that aims carefully before it fires its stinger.
+	SporeMother: A spore-filled sack with a poison haze around it.
+	ShieldSkeleton: Its old shield still throws projectiles back now and then.
+	SpectralLibrarian: Its touch drains your mana to fill its books.
+	ChainWraith: Wraiths chained to each other. The chain hurts.
+	MagmaFuse: A blob of magma that pops when you get close.
+	AshWraith: It turns to ash, and weapons pass through it, before it fires.
+	BrimstoneTotem: A carved stone that burns everything near it.
+	Cloudray: It glides through clouds and drops sparks on you.
+	HarpyThief: It dives, grabs some coins and flies off with them.
+	GustSpirit: A gust of wind with a will. It blows you away, sometimes off an island.
+	CapHopper: A big mushroom cap that breaks into two smaller ones.
+	Capling: A small cap. Its spores make your head spin.
+	DizzySporePod: Standing near it scrambles your sense of direction.
+	HermitCrab: It hides in its shell half the time, and the shell throws projectiles back.
+	GullBomber: It drops what gulls drop. Hard.
+	TidepoolLurker: It lies still in shallow water until you wade past.
+	CrystalBurrower: It sleeps in crystal and shatters into shards when it dies.
+	GeodeGolem: A rock with a crystal heart. Crack it open and it gets angry.
+	SonarBat: Its screech travels as a ring you have to jump.
+	BlizzardElemental: A small blizzard. The air around it burns with cold.
+	YetiStomper: It stomps out shockwaves, and stomps faster when hurt.
+	FrozenSentinel: An ice statue that snipes and sometimes throws projectiles back.
+	SandstormDjinn: It calls sand pillars down in rows.
+	GhoulRaider: It robs you and runs. Kill it to get double back.
+	AntlionPit: A sinking pit. It sends Sandlings out and swallows what comes near.
+	MirrorUnicorn: A unicorn made of light. It flickers out of reach, then charges.
+	PixieSwarm: A swarm of pixies. Break it and they scatter.
+	PixieMote: One pixie from a broken swarm, darting about.
+	Lightbearer: It heals other enemies and fires light at you.
+	CursedMaw: A mouth on legs that burns with cursed fire.
+	RotFly: It trails a sickly haze.
+	IchorLobber: It lobs ichor that lowers your defense.
+	FleshTether: Two lumps of flesh joined by a sinew. Crossing it hurts.
+	BloodClotMass: A mass of clots that splits into Clotspawn, which split again.
+	HellforgedKnight: Its armor glows hotter as it takes damage.
+	InfernalTotem: A totem of hellfire. Its heat reaches far.
+	DemonScribe: It writes curses that follow you, and drains your mana to write more.
+	AbyssalAngler: It lures with its light, waits, then shoots.
+	TidalWraith: A drowned sailor's ghost that sends out rings of seawater.
+	WyvernHatchling: A young wyvern. It dives harder when it's hurt.
+	SkySentinel: A floating guardian. Its shield sometimes throws your shots back.
+	Mantrap: It snaps the ground shut under anything that stays close.
+	HornetMatron: It sends out Stinglets to do its fighting.
+	Stinglet: A tiny, fast hornet.
+	VineStrangler: It wraps you in vines and holds you in place.
+	Nightmare: A shadow horse that is only solid between charges.
+	SoulThief: It takes your coins and your mana. Kill it to get the coins back twice over.
+	ShadeSniper: It teleports to a vantage point and lines up a shot.
+	BloodShaman: It keeps the Blood Moon's horde on its feet.
+	GoreFuse: A bloated thing that runs at you and bursts.
+	VampireBat: A bat that makes you bleed and gets faster as it's hurt.
+	NecromancerAdept: It raises corpses and sends homing curses after you.
+	SpectralPaladin: A dead paladin with a shield that still throws projectiles back.
+	EctoWisp: A wisp of ectoplasm that drifts in and out of reach.
+	LihzahrdSniper: A temple marksman. Watch for the red line.
+	SunTotem: It burns what stands close and beams what stands far.
+	TrapGolem: It stands like a statue until you pass, then walks after you.
+	ShadowReaper: It's only solid when it swings.
+	UmbralMirror: Half the time, it throws your projectiles back at you.
+	SwampStalker: You only see it when it's already lunging.
+	StarbornTitan: A giant made of fallen stars. It stomps harder when hurt.
+	NebulaLeech: Leeches that link up across the sky and drink your mana.
+	VortexSniper: It fires fast and from far away.
+	SolarFuse: A piece of a sun that wants to go off.
+	StardustWeaver: It spins Stardust Motes out of nothing.
+	StardustMote: A spark from a Stardust Weaver.
+	Thornmother: The oldest tree in the forest, walking at last. It calls seedlings to defend it.
+	TheGravekeeper: It tends the graves, and the graves answer it.
+	GraniteColossus: The core of the granite caves, glowing blue with stored lightning.
+	MarbleMedusa: Her gaze lights a beam; her touch turns you to stone.
+	BloodMatriarch: The Blood Moon's mother. It births clots and dives at you.
+	SandTyrant: A huge antlion that buries the desert in falling sand.
+	FrostMatron: Queen of the snow birds. Ice falls wherever she looks.
+	HiveOverseer: A hive's guard captain. It sends stinglets ahead and dives after them.
+	BoneWarden: The dungeon's jailer. Skulls follow its command and its shield faces forward.
+	EmberTyrant: A lord of the ash plains who rains embers and shakes the ground.
+	StormHerald: It rides in on the rain and brings lightning with it.
+	ShroomKing: The biggest cap in the cave. Its spores fill the air.
+	ReefTyrant: A giant crab that has never lost a fight on its beach.
+	NightTerror: A bad dream that stays after you wake up.
+	CavernWarlord: A miner king who leads fuse miners into battle.
+	CrystalHydra: Three crystal heads that fire beams in a fan.
+	CursedJuggernaut: Corruption grown into armor and given legs.
+	IchorSovereign: A heart full of ichor that rains it down.
+	PyreKnight: A knight who keeps a funeral pyre burning inside its armor.
+	LeviathanCalf: A young sea serpent that has learned to swim through the air.
+	SkyTyrant: The eldest of the sky's beasts. It calls its young when hurt.
+	GlacialTitan: A giant made of an entire glacier.
+	DjinnSultan: The ruler of the sandstorm. It never stays in one place.
+	NightSovereign: The night itself, given a shape and a temper.
+	JungleBehemoth: A beast the size of a house, covered in moss and hornet nests.
+	LichLord: It ruled the dungeon before the Cultists came and never stopped.
+	SunIdol: A temple idol that fires beams in four directions.
+	EclipseReaper: Death's own scythe, swinging by itself under the black sun.
+	CelestialTitan: Made from what was left of the Moon Lord's power.
+	VoidLeviathan: Something that swims between the stars, deep below the world.
 }
 
 BossChecklist: {
