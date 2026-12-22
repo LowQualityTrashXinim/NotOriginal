@@ -120,7 +120,7 @@ namespace NotOriginal.Common.Players
 		/// Cards an accessory may cast on its own. Never Utility cards (any card with the Utility type): a surprise
 		/// Recall, Swap or dash in the middle of a fight does more harm than good. Never cards that cost life either
 		/// (Overload, Blood Pact, Final Gambit; Exchange is already out as a Utility card).
-		/// The Wild Card has its own pool (SpellCardList.CastRandom) and can still pick the life-costing ones.
+		/// The Wild Card has its own pool (SpellCardList.CastRandom) and can pick any card, Utility and life-costing ones included.
 		/// </summary>
 		static List<CardDef> Pool(Predicate<CardDef> match) => SpellCardLoader.Cards.FindAll(c =>
 			c.Name is not ("WildCard" or "CopyCard" or "Quickdraw" or "DoubleCast" or "Amplify" or "Overload" or "BloodPact" or "FinalGambit")

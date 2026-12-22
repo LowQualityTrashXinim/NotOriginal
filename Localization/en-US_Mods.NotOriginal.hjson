@@ -6771,7 +6771,7 @@ Items: {
 		DisplayName: Wild Card
 		Tooltip:
 			'''
-			Cast the effect of a random spell card (never a Utility card)
+			Cast the effect of a random spell card
 			(CD: 20s)
 			'''
 	}

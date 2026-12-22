@@ -246,7 +246,7 @@ namespace NotOriginal.Content.Items.SpellCards
 			CardDef pick;
 			do {
 				pick = SpellCardLoader.Cards[Main.rand.Next(SpellCardLoader.Cards.Count)];
-			} while (pick.Name == "WildCard" || pick.Name == "CopyCard" || pick.Types.HasFlag(CardType.Utility));
+			} while (pick.Name == "WildCard" || pick.Name == "CopyCard");
 			CombatText.NewText(p.Hitbox, new Color(255, 220, 120), Terraria.Localization.Language.GetTextValue("Mods.NotOriginal.Items." + pick.Name + ".DisplayName"));
 			SpellCard.Cast(p, pick);
 		}
