@@ -18,6 +18,8 @@ namespace NotOriginal.Common.Systems
 		public override void ModifyGlobalLoot(GlobalLoot globalLoot) {
 			globalLoot.Add(ItemDropRule.ByCondition(new Conditions.LegacyHack_IsABoss(), ModContent.ItemType<SpellCardPacket>()));
 			globalLoot.Add(ItemDropRule.ByCondition(new EnemyCondition(), ModContent.ItemType<SpellCardPacket>(), 100));
+			// Every boss drops an Empowerment Orb.
+			globalLoot.Add(ItemDropRule.ByCondition(new Conditions.LegacyHack_IsABoss(), ModContent.ItemType<Content.Items.Empowerments.EmpowermentOrb>()));
 			// Collector's Binder (3x as likely) and Archivist's Binder (an extra packet from bosses).
 			globalLoot.Add(ItemDropRule.ByCondition(new GearDropCondition(Content.Items.SpellCards.Gear.Gear.CollectorsBinder, false), ModContent.ItemType<SpellCardPacket>(), 50));
 			globalLoot.Add(ItemDropRule.ByCondition(new GearDropCondition(Content.Items.SpellCards.Gear.Gear.ArchivistsBinder, true), ModContent.ItemType<SpellCardPacket>()));

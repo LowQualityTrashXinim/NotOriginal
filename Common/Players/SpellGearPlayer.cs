@@ -261,7 +261,8 @@ namespace NotOriginal.Common.Players
 				PayLife((int)(Player.statLifeMax2 * 0.08f));
 			}
 			bool finale = On(Gear.StagehandsBead) && idle >= 1200;
-			castMult = DamageMult(def, true);
+			EmpowermentPlayer emp = Player.GetModPlayer<EmpowermentPlayer>();
+			castMult = DamageMult(def, true) * (meta ? 1f : emp.CardDamage(def));
 			sanguinePrimed = false;
 
 			int casts = doubleCast ? 2 : 1;
@@ -279,6 +280,10 @@ namespace NotOriginal.Common.Players
 			castMult = 1f;
 
 			float seconds = def.Cooldown * (quickdraw ? 0.5f : 1f) * (meta ? 1f : CooldownMult(def, casts));
+			if (!meta) {
+				seconds = emp.CardCooldown(def, seconds);
+				emp.CardCast(def);
+			}
 			if (!meta && On(Gear.GamblersDie)) {
 				if (Main.rand.NextBool(4)) {
 					seconds = 0f;

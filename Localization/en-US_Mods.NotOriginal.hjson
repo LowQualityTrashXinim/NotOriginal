@@ -8723,6 +8723,832 @@ Items: {
 			Enemies inside take {0} damage per second
 			'''
 	}
+
+	HollowCrown: {
+		DisplayName: Hollow Crown
+		Tooltip: +3% damage for each power you aren't using
+	}
+
+	LoneWolf: {
+		DisplayName: Lone Wolf
+		Tooltip:
+			'''
+			If this is your only active empowerment:
+			[+] +12% damage
+			[+] +8 defense
+			[+] +10% movement speed
+			'''
+	}
+
+	Unburdened: {
+		DisplayName: Unburdened
+		Tooltip:
+			'''
+			While you wear no armor (helmet, chest or legs):
+			[+] +12% damage
+			[+] +15% movement speed
+			'''
+	}
+
+	LunarCalendar: {
+		DisplayName: Lunar Calendar
+		Tooltip:
+			'''
+			Changes with the moon:
+			[+] Full moon: +10% damage
+			[+] New moon: +10 defense
+			[+] Any other phase: +6% critical strike chance
+			'''
+	}
+
+	Deepdweller: {
+		DisplayName: Deepdweller
+		Tooltip:
+			'''
+			While below the surface:
+			[+] +8% damage
+			[+] +2 life regeneration per second
+			'''
+	}
+
+	Skyborn: {
+		DisplayName: Skyborn
+		Tooltip:
+			'''
+			While in space:
+			[+] +10% critical strike chance
+			[+] +15% movement speed
+			'''
+	}
+
+	Frostborn: {
+		DisplayName: Frostborn
+		Tooltip:
+			'''
+			While in the snow:
+			[+] +8 defense
+			[+] Immune to Chilled, Frozen and Frostburn
+			'''
+	}
+
+	Sandstrider: {
+		DisplayName: Sandstrider
+		Tooltip:
+			'''
+			While in the desert:
+			[+] +12% movement speed
+			[+] During a sandstorm: +12% damage
+			'''
+	}
+
+	Cryptwalker: {
+		DisplayName: Cryptwalker
+		Tooltip:
+			'''
+			While in the Dungeon:
+			[+] +6 defense
+			[+] Killing an enemy heals you 5 life
+			'''
+	}
+
+	Hookshot: {
+		DisplayName: Hookshot
+		Tooltip:
+			'''
+			While hanging from a grappling hook:
+			[+] +15% damage
+			[+] +10 defense
+			'''
+	}
+
+	Cavalier: {
+		DisplayName: Cavalier
+		Tooltip:
+			'''
+			While riding a mount:
+			[+] +12% damage
+			[+] +8 defense
+			'''
+	}
+
+	LightTraveler: {
+		DisplayName: Light Traveler
+		Tooltip:
+			'''
+			For each empty inventory slot (up to 15):
+			[+] +1% damage
+			[+] +1% movement speed
+			'''
+	}
+
+	GildedPurse: {
+		DisplayName: Gilded Purse
+		Tooltip: +1% damage for each platinum coin you carry (up to +10%)
+	}
+
+	Defiance: {
+		DisplayName: Defiance
+		Tooltip: +4% damage for each debuff on you (up to +20%)
+	}
+
+	Pristine: {
+		DisplayName: Pristine
+		Tooltip:
+			'''
+			While at full life:
+			[+] +12% critical strike chance
+			'''
+	}
+
+	Windrider: {
+		DisplayName: Windrider
+		Tooltip:
+			'''
+			While the wind is strong (over 20 mph):
+			[+] +12% damage
+			[+] +10% movement speed
+			'''
+	}
+
+	UnbrokenStreak: {
+		DisplayName: Unbroken Streak
+		Tooltip:
+			'''
+			Each hit gives +1% damage (up to +20%)
+			[-] Getting hit resets it
+			'''
+	}
+
+	PotionSommelier: {
+		DisplayName: Potion Sommelier
+		Tooltip:
+			'''
+			+1% damage for each buff on you (up to +12%)
+			Debuffs don't count
+			'''
+	}
+
+	FieldMedic: {
+		DisplayName: Field Medic
+		Tooltip: Drinking a healing potion gives you +10 defense for 8s
+	}
+
+	SecondBreath: {
+		DisplayName: Second Breath
+		Tooltip:
+			'''
+			For 30s after you respawn:
+			[+] +20% damage
+			[+] +10 defense
+			'''
+	}
+
+	BrimmingFont: {
+		DisplayName: Brimming Font
+		Tooltip:
+			'''
+			While your mana is full, magic hits fire an arcane spark at another enemy, dealing {0} damage
+			(CD: 0.5s)
+			'''
+	}
+
+	PackLeader: {
+		DisplayName: Pack Leader
+		Tooltip: Your minions deal +4% damage for each different kind of minion you have out (up to +16%)
+	}
+
+	Lashmaster: {
+		DisplayName: Lashmaster
+		Tooltip:
+			'''
+			Whips:
+			[+] +15% range
+			[+] +10% attack speed
+			'''
+	}
+
+	BrawlersOath: {
+		DisplayName: Brawler's Oath
+		Tooltip: Hits with the swing of a melee weapon itself (not its projectiles) deal +20% damage
+	}
+
+	FletchersPride: {
+		DisplayName: Fletcher's Pride
+		Tooltip:
+			'''
+			Arrows deal +10% damage
+			Arrow hits on enemies in the air deal +10% more
+			'''
+	}
+
+	HotBrass: {
+		DisplayName: Hot Brass
+		Tooltip: Every 10th bullet you fire also fires a hot round that deals x2 the shot's damage and sets enemies on fire
+	}
+
+	ScholarsFocus: {
+		DisplayName: Scholar's Focus
+		Tooltip:
+			'''
+			Magic:
+			[+] Above half mana: +10% magic damage
+			[+] Below half mana: magic weapons cost 15% less mana
+			'''
+	}
+
+	AnglersPatience: {
+		DisplayName: Angler's Patience
+		Tooltip:
+			'''
+			+15 fishing power
+			While your bobber is out: +3 life regeneration per second
+			'''
+	}
+
+	ScrapCollector: {
+		DisplayName: Scrap Collector
+		Tooltip: Killing an enemy with an ammo weapon has a 1 in 4 chance to drop 5 of the ammo you are using
+	}
+
+	Grudge: {
+		DisplayName: Grudge
+		Tooltip: The last enemy that hurt you takes +15% damage from you for 10s
+	}
+
+	RootwardensPact: {
+		DisplayName: Rootwarden's Pact
+		Tooltip:
+			'''
+			Barkbow arrows root non-boss enemies for 0.5s
+			Rooted enemies take +20% damage from the Barkbow
+			'''
+	}
+
+	QuarrymansOath: {
+		DisplayName: Quarryman's Oath
+		Tooltip:
+			'''
+			While holding the Clawpick: +50% mining speed
+			Clawpick boulders shatter into 4 pebbles when they hit, each dealing {0} damage
+			'''
+	}
+
+	WickkeepersVow: {
+		DisplayName: Wickkeeper's Vow
+		Tooltip: Flung Wickblade wisps burst where they hit, dealing 40% of the hit's damage to enemies within 3 tiles and setting them on fire
+	}
+
+	DuelistsCode: {
+		DisplayName: Duelist's Code
+		Tooltip:
+			'''
+			Riposte counter-slashes heal you 3% of your max life
+			(CD: 1s)
+			'''
+	}
+
+	Cogwright: {
+		DisplayName: Cogwright
+		Tooltip:
+			'''
+			Gearsaw cog shrapnel inflicts Broken Armor for 5s
+			Gearsaw hits on enemies with Broken Armor deal +10% damage
+			'''
+	}
+
+	Gardenheart: {
+		DisplayName: Gardenheart
+		Tooltip:
+			'''
+			Petalstorm vortex hits heal you 1 life
+			(CD: 0.2s)
+			'''
+	}
+
+	RoyalDecree: {
+		DisplayName: Royal Decree
+		Tooltip: Enemies killed by hurled royal khopeshes (Khopesh of Kings) drop 50% more coins and a heart
+	}
+
+	TotalEclipse: {
+		DisplayName: Total Eclipse
+		Tooltip: Umbra Edge eclipse bursts deal +30% damage and confuse non-boss enemies for 3s
+	}
+
+	StarCartographer: {
+		DisplayName: Star Cartographer
+		Tooltip:
+			'''
+			Meridian shards deal +25% damage
+			Meridian star nodes heal you 2 life when they hit
+			(CD: 0.25s)
+			'''
+	}
+
+	Zealot: {
+		DisplayName: Zealot
+		Tooltip:
+			'''
+			Apotheosis holy spears inflict Ichor for 4s
+			They deal +15% damage to bosses
+			'''
+	}
+
+	Wispherd: {
+		DisplayName: Wispherd
+		Tooltip: Wispfire Bow wisp motes have a 1 in 3 chance to free another mote when they hit, dealing 50% of the hit's damage
+	}
+
+	Clockmaker: {
+		DisplayName: Clockmaker
+		Tooltip:
+			'''
+			While holding the Escapement: +10% ranged critical strike chance
+			Its ricochet rounds deal x1.5 damage
+			'''
+	}
+
+	Florist: {
+		DisplayName: Florist
+		Tooltip:
+			'''
+			Pollen Cannon hits poison enemies for 4s
+			Its hits on poisoned enemies deal +10% damage
+			'''
+	}
+
+	Groundbreaker: {
+		DisplayName: Groundbreaker
+		Tooltip:
+			'''
+			Mossmaul waves and thorns launch non-boss enemies into the air
+			They deal +20% damage to enemies standing on the ground
+			'''
+	}
+
+	SunsailorsCharm: {
+		DisplayName: Sunsailor's Charm
+		Tooltip: Sunbarge Bow sun arrows inflict Daybroken for 3s
+	}
+
+	Hoarder: {
+		DisplayName: Hoarder
+		Tooltip:
+			'''
+			For each different Empowerment you carry, active or not (up to 10):
+			[+] +1% damage
+			[+] +1 defense
+			'''
+	}
+
+	Mentor: {
+		DisplayName: Mentor
+		Tooltip:
+			'''
+			For each other active tier 1 empowerment:
+			[+] +3% damage
+			[+] +2 defense
+			'''
+	}
+
+	Tracker: {
+		DisplayName: Tracker
+		Tooltip: Your hits on enemies moving away from you deal +15% damage and slow them down
+	}
+
+	PartyPopper: {
+		DisplayName: Party Popper
+		Tooltip: Killing an enemy bursts it into confetti, dealing {0} damage to enemies within 5 tiles
+	}
+
+	Thunderhead: {
+		DisplayName: Thunderhead
+		Tooltip: While it rains and you are outdoors, lightning strikes an enemy near you every 3s, dealing {0} damage
+	}
+
+	Lifeline: {
+		DisplayName: Lifeline
+		Tooltip:
+			'''
+			Getting hit below 25% life heals you 25% of your max life
+			(CD: 90s)
+			'''
+	}
+
+	Vendetta: {
+		DisplayName: Vendetta
+		Tooltip:
+			'''
+			Each hit a boss lands on you gives +1% damage against that boss (up to +25%)
+			Resets when the boss is gone
+			'''
+	}
+
+	SiegeBreaker: {
+		DisplayName: Siege Breaker
+		Tooltip:
+			'''
+			Your hits ignore 10 defense
+			Hits on enemies with 40 defense or more deal +20% damage
+			'''
+	}
+
+	CrowdFighter: {
+		DisplayName: Crowd Fighter
+		Tooltip: +3% damage for each enemy within 15 tiles (up to +18%)
+	}
+
+	Respite: {
+		DisplayName: Respite
+		Tooltip: After 6s without getting hit, you heal 2% of your max life every second
+	}
+
+	RubberRounds: {
+		DisplayName: Rubber Rounds
+		Tooltip:
+			'''
+			Your projectiles bounce off walls once instead of breaking
+			A bounced projectile deals +15% damage
+			(Not minions, sentries or spears)
+			'''
+	}
+
+	Adrenaline: {
+		DisplayName: Adrenaline
+		Tooltip:
+			'''
+			While below 50% life:
+			[+] +20% attack speed
+			[+] +10% movement speed
+			'''
+	}
+
+	CardSharp: {
+		DisplayName: Card Sharp
+		Tooltip: Using a spell card gives your weapons +10% damage for 6s
+	}
+
+	DeckMemory: {
+		DisplayName: Deck Memory
+		Tooltip: A spell card you haven't used in the last 2 minutes has a 25% shorter cooldown
+	}
+
+	ArcaneAfterglow: {
+		DisplayName: Arcane Afterglow
+		Tooltip: For 4s after using a spell card, your weapon hits inflict a random debuff for 3s
+	}
+
+	Impatience: {
+		DisplayName: Impatience
+		Tooltip: During the spell card cooldown, +1% damage for every 2s left (up to +20%)
+	}
+
+	GearwrightsPride: {
+		DisplayName: Gearwright's Pride
+		Tooltip:
+			'''
+			+2% spell card damage for each level of the spell card accessories you wear (up to +30%)
+			A level 3 accessory counts 3
+			'''
+	}
+
+	Fusionist: {
+		DisplayName: Fusionist
+		Tooltip:
+			'''
+			For each combo accessory you wear:
+			[+] +3% damage
+			[+] +2 defense
+			'''
+	}
+
+	ResoundingCore: {
+		DisplayName: Resounding Core
+		Tooltip:
+			'''
+			While you wear a line attunement:
+			[+] +8% damage
+			[+] +4 defense
+			'''
+	}
+
+	SympatheticStrings: {
+		DisplayName: Sympathetic Strings
+		Tooltip: +5% damage with your held weapon for each of its Resonance effects that is active (up to +20%)
+	}
+
+	DistantChord: {
+		DisplayName: Distant Chord
+		Tooltip: Resonance partners kept in your Piggy Bank or Safe count too
+	}
+
+	HeartwoodCovenant: {
+		DisplayName: Heartwood Covenant
+		Tooltip:
+			'''
+			While wearing the full Heartwood set:
+			[+] Killing an enemy heals you 2% of your max life
+			'''
+	}
+
+	ResonantOvertone: {
+		DisplayName: Resonant Overtone
+		Tooltip:
+			'''
+			While wearing the full Resonant set:
+			[+] Your hits have a 1 in 5 chance to ring out to another enemy within 15 tiles for 40% of the hit's damage
+			'''
+	}
+
+	MimeticAdaptation: {
+		DisplayName: Mimetic Adaptation
+		Tooltip:
+			'''
+			While wearing the full Mimetic set:
+			[+] Getting hit gives +1% damage for every 10 damage taken (up to +20%) for 8s
+			'''
+	}
+
+	SporeweaveBloom: {
+		DisplayName: Sporeweave Bloom
+		Tooltip:
+			'''
+			While wearing the full Sporeweave set:
+			[+] Killing an enemy releases a spore cloud, dealing {0} damage and poisoning enemies within 5 tiles
+			'''
+	}
+
+	TidecallerSurge: {
+		DisplayName: Tidecaller Surge
+		Tooltip:
+			'''
+			While wearing the full Tidecaller set:
+			[+] Every 8s, a wave rolls out in front of you, dealing {0} damage
+			'''
+	}
+
+	ScrivenerVerse: {
+		DisplayName: Scrivener's Verse
+		Tooltip:
+			'''
+			While wearing the full Scrivener set:
+			[+] Magic hits write a letter on the enemy
+			[+] The 5th letter spells a word that explodes, dealing {0} damage to enemies within 5 tiles
+			'''
+	}
+
+	EmberBronzeSmelt: {
+		DisplayName: Ember Bronze Smelt
+		Tooltip:
+			'''
+			While wearing the full Ember Bronze set:
+			[+] Hitting the same enemy 6 times within 2s smelts it: that hit deals x2 damage
+			'''
+	}
+
+	RimeglassVeil: {
+		DisplayName: Rimeglass Veil
+		Tooltip:
+			'''
+			While wearing the full Rimeglass set:
+			[+] An enemy that touches you is frozen in place for 1s (not bosses)
+			'''
+	}
+
+	StarfallBeacon: {
+		DisplayName: Starfall Beacon
+		Tooltip:
+			'''
+			While wearing the full Starfall set:
+			[+] Every 6s, a star falls on the enemy nearest your cursor, dealing {0} damage
+			'''
+	}
+
+	MirageEcho: {
+		DisplayName: Mirage Echo
+		Tooltip:
+			'''
+			While wearing the full Mirage set:
+			[+] Every 3s while moving, you leave a mirage that bursts 1.5s later, dealing {0} damage to enemies within 4 tiles
+			'''
+	}
+
+	PrismSpectrum: {
+		DisplayName: Prism Spectrum
+		Tooltip:
+			'''
+			While wearing the full Prism set:
+			[+] +5 defense for each damage class you hit with in the last 4s (melee, ranged, magic, summon)
+			'''
+	}
+
+	PrimordialSpark: {
+		DisplayName: Primordial Spark
+		Tooltip:
+			'''
+			While wearing the full Primordial set:
+			[+] Your first hit after switching weapons deals x1.5 damage and fires a primordial bolt at another enemy, dealing {0} damage
+			'''
+	}
+
+	Paragon: {
+		DisplayName: Paragon
+		Tooltip:
+			'''
+			For each point of power you have (active or not):
+			[+] +2% damage
+			[+] +1 defense
+			'''
+	}
+
+	Surge: {
+		DisplayName: Surge
+		Tooltip:
+			'''
+			While overempowered:
+			[+] +15% damage
+			[+] +10% attack speed
+			[+] +10 defense
+			'''
+	}
+
+	SpectralArmory: {
+		DisplayName: Spectral Armory
+		Tooltip: Every 2s, a spectral blade flies at the enemy nearest you, dealing 60% of your held weapon's damage
+	}
+
+	TitansHeart: {
+		DisplayName: Titan's Heart
+		Tooltip:
+			'''
+			+60 maximum life
+			+1% damage for every 20 maximum life above 400
+			'''
+	}
+
+	AvatarOfStorms: {
+		DisplayName: Avatar of Storms
+		Tooltip: Your hits have a 1 in 6 chance to call lightning on the enemy, dealing {0} damage and chaining to 2 more enemies
+	}
+
+	CrimsonOath: {
+		DisplayName: Crimson Oath
+		Tooltip:
+			'''
+			+20% damage
+			+10% critical strike chance
+			[-] Healing potions don't heal you
+			'''
+	}
+
+	InfiniteQuiver: {
+		DisplayName: Infinite Quiver
+		Tooltip:
+			'''
+			You never use up ammo
+			Every 5th shot of an ammo weapon fires 2 extra shots
+			'''
+	}
+
+	ArchmagesCrown: {
+		DisplayName: Archmage's Crown
+		Tooltip:
+			'''
+			Magic weapons cost 25% less mana
+			Mana regenerates much faster
+			+8% magic critical strike chance
+			'''
+	}
+
+	Legion: {
+		DisplayName: Legion
+		Tooltip:
+			'''
+			+2 minion slots
+			Your minions deal +1% damage for each minion slot you are using
+			'''
+	}
+
+	Bladestorm: {
+		DisplayName: Bladestorm
+		Tooltip: Every 3rd swing of a melee weapon throws a spinning blade, dealing 60% of the weapon's damage
+	}
+
+	PhoenixHeart: {
+		DisplayName: Phoenix Heart
+		Tooltip:
+			'''
+			Dying instead makes you explode, dealing {0} damage to enemies within 15 tiles, and you rise again with 30% life
+			(CD: 5 minutes)
+			'''
+	}
+
+	Kingslayer: {
+		DisplayName: Kingslayer
+		Tooltip:
+			'''
+			Your hits on bosses deal +15% damage
+			Bosses deal 10% less damage to you
+			'''
+	}
+
+	Predator: {
+		DisplayName: Predator
+		Tooltip:
+			'''
+			Killing an enemy that was below 30% life when you hit it:
+			[+] Heals you 5% of your max life
+			[+] Gives +10% damage for 5s
+			'''
+	}
+
+	Overlord: {
+		DisplayName: Overlord
+		Tooltip:
+			'''
+			Whip hits order every minion to strike the whipped enemy at once, each dealing 50% of the whip hit's damage
+			(CD: 1s)
+			'''
+	}
+
+	ElementalLord: {
+		DisplayName: Elemental Lord
+		Tooltip:
+			'''
+			Your hits take turns inflicting On Fire!, Frostburn and Poisoned for 4s
+			Enemies with all three take +20% damage from you
+			'''
+	}
+
+	Juggernaut: {
+		DisplayName: Juggernaut
+		Tooltip:
+			'''
+			+10 defense
+			Immune to knockback
+			Running into enemies deals {0} damage to them
+			(CD: 0.5s per enemy)
+			'''
+	}
+
+	Starsoul: {
+		DisplayName: Starsoul
+		Tooltip: Every 15th kill calls a shower of 6 stars on the enemies nearest your cursor, each dealing {0} damage
+	}
+
+	HarmonicSoul: {
+		DisplayName: Harmonic Soul
+		Tooltip: Every Resonance effect of your held weapon is active, even without its partner
+	}
+
+	LivingDeck: {
+		DisplayName: Living Deck
+		Tooltip:
+			'''
+			Each spell card you use leaves a spectral copy that circles you (up to 3)
+			Your weapon hits spend one to cast its card again at 40% damage
+			(CD: 1s)
+			Utility cards and cards that cost life aren't copied
+			'''
+	}
+
+	ChosenBlade: {
+		DisplayName: Chosen Blade
+		Tooltip:
+			'''
+			The weapon in your first hotbar slot:
+			[+] +20% damage
+			[+] +10% critical strike chance
+			'''
+	}
+
+	PhantomRush: {
+		DisplayName: Phantom Rush
+		Tooltip:
+			'''
+			While running at full speed, you pass through enemies without being hurt
+			Enemies you pass through take +20% damage from you for 3s
+			'''
+	}
+
+	Panacea: {
+		DisplayName: Panacea
+		Tooltip:
+			'''
+			Potion Sickness lasts 40% shorter
+			Drinking a healing potion also removes your debuffs
+			'''
+	}
+
+	EmpowermentOrb: {
+		DisplayName: Empowerment Orb
+		Tooltip:
+			'''
+			Use it to raise your empowerment power by 1 (up to 12)
+			At 12 power, it overempowers you instead: +1 power for 10 minutes
+			Right-click it for a random Empowerment
+			'''
+	}
 }
 
 NPCs: {
@@ -10022,6 +10848,11 @@ Buffs: {
 		DisplayName: Spell Card Effects
 		Description: Spell card effects are active
 	}
+
+	Overempowered: {
+		DisplayName: Overempowered
+		Description: +1 empowerment power
+	}
 }
 
 Tiles: {
@@ -10460,4 +11291,15 @@ Configs: {
 			Tooltip: How much of the extra life and damage vanilla bosses get. 100% is the intended balance, 0% is vanilla
 		}
 	}
+}
+
+Empowerment: {
+	Tier: Empowerment, tier {0}: costs {0} power
+	Favorite: Favorite it in your inventory to activate it
+	Active: Active
+	NoPower: Inactive: needs {0} free power
+	Duplicate: Inactive: you already have one active
+	Power: Power used: {0} of {1}
+	PowerUp: Power raised to {0}
+	Overpower: Overempowered!
 }

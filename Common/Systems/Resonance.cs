@@ -27,8 +27,19 @@ namespace NotOriginal.Common.Systems
 		}
 
 		public static bool Owns(Player player, int type) {
-			if (player.HasItem(type)) {
+			Players.EmpowermentPlayer emp = player.GetModPlayer<Players.EmpowermentPlayer>();
+			// Harmonic Soul (empowerment): every partner counts as owned.
+			if (player.HasItem(type) || emp.Has<Content.Items.Empowerments.Tier3.HarmonicSoul>()) {
 				return true;
+			}
+			// Distant Chord (empowerment): partners in the Piggy Bank and Safe count too.
+			if (emp.Has<Content.Items.Empowerments.Tier2.DistantChord>()) {
+				foreach (Item it in player.bank.item) {
+					if (it.type == type) return true;
+				}
+				foreach (Item it in player.bank2.item) {
+					if (it.type == type) return true;
+				}
 			}
 			for (int i = 0; i < player.armor.Length; i++) {
 				if (player.armor[i].type == type) {
