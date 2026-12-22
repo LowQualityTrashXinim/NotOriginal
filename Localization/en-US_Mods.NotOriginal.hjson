@@ -8137,12 +8137,12 @@ Items: {
 
 	PanicButton: {
 		DisplayName: Panic Button
-		Tooltip: Getting hit has a 1 in 6 chance to cast a random Defensive spell card for free (never a Utility card)
+		Tooltip: Getting hit has a 1 in 6 chance to cast a random Defensive spell card for free (never a Utility card or one that costs life)
 	}
 
 	AceUpTheSleeve: {
 		DisplayName: Ace up the Sleeve
-		Tooltip: Every 30s, your next weapon hit casts a random Offensive spell card for free (never a Utility card)
+		Tooltip: Every 30s, your next weapon hit casts a random Offensive spell card for free (never a Utility card or one that costs life)
 	}
 
 	FourLeafBookmark: {
@@ -8320,7 +8320,7 @@ Items: {
 
 	CommonersCrest: {
 		DisplayName: Commoner's Crest
-		Tooltip: Common spell cards have a 1 in 4 chance to also cast another random common card (never a Utility card)
+		Tooltip: Common spell cards have a 1 in 4 chance to also cast another random common card (never a Utility card or one that costs life)
 	}
 
 	PanicRoom: {
@@ -8667,12 +8667,12 @@ Items: {
 
 	KaleidoscopeCrown: {
 		DisplayName: Kaleidoscope Crown
-		Tooltip: While Trifecta is active, every spell card you use also casts a random card that shares none of its types (never a Utility card)
+		Tooltip: While Trifecta is active, every spell card you use also casts a random card that shares none of its types (never a Utility card or one that costs life)
 	}
 
 	AceOfAces: {
 		DisplayName: Ace of Aces
-		Tooltip: When the Ace is used, a ghostly hand deals out 3 more random Offensive spell cards over 3s, at 50% damage (never Utility cards)
+		Tooltip: When the Ace is used, a ghostly hand deals out 3 more random Offensive spell cards over 3s, at 50% damage (never Utility cards or ones that cost life)
 	}
 
 	FortunesLedger: {
