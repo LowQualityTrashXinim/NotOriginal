@@ -9550,6 +9550,52 @@ Items: {
 			Right-click it for a random Empowerment
 			'''
 	}
+
+	OathboundBlade: {
+		DisplayName: Oathbound Blade
+		Tooltip:
+			'''
+			Swings in a three-hit combo; the third is a thrust that throws an oath wave
+			Right-click to spin a Vow strike that ends in a shockwave
+			(CD: 3s)
+			It doesn't grow with the world: install boss trophies at a Relic Altar
+			'''
+	}
+
+	HorizonBow: {
+		DisplayName: Horizon Bow
+		Tooltip:
+			'''
+			Hold to draw: 1 arrow, 2 arrows, then a piercing Horizon Shot
+			Right-click to mark the enemy nearest your cursor; arrows curve toward it
+			It doesn't grow with the world: install boss trophies at a Relic Altar
+			'''
+	}
+
+	FirstCodex: {
+		DisplayName: First Codex
+		Tooltip:
+			'''
+			Writes a glyph at your cursor that fires homing bolts for 6s (up to 3 glyphs)
+			Right-click to Recite: every glyph fires a beam at your cursor and fades
+			It doesn't grow with the world: install boss trophies at a Relic Altar
+			'''
+	}
+
+	ShrineBell: {
+		DisplayName: Shrine Bell
+		Tooltip:
+			'''
+			Calls the Shrine Guardian, a lantern spirit that dashes and fires orbs
+			Each further use spends another minion slot to empower it
+			It doesn't grow with the world: install boss trophies at a Relic Altar
+			'''
+	}
+
+	RelicAltarItem: {
+		DisplayName: Relic Altar
+		Tooltip: Install boss trophies into Relic weapons here
+	}
 }
 
 NPCs: {
@@ -11774,6 +11820,11 @@ Buffs: {
 		DisplayName: Overempowered
 		Description: +1 empowerment power
 	}
+
+	ShrineGuardianBuff: {
+		DisplayName: Shrine Guardian
+		Description: The Shrine Guardian fights for you
+	}
 }
 
 Tiles: {
@@ -11787,6 +11838,10 @@ Tiles: {
 	SealedReliquary: {
 		MapEntry: Sealed Reliquary
 		Sealed: It is sealed shut. It will open when the world changes.
+	}
+
+	RelicAltar: {
+		MapEntry: Relic Altar
 	}
 }
 
@@ -12489,4 +12544,206 @@ Empowerment: {
 	Limit: Power: {0}, limit {1} (defeat a boss you haven't beaten yet to raise the limit)
 	NeedBoss: Defeat a new boss first
 	LimitUp: Empowerment limit raised to {0}
+}
+
+Relic: {
+	NotInstalled: The relic doesn't have this trophy yet
+	Upgrades: Trophies installed: {0} of {1} (+{2} damage, +{3}% critical strike chance)
+	Shift: Hold Shift to see what every trophy adds
+	OathboundBlade.KingSlime: The thrust also throws a bouncing gel ball (50% damage)
+	OathboundBlade.Rootwarden: While you stand still, hits deal +15% damage
+	OathboundBlade.EyeOfCthulhu: Every 3rd hit on the same enemy bursts its eye mark (50% damage within 4 tiles)
+	OathboundBlade.Burrowmother: The Vow shockwave drags enemies within 12 tiles toward you
+	OathboundBlade.Gloomcap: Every 3rd hit leaves a spore cloud that hurts enemies inside for 2s
+	OathboundBlade.EaterOfWorlds: Kills split into 3 seeking vile shards
+	OathboundBlade.BrainOfCthulhu: Every 4th swing leaves an afterimage that repeats it 0.5s later (50% damage)
+	OathboundBlade.Matriarch: Swings throw a sand crescent (30% damage) that slows enemies
+	OathboundBlade.Lanternkeeper: Hits on burning enemies deal +20% damage and set enemies within 5 tiles on fire
+	OathboundBlade.QueenBee: Every 2nd hit releases a bee
+	OathboundBlade.Skeletron: Every 3rd hit sends a bone blade circling you for 3s
+	OathboundBlade.Deerclops: The Vow shockwave raises shadow hands from the ground on both sides
+	OathboundBlade.Cinderbell: The thrust rings a bell: a shockwave around you (60% damage)
+	OathboundBlade.Colossus:
+		'''
+		While held: +8 defense
+		Swing hits inflict Broken Armor
+		'''
+	OathboundBlade.WallOfFlesh: Hits heal you 1 life (up to 3 per swing)
+	OathboundBlade.QueenSlime: The thrust launches 3 crystal shards that rain down ahead
+	OathboundBlade.Cantor: In water or rain: +25% damage, and hits soak enemies
+	OathboundBlade.Mirrin: Getting hit while holding the blade makes your next swing deal x2 damage
+	OathboundBlade.Refractor: Swings fire 3 prism shards (20% damage each)
+	OathboundBlade.Destroyer: Every 3rd hit calls a probe laser down on the enemy (30% damage)
+	OathboundBlade.Retinazer: Critical hits fire a laser from your eye at the enemy (60% damage)
+	OathboundBlade.Spazmatism: Hits inflict Cursed Inferno
+	OathboundBlade.SkeletronPrime: The thrust becomes a saw: it hits the same enemy again and again
+	OathboundBlade.Clockwork: Each hit gives +2% attack speed (up to +30%) until you stop hitting for 2s
+	OathboundBlade.Rimeheart: Hits chill enemies; the 4th hit on a chilled enemy shatters it (80% damage within 4 tiles)
+	OathboundBlade.Plantera: Hits have a 1 in 5 chance to burst into thorns (40% damage within 3 tiles)
+	OathboundBlade.Archivist: Kills write pages; at 10 pages, your next thrust is a tome blast (x3 wave and an ink explosion)
+	OathboundBlade.Heartbloom:
+		'''
+		Hits grow a heart bloom
+		(CD: 5s)
+		'''
+	OathboundBlade.Golem: The thrust also punches a stone fist forward with huge knockback
+	OathboundBlade.Sovereign: The Vow shockwave calls 6 sun spears down around you
+	OathboundBlade.Herald: Every 10th hit calls a falling star onto the enemy
+	OathboundBlade.DukeFishron: The Vow shockwave leaves a sharknado for 3s
+	OathboundBlade.EmpressOfLight:
+		'''
+		Swings call an ethereal lance down at the cursor (40% damage)
+		(CD: 1s)
+		'''
+	OathboundBlade.LunaticCultist: Kills summon 2 ancient lights that hunt other enemies
+	OathboundBlade.Penumbra: Every 6s, your next swing is an eclipse slash: x2 damage, confuses enemies
+	OathboundBlade.MoonLord:
+		'''
+		The thrust opens a phantasmal eye that fires a deathray at the enemy nearest the cursor (150% damage)
+		(CD: 3s)
+		'''
+	OathboundBlade.Cartographer: Oath waves fly twice as far and explode at the end
+	OathboundBlade.Mimesis: 1 in 4 swings also slash mirrored on the other side (75% damage)
+	OathboundBlade.Original: +1% damage for each installed trophy
+	OathboundBlade.Unwritten:
+		'''
+		A killing blow while holding the blade leaves you at 50% life instead
+		(CD: 60s)
+		'''
+	HorizonBow.KingSlime: Horizon Shots bounce off walls twice
+	HorizonBow.Rootwarden: While you stand still, you draw 30% faster
+	HorizonBow.EyeOfCthulhu: Hits on the marked enemy fire a blood tear at another enemy (35% damage)
+	HorizonBow.Burrowmother: Arrows that hit the ground send out a tremor (40% damage)
+	HorizonBow.Gloomcap: Kills burst into spores that poison enemies within 5 tiles
+	HorizonBow.EaterOfWorlds: The second draw level fires 3 arrows instead of 2
+	HorizonBow.BrainOfCthulhu: Arrows have a 1 in 4 chance to confuse enemies
+	HorizonBow.Matriarch: With no mark, arrows curve toward enemies near the cursor
+	HorizonBow.Lanternkeeper: Arrows set enemies on fire, and deal +10% damage to burning enemies
+	HorizonBow.QueenBee: Arrows that miss release a bee
+	HorizonBow.Skeletron: Every 5th shot also fires a homing skull (60% damage)
+	HorizonBow.Deerclops: Hits on the marked enemy raise a shadow hand under it (50% damage)
+	HorizonBow.Cinderbell: Horizon Shots ring a bell where they hit (60% damage within 5 tiles)
+	HorizonBow.Colossus: Each arrow hit on a boss gives +2% arrow damage against it (up to +20%)
+	HorizonBow.WallOfFlesh: Holding a full draw for 1s more fires a laser instead (x2.5 damage, pierces everything)
+	HorizonBow.QueenSlime: Horizon Shots shatter into 4 crystal shards on hit
+	HorizonBow.Cantor: In water or rain, arrows fly 50% faster and deal +20% damage
+	HorizonBow.Mirrin: Releasing within 0.2s of reaching a full draw is a Perfect Shot: x1.5 damage and a sure critical hit
+	HorizonBow.Refractor: Horizon Shots refract a beam to another enemy (60% damage)
+	HorizonBow.Destroyer: Arrows pierce 2 more enemies
+	HorizonBow.Retinazer: Marking an enemy fires 3 lasers at it
+	HorizonBow.Spazmatism: Arrows inflict Cursed Inferno
+	HorizonBow.SkeletronPrime: Every 3rd shot also lobs a bomb
+	HorizonBow.Clockwork: Draw time is 25% shorter
+	HorizonBow.Rimeheart: Arrows chill enemies; Horizon Shots freeze chilled enemies for 1s (not bosses)
+	HorizonBow.Plantera: Arrows that land grow thorns that hurt enemies there for 3s
+	HorizonBow.Archivist: Each kill gives +1% arrow damage against that kind of enemy (up to +25%)
+	HorizonBow.Heartbloom:
+		'''
+		Hits on the marked enemy heal you 3 life
+		(CD: 1s)
+		'''
+	HorizonBow.Golem: Horizon Shots also fire a stone fist with huge knockback
+	HorizonBow.Sovereign: Horizon Shots call 3 sunbeams down along their path
+	HorizonBow.Herald: Every 8th arrow calls 3 falling stars where it lands
+	HorizonBow.DukeFishron: Hits leave a bubble that pops 1s later (30% damage)
+	HorizonBow.EmpressOfLight: A Horizon Shot's path lights up 0.5s later, hurting enemies along it
+	HorizonBow.LunaticCultist: While an enemy is marked, an ancient vision fires at it every second
+	HorizonBow.Penumbra: At night, arrows pass through walls
+	HorizonBow.MoonLord: Horizon Shots split into 5 phantasmal arrows on the first enemy they hit
+	HorizonBow.Cartographer: Arrows home hard on the marked enemy, from anywhere on screen
+	HorizonBow.Mimesis: 1 in 5 shots also fires a mirrored arrow from behind the target
+	HorizonBow.Original: +1% critical strike chance for each installed trophy
+	HorizonBow.Unwritten: A marked enemy explodes in holy light when it dies (5x weapon damage, up to its max life)
+	FirstCodex.KingSlime: Glyphs drift slowly toward enemies
+	FirstCodex.Rootwarden: Glyph bolts root enemies for 0.3s (not bosses)
+	FirstCodex.EyeOfCthulhu: Glyphs fire 2 bolts at a time
+	FirstCodex.Burrowmother: Glyphs near the ground shake it every 2s (100% damage)
+	FirstCodex.Gloomcap: Glyph bolts poison enemies
+	FirstCodex.EaterOfWorlds: Recite beams fan out into 3
+	FirstCodex.BrainOfCthulhu: Glyph bolts have a 1 in 3 chance to confuse enemies
+	FirstCodex.Matriarch: Writing a glyph also writes a mirage glyph mirrored across you
+	FirstCodex.Lanternkeeper: Glyphs set enemies within 5 tiles on fire
+	FirstCodex.QueenBee: Glyphs that fade on their own release 3 bees
+	FirstCodex.Skeletron: You can keep 4 glyphs at once
+	FirstCodex.Deerclops: Reciting raises shadow hands under up to 5 enemies near the cursor
+	FirstCodex.Cinderbell: Reciting rings each glyph like a bell (shockwave within 6 tiles)
+	FirstCodex.Colossus: Glyphs destroy enemy projectiles that touch them (each costs the glyph 1s)
+	FirstCodex.WallOfFlesh: Glyph bolt hits heal you 1 life (up to 3 per second)
+	FirstCodex.QueenSlime: Glyphs that fade on their own burst into 6 crystal shards
+	FirstCodex.Cantor: Glyph bolts soak enemies, and +10% damage to soaked enemies
+	FirstCodex.Mirrin:
+		'''
+		Enemies that touch a glyph are answered with a riposte bolt (x2 damage)
+		(CD: 1s per glyph)
+		'''
+	FirstCodex.Refractor: Glyph bolts refract to another enemy on hit (50% damage)
+	FirstCodex.Destroyer: Glyph bolts fly faster and pierce 2 more enemies
+	FirstCodex.Retinazer: Reciting exposes enemies near the cursor: +15% damage from the codex for 5s
+	FirstCodex.Spazmatism: Glyphs scorch enemies within 4 tiles with Cursed Inferno
+	FirstCodex.SkeletronPrime: Glyphs spin as blades: enemies that touch them take damage
+	FirstCodex.Clockwork: Glyphs fire 25% faster
+	FirstCodex.Rimeheart: Reciting freezes enemies near the cursor for 1s (not bosses)
+	FirstCodex.Plantera: Vines link your glyphs; enemies touching a vine take 30% damage twice a second
+	FirstCodex.Archivist: Every 8th glyph is a Grand Glyph: bigger, firing twice as many bolts
+	FirstCodex.Heartbloom: Reciting heals 2% of your max life for each glyph
+	FirstCodex.Golem: Reciting also launches a stone fist from each glyph
+	FirstCodex.Sovereign: Glyphs call a sunbeam down on an enemy below them every 3s
+	FirstCodex.Herald: Glyphs call a falling star onto their target every 3s
+	FirstCodex.DukeFishron: Reciting raises a typhoon at the cursor for 3s
+	FirstCodex.EmpressOfLight: Recite beams sweep a rainbow arc
+	FirstCodex.LunaticCultist: Writing a glyph has a 1 in 4 chance to write an extra ice glyph nearby
+	FirstCodex.Penumbra: Glyphs in darkness deal +20% damage
+	FirstCodex.MoonLord: Reciting 3 or more glyphs calls a phantasmal deathray onto the cursor (x5 damage)
+	FirstCodex.Cartographer: Enemies inside the triangle of your first 3 glyphs take 30% damage twice a second
+	FirstCodex.Mimesis: Reciting also casts your last spell card at 30% damage (not Utility cards or ones that cost life)
+	FirstCodex.Original: -1% mana cost for each installed trophy
+	FirstCodex.Unwritten: Reciting restores 10% of your max mana for each glyph
+	ShrineBell.KingSlime: The Guardian's dashes end in a gel splash (40% damage)
+	ShrineBell.Rootwarden: +1 minion slot while the bell is in your inventory
+	ShrineBell.EyeOfCthulhu: A servant eye circles the Guardian and shoots every second
+	ShrineBell.Burrowmother: Every 4s, the Guardian burrows and bursts up under its target
+	ShrineBell.Gloomcap: The Guardian poisons enemies within 5 tiles
+	ShrineBell.EaterOfWorlds: The Guardian's dashes leave vile seeds that burst 1s later
+	ShrineBell.BrainOfCthulhu: Dashes bring 2 illusions that strike from the sides (20% damage)
+	ShrineBell.Matriarch: Every 3s, the Guardian blinks behind its target
+	ShrineBell.Lanternkeeper: The Guardian's lantern sets enemies within 6 tiles on fire
+	ShrineBell.QueenBee: Guardian hits have a 1 in 3 chance to release a bee
+	ShrineBell.Skeletron: Every 3s, a bone hand slams down on the Guardian's target
+	ShrineBell.Deerclops: The Guardian's orbs become shadow hands rising under its target
+	ShrineBell.Cinderbell: Every 5s, the Guardian rings out a shockwave
+	ShrineBell.Colossus: While the Guardian is out, you take 10% less damage
+	ShrineBell.WallOfFlesh:
+		'''
+		Guardian hits heal you 1 life
+		(CD: 0.5s)
+		'''
+	ShrineBell.QueenSlime: Each dash sheds 4 crystal shards
+	ShrineBell.Cantor: While the Guardian is within 15 tiles of you: +2 life regeneration per second
+	ShrineBell.Mirrin: When you get hit, the Guardian charges the attacker for x3 damage
+	ShrineBell.Refractor: Guardian orbs split into 3 prisms on hit
+	ShrineBell.Destroyer: Every 4s, the Guardian launches a seeking probe
+	ShrineBell.Retinazer: Every 2s, the Guardian fires a laser at the farthest enemy
+	ShrineBell.Spazmatism: Dashes spray cursed flames, and dash hits inflict Cursed Inferno
+	ShrineBell.SkeletronPrime: The Guardian's touch hits twice as often
+	ShrineBell.Clockwork: The Guardian attacks 20% faster
+	ShrineBell.Rimeheart: Guardian hits chill enemies, and chilled enemies take +10% Guardian damage
+	ShrineBell.Plantera: The Guardian hooks itself to far-away targets
+	ShrineBell.Archivist: Each kill gives the Guardian +0.5% damage (up to +25%) until you leave the world
+	ShrineBell.Heartbloom: Guardian kills have a 1 in 3 chance to drop a heart
+	ShrineBell.Golem: Every 5s, the Guardian slams down in a row of shockwaves
+	ShrineBell.Sovereign: Every 5s, the Guardian calls a sun spear onto its target
+	ShrineBell.Herald: Dashes leave stardust that hurts enemies
+	ShrineBell.DukeFishron: Every 10s, the Guardian raises a sharknado on its target
+	ShrineBell.EmpressOfLight: Every 3s, the Guardian fires a fan of 5 prismatic bolts
+	ShrineBell.LunaticCultist: Every 6s, the Guardian chains lightning through enemies near its target
+	ShrineBell.Penumbra: At night, the Guardian deals +20% damage and attacks faster
+	ShrineBell.MoonLord: Every 8s, the Guardian fires a phantasmal deathray (x3 damage)
+	ShrineBell.Cartographer: The Guardian attacks the enemy nearest your cursor first
+	ShrineBell.Mimesis: At 4 or more empowerments, each orb is echoed from the other side of the target
+	ShrineBell.Original: +1 empowerment for every 8 installed trophies
+	ShrineBell.Unwritten:
+		'''
+		If you would die, the Guardian falls in your place and you survive with 30% life
+		(CD: 2 minutes)
+		'''
 }
