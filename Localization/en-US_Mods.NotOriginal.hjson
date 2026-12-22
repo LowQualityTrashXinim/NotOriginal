@@ -9760,6 +9760,406 @@ NPCs: {
 	UnwrittenAcolyte.DisplayName: Unwritten Acolyte
 	FallenSeraph.DisplayName: Fallen Seraph
 	EchoKnight.DisplayName: Echo Knight
+
+	BarkSentinel: {
+		DisplayName: Bark Sentinel
+	}
+
+	RootSnapper: {
+		DisplayName: Root Snapper
+	}
+
+	AcornSlinger: {
+		DisplayName: Acorn Slinger
+	}
+
+	TunnelGrub: {
+		DisplayName: Tunnel Grub
+	}
+
+	BroodBurrower: {
+		DisplayName: Brood Burrower
+	}
+
+	PebbleSpitter: {
+		DisplayName: Pebble Spitter
+	}
+
+	Sporeling: {
+		DisplayName: Sporeling
+	}
+
+	MyceliumCrawler: {
+		DisplayName: Mycelium Crawler
+	}
+
+	Glowmite: {
+		DisplayName: Glowmite
+	}
+
+	MirageDancer: {
+		DisplayName: Mirage Dancer
+	}
+
+	VeilAssassin: {
+		DisplayName: Veil Assassin
+	}
+
+	OasisSerpent: {
+		DisplayName: Oasis Serpent
+	}
+
+	Lightseeker: {
+		DisplayName: Lightseeker
+	}
+
+	LanternBearer: {
+		DisplayName: Lantern Bearer
+	}
+
+	WickWraith: {
+		DisplayName: Wick Wraith
+	}
+
+	EmberChimer: {
+		DisplayName: Ember Chimer
+	}
+
+	SlagHound: {
+		DisplayName: Slag Hound
+	}
+
+	BellclapperImp: {
+		DisplayName: Bellclapper Imp
+	}
+
+	MossGiantling: {
+		DisplayName: Moss Giantling
+	}
+
+	ThornSpitter: {
+		DisplayName: Thorn Spitter
+	}
+
+	Vinewhip: {
+		DisplayName: Vinewhip
+	}
+
+	ChoirFish: {
+		DisplayName: Choir Fish
+	}
+
+	TideAcolyte: {
+		DisplayName: Tide Acolyte
+	}
+
+	Sirenling: {
+		DisplayName: Sirenling
+	}
+
+	SquireRecruit: {
+		DisplayName: Squire Recruit
+	}
+
+	LanceCharger: {
+		DisplayName: Lance Charger
+	}
+
+	BannerBearer: {
+		DisplayName: Banner Bearer
+	}
+
+	LensSprite: {
+		DisplayName: Lens Sprite
+	}
+
+	PrismCrawler: {
+		DisplayName: Prism Crawler
+	}
+
+	Refractling: {
+		DisplayName: Refractling
+	}
+
+	Cogling: {
+		DisplayName: Cogling
+	}
+
+	TickTurret: {
+		DisplayName: Tick Turret
+	}
+
+	SpringHopper: {
+		DisplayName: Spring Hopper
+	}
+
+	FrostbiteWolf: {
+		DisplayName: Frostbite Wolf
+	}
+
+	IcicleBat: {
+		DisplayName: Icicle Bat
+	}
+
+	GlacierGolem: {
+		DisplayName: Glacier Golem
+	}
+
+	Bookwing: {
+		DisplayName: Bookwing
+	}
+
+	InkScribe: {
+		DisplayName: Ink Scribe
+	}
+
+	MarginGhoul: {
+		DisplayName: Margin Ghoul
+	}
+
+	PetalSprite: {
+		DisplayName: Petal Sprite
+	}
+
+	PollenPuffer: {
+		DisplayName: Pollen Puffer
+	}
+
+	BloomGuard: {
+		DisplayName: Bloom Guard
+	}
+
+	TombWarden: {
+		DisplayName: Tomb Warden
+	}
+
+	CurseBearer: {
+		DisplayName: Curse Bearer
+	}
+
+	SunDisk: {
+		DisplayName: Sun Disk
+	}
+
+	StarfallAcolyte: {
+		DisplayName: Starfall Acolyte
+	}
+
+	CometRunner: {
+		DisplayName: Comet Runner
+	}
+
+	Constellate: {
+		DisplayName: Constellate
+	}
+
+	DuskStalker: {
+		DisplayName: Dusk Stalker
+	}
+
+	UmbraBat: {
+		DisplayName: Umbra Bat
+	}
+
+	CoronaWisp: {
+		DisplayName: Corona Wisp
+	}
+
+	Surveyor: {
+		DisplayName: Surveyor
+	}
+
+	CompassDrone: {
+		DisplayName: Compass Drone
+	}
+
+	Mapwraith: {
+		DisplayName: Mapwraith
+	}
+
+	Mimicling: {
+		DisplayName: Mimicling
+	}
+
+	MirrorStalker: {
+		DisplayName: Mirror Stalker
+	}
+
+	EchoMask: {
+		DisplayName: Echo Mask
+	}
+
+	PrimalShard: {
+		DisplayName: Primal Shard
+	}
+
+	FirstbornKnight: {
+		DisplayName: Firstborn Knight
+	}
+
+	GenesisEye: {
+		DisplayName: Genesis Eye
+	}
+
+	BlankScribe: {
+		DisplayName: Blank Scribe
+	}
+
+	Unseen: {
+		DisplayName: Unseen
+	}
+
+	HymnChorister: {
+		DisplayName: Hymn Chorister
+	}
+
+	CrownedSlimeling: {
+		DisplayName: Crowned Slimeling
+	}
+
+	GelSentry: {
+		DisplayName: Gel Sentry
+	}
+
+	Bloodshot: {
+		DisplayName: Bloodshot
+	}
+
+	OcularStalker: {
+		DisplayName: Ocular Stalker
+	}
+
+	Vilemaw: {
+		DisplayName: Vilemaw
+	}
+
+	Eaterling: {
+		DisplayName: Eaterling
+	}
+
+	CerebralNode: {
+		DisplayName: Cerebral Node
+	}
+
+	HiveDrone: {
+		DisplayName: Hive Drone
+	}
+
+	HoneyBrute: {
+		DisplayName: Honey Brute
+	}
+
+	SkeletalHand: {
+		DisplayName: Skeletal Hand
+	}
+
+	Skullcaster: {
+		DisplayName: Skullcaster
+	}
+
+	Antlerkin: {
+		DisplayName: Antlerkin
+	}
+
+	FleshLeech: {
+		DisplayName: Flesh Leech
+	}
+
+	WallEye: {
+		DisplayName: Wall Eye
+	}
+
+	PrismaticSlime: {
+		DisplayName: Prismatic Slime
+	}
+
+	CrystalWinglet: {
+		DisplayName: Crystal Winglet
+	}
+
+	SporeTendril: {
+		DisplayName: Spore Tendril
+	}
+
+	JungleMaw: {
+		DisplayName: Jungle Maw
+	}
+
+	SunstoneSentry: {
+		DisplayName: Sunstone Sentry
+	}
+
+	TempleFist: {
+		DisplayName: Temple Fist
+	}
+
+	TyphoonSpawn: {
+		DisplayName: Typhoon Spawn
+	}
+
+	BubbleBomber: {
+		DisplayName: Bubble Bomber
+	}
+
+	RainbowSylph: {
+		DisplayName: Rainbow Sylph
+	}
+
+	DawnDancer: {
+		DisplayName: Dawn Dancer
+	}
+
+	LunarDevotee: {
+		DisplayName: Lunar Devotee
+	}
+
+	MoonEye: {
+		DisplayName: Moon Eye
+	}
+
+	LunarHand: {
+		DisplayName: Lunar Hand
+	}
+
+	ProbeSwarmer: {
+		DisplayName: Probe Swarmer
+	}
+
+	SegmentCrawler: {
+		DisplayName: Segment Crawler
+	}
+
+	LaserSentinel: {
+		DisplayName: Laser Sentinel
+	}
+
+	FlameSentinel: {
+		DisplayName: Flame Sentinel
+	}
+
+	PrimeSaw: {
+		DisplayName: Prime Saw
+	}
+
+	PrimeVice: {
+		DisplayName: Prime Vice
+	}
+
+	PrimeCannon: {
+		DisplayName: Prime Cannon
+	}
+
+	MechHound: {
+		DisplayName: Mech Hound
+	}
+
+	RocketDrone: {
+		DisplayName: Rocket Drone
+	}
+
+	OverseerUnit: {
+		DisplayName: Overseer Unit
+	}
 }
 
 Projectiles: {
@@ -10934,6 +11334,106 @@ Bestiary: {
 	UnwrittenAcolyte: One who prays to the Unwritten, the god the residents wrote for themselves, and still expects an answer.
 	FallenSeraph: Made by the Gear to serve a God who never came back. It fell while it was still waiting.
 	EchoKnight: The echo of a knight who never stopped fighting. It lunges at anything that comes too close.
+	BarkSentinel: A young tree that took up the Rootwarden's duty. Its bark front shrugs off half of every blow, and it stamps roots through the soil.
+	RootSnapper: A root left in the ground. It listens for footsteps and snaps up where you stand.
+	AcornSlinger: A squirrel-sized seed with a grudge. It lobs acorns in a fan.
+	TunnelGrub: One of the Burrowmother's larvae. It bursts into stone chips when it dies.
+	BroodBurrower: It digs under you and comes up in a spray of soil.
+	PebbleSpitter: A stone mouth in the tunnel wall that spits gravel in arcs.
+	Sporeling: A puffball that hops toward warmth and bursts in a ring of spores.
+	MyceliumCrawler: It trails glowing threads that ripen into spore puddles.
+	Glowmite: A tiny glowing mite that darts in straight lines.
+	MirageDancer: It flickers between dunes and throws sand blades from wherever it lands.
+	VeilAssassin: Almost invisible until it is close enough to strike.
+	OasisSerpent: Lives in desert water and bites with poison.
+	Lightseeker: A moth drawn to any lantern, including the one you carry.
+	LanternBearer: It walks the Lanternkeeper's old route, dropping lit wicks behind it.
+	WickWraith: A spent candle's ghost. Its flames follow you.
+	EmberChimer: A floating bell fragment. Each toll sends out a ring of heat.
+	SlagHound: It runs on molten paws and leaves burning prints.
+	BellclapperImp: An imp that stole the Cinderbell's clapper. It rings out homing embers.
+	MossGiantling: A small piece of the Verdant Colossus that walked off on its own.
+	ThornSpitter: A seedpod that sprays thorns in a wide fan.
+	Vinewhip: It lashes out with a vine and drags you in close.
+	ChoirFish: It sings in rings that ripple through the water.
+	TideAcolyte: A follower of the Cantor who calls waves across the sand.
+	Sirenling: A young siren. Its notes chase you.
+	SquireRecruit: It holds its shield up like Ser Mirrin taught it. Strike it from behind.
+	LanceCharger: It lowers its lance and charges every few seconds.
+	BannerBearer: Its banner rallies nearby enemies and mends their wounds. Take it down first.
+	LensSprite: A floating lens that focuses light into a beam.
+	PrismCrawler: It splits the light it walks through into shards.
+	Refractling: A crystal shard of the Refractor, still firing light.
+	Cogling: A loose gear that hops. It sheds teeth when it breaks.
+	TickTurret: It fires on every beat, and a burst on every fourth.
+	SpringHopper: A coiled spring that jumps far higher than it should.
+	FrostbiteWolf: Its bite freezes the blood. It pounces from a distance.
+	IcicleBat: It knocks icicles loose above you.
+	GlacierGolem: A walking block of glacier that shatters into shards.
+	Bookwing: A loose book that flaps its covers and spits ink.
+	InkScribe: It writes a glyph under your feet. Step off before the ink dries.
+	MarginGhoul: It scribbles corrections onto its allies, mending them.
+	PetalSprite: A spark of Heartbloom's pollen that throws petals.
+	PollenPuffer: It puffs up and bursts out a cloud of pollen.
+	BloomGuard: It slowly regrows what you cut away.
+	TombWarden: It guards the Sovereign's tombs behind a golden shield.
+	CurseBearer: Its bolts stop, take aim, and fly at you again.
+	SunDisk: A golden disk that drifts above and burns a line straight down.
+	StarfallAcolyte: It calls three stars down around you.
+	CometRunner: A star that never stopped falling. It streaks at you.
+	Constellate: A cluster of stars holding a shape. It scatters when broken.
+	DuskStalker: Darkness hides it until it is right beside you.
+	UmbraBat: Its bite blots out your sight.
+	CoronaWisp: A flare from the eclipse's edge. It pulses out rings.
+	Surveyor: It marks squares of the map, and the squares explode.
+	CompassDrone: It circles you like a compass needle, firing as it turns.
+	Mapwraith: A ghost of an old mapmaker. It never stays where you last saw it.
+	Mimicling: It looks like a mirror lying on the ground until you walk too close.
+	MirrorStalker: It steps through you to your other side and strikes from there.
+	EchoMask: Hitting it makes it throw shards back at you.
+	PrimalShard: A splinter of the first world. Its sparks seek you out.
+	FirstbornKnight: A soldier made before the land was cursed. Its stomps shake the ground.
+	GenesisEye: It looks three ways at once, and each look burns.
+	BlankScribe: It writes prayers to a god the residents made up, and the prayers are sharp.
+	Unseen: It stops whenever you look at it. Don't turn your back.
+	HymnChorister: It sings hymns that wound you and mend its kin.
+	CrownedSlimeling: A slime that took a crown from the king. It bursts into gel.
+	GelSentry: A slime stuck to the ground. It lobs gel at you instead of hopping.
+	Bloodshot: A loose eye that charges like its parent did.
+	OcularStalker: An eye that grew legs. It spits blood at you.
+	Vilemaw: It drools cursed ooze that hardens into traps.
+	Eaterling: A runt of the Eater of Worlds. It dives at you.
+	CerebralNode: A piece of the Brain's mind. It blinks around you and scrambles your senses.
+	HiveDrone: A guard bee that patrols the jungle in fast dives.
+	HoneyBrute: It flings honey that sets into sticky traps.
+	SkeletalHand: A hand that broke off Skeletron and still swipes at intruders.
+	Skullcaster: It sends a homing skull after you, then vanishes.
+	Antlerkin: It stomps the snow and sends ice cracking out both ways.
+	FleshLeech: It latches on and heals itself while touching you.
+	WallEye: An eye left in the underworld rock. It fires lasers like the Wall did.
+	PrismaticSlime: Hitting it may chip off crystal shards that fly back at you.
+	CrystalWinglet: A winged gel that throws crystal.
+	SporeTendril: A tendril of Plantera's roots that spits homing seeds.
+	JungleMaw: A bulb with teeth that lunges at whatever moves.
+	SunstoneSentry: A temple guard that shoots fireballs from behind its stone face.
+	TempleFist: A stone fist that flies off on its own and punches.
+	TyphoonSpawn: A stormborn fish that spins up whirlpool rings.
+	BubbleBomber: It drops heavy bubbles that burst when they land.
+	RainbowSylph: A fairy of the Empress's court. It fires a lance of light.
+	DawnDancer: It spins and scatters a ring of rainbow bolts wherever it appears.
+	LunarDevotee: A cultist who escaped the dungeon's fall. Its frost bolts track you.
+	MoonEye: One of the Moon Lord's true eyes, still watching. It fires a deathray.
+	LunarHand: A hand with an eye in its palm. It throws bolts in every direction.
+	ProbeSwarmer: A probe that drifted away from the Destroyer. It still fires lasers.
+	SegmentCrawler: A loose Destroyer segment that walks on its plates and bursts when broken.
+	LaserSentinel: A copy of Retinazer's eye bolted to the floor. It fires fast lasers.
+	FlameSentinel: A copy of Spazmatism's eye. It sprays cursed flames up close.
+	PrimeSaw: Skeletron Prime's saw arm, spinning on without its owner.
+	PrimeVice: Skeletron Prime's vice. It grabs you and slows you down.
+	PrimeCannon: Skeletron Prime's cannon. It lobs bombs and marks where the big one will land.
+	MechHound: A hunting machine built in the mechanical bosses' image. It leaps at you.
+	RocketDrone: It fires rockets that start slow and keep speeding up.
+	OverseerUnit: A command eye that builds probes and points its laser where they should go.
 }
 
 BossChecklist: {

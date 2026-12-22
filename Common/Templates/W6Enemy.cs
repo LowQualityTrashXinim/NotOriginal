@@ -9,6 +9,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Projectiles;
+using Terraria.DataStructures;
 
 namespace NotOriginal.Common.Templates
 {
@@ -234,5 +235,126 @@ namespace NotOriginal.Common.Templates
 		}
 
 		protected static void Drop(NPCLoot loot, int item, int chance, int min = 1, int max = 1) => loot.Add(ItemDropRule.Common(item, chance, min, max));
+
+		// ------------------------------------------------------------------ helpers for the v0.15 enemies
+
+		/// <summary>Contact hits inflict this debuff (0 = none) for ContactTicks.</summary>
+		protected virtual int ContactDebuff => 0;
+		protected virtual int ContactTicks => 180;
+		/// <summary>On death, fire a ring of this many bolts (0 = none).</summary>
+		protected virtual int DeathBolts => 0;
+		protected virtual int BoltColor => HColor.Steel;
+		/// <summary>Stand still and fade out until a player comes this close (0 = off).</summary>
+		protected virtual float AmbushRange => 0f;
+		/// <summary>Turn almost invisible while further than this from its target (0 = off).</summary>
+		protected virtual float StealthRange => 0f;
+
+		public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo) {
+			if (ContactDebuff > 0) target.AddBuff(ContactDebuff, ContactTicks);
+		}
+
+		public override void OnKill() {
+			if (DeathBolts > 0) Burst(DeathBolts, 6f, NPC.damage, BoltColor, true);
+		}
+
+		public override bool PreAI() {
+			Player p = Main.player[NPC.target];
+			float dist = p.active ? Vector2.Distance(p.Center, NPC.Center) : 9999f;
+			if (AmbushRange > 0f && dist > AmbushRange && NPC.life == NPC.lifeMax) {
+				NPC.TargetClosest();
+				NPC.velocity.X = 0f;
+				NPC.alpha = Math.Min(200, NPC.alpha + 10);
+				return false;
+			}
+			if (StealthRange > 0f) {
+				NPC.alpha = dist > StealthRange ? Math.Min(220, NPC.alpha + 8) : Math.Max(0, NPC.alpha - 20);
+			}
+			else if (AmbushRange > 0f) {
+				NPC.alpha = Math.Max(0, NPC.alpha - 20);
+			}
+			return true;
+		}
+
+		/// <summary>True on the server every `ticks` ticks while the target is alive and within `range` pixels.</summary>
+		protected bool Every(int ticks, float range = 900f) {
+			Player p = Main.player[NPC.target];
+			return Timer % ticks == ticks - 1 && Main.netMode != NetmodeID.MultiplayerClient && p.active && !p.dead && Vector2.Distance(p.Center, NPC.Center) < range;
+		}
+
+
+		/// <summary>A marked circle that detonates after `delay` ticks.</summary>
+		protected void Zone(Vector2 at, int damage, int color, float radius, int delay = 50) =>
+			Projectile.NewProjectile(NPC.GetSource_FromAI(), at, Vector2.Zero, ModContent.ProjectileType<HZone>(), damage / 2, 0f, Main.myPlayer, color, radius, delay);
+
+		/// <summary>An expanding ring from the enemy.</summary>
+		protected void Ring(int damage, int color, float growth = 4f, float max = 300f) =>
+			Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Content.NPCs.Enemies.HRing>(), damage / 2, 0f, Main.myPlayer, color, growth, max);
+
+		/// <summary>Shockwaves running along the ground both ways.</summary>
+		protected void Waves(int damage, int color, float speed = 7f) {
+			for (int d = -1; d <= 1; d += 2) {
+				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Bottom - new Vector2(0f, 10f), new Vector2(d * speed, 0f), ModContent.ProjectileType<HWave>(), damage / 2, 0f, Main.myPlayer, color);
+			}
+		}
+
+		/// <summary>A hazard that falls on this x after a column warning.</summary>
+		protected void Fall(float x, float y, int damage, int color, int warn = 50) =>
+			Projectile.NewProjectile(NPC.GetSource_FromAI(), new Vector2(x, y - 560f), Vector2.Zero, ModContent.ProjectileType<HFalling>(), damage / 2, 0f, Main.myPlayer, color, warn);
+
+		/// <summary>A beam from the enemy at this angle.</summary>
+		protected void Beam(float rotation, int damage, int color) =>
+			Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(0f, 1200f), ModContent.ProjectileType<HBeam>(), damage / 2, 0f, Main.myPlayer, rotation, color, NPC.whoAmI + 1);
+
+		/// <summary>Bolts aimed at the player (HOrb, or HShard with shard).</summary>
+		protected void Aim(Player p, int count, float spread, float speed, int damage, int color, int behaviour = 0, bool shard = false) {
+			int type = shard ? ModContent.ProjectileType<HShard>() : ModContent.ProjectileType<HOrb>();
+			float a0 = (p.Center - NPC.Center).ToRotation();
+			for (int i = 0; i < count; i++) {
+				float a = count == 1 ? a0 : a0 - spread / 2f + spread * i / (count - 1);
+				int pr = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, a.ToRotationVector2() * speed, type, damage / 2, 0f, Main.myPlayer, color, behaviour);
+				Main.projectile[pr].tileCollide = !PhaseThrough;
+			}
+		}
+
+		/// <summary>Jumps toward the player.</summary>
+		protected void Lunge(Player p, float speed, float lift = 4f) {
+			NPC.velocity = new Vector2(Math.Sign(p.Center.X - NPC.Center.X) * speed, -lift);
+			NPC.netUpdate = true;
+		}
+
+		/// <summary>Teleports to solid ground near the player (2 to 20 tiles away).</summary>
+		protected void Blink(Player p, float range = 320f) {
+			for (int tries = 0; tries < 20; tries++) {
+				float x = p.Center.X + Main.rand.NextFloat(-range, range);
+				if (Math.Abs(x - p.Center.X) < 40f) continue;
+				if (WorldHelper.TryFindGround(x, p.Center.Y, out float ground) && !Collision.SolidCollision(new Vector2(x - NPC.width / 2f, ground - NPC.height - 2), NPC.width, NPC.height)) {
+					for (int i = 0; i < 12; i++) Dust.NewDust(NPC.position, NPC.width, NPC.height, HitDust);
+					NPC.Bottom = new Vector2(x, ground);
+					NPC.velocity = Vector2.Zero;
+					NPC.netUpdate = true;
+					return;
+				}
+			}
+		}
+
+		/// <summary>Heals other enemies within range.</summary>
+		protected void HealAllies(float range, int amount) {
+			foreach (NPC n in Main.ActiveNPCs) {
+				if (n.whoAmI != NPC.whoAmI && !n.friendly && n.life < n.lifeMax && n.Distance(NPC.Center) < range) {
+					n.life = Math.Min(n.lifeMax, n.life + amount);
+					n.HealEffect(amount);
+					n.netUpdate = true;
+				}
+			}
+		}
+
+		/// <summary>Summons an enemy of type T unless `max` of them are already nearby.</summary>
+		protected void Summon<T>(int max) where T : ModNPC {
+			int type = ModContent.NPCType<T>(), count = 0;
+			foreach (NPC n in Main.ActiveNPCs) {
+				if (n.type == type) count++;
+			}
+			if (count < max) NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, type);
+		}
 	}
 }
