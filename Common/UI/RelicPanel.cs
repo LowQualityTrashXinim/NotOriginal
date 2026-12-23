@@ -105,7 +105,7 @@ namespace NotOriginal.Common.UI
 	/// <summary>Draws and handles the whole panel (tabs, header, grid, close button). Drag it by the header.</summary>
 	public class RelicPanelElement : UIElement
 	{
-		const int Cols = 8, Rows = 5, Slot = 46, Pad = 14, Header = 92;
+		const int Cols = 8, Rows = 5, Slot = 48, Pad = 14, Header = 128;
 		readonly RelicPanelState owner;
 		bool dragging;
 		Vector2 dragOffset;
@@ -213,19 +213,23 @@ namespace NotOriginal.Common.UI
 			Fill(sb, x, x.Contains(m) ? new Color(140, 60, 60) : new Color(70, 40, 50));
 			Terraria.Utils.DrawBorderString(sb, "X", new Vector2(x.X + 6, x.Y + 2), Color.White, 0.9f);
 
-			// Header text.
+			// Header text: one line per row (name, trophies installed, bonus, hint), each shrunk to fit the panel.
+			float width = box.Width - Pad * 2;
 			Vector2 at = new Vector2(box.X + Pad, box.Y + 52);
 			if (r == null) {
-				Terraria.Utils.DrawBorderString(sb, Language.GetTextValue("Mods.NotOriginal.Relic.NotCarried"), at, new Color(200, 160, 160), 0.85f);
+				DrawFit(sb, Language.GetTextValue("Mods.NotOriginal.Relic.NotCarried"), at, new Color(200, 160, 160), 0.85f, width);
 			}
 			else {
-				Terraria.Utils.DrawBorderString(sb, Lang.GetItemNameValue(owner.relic), at, Lit, 1f);
+				DrawFit(sb, Lang.GetItemNameValue(owner.relic), at, Lit, 1f, width);
 				string stats = Language.GetTextValue("Mods.NotOriginal.Relic.Upgrades", r.Count, (int)Trophy.Count, r.BonusDamage, r.Count);
-				Terraria.Utils.DrawBorderString(sb, stats, at + new Vector2(0f, 22f), new Color(220, 210, 190), 0.75f);
+				int split = stats.IndexOf(" (");
+				string count = split > 0 ? stats[..split] : stats;
+				string bonus = split > 0 ? stats[(split + 2)..].TrimEnd(')') : "";
+				DrawFit(sb, count, at + new Vector2(0f, 24f), new Color(220, 210, 190), 0.8f, width);
+				if (bonus.Length > 0) DrawFit(sb, bonus, at + new Vector2(0f, 44f), new Color(200, 190, 170), 0.75f, width);
 			}
 			string hint = Language.GetTextValue(NearAltar ? "Mods.NotOriginal.Relic.HintAltar" : "Mods.NotOriginal.Relic.HintFar");
-			Vector2 size = FontAssets.MouseText.Value.MeasureString(hint) * 0.7f;
-			Terraria.Utils.DrawBorderString(sb, hint, new Vector2(box.Right - Pad - size.X, box.Y + 74), new Color(160, 150, 170), 0.7f);
+			DrawFit(sb, hint, new Vector2(box.X + Pad, box.Y + Header - 8), new Color(160, 150, 170), 0.7f, width);
 
 			// Trophy grid.
 			for (int i = 0; i < (int)Trophy.Count; i++) {
@@ -259,6 +263,13 @@ namespace NotOriginal.Common.UI
 			Rectangle frame = Main.itemAnimations[type] != null ? Main.itemAnimations[type].GetFrame(tex) : tex.Frame();
 			float scale = System.Math.Min(1f, (cell.Width - 8f) / System.Math.Max(frame.Width, frame.Height));
 			sb.Draw(tex, cell.Center.ToVector2(), frame, tint, 0f, frame.Size() / 2f, scale, SpriteEffects.None, 0f);
+		}
+
+		/// <summary>Draws one line of text, shrinking it if it would be wider than <paramref name="maxWidth"/>.</summary>
+		static void DrawFit(SpriteBatch sb, string text, Vector2 at, Color color, float scale, float maxWidth) {
+			float w = FontAssets.MouseText.Value.MeasureString(text).X * scale;
+			if (w > maxWidth) scale *= maxWidth / w;
+			Terraria.Utils.DrawBorderString(sb, text, at, color, scale);
 		}
 
 		static void Fill(SpriteBatch sb, Rectangle r, Color c) => sb.Draw(TextureAssets.MagicPixel.Value, r, new Rectangle(0, 0, 1, 1), c);
