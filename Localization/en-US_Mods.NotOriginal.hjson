@@ -9600,6 +9600,550 @@ Items: {
 			Right-click it to open the relic panel
 			'''
 	}
+
+	KeenLens: {
+		DisplayName: Keen Lens
+		Tooltip:
+			'''
+			-5% critical strike chance
+			+40% critical strike damage
+			Only one item of each build line can be worn; can't be worn with a Grip
+			'''
+	}
+
+	HonedLens: {
+		DisplayName: Honed Lens
+		Tooltip:
+			'''
+			-8% critical strike chance
+			+70% critical strike damage
+			Only one item of each build line can be worn; can't be worn with a Grip
+			'''
+	}
+
+	LensOfTheLastCut: {
+		DisplayName: Lens of the Last Cut
+		Tooltip:
+			'''
+			-10% critical strike chance
+			+110% critical strike damage
+			Critical strikes on enemies above 80% life deal 30% more
+			Only one item of each build line can be worn; can't be worn with a Grip
+			'''
+	}
+
+	SteadyGrip: {
+		DisplayName: Steady Grip
+		Tooltip:
+			'''
+			You can no longer land critical strikes
+			+15% damage on normal hits, plus 0.25% for each 1% critical strike chance you have
+			Only one item of each build line can be worn; can't be worn with a Lens
+			'''
+	}
+
+	IronGrip: {
+		DisplayName: Iron Grip
+		Tooltip:
+			'''
+			You can no longer land critical strikes
+			+22% damage on normal hits, plus 0.4% for each 1% critical strike chance you have
+			Only one item of each build line can be worn; can't be worn with a Lens
+			'''
+	}
+
+	UnwaveringGrip: {
+		DisplayName: Unwavering Grip
+		Tooltip:
+			'''
+			You can no longer land critical strikes
+			+30% damage on normal hits, plus 0.6% for each 1% critical strike chance you have
+			Only one item of each build line can be worn; can't be worn with a Lens
+			'''
+	}
+
+	FirstLightCharm: {
+		DisplayName: First Light Charm
+		Tooltip:
+			'''
+			Your first hit on each enemy deals 60% more damage
+			Only one item of each build line can be worn
+			'''
+	}
+
+	AmbushSigil: {
+		DisplayName: Ambush Sigil
+		Tooltip:
+			'''
+			Your first 2 hits on each enemy deal 100% more damage
+			Only one item of each build line can be worn
+			'''
+	}
+
+	OvertureCrest: {
+		DisplayName: Overture Crest
+		Tooltip:
+			'''
+			Your first 3 hits on each enemy deal 150% more damage
+			The very first hit is always a critical strike
+			Only one item of each build line can be worn
+			'''
+	}
+
+	HeadsmansToken: {
+		DisplayName: Headsman's Token
+		Tooltip:
+			'''
+			+10% damage to enemies below half life
+			Non-boss enemies below 8% life die on your next hit
+			Only one item of each build line can be worn
+			'''
+	}
+
+	GallowsBrand: {
+		DisplayName: Gallows Brand
+		Tooltip:
+			'''
+			+15% damage to enemies below half life
+			Non-boss enemies below 12% life die on your next hit
+			Only one item of each build line can be worn
+			'''
+	}
+
+	FinalVerdict: {
+		DisplayName: Final Verdict
+		Tooltip:
+			'''
+			+20% damage to enemies below half life, +15% more to bosses below 20%
+			Non-boss enemies below 15% life die on your next hit
+			Only one item of each build line can be worn
+			'''
+	}
+
+	BriarBand: {
+		DisplayName: Briar Band
+		Tooltip:
+			'''
+			Enemies that touch you take 50% of the damage back
+			Only one item of each build line can be worn
+			'''
+	}
+
+	ThornmailClasp: {
+		DisplayName: Thornmail Clasp
+		Tooltip:
+			'''
+			Enemies that touch you take 90% of the damage back
+			The thorns also hit every enemy within 10 tiles
+			Only one item of each build line can be worn
+			'''
+	}
+
+	HeartOfTheBramble: {
+		DisplayName: Heart of the Bramble
+		Tooltip:
+			'''
+			Enemies that touch you take 150% of the damage back
+			The thorns also hit every enemy within 16 tiles
+			Enemies that shoot you take the damage back too
+			Only one item of each build line can be worn
+			'''
+	}
+
+	WispVeil: {
+		DisplayName: Wisp Veil
+		Tooltip:
+			'''
+			6% chance to phase through a hit
+			While phased (1 second): invisible, enemies lose track of you, your next hit deals 50% more
+			+10% invincibility time
+			Only one item of each build line can be worn
+			'''
+	}
+
+	PhantomShroud: {
+		DisplayName: Phantom Shroud
+		Tooltip:
+			'''
+			10% chance to phase through a hit
+			While phased (1.5 seconds): invisible, enemies lose track of you, your next hit deals 75% more
+			+20% invincibility time
+			Only one item of each build line can be worn
+			'''
+	}
+
+	VeilOfTheUnseen: {
+		DisplayName: Veil of the Unseen
+		Tooltip:
+			'''
+			14% chance to phase through a hit
+			While phased (2 seconds): invisible, enemies lose track of you, your next hit deals 100% more
+			+30% invincibility time
+			Only one item of each build line can be worn
+			'''
+	}
+
+	HelixGlyph: {
+		DisplayName: Helix Glyph
+		Tooltip:
+			'''
+			Shots weave in a tight helix
+			+8% damage
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	ReboundGlyph: {
+		DisplayName: Rebound Glyph
+		Tooltip:
+			'''
+			Shots fly back and forth, reversing every half second
+			+25% damage
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	ReturnGlyph: {
+		DisplayName: Return Glyph
+		Tooltip:
+			'''
+			Shots turn back after a moment and fly through enemies to you
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	SpiralGlyph: {
+		DisplayName: Spiral Glyph
+		Tooltip:
+			'''
+			Shots curl outward in a widening spiral
+			+12% damage
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	MineGlyph: {
+		DisplayName: Mine Glyph
+		Tooltip:
+			'''
+			Shots drop small mines as they fly (a third of their damage)
+			-5% damage
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	SeekingGlyph: {
+		DisplayName: Seeking Glyph
+		Tooltip:
+			'''
+			Shots gently home on the nearest enemy
+			-10% damage
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	ZigzagGlyph: {
+		DisplayName: Zigzag Glyph
+		Tooltip:
+			'''
+			Shots snap left and right as they fly
+			+15% damage
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	TideGlyph: {
+		DisplayName: Tide Glyph
+		Tooltip:
+			'''
+			Shots ride a wave
+			+10% damage
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	RicochetGlyph: {
+		DisplayName: Ricochet Glyph
+		Tooltip:
+			'''
+			Shots bounce off walls up to 3 times
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	ApexGlyph: {
+		DisplayName: Apex Glyph
+		Tooltip:
+			'''
+			At the top of their flight, shots split into two more at half damage
+			-10% damage
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	GravityGlyph: {
+		DisplayName: Gravity Glyph
+		Tooltip:
+			'''
+			Where a shot ends, nearby enemies are pulled in
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	SurgeGlyph: {
+		DisplayName: Surge Glyph
+		Tooltip:
+			'''
+			Shots keep speeding up, to two and a half times their speed
+			+10% damage
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	ShardGlyph: {
+		DisplayName: Shard Glyph
+		Tooltip:
+			'''
+			Hits throw two homing shards at other enemies (a fifth of the damage)
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	EchoGlyph: {
+		DisplayName: Echo Glyph
+		Tooltip:
+			'''
+			When a shot ends, a ghost copy flies the same path again at 40% damage
+			Inscribes the shots of the weapon you hold
+			Only one glyph works at a time
+			'''
+	}
+
+	TwinSplitter: {
+		DisplayName: Twin Splitter
+		Tooltip:
+			'''
+			Weapons fire 1 extra shot
+			-35% damage on those weapons
+			Only one splitter works at a time
+			'''
+	}
+
+	FanSplitter: {
+		DisplayName: Fan Splitter
+		Tooltip:
+			'''
+			Weapons fire a fan of 3 shots
+			-50% damage on those weapons
+			Only one splitter works at a time
+			'''
+	}
+
+	ShatterPrism: {
+		DisplayName: Shatter Prism
+		Tooltip:
+			'''
+			Shots burst into 2 shards when they end
+			-15% damage on those weapons
+			Only one splitter works at a time
+			'''
+	}
+
+	EmberAlembic: {
+		DisplayName: Ember Alembic
+		Tooltip: On Fire! you inflict becomes Hellfire
+	}
+
+	RimeAlembic: {
+		DisplayName: Rime Alembic
+		Tooltip: Frostburn you inflict becomes Frostbite
+	}
+
+	VenomAlembic: {
+		DisplayName: Venom Alembic
+		Tooltip: Poison you inflict becomes Venom
+	}
+
+	BlightAlembic: {
+		DisplayName: Blight Alembic
+		Tooltip: Cursed Inferno and Ichor you inflict last twice as long
+	}
+
+	AntidoteVial: {
+		DisplayName: Antidote Vial
+		Tooltip: Poison and Venom on you turn into Regeneration, for half as long
+	}
+
+	SalamanderCharm: {
+		DisplayName: Salamander Charm
+		Tooltip:
+			'''
+			Immune to fire debuffs (On Fire!, Hellfire, Burning, Cursed Inferno, Shadowflame)
+			8% more damage taken
+			'''
+	}
+
+	HearthstoneCharm: {
+		DisplayName: Hearthstone Charm
+		Tooltip:
+			'''
+			Immune to cold debuffs (Chilled, Frozen, Frostburn, Frostbite)
+			10% less movement speed
+			'''
+	}
+
+	LongBrewFlask: {
+		DisplayName: Long Brew Flask
+		Tooltip:
+			'''
+			Buffs you gain last twice as long
+			Healing is halved
+			'''
+	}
+
+	PlagueCenser: {
+		DisplayName: Plague Censer
+		Tooltip:
+			'''
+			Debuffs you inflict last 50% longer
+			Hits deal 6% of your weapon damage extra, more for each debuff on the enemy
+			'''
+	}
+
+	OmenOfTrials: {
+		DisplayName: Omen of Trials
+		Tooltip:
+			'''
+			Use to switch the Trials on or off for this character
+			While on, enemies can spawn as elites with affixes: tougher, but they drop three times the money and sometimes a spell card packet or an Empowerment
+			Not used up
+			'''
+	}
+
+	AegisBand: {
+		DisplayName: Aegis Band
+		Tooltip:
+			'''
+			+20 barrier
+			Barrier soaks damage before your life and refills after 5 seconds without being hit
+			'''
+	}
+
+	BrimmingChalice: {
+		DisplayName: Brimming Chalice
+		Tooltip:
+			'''
+			Healing past full life becomes overheal, up to 25
+			Overheal drains slowly
+			'''
+	}
+
+	AegisBulwark: {
+		DisplayName: Aegis Bulwark
+		Tooltip:
+			'''
+			+60 barrier, each point blocks 25% more damage
+			Barrier starts refilling after 4 seconds
+			'''
+	}
+
+	SanguineReliquary: {
+		DisplayName: Sanguine Reliquary
+		Tooltip:
+			'''
+			Healing past full life becomes overheal, up to 60; it drains slower
+			Hits heal 1.5% of the damage dealt (at most once per second)
+			'''
+	}
+
+	BastionOfTheLastLight: {
+		DisplayName: Bastion of the Last Light
+		Tooltip:
+			'''
+			+120 barrier, each point blocks 40% more damage
+			When the barrier breaks it bursts, hitting nearby enemies
+			Overheal up to 60
+			Hits heal 1.5% of the damage dealt (at most once per second)
+			'''
+	}
+
+	BrimmingHeart: {
+		DisplayName: Brimming Heart
+		Tooltip:
+			'''
+			[+] Healing past full life becomes overheal, up to 20
+			'''
+	}
+
+	FeatherweightWings: {
+		DisplayName: Featherweight Wings
+		Tooltip:
+			'''
+			[+] +25% wing flight time
+			'''
+	}
+
+	MagnetPalm: {
+		DisplayName: Magnet Palm
+		Tooltip:
+			'''
+			[+] Double item pickup range
+			'''
+	}
+
+	BloodTithe: {
+		DisplayName: Blood Tithe
+		Tooltip:
+			'''
+			[+] Hits heal 1% of the damage dealt (at most once per second)
+			'''
+	}
+
+	AegisCore: {
+		DisplayName: Aegis Core
+		Tooltip:
+			'''
+			[+] +35 barrier (soaks damage before your life, refills when you avoid hits)
+			'''
+	}
+
+	LingeringPain: {
+		DisplayName: Lingering Pain
+		Tooltip:
+			'''
+			[+] Debuffs you inflict last 40% longer
+			'''
+	}
+
+	LongGrace: {
+		DisplayName: Long Grace
+		Tooltip:
+			'''
+			[+] +30% invincibility time after being hit
+			'''
+	}
+
+	TwinEcho: {
+		DisplayName: Twin Echo
+		Tooltip:
+			'''
+			[+] Weapons fire 1 extra shot
+			[-] -25% damage on those weapons
+			'''
+	}
 }
 
 NPCs: {
@@ -11152,6 +11696,10 @@ Projectiles: {
 	MetronomeLashProjectile.DisplayName: Metronome Lash
 	BookbindersLashProjectile.DisplayName: Bookbinder's Lash
 	MothsilkLashProjectile.DisplayName: Mothsilk Lash
+
+	GlyphMine: {
+		DisplayName: Glyph Mine
+	}
 }
 
 Buffs: {
@@ -12757,4 +13305,24 @@ Relic: {
 	ClickInstall: Click to install
 	NeedAltar: You need to be near a Relic Altar
 	Missing: Not installed (+{0} damage when installed)
+}
+
+Build: {
+	Phased: Phased!
+}
+
+Elite: {
+	Warded: Warded
+	Bulwark: Bulwark
+	Hasted: Hasted
+	Evasive: Evasive
+	Regenerating: Regenerating
+	Shepherd: Shepherd
+	Brutal: Brutal
+	Volatile: Volatile
+	Ghost: Ghost of {0}
+	TurnedOn: The Trials begin. Elite enemies will hunt this world while you are in it.
+	TurnedOff: The Trials end. Enemies return to normal.
+	StateOn: The Trials are ON for this character
+	StateOff: The Trials are off for this character
 }
