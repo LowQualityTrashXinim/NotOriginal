@@ -162,7 +162,7 @@ namespace NotOriginal.Common.Players
 			}
 			if (Has(CardFx.GoldRush) && target.life <= 0 && target.value > 0f && !target.SpawnedFromStatue && Player.whoAmI == Main.myPlayer) {
 				int extra = (int)(target.value * 0.5f);
-				int[] coins = Utils.CoinsSplit(extra);
+				int[] coins = Terraria.Utils.CoinsSplit(extra);
 				int[] types = { ItemID.CopperCoin, ItemID.SilverCoin, ItemID.GoldCoin, ItemID.PlatinumCoin };
 				for (int i = 0; i < 4; i++) {
 					if (coins[i] > 0) {

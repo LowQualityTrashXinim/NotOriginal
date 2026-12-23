@@ -62,7 +62,7 @@ namespace NotOriginal.Common.Players
 		}
 
 		public override void LoadData(TagCompound tag) {
-			power = Utils.Clamp(tag.GetInt("power"), 1, MaxPower);
+			power = Terraria.Utils.Clamp(tag.GetInt("power"), 1, MaxPower);
 			bossesBeaten.Clear();
 			foreach (string b in tag.GetList<string>("bosses")) bossesBeaten.Add(b);
 		}

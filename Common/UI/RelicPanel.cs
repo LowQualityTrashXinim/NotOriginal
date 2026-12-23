@@ -211,21 +211,21 @@ namespace NotOriginal.Common.UI
 			// Close button.
 			Rectangle x = Close;
 			Fill(sb, x, x.Contains(m) ? new Color(140, 60, 60) : new Color(70, 40, 50));
-			Utils.DrawBorderString(sb, "X", new Vector2(x.X + 6, x.Y + 2), Color.White, 0.9f);
+			Terraria.Utils.DrawBorderString(sb, "X", new Vector2(x.X + 6, x.Y + 2), Color.White, 0.9f);
 
 			// Header text.
 			Vector2 at = new Vector2(box.X + Pad, box.Y + 52);
 			if (r == null) {
-				Utils.DrawBorderString(sb, Language.GetTextValue("Mods.NotOriginal.Relic.NotCarried"), at, new Color(200, 160, 160), 0.85f);
+				Terraria.Utils.DrawBorderString(sb, Language.GetTextValue("Mods.NotOriginal.Relic.NotCarried"), at, new Color(200, 160, 160), 0.85f);
 			}
 			else {
-				Utils.DrawBorderString(sb, Lang.GetItemNameValue(owner.relic), at, Lit, 1f);
+				Terraria.Utils.DrawBorderString(sb, Lang.GetItemNameValue(owner.relic), at, Lit, 1f);
 				string stats = Language.GetTextValue("Mods.NotOriginal.Relic.Upgrades", r.Count, (int)Trophy.Count, r.BonusDamage, r.Count);
-				Utils.DrawBorderString(sb, stats, at + new Vector2(0f, 22f), new Color(220, 210, 190), 0.75f);
+				Terraria.Utils.DrawBorderString(sb, stats, at + new Vector2(0f, 22f), new Color(220, 210, 190), 0.75f);
 			}
 			string hint = Language.GetTextValue(NearAltar ? "Mods.NotOriginal.Relic.HintAltar" : "Mods.NotOriginal.Relic.HintFar");
 			Vector2 size = FontAssets.MouseText.Value.MeasureString(hint) * 0.7f;
-			Utils.DrawBorderString(sb, hint, new Vector2(box.Right - Pad - size.X, box.Y + 74), new Color(160, 150, 170), 0.7f);
+			Terraria.Utils.DrawBorderString(sb, hint, new Vector2(box.Right - Pad - size.X, box.Y + 74), new Color(160, 150, 170), 0.7f);
 
 			// Trophy grid.
 			for (int i = 0; i < (int)Trophy.Count; i++) {

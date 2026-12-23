@@ -455,7 +455,7 @@ namespace NotOriginal.Common.Players
 				Player.Heal(6);
 			}
 			if (goldTooth && target.life <= 0 && target.value > 0 && !target.SpawnedFromStatue) {
-				int[] coins = Utils.CoinsSplit((long)(target.value * (Player.GetModPlayer<ComboPlayer>().misersTooth ? 0.6f : 0.4f)));
+				int[] coins = Terraria.Utils.CoinsSplit((long)(target.value * (Player.GetModPlayer<ComboPlayer>().misersTooth ? 0.6f : 0.4f)));
 				int[] ids = { ItemID.CopperCoin, ItemID.SilverCoin, ItemID.GoldCoin, ItemID.PlatinumCoin };
 				for (int i = 0; i < 4; i++) {
 					if (coins[i] > 0) {

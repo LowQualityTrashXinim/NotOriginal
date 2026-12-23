@@ -121,7 +121,7 @@ namespace NotOriginal.Common.Templates
 
             for (float i = -MathHelper.PiOver4; i <= MathHelper.PiOver4; i += MathHelper.PiOver2)
             {
-                Rectangle rectangle = Utils.CenteredRectangle(Projectile.Center + (Projectile.rotation + i).ToRotationVector2() * 70f * Projectile.scale, new Vector2(60f * Projectile.scale, 60f * Projectile.scale));
+                Rectangle rectangle = Terraria.Utils.CenteredRectangle(Projectile.Center + (Projectile.rotation + i).ToRotationVector2() * 70f * Projectile.scale, new Vector2(60f * Projectile.scale, 60f * Projectile.scale));
                 Projectile.EmitEnchantmentVisualsAt(rectangle.TopLeft(), rectangle.Width, rectangle.Height);
             }
         }
@@ -137,7 +137,7 @@ namespace NotOriginal.Common.Templates
             {
                 return true;
             }
-            float backOfTheSwing = Utils.Remap(Projectile.localAI[0], Projectile.ai[1] * 0.3f, Projectile.ai[1] * 0.5f, 1f, 0f);
+            float backOfTheSwing = Terraria.Utils.Remap(Projectile.localAI[0], Projectile.ai[1] * 0.3f, Projectile.ai[1] * 0.5f, 1f, 0f);
             if (backOfTheSwing > 0f)
             {
                 float coneRotation2 = coneRotation - MathHelper.PiOver4 * Projectile.ai[0] * backOfTheSwing;
@@ -153,7 +153,7 @@ namespace NotOriginal.Common.Templates
         {
             Vector2 starting = (Projectile.rotation - MathHelper.PiOver4).ToRotationVector2() * 60f * Projectile.scale;
             Vector2 ending = (Projectile.rotation + MathHelper.PiOver4).ToRotationVector2() * 60f * Projectile.scale;
-            Utils.PlotTileLine(Projectile.Center + starting, Projectile.Center + ending, 60f * Projectile.scale, DelegateMethods.CutTiles);
+            Terraria.Utils.PlotTileLine(Projectile.Center + starting, Projectile.Center + ending, 60f * Projectile.scale, DelegateMethods.CutTiles);
         }
 
         private ModItem SwordItem
@@ -197,9 +197,9 @@ namespace NotOriginal.Common.Templates
             float scale = Projectile.scale * 1.1f;
             SpriteEffects spriteEffects = !(Projectile.ai[0] >= 0f) ? SpriteEffects.FlipVertically : SpriteEffects.None;
             float percentageOfLife = Projectile.localAI[0] / Projectile.ai[1];
-            float lerpTime = Utils.Remap(percentageOfLife, 0f, 0.6f, 0f, 1f) * Utils.Remap(percentageOfLife, 0.6f, 1f, 1f, 0f);
+            float lerpTime = Terraria.Utils.Remap(percentageOfLife, 0f, 0.6f, 0f, 1f) * Terraria.Utils.Remap(percentageOfLife, 0.6f, 1f, 1f, 0f);
             float lightingColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates()).ToVector3().Length() / (float)Math.Sqrt(3.0);
-            lightingColor = Utils.Remap(lightingColor, 0.2f, 1f, 0f, 1f);
+            lightingColor = Terraria.Utils.Remap(lightingColor, 0.2f, 1f, 0f, 1f);
 
             Color back = BackColor;
             Color middle = MiddleColor;
@@ -227,14 +227,14 @@ namespace NotOriginal.Common.Templates
             // Sparkles round the edge of the swing, and a big one at the front.
             for (float i = 0f; i < 8f; i += 1f)
             {
-                float edgeRotation = Projectile.rotation + Projectile.ai[0] * i * (MathHelper.Pi * -2f) * 0.025f + Utils.Remap(percentageOfLife, 0f, 1f, 0f, MathHelper.PiOver4) * Projectile.ai[0];
+                float edgeRotation = Projectile.rotation + Projectile.ai[0] * i * (MathHelper.Pi * -2f) * 0.025f + Terraria.Utils.Remap(percentageOfLife, 0f, 1f, 0f, MathHelper.PiOver4) * Projectile.ai[0];
                 Vector2 drawpos = position + edgeRotation.ToRotationVector2() * (texture.Width * 0.5f - 6f) * scale;
                 DrawPrettyStarSparkle(Projectile.Opacity, SpriteEffects.None, drawpos, new Color(255, 255, 255, 0) * lerpTime * (i / 9f), middle, percentageOfLife, 0f, 0.5f, 0.5f, 1f, edgeRotation,
-                    new Vector2(0f, Utils.Remap(percentageOfLife, 0f, 1f, 3f, 0f)) * scale, Vector2.One * scale);
+                    new Vector2(0f, Terraria.Utils.Remap(percentageOfLife, 0f, 1f, 3f, 0f)) * scale, Vector2.One * scale);
             }
-            Vector2 drawpos2 = position + (Projectile.rotation + Utils.Remap(percentageOfLife, 0f, 1f, 0f, MathHelper.PiOver4) * Projectile.ai[0]).ToRotationVector2() * (texture.Width * 0.5f - 4f) * scale;
+            Vector2 drawpos2 = position + (Projectile.rotation + Terraria.Utils.Remap(percentageOfLife, 0f, 1f, 0f, MathHelper.PiOver4) * Projectile.ai[0]).ToRotationVector2() * (texture.Width * 0.5f - 4f) * scale;
             DrawPrettyStarSparkle(Projectile.Opacity, SpriteEffects.None, drawpos2, new Color(255, 255, 255, 0) * lerpTime * 0.5f, middle, percentageOfLife, 0f, 0.5f, 0.5f, 1f, 0f,
-                new Vector2(2f, Utils.Remap(percentageOfLife, 0f, 1f, 4f, 1f)) * scale, Vector2.One * scale);
+                new Vector2(2f, Terraria.Utils.Remap(percentageOfLife, 0f, 1f, 4f, 1f)) * scale, Vector2.One * scale);
             return false;
         }
 
@@ -247,7 +247,7 @@ namespace NotOriginal.Common.Templates
             bigColor.A = 0;
             Vector2 origin = sparkleTexture.Size() / 2f;
             Color smallColor = drawColor * 0.5f;
-            float lerpValue = Utils.GetLerpValue(fadeInStart, fadeInEnd, flareCounter, clamped: true) * Utils.GetLerpValue(fadeOutEnd, fadeOutStart, flareCounter, clamped: true);
+            float lerpValue = Terraria.Utils.GetLerpValue(fadeInStart, fadeInEnd, flareCounter, clamped: true) * Terraria.Utils.GetLerpValue(fadeOutEnd, fadeOutStart, flareCounter, clamped: true);
             Vector2 scaleLeftRight = new Vector2(fatness.X * 0.5f, scale.X) * lerpValue;
             Vector2 scaleUpDown = new Vector2(fatness.Y * 0.5f, scale.Y) * lerpValue;
             bigColor *= lerpValue;
