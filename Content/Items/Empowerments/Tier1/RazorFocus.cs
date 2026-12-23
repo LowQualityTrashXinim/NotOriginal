@@ -6,7 +6,7 @@ using NotOriginal.Common.Utils;
 namespace NotOriginal.Content.Items.Empowerments.Tier1
 {
 	/// <summary>+20% critical strike damage.</summary>
-	public class KeenEdge : Empowerment
+	public class RazorFocus : Empowerment
 	{
 		public override int Cost => 1;
 

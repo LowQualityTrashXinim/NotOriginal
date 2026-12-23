@@ -257,9 +257,9 @@ AEGIS = [
 ]
 
 EMPOWER = [
-    (1, 'BrimmingHeart', 'heart', 'blood'), (1, 'KeenEdge', 'blade', 'steel'), (1, 'FeatherweightWings', 'wing', 'light'),
+    (1, 'BrimmingHeart', 'heart', 'blood'), (1, 'RazorFocus', 'blade', 'steel'), (1, 'FeatherweightWings', 'wing', 'light'),
     (1, 'MagnetPalm', 'ring', 'steel'), (1, 'BloodTithe', 'drop', 'blood'),
-    (2, 'AegisCore', 'shield', 'ice'), (2, 'LingeringPain', 'skull', 'spore'), (2, 'LongGrace', 'clock', 'holy'), (2, 'SoulHarvest', 'skull', 'void'),
+    (2, 'AegisCore', 'shield', 'ice'), (2, 'LingeringPain', 'skull', 'spore'), (2, 'LongGrace', 'clock', 'holy'), (2, 'ReapersToll', 'skull', 'void'),
     (3, 'TwinEcho', 'arrow', 'star'),
 ]
 

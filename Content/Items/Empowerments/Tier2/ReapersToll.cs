@@ -6,7 +6,7 @@ using NotOriginal.Common.Utils;
 namespace NotOriginal.Content.Items.Empowerments.Tier2
 {
 	/// <summary>Kills heal 3 life.</summary>
-	public class SoulHarvest : Empowerment
+	public class ReapersToll : Empowerment
 	{
 		public override int Cost => 2;
 

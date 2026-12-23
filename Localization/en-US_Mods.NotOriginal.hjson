@@ -10144,6 +10144,22 @@ Items: {
 			[-] -25% damage on those weapons
 			'''
 	}
+
+	RazorFocus: {
+		DisplayName: Razor Focus
+		Tooltip:
+			'''
+			[+] +20% critical strike damage
+			'''
+	}
+
+	ReapersToll: {
+		DisplayName: Reaper's Toll
+		Tooltip:
+			'''
+			[+] Kills heal 3 life
+			'''
+	}
 }
 
 NPCs: {
