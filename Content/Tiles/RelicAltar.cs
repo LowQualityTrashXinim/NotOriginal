@@ -22,6 +22,18 @@ namespace NotOriginal.Content.Tiles
 			DustType = DustID.GoldFlame;
 		}
 
+		public override bool RightClick(int i, int j) {
+			Common.UI.RelicPanelSystem.Show(0);
+			return true;
+		}
+
+		public override void MouseOver(int i, int j) {
+			Player p = Main.LocalPlayer;
+			p.noThrow = 2;
+			p.cursorItemIconEnabled = true;
+			p.cursorItemIconID = ModContent.ItemType<Items.Relics.OathboundBlade>();
+		}
+
 		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b) {
 			float pulse = 0.8f + 0.2f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 1.7f);
 			r = 0.55f * pulse;

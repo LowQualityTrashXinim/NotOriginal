@@ -123,24 +123,26 @@ namespace NotOriginal.Common.Templates
 			}
 		}
 
-		// ------------------------------------------------------------------ tooltip
+		// ------------------------------------------------------------------ panel and tooltip
+
+		/// <summary>Installs a trophy (used by the relic panel near a Relic Altar).</summary>
+		public void Install(Trophy t) {
+			if (!installed.Add(t)) return;
+			CombatText.NewText(Main.LocalPlayer.Hitbox, new Color(255, 210, 120), Language.GetTextValue(Key(t)), true);
+		}
+
+		// Right-clicking the relic in the inventory opens the relic panel (and doesn't use the item up).
+		public override bool CanRightClick() => true;
+		public override bool ConsumeItem(Player player) => false;
+		public override void RightClick(Player player) => UI.RelicPanelSystem.Show(Type);
 
 		public override void ModifyTooltips(List<TooltipLine> tooltips) {
 			int last = tooltips.FindLastIndex(l => l.Mod == "Terraria" && l.Name.StartsWith("Tooltip"));
 			if (last < 0) last = tooltips.Count - 1;
-			List<TooltipLine> add = new List<TooltipLine> {
+			tooltips.InsertRange(last + 1, new[] {
 				new TooltipLine(Mod, "RelicCount", Language.GetTextValue("Mods.NotOriginal.Relic.Upgrades", Count, (int)Trophy.Count, BonusDamage, Count)) { OverrideColor = new Color(255, 210, 120) },
-			};
-			bool all = Main.keyState.PressingShift();
-			for (Trophy t = 0; t < Trophy.Count; t++) {
-				bool has = Has(t);
-				if (!has && !all) continue;
-				add.Add(new TooltipLine(Mod, "Relic" + t, $"[i:{RelicTrophies.Item(t)}] " + Language.GetTextValue(Key(t))) {
-					OverrideColor = has ? new Color(255, 235, 190) : new Color(120, 120, 130),
-				});
-			}
-			if (!all) add.Add(new TooltipLine(Mod, "RelicShift", Language.GetTextValue("Mods.NotOriginal.Relic.Shift")) { OverrideColor = Color.Gray });
-			tooltips.InsertRange(last + 1, add);
+				new TooltipLine(Mod, "RelicPanel", Language.GetTextValue("Mods.NotOriginal.Relic.OpenPanel")) { OverrideColor = Color.Gray },
+			});
 		}
 
 		// ------------------------------------------------------------------ effect hooks (called by RelicPlayer)

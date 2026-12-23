@@ -9594,7 +9594,11 @@ Items: {
 
 	RelicAltarItem: {
 		DisplayName: Relic Altar
-		Tooltip: Install boss trophies into Relic weapons here
+		Tooltip:
+			'''
+			Install boss trophies into Relic weapons here
+			Right-click it to open the relic panel
+			'''
 	}
 }
 
@@ -12549,7 +12553,6 @@ Empowerment: {
 Relic: {
 	NotInstalled: The relic doesn't have this trophy yet
 	Upgrades: Trophies installed: {0} of {1} (+{2} damage, +{3}% critical strike chance)
-	Shift: Hold Shift to see what every trophy adds
 	OathboundBlade.KingSlime: The thrust also throws a bouncing gel ball (50% damage)
 	OathboundBlade.Rootwarden: While you stand still, hits deal +15% damage
 	OathboundBlade.EyeOfCthulhu: Every 3rd hit on the same enemy bursts its eye mark (50% damage within 4 tiles)
@@ -12746,4 +12749,12 @@ Relic: {
 		If you would die, the Guardian falls in your place and you survive with 30% life
 		(CD: 2 minutes)
 		'''
+	OpenPanel: Right-click to open the relic panel
+	NotCarried: You aren't carrying this relic
+	HintAltar: Hold a trophy and click its slot to install it
+	HintFar: Stand near a Relic Altar to install trophies
+	Installed: Installed
+	ClickInstall: Click to install
+	NeedAltar: You need to be near a Relic Altar
+	Missing: Not installed (+{0} damage when installed)
 }
