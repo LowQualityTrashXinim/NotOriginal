@@ -46,14 +46,10 @@ public partial class PlayerStatsHandle : ModPlayer
     /// </summary>
     public StatModifier DebuffBuffTime = new StatModifier();
     public StatModifier AttackSpeed = new StatModifier();
-    public StatModifier ShieldHealth = new StatModifier();
-    public StatModifier ShieldEffectiveness = new StatModifier();
     public StatModifier HealEffectiveness = new StatModifier();
     public StatModifier UpdateFullHPDamage = new StatModifier();
     public StatModifier DebuffDamage = new StatModifier();
-    public StatModifier SynergyDamage = new StatModifier();
     public StatModifier Iframe = new StatModifier();
-    public StatModifier SkillDuration = new();
     public StatModifier DirectItemDamage = new();
     public StatModifier OnKillHealing = new StatModifier();
     public float Hostile_ProjectileVelocityAddition = 0;
@@ -242,21 +238,21 @@ public partial class PlayerStatsHandle : ModPlayer
         {
             modifiers.CritDamage = modifiers.CritDamage.CombineWith(Range_CritDamage);
             modifiers.NonCritDamage = modifiers.NonCritDamage.CombineWith(Range_NonCritDmg);
-            TrueDamage_Melee = Math.Clamp(TrueDamage_Range, 0, 1f);
+            TrueDamage_Range = Math.Clamp(TrueDamage_Range, 0, 1f);
             TransferStatsModifier(ref modifiers.SourceDamage, ref modifiers.FinalDamage, TrueDamage_Range);
         }
         else if (modifiers.DamageType == DamageClass.Magic)
         {
             modifiers.CritDamage = modifiers.CritDamage.CombineWith(Magic_CritDamage);
             modifiers.NonCritDamage = modifiers.NonCritDamage.CombineWith(Magic_NonCritDmg);
-            TrueDamage_Melee = Math.Clamp(TrueDamage_Magic, 0, 1f);
+            TrueDamage_Magic = Math.Clamp(TrueDamage_Magic, 0, 1f);
             TransferStatsModifier(ref modifiers.SourceDamage, ref modifiers.FinalDamage, TrueDamage_Magic);
         }
         else if (modifiers.DamageType == DamageClass.Summon)
         {
             modifiers.CritDamage = modifiers.CritDamage.CombineWith(Summon_CritDamage);
             modifiers.NonCritDamage = modifiers.NonCritDamage.CombineWith(Summon_NonCritDmg);
-            TrueDamage_Melee = Math.Clamp(TrueDamage_Summon, 0, 1f);
+            TrueDamage_Summon = Math.Clamp(TrueDamage_Summon, 0, 1f);
             TransferStatsModifier(ref modifiers.SourceDamage, ref modifiers.FinalDamage, TrueDamage_Summon);
         }
         modifiers.FlatBonusDamage += SummonTagDamage.ApplyTo(modifiers.FlatBonusDamage.Value) - modifiers.FlatBonusDamage.Value;
@@ -302,7 +298,7 @@ public partial class PlayerStatsHandle : ModPlayer
         {
             modifiers.DisableCrit();
         }
-        if (!proj.minion && proj.penetrate > 1 || proj.penetrate == -1)
+        if ((!proj.minion && proj.penetrate > 1) || proj.penetrate == -1)
         {
             proj.damage = (int)PiercingDamage.ApplyTo(proj.damage);
         }
@@ -530,15 +526,11 @@ public partial class PlayerStatsHandle : ModPlayer
         DebuffTime = StatModifier.Default;
         BuffTime = StatModifier.Default;
         DebuffBuffTime = StatModifier.Default;
-        ShieldEffectiveness = StatModifier.Default;
-        ShieldHealth = StatModifier.Default;
         AttackSpeed = StatModifier.Default;
         HealEffectiveness = StatModifier.Default;
         DebuffDamage = StatModifier.Default - 1;
-        SynergyDamage = StatModifier.Default;
         Iframe = StatModifier.Default;
         LifeSteal = StatModifier.Default;
-        SkillDuration = StatModifier.Default;
         DirectItemDamage = StatModifier.Default;
         TakenDamage = StatModifier.Default;
         OnKillHealing = StatModifier.Default - 1;
