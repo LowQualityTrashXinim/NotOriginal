@@ -91,6 +91,7 @@ namespace NotOriginal.Common.UI
 
 		public static int[] Relics => new[] {
 			ModContent.ItemType<OathboundBlade>(), ModContent.ItemType<HorizonBow>(), ModContent.ItemType<FirstCodex>(), ModContent.ItemType<ShrineBell>(),
+			ModContent.ItemType<SkyrendHalberd>(), ModContent.ItemType<ThunderclapRevolver>(), ModContent.ItemType<AuroraScepter>(), ModContent.ItemType<VerdictLash>(),
 		};
 
 		public int FirstCarried() {
@@ -147,7 +148,7 @@ namespace NotOriginal.Common.UI
 				RelicPanelSystem.Hide();
 				return;
 			}
-			for (int i = 0; i < 4; i++) {
+			for (int i = 0; i < RelicPanelState.Relics.Length; i++) {
 				if (Tab(i).Contains(m)) {
 					owner.relic = RelicPanelState.Relics[i];
 					SoundEngine.PlaySound(SoundID.MenuTick);
@@ -197,9 +198,9 @@ namespace NotOriginal.Common.UI
 			Fill(sb, box, Back);
 			Border(sb, box, Edge, 2);
 
-			// Tabs: the four relics (dim if you don't carry it).
+			// Tabs: the eight relics (dim if you don't carry it).
 			RelicPlayer rp = Main.LocalPlayer.GetModPlayer<RelicPlayer>();
-			for (int i = 0; i < 4; i++) {
+			for (int i = 0; i < RelicPanelState.Relics.Length; i++) {
 				int type = RelicPanelState.Relics[i];
 				bool carried = rp.Find(type) != null, active = type == owner.relic;
 				Rectangle tab = Tab(i);

@@ -1386,3 +1386,24 @@ Modelled on Everlasting's weapon enchantments (a ModType-like effect keyed to an
 
 ### Enemies
 120 more enemies (`tools/sprites/gen17_spec.py`, sprites `gen17_enemies.py`), about 4 per theme across the whole game: pre-boss surface and underground, ice caves, underground desert and jungle, the underground evils, the Aether, post-evil/Skeletron biomes, early Hardmode biomes (including the underground Hallow and Hardmode ice caves and underground desert), mech, post-Plantera, post-Golem, post-Cultist and post-Moon Lord. New spawn themes: Underground2, IceCaves, UGDesert, UGJungle, UGCorrupt, UGCrimson, Aether, HUGHallow, HIceCaves, HUGDesert, PostGolem, PostCultist. 109 of them were added to the roguelike enemy pools by biome and stage (`docs/roguelike/enemies.json`).
+
+## v0.22.0: 150 echo runes and four more Relics
+
+### Echo runes
+Runes that follow Everlasting's enchantment philosophy (each one echoes a vanilla item: it fires that item's own projectile or copies its mechanic), but **without** Everlasting's requirement of a specific weapon: every echo rune works on any weapon, and is crafted at the Rune Etcher from a Blank Rune and ordinary materials (never the item itself).
+
+- `Content/Items/Runes/Echoes/`: 150 runes (tier 1: 30, 2: 30, 3: 33, 4: 35, 5: 22), one file each, named `<Item>Rune` ("<Item> Rune" in game). Base class `ItemEchoRune : Rune` (in `Rune.cs`) names the echoed item and draws its vanilla sprite on a tier-coloured rune stone (`EchoStone1-5.png`, `tools/sprites/gen18_echo_runes.py`).
+- Effect kinds: while attacking (a projectile every N seconds), three-shot bursts, fans, on-hit procs, skyfall, on-kill, when hurt, on critical hit, debuffs, healing, coins, low-life/standing-still/moving/first-hit/healthy-enemy conditions, night bonuses, defense when hurt, and mark-and-detonate. Cooldowns use the new `RuneState.CD` (counted down by `RunePlayer` each tick) and the `Cool`, `Fire`, `Fan`, `Ring`, `FromSky`, `Aim`, `Attacking` helpers.
+- Recipe groups added: `NotOriginal:EvilBar` (Demonite/Crimtane), `NotOriginal:EvilChunk` (Rotten Chunk/Vertebra).
+- Roguelike: echo runes join the shop's rune pool by tier automatically (they are `Rune`s).
+- Generators: `/gen/runes2.py` (spec) and `runes2_write.py` (code) are scratch scripts; the files are the source of truth.
+
+### Relics, second set
+Four more Relic weapons, one per class, each with 40 trophy effects, found in a second set of four shrines (older worlds get them on load; `relicShrines2` flag). The relic panel has 8 tabs.
+
+- **Skyrend Halberd** (melee): thrust and sweep alternate; hits build Momentum (+2% damage a stack, up to 10). Right-click leaps toward the cursor; landing slams the ground (no fall damage during the leap). Projectile `SkyrendStrike`.
+- **Thunderclap Revolver** (ranged): 6-round cylinder, the last round deals +50%, 1s reload. Right-click fans the hammer (empties the cylinder, 80% damage a shot).
+- **Aurora Scepter** (magic): bolts cycle green (pierce), blue (chill), pink (seek). Right-click raises an Aurora Curtain (5s, 40 mana, 8s cooldown) that hurts enemies inside and empowers bolts passing through (+30% damage, split). Projectiles `AuroraBolt`, `AuroraCurtain` (drawn procedurally).
+- **Verdict Lash** (summon whip): hits add Verdict (up to 5, 8s; +3 minion tag damage a stack, `VerdictNPC`). Right-click Judgment strikes every enemy with Verdict near the cursor for 60% weapon damage per stack, using the stacks (6s cooldown). Projectile `VerdictLashWhip` (vanilla whip AI).
+- New `RelicWeapon` helpers: `Shot` (any projectile as a friendly effect), `Twister`, `Lightning`, `Strike`, `AimFrom`.
+- Sprites: `tools/sprites/gen19_relics2.py`.

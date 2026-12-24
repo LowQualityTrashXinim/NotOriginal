@@ -14,13 +14,13 @@ using NotOriginal.Content.Tiles;
 namespace NotOriginal.Common.Systems
 {
 	/// <summary>
-	/// Four Relic shrines per world, one for each Relic weapon, deep in the caverns and spread across the map. Each is a
+	/// Eight Relic shrines per world, one for each Relic weapon, deep in the caverns and spread across the map. Each is a
 	/// small sealed room with a chest holding the weapon and a Relic Altar (where trophies are installed). Worlds made
 	/// before the shrines existed get them the first time they are loaded.
 	/// </summary>
 	public class RelicShrines : ModSystem
 	{
-		static bool placed;
+		static bool placed, placedSecond;
 
 		struct Style
 		{
@@ -36,17 +36,29 @@ namespace NotOriginal.Common.Systems
 			tasks.Insert(i >= 0 ? i : tasks.Count, new PassLegacy("Land of Original: Relic Shrines", (progress, config) => {
 				progress.Message = "Hiding the Relics";
 				BuildAll(false);
+				BuildSecond(false);
 			}));
 		}
 
-		public override void ClearWorld() => placed = false;
-		public override void SaveWorldData(TagCompound tag) => tag["relicShrines"] = placed;
-		public override void LoadWorldData(TagCompound tag) => placed = tag.GetBool("relicShrines");
+		public override void ClearWorld() => placed = placedSecond = false;
+
+		public override void SaveWorldData(TagCompound tag) {
+			tag["relicShrines"] = placed;
+			tag["relicShrines2"] = placedSecond;
+		}
+
+		public override void LoadWorldData(TagCompound tag) {
+			placed = tag.GetBool("relicShrines");
+			placedSecond = tag.GetBool("relicShrines2");
+		}
 
 		public override void PostUpdateWorld() {
 			// Older worlds: build the shrines once, on the first tick after loading.
 			if (!placed && !Roguelike.RunSystem.Active && Main.netMode != NetmodeID.MultiplayerClient) {
 				BuildAll(true);
+			}
+			if (!placedSecond && !Roguelike.RunSystem.Active && Main.netMode != NetmodeID.MultiplayerClient) {
+				BuildSecond(true);
 			}
 		}
 
@@ -57,9 +69,25 @@ namespace NotOriginal.Common.Systems
 			new Style { Block = TileID.GoldBrick, Wall = WallID.GoldBrick, Weapon = ModContent.ItemType<ShrineBell>(), Torch = 8 },
 		};
 
+		/// <summary>The second set of relics (v0.22).</summary>
+		static Style[] SecondStyles => new[] {
+			new Style { Block = TileID.CobaltBrick, Wall = WallID.CobaltBrick, Weapon = ModContent.ItemType<SkyrendHalberd>(), Torch = 9 },
+			new Style { Block = TileID.CopperBrick, Wall = WallID.CopperBrick, Weapon = ModContent.ItemType<ThunderclapRevolver>(), Torch = 0 },
+			new Style { Block = TileID.SnowBrick, Wall = WallID.SnowBrick, Weapon = ModContent.ItemType<AuroraScepter>(), Torch = 9 },
+			new Style { Block = TileID.SandstoneBrick, Wall = WallID.SandstoneBrick, Weapon = ModContent.ItemType<VerdictLash>(), Torch = 8 },
+		};
+
+		static void BuildSecond(bool live) {
+			placedSecond = true;
+			Build(SecondStyles, live);
+		}
+
 		static void BuildAll(bool live) {
 			placed = true;
-			Style[] styles = Styles;
+			Build(Styles, live);
+		}
+
+		static void Build(Style[] styles, bool live) {
 			int[] order = { 0, 1, 2, 3 };
 			// Shuffle which band of the world gets which shrine.
 			for (int i = 3; i > 0; i--) {

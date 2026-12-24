@@ -190,5 +190,37 @@ namespace NotOriginal.Common.Templates
 		protected static List<NPC> Near(Vector2 at, float tiles, int except = -1) => Players.SpellGearPlayer.Near(at, tiles, except);
 
 		protected static void Later(Player p, int ticks, System.Action a) => p.GetModPlayer<Players.CardPlayer>().Delay(ticks, a);
+
+		// ------------------------------------------------------------------ helpers added with the second set of relics (v0.22)
+
+		/// <summary>Fires any projectile (vanilla included) as a friendly effect of this weapon's class.</summary>
+		protected Projectile Shot(Player p, int type, Vector2 from, Vector2 velocity, int damage, float knockback = 2f) {
+			if (p.whoAmI != Main.myPlayer) return null;
+			Projectile s = Projectile.NewProjectileDirect(Fx(p), from, velocity, type, System.Math.Max(1, damage), knockback, p.whoAmI);
+			s.friendly = true;
+			s.hostile = false;
+			s.DamageType = Item.DamageType;
+			return s;
+		}
+
+		/// <summary>A W5 tornado (CardTornado) that drifts along vel.</summary>
+		protected Projectile Twister(Player p, Vector2 at, Vector2 vel, int damage, W5Style style) {
+			if (p.whoAmI != Main.myPlayer) return null;
+			Projectile t = Projectile.NewProjectileDirect(Fx(p), at, vel, ModContent.ProjectileType<CardTornado>(), System.Math.Max(1, damage), 1f, p.whoAmI, (int)style);
+			t.DamageType = Item.DamageType;
+			return t;
+		}
+
+		/// <summary>A beam dropped from the sky onto a point.</summary>
+		protected Projectile Lightning(Player p, Vector2 onto, int damage, W5Style style) =>
+			Beam(p, onto + new Vector2(Main.rand.NextFloat(-60f, 60f), -560f), onto, damage, style, 16);
+
+		/// <summary>Hits an enemy directly with this weapon's class (no projectile, so no further effects).</summary>
+		protected void Strike(Player p, NPC target, int damage, bool crit = false) {
+			if (p.whoAmI != Main.myPlayer || !target.active || target.dontTakeDamage || target.friendly) return;
+			p.StrikeNPCDirect(target, target.CalculateHitInfo(System.Math.Max(1, damage), target.Center.X > p.Center.X ? 1 : -1, crit, 0f, Item.DamageType));
+		}
+
+		protected static Vector2 AimFrom(Player p) => p.whoAmI == Main.myPlayer ? (Main.MouseWorld - p.MountedCenter).SafeNormalize(Vector2.UnitX * p.direction) : Vector2.UnitX * p.direction;
 	}
 }

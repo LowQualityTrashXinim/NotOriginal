@@ -164,7 +164,10 @@ namespace NotOriginal.Common.Systems
 
 		public override void PostUpdateEquips() {
 			Sync();
-			for (int i = 0; i < active.Length; i++) active[i]?.UpdateHeld(Player, Player.HeldItem, states[i]);
+			for (int i = 0; i < active.Length; i++) {
+				if (states[i] != null && states[i].CD > 0) states[i].CD--;
+				active[i]?.UpdateHeld(Player, Player.HeldItem, states[i]);
+			}
 		}
 
 		public override void ModifyWeaponDamage(Item item, ref StatModifier damage) {
@@ -252,6 +255,18 @@ namespace NotOriginal.Common.Systems
 
 		static void Register(string name, params int[] items) {
 			RecipeGroup.RegisterGroup("NotOriginal:" + name, new RecipeGroup(() => Language.GetTextValue("LegacyMisc.37") + " " + Lang.GetItemNameValue(items[0]), items));
+		}
+	}
+}
+
+namespace NotOriginal.Common.Systems
+{
+	/// <summary>Evil-biome groups so no rune is locked to one world evil.</summary>
+	public class RuneEvilGroups : ModSystem
+	{
+		public override void AddRecipeGroups() {
+			RecipeGroup.RegisterGroup("NotOriginal:EvilBar", new RecipeGroup(() => Language.GetTextValue("LegacyMisc.37") + " " + Lang.GetItemNameValue(ItemID.DemoniteBar), ItemID.DemoniteBar, ItemID.CrimtaneBar));
+			RecipeGroup.RegisterGroup("NotOriginal:EvilChunk", new RecipeGroup(() => Language.GetTextValue("LegacyMisc.37") + " " + Lang.GetItemNameValue(ItemID.RottenChunk), ItemID.RottenChunk, ItemID.Vertebrae));
 		}
 	}
 }

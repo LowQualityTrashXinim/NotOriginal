@@ -17,6 +17,8 @@ namespace NotOriginal.Common.Templates
 	public class RuneState
 	{
 		public int A, B, C;
+		/// <summary>Cooldown in ticks; counts down by itself (see <see cref="Rune.Cool"/>).</summary>
+		public int CD;
 		public float F;
 		public int Proj = -1, Proj2 = -1;
 		/// <summary>Per-enemy counters (by NPC whoAmI).</summary>
@@ -131,6 +133,81 @@ namespace NotOriginal.Common.Templates
 			}
 		}
 
+		// ------------------------------------------------------------------ helpers for vanilla-item runes (Everlasting-style)
+
+		/// <summary>True while the player is swinging or firing.</summary>
+		protected static bool Attacking(Player p) => p.ItemAnimationActive;
+
+		/// <summary>Direction to the cursor (local player), or facing direction.</summary>
+		protected static Vector2 Aim(Player p) => Mine(p) ? (Main.MouseWorld - p.MountedCenter).SafeNormalize(Vector2.UnitX * p.direction) : Vector2.UnitX * p.direction;
+
+		/// <summary>Ready when the slot's cooldown has run out; starts it again.</summary>
+		protected static bool Cool(RuneState st, int ticks) {
+			if (st.CD > 0) return false;
+			st.CD = ticks;
+			return true;
+		}
+
+		/// <summary>Fires a vanilla projectile as a friendly rune attack (never triggers runes again).</summary>
+		protected static Projectile Fire(Player p, int type, Vector2 from, Vector2 velocity, int damage, float knockback = 2f) {
+			if (!Mine(p)) return null;
+			Projectile pr = Projectile.NewProjectileDirect(Src(p), from, velocity, type, Math.Max(1, damage), knockback, p.whoAmI);
+			pr.friendly = true;
+			pr.hostile = false;
+			return pr;
+		}
+
+		/// <summary>An even fan of projectiles toward a direction.</summary>
+		protected static void Fan(Player p, int type, Vector2 from, Vector2 dir, int count, float spread, float speed, int damage) {
+			for (int i = 0; i < count; i++) {
+				float t = count == 1 ? 0f : MathHelper.Lerp(-spread, spread, i / (float)(count - 1));
+				Fire(p, type, from, dir.RotatedBy(t) * speed, damage);
+			}
+		}
+
+		/// <summary>A ring of projectiles around a point.</summary>
+		protected static void Ring(Player p, int type, Vector2 at, int count, float speed, int damage) {
+			float off = Main.rand.NextFloat(MathHelper.TwoPi);
+			for (int i = 0; i < count; i++) Fire(p, type, at, (off + MathHelper.TwoPi * i / count).ToRotationVector2() * speed, damage);
+		}
+
+		/// <summary>A projectile dropped from the sky onto a point.</summary>
+		protected static void FromSky(Player p, int type, Vector2 onto, float speed, int damage) {
+			Vector2 from = onto + new Vector2(Main.rand.NextFloat(-120f, 120f), -620f);
+			Fire(p, type, from, (onto - from).SafeNormalize(Vector2.UnitY) * speed, damage);
+		}
+
 		protected static void Text(Player p, Color c, string key) => CombatText.NewText(p.Hitbox, c, Language.GetTextValue("Mods.NotOriginal.Rune." + key));
+	}
+}
+
+namespace NotOriginal.Common.Templates
+{
+	/// <summary>
+	/// A rune that echoes a vanilla item (in the spirit of Everlasting's enchantments, but crafted, and usable on any weapon).
+	/// Drawn as a rune stone of its tier with the echoed item's own sprite on it.
+	/// </summary>
+	public abstract class ItemEchoRune : Rune
+	{
+		/// <summary>The vanilla item this rune echoes.</summary>
+		protected abstract int EchoItem { get; }
+
+		public override string Texture => "NotOriginal/Content/Items/Runes/Echoes/EchoStone" + Math.Clamp(Tier, 1, 5);
+
+		public override void PostDrawInInventory(Microsoft.Xna.Framework.Graphics.SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale) {
+			DrawEcho(spriteBatch, position, scale, drawColor);
+		}
+
+		public override void PostDrawInWorld(Microsoft.Xna.Framework.Graphics.SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI) {
+			DrawEcho(spriteBatch, Item.Center - Main.screenPosition, scale, lightColor);
+		}
+
+		void DrawEcho(Microsoft.Xna.Framework.Graphics.SpriteBatch sb, Vector2 center, float scale, Color color) {
+			Main.instance.LoadItem(EchoItem);
+			Microsoft.Xna.Framework.Graphics.Texture2D tex = Terraria.GameContent.TextureAssets.Item[EchoItem].Value;
+			Rectangle src = Main.itemAnimations[EchoItem] != null ? Main.itemAnimations[EchoItem].GetFrame(tex) : tex.Frame();
+			float fit = 18f / Math.Max(src.Width, src.Height);
+			sb.Draw(tex, center, src, color, 0f, src.Size() / 2f, Math.Min(1f, fit) * scale * 0.75f, Microsoft.Xna.Framework.Graphics.SpriteEffects.None, 0f);
+		}
 	}
 }
