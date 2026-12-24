@@ -29,6 +29,7 @@ namespace NotOriginal.Common.Systems
 		public static readonly List<(Point16 pos, Key key)> structures = new List<(Point16, Key)>();
 
 		public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight) {
+			if (Roguelike.RunSystem.CreateNext) return; // roguelike worlds have no abandoned structures
 			int i = tasks.FindIndex(t => t.Name.Equals("Final Cleanup"));
 			tasks.Insert(i >= 0 ? i : tasks.Count, new PassLegacy("Land of Original: Abandoned Structures", Generate));
 		}
@@ -572,7 +573,7 @@ namespace NotOriginal.Common.Systems
 		// ------------------------------------------------------------------ opening the reliquaries in Hardmode
 
 		public override void PostUpdateWorld() {
-			if (!Main.hardMode || sealedReliquaries.Count == 0) {
+			if (!Main.hardMode || sealedReliquaries.Count == 0 || Roguelike.RunSystem.Active) {
 				return;
 			}
 			bool opened = false;

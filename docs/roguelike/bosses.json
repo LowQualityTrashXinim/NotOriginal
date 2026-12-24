@@ -1,0 +1,685 @@
+{
+ "_doc": "One entry per depth, in run order. npc: NPCID name, or Mod:ClassName for this mod. parts: other NPCs that belong to the fight. spawn: onplayer | center | wof. place: any | top | bottom | edge (where the boss room goes; the player spawns on the opposite side). time: day | night | any (time is frozen during the depth). layer: surface | underground (sets the world surface line around the dungeon). tier: loot tier in loot.json. arena: boss room size in tiles. hardmode: Main.hardMode during this depth. alt: replaces the entry in crimson worlds.",
+ "bosses": [
+  {
+   "key": "Rootwarden",
+   "npc": "Mod:Rootwarden",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "day",
+   "layer": "surface",
+   "tier": 0,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": false,
+   "depth": 0
+  },
+  {
+   "key": "KingSlime",
+   "npc": "KingSlime",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "day",
+   "layer": "surface",
+   "tier": 0,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": false,
+   "depth": 1
+  },
+  {
+   "key": "Burrowmother",
+   "npc": "Mod:Burrowmother",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Underground",
+   "place": "any",
+   "time": "any",
+   "layer": "underground",
+   "tier": 1,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": false,
+   "depth": 2
+  },
+  {
+   "key": "EyeOfCthulhu",
+   "npc": "EyeofCthulhu",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 1,
+   "arena": [
+    170,
+    80
+   ],
+   "hardmode": false,
+   "depth": 3
+  },
+  {
+   "key": "Gloomcap",
+   "npc": "Mod:GloomcapSovereign",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Mushroom",
+   "place": "any",
+   "time": "any",
+   "layer": "underground",
+   "tier": 1,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": false,
+   "depth": 4
+  },
+  {
+   "key": "Corruption",
+   "npc": "EaterofWorldsHead",
+   "parts": [
+    "EaterofWorldsBody",
+    "EaterofWorldsTail"
+   ],
+   "spawn": "onplayer",
+   "theme": "Corruption",
+   "place": "any",
+   "time": "any",
+   "layer": "surface",
+   "tier": 2,
+   "arena": [
+    170,
+    80
+   ],
+   "hardmode": false,
+   "alt": {
+    "key": "Crimson",
+    "npc": "BrainofCthulhu",
+    "theme": "Crimson",
+    "parts": []
+   },
+   "depth": 5
+  },
+  {
+   "key": "Matriarch",
+   "npc": "Mod:MirageMatriarch",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Desert",
+   "place": "any",
+   "time": "day",
+   "layer": "surface",
+   "tier": 2,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": false,
+   "depth": 6
+  },
+  {
+   "key": "QueenBee",
+   "npc": "QueenBee",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Jungle",
+   "place": "any",
+   "time": "any",
+   "layer": "underground",
+   "tier": 2,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": false,
+   "depth": 7
+  },
+  {
+   "key": "Lanternkeeper",
+   "npc": "Mod:Lanternkeeper",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 2,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": false,
+   "depth": 8
+  },
+  {
+   "key": "Skeletron",
+   "npc": "SkeletronHead",
+   "parts": [
+    "SkeletronHand"
+   ],
+   "spawn": "onplayer",
+   "theme": "Dungeon",
+   "place": "any",
+   "time": "night",
+   "layer": "underground",
+   "tier": 3,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": false,
+   "depth": 9
+  },
+  {
+   "key": "Cinderbell",
+   "npc": "Mod:Cinderbell",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Underworld",
+   "place": "bottom",
+   "time": "any",
+   "layer": "underground",
+   "tier": 3,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": false,
+   "depth": 10
+  },
+  {
+   "key": "Colossus",
+   "npc": "Mod:VerdantColossus",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Jungle",
+   "place": "any",
+   "time": "any",
+   "layer": "surface",
+   "tier": 3,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": false,
+   "depth": 11
+  },
+  {
+   "key": "Deerclops",
+   "npc": "Deerclops",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Snow",
+   "place": "any",
+   "time": "any",
+   "layer": "surface",
+   "tier": 3,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": false,
+   "depth": 12
+  },
+  {
+   "key": "WallOfFlesh",
+   "npc": "WallofFlesh",
+   "parts": [
+    "WallofFleshEye"
+   ],
+   "spawn": "wof",
+   "theme": "Underworld",
+   "place": "bottom",
+   "time": "any",
+   "layer": "underground",
+   "tier": 3,
+   "arena": [
+    480,
+    60
+   ],
+   "hardmode": false,
+   "depth": 13
+  },
+  {
+   "key": "Cantor",
+   "npc": "Mod:CantorOfTheDeep",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Ocean",
+   "place": "edge",
+   "time": "any",
+   "layer": "surface",
+   "tier": 4,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 14
+  },
+  {
+   "key": "Mirrin",
+   "npc": "Mod:SerMirrin",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Underground",
+   "place": "any",
+   "time": "any",
+   "layer": "underground",
+   "tier": 4,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 15
+  },
+  {
+   "key": "Refractor",
+   "npc": "Mod:Refractor",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Hallow",
+   "place": "any",
+   "time": "day",
+   "layer": "surface",
+   "tier": 4,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 16
+  },
+  {
+   "key": "QueenSlime",
+   "npc": "QueenSlimeBoss",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Hallow",
+   "place": "any",
+   "time": "any",
+   "layer": "surface",
+   "tier": 4,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 17
+  },
+  {
+   "key": "Twins",
+   "npc": "Retinazer",
+   "parts": [
+    "Spazmatism"
+   ],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 5,
+   "arena": [
+    190,
+    90
+   ],
+   "hardmode": true,
+   "depth": 18
+  },
+  {
+   "key": "Clockwork",
+   "npc": "Mod:ClockworkTick",
+   "parts": [
+    "Mod:ClockworkTock"
+   ],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 5,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 19
+  },
+  {
+   "key": "Rimeheart",
+   "npc": "Mod:Rimeheart",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Snow",
+   "place": "any",
+   "time": "any",
+   "layer": "underground",
+   "tier": 5,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 20
+  },
+  {
+   "key": "Destroyer",
+   "npc": "TheDestroyer",
+   "parts": [
+    "TheDestroyerBody",
+    "TheDestroyerTail"
+   ],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 5,
+   "arena": [
+    200,
+    90
+   ],
+   "hardmode": true,
+   "depth": 21
+  },
+  {
+   "key": "Prime",
+   "npc": "SkeletronPrime",
+   "parts": [
+    "PrimeCannon",
+    "PrimeSaw",
+    "PrimeVice",
+    "PrimeLaser"
+   ],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 5,
+   "arena": [
+    190,
+    90
+   ],
+   "hardmode": true,
+   "depth": 22
+  },
+  {
+   "key": "Plantera",
+   "npc": "Plantera",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Jungle",
+   "place": "any",
+   "time": "any",
+   "layer": "underground",
+   "tier": 6,
+   "arena": [
+    170,
+    90
+   ],
+   "hardmode": true,
+   "depth": 23
+  },
+  {
+   "key": "Archivist",
+   "npc": "Mod:Archivist",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Dungeon",
+   "place": "any",
+   "time": "any",
+   "layer": "underground",
+   "tier": 6,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 24
+  },
+  {
+   "key": "Heartbloom",
+   "npc": "Mod:Heartbloom",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Jungle",
+   "place": "any",
+   "time": "any",
+   "layer": "underground",
+   "tier": 6,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 25
+  },
+  {
+   "key": "Golem",
+   "npc": "Golem",
+   "parts": [
+    "GolemHead",
+    "GolemFistLeft",
+    "GolemFistRight",
+    "GolemHeadFree"
+   ],
+   "spawn": "onplayer",
+   "theme": "Temple",
+   "place": "any",
+   "time": "any",
+   "layer": "underground",
+   "tier": 7,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 26
+  },
+  {
+   "key": "Sovereign",
+   "npc": "Mod:DuneSovereign",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Desert",
+   "place": "any",
+   "time": "day",
+   "layer": "surface",
+   "tier": 7,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 27
+  },
+  {
+   "key": "Herald",
+   "npc": "Mod:StarfallHerald",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Space",
+   "place": "top",
+   "time": "any",
+   "layer": "surface",
+   "tier": 7,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 28
+  },
+  {
+   "key": "Fishron",
+   "npc": "DukeFishron",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Ocean",
+   "place": "edge",
+   "time": "any",
+   "layer": "surface",
+   "tier": 7,
+   "arena": [
+    200,
+    80
+   ],
+   "hardmode": true,
+   "depth": 29
+  },
+  {
+   "key": "Empress",
+   "npc": "HallowBoss",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Hallow",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 7,
+   "arena": [
+    200,
+    90
+   ],
+   "hardmode": true,
+   "depth": 30
+  },
+  {
+   "key": "Cultist",
+   "npc": "CultistBoss",
+   "parts": [],
+   "spawn": "center",
+   "theme": "Dungeon",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 8,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 31
+  },
+  {
+   "key": "Penumbra",
+   "npc": "Mod:Penumbra",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 8,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 32
+  },
+  {
+   "key": "Cartographer",
+   "npc": "Mod:Cartographer",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "any",
+   "layer": "surface",
+   "tier": 8,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 33
+  },
+  {
+   "key": "MoonLord",
+   "npc": "MoonLordCore",
+   "parts": [
+    "MoonLordHead",
+    "MoonLordHand",
+    "MoonLordFreeEye"
+   ],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 8,
+   "arena": [
+    220,
+    100
+   ],
+   "hardmode": true,
+   "depth": 34
+  },
+  {
+   "key": "Mimesis",
+   "npc": "Mod:Mimesis",
+   "parts": [],
+   "spawn": "center",
+   "theme": "Forest",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 9,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 35
+  },
+  {
+   "key": "Original",
+   "npc": "Mod:TheOriginal",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 9,
+   "arena": [
+    150,
+    70
+   ],
+   "hardmode": true,
+   "depth": 36
+  },
+  {
+   "key": "Unwritten",
+   "npc": "Mod:TheUnwritten",
+   "parts": [],
+   "spawn": "onplayer",
+   "theme": "Forest",
+   "place": "any",
+   "time": "night",
+   "layer": "surface",
+   "tier": 9,
+   "arena": [
+    200,
+    90
+   ],
+   "hardmode": true,
+   "depth": 37
+  }
+ ]
+}

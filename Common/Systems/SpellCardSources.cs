@@ -63,6 +63,7 @@ namespace NotOriginal.Common.Systems
 		}
 
 		public override void PostWorldGen() {
+			if (Roguelike.RunSystem.Active) return; // run chests are filled by the run itself
 			for (int i = 0; i < Main.maxChests; i++) {
 				Chest chest = Main.chest[i];
 				if (chest == null || !WorldGen.genRand.NextBool(10, 33)) {

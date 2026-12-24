@@ -1,0 +1,131 @@
+{
+ "_doc": "Dungeon look per theme. block/accent/grass are TileID names, wall a WallID name (use natural *Unsafe walls so enemies can spawn). platform/torch/chest are tile styles. Avoid falling blocks (sand, silt, slush) as the main block: room ceilings would collapse.",
+ "themes": {
+  "Forest": {
+   "block": "Dirt",
+   "accent": "Stone",
+   "grass": "Grass",
+   "wall": "DirtUnsafe",
+   "platform": 0,
+   "torch": 0,
+   "chest": 1
+  },
+  "Underground": {
+   "block": "Stone",
+   "accent": "Dirt",
+   "grass": null,
+   "wall": "RocksUnsafe1",
+   "platform": 0,
+   "torch": 0,
+   "chest": 1
+  },
+  "Mushroom": {
+   "block": "Mud",
+   "accent": "Stone",
+   "grass": "MushroomGrass",
+   "wall": "MushroomUnsafe",
+   "platform": 18,
+   "torch": 22,
+   "chest": 32
+  },
+  "Corruption": {
+   "block": "Ebonstone",
+   "accent": "Dirt",
+   "grass": null,
+   "wall": "EbonstoneUnsafe",
+   "platform": 1,
+   "torch": 18,
+   "chest": 7
+  },
+  "Crimson": {
+   "block": "Crimstone",
+   "accent": "Dirt",
+   "grass": null,
+   "wall": "CrimstoneUnsafe",
+   "platform": 5,
+   "torch": 19,
+   "chest": 14
+  },
+  "Desert": {
+   "block": "Sandstone",
+   "accent": "HardenedSand",
+   "grass": null,
+   "wall": "Sandstone",
+   "platform": 25,
+   "torch": 16,
+   "chest": 1
+  },
+  "Jungle": {
+   "block": "Mud",
+   "accent": "Stone",
+   "grass": "JungleGrass",
+   "wall": "JungleUnsafe",
+   "platform": 2,
+   "torch": 21,
+   "chest": 10
+  },
+  "Dungeon": {
+   "block": "BlueDungeonBrick",
+   "accent": "BlueDungeonBrick",
+   "grass": null,
+   "wall": "BlueDungeonUnsafe",
+   "platform": 6,
+   "torch": 1,
+   "chest": 1
+  },
+  "Underworld": {
+   "block": "Ash",
+   "accent": "Hellstone",
+   "grass": null,
+   "wall": "ObsidianBrickUnsafe",
+   "platform": 13,
+   "torch": 7,
+   "chest": 3
+  },
+  "Snow": {
+   "block": "SnowBlock",
+   "accent": "IceBlock",
+   "grass": null,
+   "wall": "SnowWallUnsafe",
+   "platform": 19,
+   "torch": 9,
+   "chest": 11
+  },
+  "Ocean": {
+   "block": "Sandstone",
+   "accent": "Coralstone",
+   "grass": null,
+   "wall": "Sandstone",
+   "platform": 17,
+   "torch": 17,
+   "chest": 17
+  },
+  "Hallow": {
+   "block": "Pearlstone",
+   "accent": "Dirt",
+   "grass": null,
+   "wall": "PearlstoneBrickUnsafe",
+   "platform": 3,
+   "torch": 20,
+   "chest": 9
+  },
+  "Temple": {
+   "block": "LihzahrdBrick",
+   "accent": "LihzahrdBrick",
+   "grass": null,
+   "wall": "LihzahrdBrickUnsafe",
+   "platform": 33,
+   "torch": 6,
+   "chest": 16
+  },
+  "Space": {
+   "block": "Sunplate",
+   "accent": "Cloud",
+   "grass": null,
+   "wall": "DiscWall",
+   "platform": 22,
+   "torch": 5,
+   "chest": 13
+  }
+ }
+}

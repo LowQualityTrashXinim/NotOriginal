@@ -69,7 +69,7 @@ namespace NotOriginal.Common.Systems
 
 		/// <summary>The first closed gate whose biome the player is in, or null.</summary>
 		public static Gate? ClosedGateAt(Player p) {
-			if (!ProgressionConfig.Instance.BiomeGates) {
+			if (!ProgressionConfig.Instance.BiomeGates || Roguelike.RunSystem.Active) {
 				return null;
 			}
 			for (int i = 0; i < (int)Gate.Count; i++) {

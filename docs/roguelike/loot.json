@@ -1,0 +1,414 @@
+{
+ "_doc": "Loot by tier (bosses.json says which tier a depth uses). rarity: item rarity range for weapons, armor and accessories. card: weights for spell card rarity 0-3. heal: weights for Lesser/normal/Greater/Super potions, used for both healing and mana potions (Lesser is always the most common). buffs: how many combat buff potions a chest gets [min,max]. shopPrice: shop price multiplier. buffPotions: the combat potion pool with the first tier each can appear at (mod combat potions go here too). Each chest: healing potions, mana potions, 1 card, buffs, 1 weapon (plus ammo if it needs any), and an armor piece or an accessory.",
+ "tiers": [
+  {
+   "tier": 0,
+   "rarity": [
+    0,
+    1
+   ],
+   "card": [
+    90,
+    10,
+    0,
+    0
+   ],
+   "heal": {
+    "Lesser": 85,
+    "Normal": 15,
+    "Greater": 0,
+    "Super": 0
+   },
+   "buffs": [
+    1,
+    2
+   ],
+   "shopPrice": 1.0
+  },
+  {
+   "tier": 1,
+   "rarity": [
+    1,
+    2
+   ],
+   "card": [
+    75,
+    25,
+    0,
+    0
+   ],
+   "heal": {
+    "Lesser": 75,
+    "Normal": 22,
+    "Greater": 3,
+    "Super": 0
+   },
+   "buffs": [
+    1,
+    2
+   ],
+   "shopPrice": 1.2
+  },
+  {
+   "tier": 2,
+   "rarity": [
+    1,
+    3
+   ],
+   "card": [
+    60,
+    35,
+    5,
+    0
+   ],
+   "heal": {
+    "Lesser": 65,
+    "Normal": 28,
+    "Greater": 6,
+    "Super": 1
+   },
+   "buffs": [
+    1,
+    3
+   ],
+   "shopPrice": 1.4
+  },
+  {
+   "tier": 3,
+   "rarity": [
+    2,
+    3
+   ],
+   "card": [
+    45,
+    45,
+    10,
+    0
+   ],
+   "heal": {
+    "Lesser": 55,
+    "Normal": 32,
+    "Greater": 10,
+    "Super": 3
+   },
+   "buffs": [
+    1,
+    3
+   ],
+   "shopPrice": 1.6
+  },
+  {
+   "tier": 4,
+   "rarity": [
+    4,
+    5
+   ],
+   "card": [
+    25,
+    50,
+    25,
+    0
+   ],
+   "heal": {
+    "Lesser": 45,
+    "Normal": 32,
+    "Greater": 18,
+    "Super": 5
+   },
+   "buffs": [
+    2,
+    3
+   ],
+   "shopPrice": 2.0
+  },
+  {
+   "tier": 5,
+   "rarity": [
+    4,
+    6
+   ],
+   "card": [
+    15,
+    45,
+    35,
+    5
+   ],
+   "heal": {
+    "Lesser": 42,
+    "Normal": 30,
+    "Greater": 20,
+    "Super": 8
+   },
+   "buffs": [
+    2,
+    3
+   ],
+   "shopPrice": 2.4
+  },
+  {
+   "tier": 6,
+   "rarity": [
+    6,
+    7
+   ],
+   "card": [
+    5,
+    35,
+    45,
+    15
+   ],
+   "heal": {
+    "Lesser": 40,
+    "Normal": 30,
+    "Greater": 20,
+    "Super": 10
+   },
+   "buffs": [
+    2,
+    3
+   ],
+   "shopPrice": 2.8
+  },
+  {
+   "tier": 7,
+   "rarity": [
+    7,
+    8
+   ],
+   "card": [
+    0,
+    25,
+    50,
+    25
+   ],
+   "heal": {
+    "Lesser": 38,
+    "Normal": 30,
+    "Greater": 20,
+    "Super": 12
+   },
+   "buffs": [
+    2,
+    3
+   ],
+   "shopPrice": 3.2
+  },
+  {
+   "tier": 8,
+   "rarity": [
+    8,
+    10
+   ],
+   "card": [
+    0,
+    15,
+    45,
+    40
+   ],
+   "heal": {
+    "Lesser": 36,
+    "Normal": 29,
+    "Greater": 21,
+    "Super": 14
+   },
+   "buffs": [
+    3,
+    3
+   ],
+   "shopPrice": 3.6
+  },
+  {
+   "tier": 9,
+   "rarity": [
+    10,
+    11
+   ],
+   "card": [
+    0,
+    5,
+    40,
+    55
+   ],
+   "heal": {
+    "Lesser": 34,
+    "Normal": 28,
+    "Greater": 22,
+    "Super": 16
+   },
+   "buffs": [
+    3,
+    3
+   ],
+   "shopPrice": 4.0
+  }
+ ],
+ "buffPotions": [
+  {
+   "item": "IronskinPotion",
+   "minTier": 0
+  },
+  {
+   "item": "RegenerationPotion",
+   "minTier": 0
+  },
+  {
+   "item": "SwiftnessPotion",
+   "minTier": 0
+  },
+  {
+   "item": "ArcheryPotion",
+   "minTier": 0
+  },
+  {
+   "item": "AmmoReservationPotion",
+   "minTier": 0
+  },
+  {
+   "item": "MagicPowerPotion",
+   "minTier": 0
+  },
+  {
+   "item": "ManaRegenerationPotion",
+   "minTier": 0
+  },
+  {
+   "item": "ThornsPotion",
+   "minTier": 0
+  },
+  {
+   "item": "EndurancePotion",
+   "minTier": 1
+  },
+  {
+   "item": "LifeforcePotion",
+   "minTier": 2
+  },
+  {
+   "item": "RagePotion",
+   "minTier": 1
+  },
+  {
+   "item": "WrathPotion",
+   "minTier": 1
+  },
+  {
+   "item": "InfernoPotion",
+   "minTier": 2
+  },
+  {
+   "item": "HeartreachPotion",
+   "minTier": 0
+  },
+  {
+   "item": "TitanPotion",
+   "minTier": 1
+  },
+  {
+   "item": "SummoningPotion",
+   "minTier": 0
+  },
+  {
+   "item": "FlaskofFire",
+   "minTier": 3
+  },
+  {
+   "item": "FlaskofPoison",
+   "minTier": 3
+  },
+  {
+   "item": "FlaskofParty",
+   "minTier": 3
+  },
+  {
+   "item": "FlaskofGold",
+   "minTier": 4
+  },
+  {
+   "item": "FlaskofCursedFlames",
+   "minTier": 4
+  },
+  {
+   "item": "FlaskofIchor",
+   "minTier": 4
+  },
+  {
+   "item": "FlaskofNanites",
+   "minTier": 6
+  },
+  {
+   "item": "FlaskofVenom",
+   "minTier": 6
+  }
+ ],
+ "potions": {
+  "heal": [
+   "LesserHealingPotion",
+   "HealingPotion",
+   "GreaterHealingPotion",
+   "SuperHealingPotion"
+  ],
+  "mana": [
+   "LesserManaPotion",
+   "ManaPotion",
+   "GreaterManaPotion",
+   "SuperManaPotion"
+  ]
+ },
+ "chest": {
+  "healStack": [
+   3,
+   5
+  ],
+  "manaStack": [
+   3,
+   5
+  ],
+  "buffStack": [
+   1,
+   2
+  ],
+  "ammoStack": [
+   150,
+   250
+  ]
+ },
+ "shop": {
+  "weapons": 1,
+  "armorOrAccessory": 2,
+  "cards": 1,
+  "potions": 3,
+  "empowermentChance": 0.12,
+  "empowermentGold": [
+   40,
+   90,
+   180
+  ],
+  "empowermentGoldPerTier": 15,
+  "minGoldPerTier": [
+   0.5,
+   1,
+   2,
+   3,
+   5,
+   7,
+   10,
+   14,
+   18,
+   25
+  ]
+ },
+ "bossReward": {
+  "lifeCrystalsBeforeHardmode": 2,
+  "lifeFruitAfterMech": 2,
+  "manaCrystals": 1,
+  "maxLife": 500,
+  "maxMana": 200
+ },
+ "startingKit": [
+  "CopperShortsword",
+  "WoodenBow",
+  "WoodenArrow:100",
+  "WandofSparking",
+  "LesserHealingPotion:5"
+ ]
+}

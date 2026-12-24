@@ -1,0 +1,1026 @@
+{
+ "_doc": "Enemies that spawn at each depth, keyed by boss. mod: NotOriginal NPC class names (boss-themed enemies plus the biome enemies of that theme). vanilla: NPCID names. minibosses: rare spawns (miniboss chance in rules). Edit freely; tools/roguelike_db.py rebuilds the C#.",
+ "rules": {
+  "minibossChance": 0.03,
+  "spawnRateMult": 0.6,
+  "maxSpawnsBonus": 3,
+  "vanillaWeight": 1.0,
+  "modWeight": 1.0
+ },
+ "depths": {
+  "Rootwarden": {
+   "theme": "Forest",
+   "mod": [
+    "AcornSlinger",
+    "BarkSentinel",
+    "Gnatcloud",
+    "Moonmoth",
+    "Nightcrawler",
+    "RootSnapper",
+    "Sapwalker",
+    "Squirrelthief",
+    "Starsnatcher"
+   ],
+   "vanilla": [
+    "BlueSlime",
+    "DemonEye",
+    "GreenSlime",
+    "Zombie"
+   ],
+   "minibosses": [
+    "NightTerror",
+    "Thornmother"
+   ]
+  },
+  "KingSlime": {
+   "theme": "Forest",
+   "mod": [
+    "CrownedSlimeling",
+    "GelSentry",
+    "Gnatcloud",
+    "Moonmoth",
+    "Nightcrawler",
+    "Sapwalker",
+    "Squirrelthief",
+    "Starsnatcher"
+   ],
+   "vanilla": [
+    "BlueSlime",
+    "DemonEye",
+    "GreenSlime",
+    "Zombie"
+   ],
+   "minibosses": [
+    "NightTerror",
+    "Thornmother"
+   ]
+  },
+  "Burrowmother": {
+   "theme": "Underground",
+   "mod": [
+    "BroodBurrower",
+    "FuseMiner",
+    "GemBeetle",
+    "GorgonBust",
+    "GraniteSentinel",
+    "GraniteWisp",
+    "Hoplite",
+    "MarblePillar",
+    "Monolith",
+    "PebbleSpitter",
+    "StalactiteBat",
+    "TunnelGrub"
+   ],
+   "vanilla": [
+    "CaveBat",
+    "Crawdad",
+    "GiantShelly",
+    "Salamander",
+    "Skeleton",
+    "UndeadMiner"
+   ],
+   "minibosses": [
+    "CavernWarlord",
+    "GraniteColossus",
+    "MarbleMedusa"
+   ]
+  },
+  "EyeOfCthulhu": {
+   "theme": "Forest",
+   "mod": [
+    "Bloodshot",
+    "Clotling",
+    "Clotspawn",
+    "Gnatcloud",
+    "Gorehound",
+    "Gravedigger",
+    "Hemomancer",
+    "Moonmoth",
+    "Mourner",
+    "Nightcrawler",
+    "OcularStalker",
+    "RestlessCorpse",
+    "Sapwalker",
+    "Squirrelthief",
+    "Starsnatcher"
+   ],
+   "vanilla": [
+    "BlueSlime",
+    "DemonEye",
+    "GreenSlime",
+    "Zombie"
+   ],
+   "minibosses": [
+    "BloodMatriarch",
+    "NightTerror",
+    "TheGravekeeper",
+    "Thornmother"
+   ]
+  },
+  "Gloomcap": {
+   "theme": "Mushroom",
+   "mod": [
+    "CapHopper",
+    "Capling",
+    "DizzySporePod",
+    "Glowmite",
+    "MyceliumCrawler",
+    "Sporeling"
+   ],
+   "vanilla": [
+    "AnomuraFungus",
+    "FungiBulb",
+    "MushiLadybug",
+    "SporeBat"
+   ],
+   "minibosses": [
+    "ShroomKing"
+   ]
+  },
+  "Corruption": {
+   "theme": "Corruption",
+   "mod": [
+    "Eaterling",
+    "Moonmoth",
+    "Nightcrawler",
+    "Starsnatcher",
+    "Vilemaw"
+   ],
+   "vanilla": [
+    "DevourerHead",
+    "EaterofSouls"
+   ],
+   "minibosses": [
+    "NightTerror"
+   ]
+  },
+  "Crimson": {
+   "theme": "Crimson",
+   "mod": [
+    "CerebralNode",
+    "Moonmoth",
+    "Nightcrawler",
+    "Starsnatcher"
+   ],
+   "vanilla": [
+    "BloodCrawler",
+    "Crimera",
+    "FaceMonster"
+   ],
+   "minibosses": [
+    "NightTerror"
+   ]
+  },
+  "Matriarch": {
+   "theme": "Desert",
+   "mod": [
+    "DuneBurrower",
+    "MirageDancer",
+    "MirageNest",
+    "OasisSerpent",
+    "Sandling",
+    "Scorpling",
+    "VeilAssassin"
+   ],
+   "vanilla": [
+    "Antlion",
+    "FlyingAntlion",
+    "Vulture",
+    "WalkingAntlion"
+   ],
+   "minibosses": [
+    "SandTyrant"
+   ]
+  },
+  "QueenBee": {
+   "theme": "Jungle",
+   "mod": [
+    "HiveDrone",
+    "HoneyBrute",
+    "HornetArcher",
+    "PitcherTrap",
+    "SporeMother"
+   ],
+   "vanilla": [
+    "Hornet",
+    "JungleBat",
+    "JungleSlime",
+    "Snatcher"
+   ],
+   "minibosses": [
+    "HiveOverseer"
+   ]
+  },
+  "Lanternkeeper": {
+   "theme": "Forest",
+   "mod": [
+    "Clotling",
+    "Clotspawn",
+    "Gnatcloud",
+    "Gorehound",
+    "Gravedigger",
+    "Hemomancer",
+    "LanternBearer",
+    "Lightseeker",
+    "Moonmoth",
+    "Mourner",
+    "Nightcrawler",
+    "RestlessCorpse",
+    "Sapwalker",
+    "Squirrelthief",
+    "Starsnatcher",
+    "WickWraith"
+   ],
+   "vanilla": [
+    "BlueSlime",
+    "DemonEye",
+    "GreenSlime",
+    "Zombie"
+   ],
+   "minibosses": [
+    "BloodMatriarch",
+    "NightTerror",
+    "TheGravekeeper",
+    "Thornmother"
+   ]
+  },
+  "Skeletron": {
+   "theme": "Dungeon",
+   "mod": [
+    "ChainWraith",
+    "Clotling",
+    "Clotspawn",
+    "Gorehound",
+    "Gravedigger",
+    "Hemomancer",
+    "Mourner",
+    "RestlessCorpse",
+    "ShieldSkeleton",
+    "SkeletalHand",
+    "Skullcaster",
+    "SpectralLibrarian"
+   ],
+   "vanilla": [
+    "AngryBones",
+    "CursedSkull",
+    "DarkCaster"
+   ],
+   "minibosses": [
+    "BloodMatriarch",
+    "BoneWarden",
+    "TheGravekeeper"
+   ]
+  },
+  "Cinderbell": {
+   "theme": "Underworld",
+   "mod": [
+    "AshWraith",
+    "BellclapperImp",
+    "BrimstoneTotem",
+    "EmberChimer",
+    "MagmaFuse",
+    "SlagHound"
+   ],
+   "vanilla": [
+    "Demon",
+    "FireImp",
+    "Hellbat",
+    "LavaSlime",
+    "VoodooDemon"
+   ],
+   "minibosses": [
+    "EmberTyrant"
+   ]
+  },
+  "Colossus": {
+   "theme": "Jungle",
+   "mod": [
+    "HornetArcher",
+    "MossGiantling",
+    "PitcherTrap",
+    "SporeMother",
+    "ThornSpitter",
+    "Vinewhip"
+   ],
+   "vanilla": [
+    "Hornet",
+    "JungleBat",
+    "JungleSlime",
+    "Snatcher"
+   ],
+   "minibosses": [
+    "HiveOverseer"
+   ]
+  },
+  "Deerclops": {
+   "theme": "Snow",
+   "mod": [
+    "Antlerkin",
+    "DriftLurker",
+    "Frostkite",
+    "Snowroller"
+   ],
+   "vanilla": [
+    "CyanBeetle",
+    "IceBat",
+    "IceSlime",
+    "SnowFlinx",
+    "UndeadViking",
+    "ZombieEskimo"
+   ],
+   "minibosses": [
+    "FrostMatron"
+   ]
+  },
+  "WallOfFlesh": {
+   "theme": "Underworld",
+   "mod": [
+    "AshWraith",
+    "BrimstoneTotem",
+    "FleshLeech",
+    "MagmaFuse",
+    "WallEye"
+   ],
+   "vanilla": [
+    "Demon",
+    "FireImp",
+    "Hellbat",
+    "LavaSlime",
+    "VoodooDemon"
+   ],
+   "minibosses": [
+    "EmberTyrant"
+   ]
+  },
+  "Cantor": {
+   "theme": "Ocean",
+   "mod": [
+    "AbyssalAngler",
+    "ChoirFish",
+    "Puddlejumper",
+    "Rainwraith",
+    "Sirenling",
+    "Stormcrow",
+    "TidalWraith",
+    "TideAcolyte"
+   ],
+   "vanilla": [
+    "Crab",
+    "SeaSnail"
+   ],
+   "minibosses": [
+    "LeviathanCalf",
+    "StormHerald"
+   ]
+  },
+  "Mirrin": {
+   "theme": "Underground",
+   "mod": [
+    "BannerBearer",
+    "CrystalBurrower",
+    "GeodeGolem",
+    "GorgonBust",
+    "GraniteSentinel",
+    "GraniteWisp",
+    "Hoplite",
+    "LanceCharger",
+    "MarblePillar",
+    "Monolith",
+    "SonarBat",
+    "SquireRecruit"
+   ],
+   "vanilla": [
+    "ArmoredSkeleton",
+    "GiantBat",
+    "RockGolem",
+    "SkeletonArcher"
+   ],
+   "minibosses": [
+    "GraniteColossus",
+    "MarbleMedusa"
+   ]
+  },
+  "Refractor": {
+   "theme": "Hallow",
+   "mod": [
+    "LensSprite",
+    "Lightbearer",
+    "MirrorUnicorn",
+    "PixieMote",
+    "PixieSwarm",
+    "PrismCrawler",
+    "Refractling"
+   ],
+   "vanilla": [
+    "ChaosElemental",
+    "EnchantedSword",
+    "Gastropod",
+    "IlluminantBat",
+    "IlluminantSlime",
+    "Pixie",
+    "Unicorn"
+   ],
+   "minibosses": [
+    "CrystalHydra"
+   ]
+  },
+  "QueenSlime": {
+   "theme": "Hallow",
+   "mod": [
+    "CrystalWinglet",
+    "Lightbearer",
+    "MirrorUnicorn",
+    "PixieMote",
+    "PixieSwarm",
+    "PrismaticSlime"
+   ],
+   "vanilla": [
+    "ChaosElemental",
+    "EnchantedSword",
+    "Gastropod",
+    "IlluminantBat",
+    "IlluminantSlime",
+    "Pixie",
+    "Unicorn"
+   ],
+   "minibosses": [
+    "CrystalHydra"
+   ]
+  },
+  "Twins": {
+   "theme": "Forest",
+   "mod": [
+    "BloodShaman",
+    "FlameSentinel",
+    "Gnatcloud",
+    "GoreFuse",
+    "LaserSentinel",
+    "MechHound",
+    "Nightmare",
+    "OverseerUnit",
+    "RocketDrone",
+    "Sapwalker",
+    "ShadeSniper",
+    "SoulThief",
+    "Squirrelthief",
+    "VampireBat"
+   ],
+   "vanilla": [
+    "Pixie",
+    "PossessedArmor",
+    "Werewolf",
+    "Wraith"
+   ],
+   "minibosses": [
+    "NightSovereign",
+    "Thornmother"
+   ]
+  },
+  "Clockwork": {
+   "theme": "Forest",
+   "mod": [
+    "BloodShaman",
+    "Cogling",
+    "Gnatcloud",
+    "GoreFuse",
+    "MechHound",
+    "Nightmare",
+    "OverseerUnit",
+    "RocketDrone",
+    "Sapwalker",
+    "ShadeSniper",
+    "SoulThief",
+    "SpringHopper",
+    "Squirrelthief",
+    "TickTurret",
+    "VampireBat"
+   ],
+   "vanilla": [
+    "Pixie",
+    "PossessedArmor",
+    "Werewolf",
+    "Wraith"
+   ],
+   "minibosses": [
+    "NightSovereign",
+    "Thornmother"
+   ]
+  },
+  "Rimeheart": {
+   "theme": "Snow",
+   "mod": [
+    "BlizzardElemental",
+    "FrostbiteWolf",
+    "FrozenSentinel",
+    "GlacierGolem",
+    "IcicleBat",
+    "YetiStomper"
+   ],
+   "vanilla": [
+    "ArmoredViking",
+    "IceElemental",
+    "IceTortoise",
+    "IcyMerman",
+    "Wolf"
+   ],
+   "minibosses": [
+    "GlacialTitan"
+   ]
+  },
+  "Destroyer": {
+   "theme": "Forest",
+   "mod": [
+    "BloodShaman",
+    "Gnatcloud",
+    "GoreFuse",
+    "MechHound",
+    "Nightmare",
+    "OverseerUnit",
+    "ProbeSwarmer",
+    "RocketDrone",
+    "Sapwalker",
+    "SegmentCrawler",
+    "ShadeSniper",
+    "SoulThief",
+    "Squirrelthief",
+    "VampireBat"
+   ],
+   "vanilla": [
+    "Pixie",
+    "PossessedArmor",
+    "Werewolf",
+    "Wraith"
+   ],
+   "minibosses": [
+    "NightSovereign",
+    "Thornmother"
+   ]
+  },
+  "Prime": {
+   "theme": "Forest",
+   "mod": [
+    "BloodShaman",
+    "Gnatcloud",
+    "GoreFuse",
+    "MechHound",
+    "Nightmare",
+    "OverseerUnit",
+    "PrimeCannon",
+    "PrimeSaw",
+    "PrimeVice",
+    "RocketDrone",
+    "Sapwalker",
+    "ShadeSniper",
+    "SoulThief",
+    "Squirrelthief",
+    "VampireBat"
+   ],
+   "vanilla": [
+    "Pixie",
+    "PossessedArmor",
+    "Werewolf",
+    "Wraith"
+   ],
+   "minibosses": [
+    "NightSovereign",
+    "Thornmother"
+   ]
+  },
+  "Plantera": {
+   "theme": "Jungle",
+   "mod": [
+    "HornetMatron",
+    "JungleMaw",
+    "Mantrap",
+    "SporeTendril",
+    "Stinglet",
+    "VineStrangler"
+   ],
+   "vanilla": [
+    "AngryTrapper",
+    "Derpling",
+    "GiantFlyingFox",
+    "GiantTortoise",
+    "MossHornet"
+   ],
+   "minibosses": [
+    "JungleBehemoth"
+   ]
+  },
+  "Archivist": {
+   "theme": "Dungeon",
+   "mod": [
+    "Bookwing",
+    "EctoWisp",
+    "InkScribe",
+    "MarginGhoul",
+    "NecromancerAdept",
+    "SpectralPaladin"
+   ],
+   "vanilla": [
+    "BlueArmoredBones",
+    "DungeonSpirit",
+    "GiantCursedSkull",
+    "Necromancer",
+    "RaggedCaster",
+    "RustyArmoredBonesAxe",
+    "SkeletonSniper",
+    "TacticalSkeleton"
+   ],
+   "minibosses": [
+    "LichLord"
+   ]
+  },
+  "Heartbloom": {
+   "theme": "Jungle",
+   "mod": [
+    "BloomGuard",
+    "HornetMatron",
+    "Mantrap",
+    "PetalSprite",
+    "PollenPuffer",
+    "Stinglet",
+    "VineStrangler"
+   ],
+   "vanilla": [
+    "AngryTrapper",
+    "Derpling",
+    "GiantFlyingFox",
+    "GiantTortoise",
+    "MossHornet"
+   ],
+   "minibosses": [
+    "JungleBehemoth"
+   ]
+  },
+  "Golem": {
+   "theme": "Temple",
+   "mod": [
+    "LihzahrdSniper",
+    "SunTotem",
+    "SunstoneSentry",
+    "TempleFist",
+    "TrapGolem"
+   ],
+   "vanilla": [
+    "FlyingSnake",
+    "Lihzahrd",
+    "LihzahrdCrawler"
+   ],
+   "minibosses": [
+    "SunIdol"
+   ]
+  },
+  "Sovereign": {
+   "theme": "Desert",
+   "mod": [
+    "AntlionPit",
+    "CurseBearer",
+    "GhoulRaider",
+    "SandstormDjinn",
+    "SunDisk",
+    "TombWarden"
+   ],
+   "vanilla": [
+    "DesertBeast",
+    "DesertDjinn",
+    "DesertGhoul",
+    "DesertScorpionWalk",
+    "Mummy"
+   ],
+   "minibosses": [
+    "DjinnSultan"
+   ]
+  },
+  "Herald": {
+   "theme": "Space",
+   "mod": [
+    "CometRunner",
+    "Constellate",
+    "SkySentinel",
+    "StarfallAcolyte",
+    "WyvernHatchling"
+   ],
+   "vanilla": [
+    "Harpy",
+    "WyvernHead"
+   ],
+   "minibosses": [
+    "SkyTyrant"
+   ]
+  },
+  "Fishron": {
+   "theme": "Ocean",
+   "mod": [
+    "AbyssalAngler",
+    "BubbleBomber",
+    "Puddlejumper",
+    "Rainwraith",
+    "Stormcrow",
+    "TidalWraith",
+    "TyphoonSpawn"
+   ],
+   "vanilla": [
+    "Crab",
+    "SeaSnail"
+   ],
+   "minibosses": [
+    "LeviathanCalf",
+    "StormHerald"
+   ]
+  },
+  "Empress": {
+   "theme": "Hallow",
+   "mod": [
+    "BloodShaman",
+    "DawnDancer",
+    "GoreFuse",
+    "Lightbearer",
+    "MirrorUnicorn",
+    "PixieMote",
+    "PixieSwarm",
+    "RainbowSylph",
+    "VampireBat"
+   ],
+   "vanilla": [
+    "ChaosElemental",
+    "EnchantedSword",
+    "Gastropod",
+    "IlluminantBat",
+    "IlluminantSlime",
+    "Pixie",
+    "Unicorn"
+   ],
+   "minibosses": [
+    "CrystalHydra"
+   ]
+  },
+  "Cultist": {
+   "theme": "Dungeon",
+   "mod": [
+    "BloodShaman",
+    "EctoWisp",
+    "GoreFuse",
+    "LunarDevotee",
+    "NebulaLeech",
+    "NecromancerAdept",
+    "SpectralPaladin",
+    "StarbornTitan",
+    "VampireBat",
+    "VortexSniper"
+   ],
+   "vanilla": [
+    "BlueArmoredBones",
+    "CultistArcherBlue",
+    "CultistDevote",
+    "DungeonSpirit",
+    "GiantCursedSkull",
+    "Necromancer",
+    "RaggedCaster",
+    "RustyArmoredBonesAxe",
+    "SkeletonSniper",
+    "TacticalSkeleton"
+   ],
+   "minibosses": [
+    "CelestialTitan",
+    "LichLord"
+   ]
+  },
+  "Penumbra": {
+   "theme": "Forest",
+   "mod": [
+    "BloodShaman",
+    "CoronaWisp",
+    "DuskStalker",
+    "Gnatcloud",
+    "GoreFuse",
+    "NebulaLeech",
+    "Nightmare",
+    "Sapwalker",
+    "ShadeSniper",
+    "ShadowReaper",
+    "SoulThief",
+    "Squirrelthief",
+    "StarbornTitan",
+    "SwampStalker",
+    "UmbraBat",
+    "UmbralMirror",
+    "VampireBat",
+    "VortexSniper"
+   ],
+   "vanilla": [
+    "Eyezor",
+    "Frankenstein",
+    "Pixie",
+    "PossessedArmor",
+    "Reaper",
+    "SwampThing",
+    "ThePossessed",
+    "Vampire",
+    "Werewolf",
+    "Wraith"
+   ],
+   "minibosses": [
+    "CelestialTitan",
+    "EclipseReaper",
+    "NightSovereign",
+    "Thornmother"
+   ]
+  },
+  "Cartographer": {
+   "theme": "Forest",
+   "mod": [
+    "CompassDrone",
+    "Gnatcloud",
+    "Mapwraith",
+    "NebulaLeech",
+    "Nightmare",
+    "Sapwalker",
+    "ShadeSniper",
+    "SoulThief",
+    "Squirrelthief",
+    "StarbornTitan",
+    "Surveyor",
+    "VortexSniper"
+   ],
+   "vanilla": [
+    "NebulaSoldier",
+    "Pixie",
+    "PossessedArmor",
+    "SolarSolenian",
+    "StardustSoldier",
+    "VortexSoldier",
+    "Werewolf",
+    "Wraith"
+   ],
+   "minibosses": [
+    "CelestialTitan",
+    "NightSovereign",
+    "Thornmother"
+   ]
+  },
+  "MoonLord": {
+   "theme": "Forest",
+   "mod": [
+    "BloodShaman",
+    "Gnatcloud",
+    "GoreFuse",
+    "LunarHand",
+    "MoonEye",
+    "NebulaLeech",
+    "Nightmare",
+    "Sapwalker",
+    "ShadeSniper",
+    "SoulThief",
+    "Squirrelthief",
+    "StarbornTitan",
+    "VampireBat",
+    "VortexSniper"
+   ],
+   "vanilla": [
+    "NebulaBrain",
+    "NebulaSoldier",
+    "Pixie",
+    "PossessedArmor",
+    "SolarDrakomire",
+    "SolarSolenian",
+    "StardustSoldier",
+    "VortexHornet",
+    "VortexSoldier",
+    "Werewolf",
+    "Wraith"
+   ],
+   "minibosses": [
+    "CelestialTitan",
+    "NightSovereign",
+    "Thornmother"
+   ]
+  },
+  "Mimesis": {
+   "theme": "Forest",
+   "mod": [
+    "BloodShaman",
+    "EchoMask",
+    "Gnatcloud",
+    "GoreFuse",
+    "Mimicling",
+    "MirrorStalker",
+    "NebulaLeech",
+    "Nightmare",
+    "Sapwalker",
+    "ShadeSniper",
+    "SolarFuse",
+    "SoulThief",
+    "Squirrelthief",
+    "StarbornTitan",
+    "StardustMote",
+    "StardustWeaver",
+    "VampireBat",
+    "VortexSniper"
+   ],
+   "vanilla": [
+    "NebulaBrain",
+    "NebulaSoldier",
+    "Pixie",
+    "PossessedArmor",
+    "SolarDrakomire",
+    "SolarSolenian",
+    "StardustSoldier",
+    "VortexHornet",
+    "VortexSoldier",
+    "Werewolf",
+    "Wraith"
+   ],
+   "minibosses": [
+    "CelestialTitan",
+    "NightSovereign",
+    "Thornmother",
+    "VoidLeviathan"
+   ]
+  },
+  "Original": {
+   "theme": "Forest",
+   "mod": [
+    "BloodShaman",
+    "FirstbornKnight",
+    "GenesisEye",
+    "Gnatcloud",
+    "GoreFuse",
+    "NebulaLeech",
+    "Nightmare",
+    "PrimalShard",
+    "Sapwalker",
+    "ShadeSniper",
+    "SolarFuse",
+    "SoulThief",
+    "Squirrelthief",
+    "StarbornTitan",
+    "StardustMote",
+    "StardustWeaver",
+    "VampireBat",
+    "VortexSniper"
+   ],
+   "vanilla": [
+    "NebulaBrain",
+    "NebulaSoldier",
+    "Pixie",
+    "PossessedArmor",
+    "SolarDrakomire",
+    "SolarSolenian",
+    "StardustSoldier",
+    "VortexHornet",
+    "VortexSoldier",
+    "Werewolf",
+    "Wraith"
+   ],
+   "minibosses": [
+    "CelestialTitan",
+    "NightSovereign",
+    "Thornmother",
+    "VoidLeviathan"
+   ]
+  },
+  "Unwritten": {
+   "theme": "Forest",
+   "mod": [
+    "BlankScribe",
+    "BloodShaman",
+    "Gnatcloud",
+    "GoreFuse",
+    "HymnChorister",
+    "NebulaLeech",
+    "Nightmare",
+    "Sapwalker",
+    "ShadeSniper",
+    "SolarFuse",
+    "SoulThief",
+    "Squirrelthief",
+    "StarbornTitan",
+    "StardustMote",
+    "StardustWeaver",
+    "Unseen",
+    "VampireBat",
+    "VortexSniper"
+   ],
+   "vanilla": [
+    "NebulaBrain",
+    "NebulaSoldier",
+    "Pixie",
+    "PossessedArmor",
+    "SolarDrakomire",
+    "SolarSolenian",
+    "StardustSoldier",
+    "VortexHornet",
+    "VortexSoldier",
+    "Werewolf",
+    "Wraith"
+   ],
+   "minibosses": [
+    "CelestialTitan",
+    "NightSovereign",
+    "Thornmother",
+    "VoidLeviathan"
+   ]
+  }
+ }
+}

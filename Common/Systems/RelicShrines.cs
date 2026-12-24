@@ -31,6 +31,7 @@ namespace NotOriginal.Common.Systems
 		}
 
 		public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight) {
+			if (Roguelike.RunSystem.CreateNext) return; // roguelike worlds have no shrines
 			int i = tasks.FindIndex(t => t.Name.Equals("Final Cleanup"));
 			tasks.Insert(i >= 0 ? i : tasks.Count, new PassLegacy("Land of Original: Relic Shrines", (progress, config) => {
 				progress.Message = "Hiding the Relics";
@@ -44,7 +45,7 @@ namespace NotOriginal.Common.Systems
 
 		public override void PostUpdateWorld() {
 			// Older worlds: build the shrines once, on the first tick after loading.
-			if (!placed && Main.netMode != NetmodeID.MultiplayerClient) {
+			if (!placed && !Roguelike.RunSystem.Active && Main.netMode != NetmodeID.MultiplayerClient) {
 				BuildAll(true);
 			}
 		}

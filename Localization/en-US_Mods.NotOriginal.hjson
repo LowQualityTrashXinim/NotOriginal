@@ -10160,6 +10160,15 @@ Items: {
 			[+] Kills heal 3 life
 			'''
 	}
+
+	DescentSigil: {
+		DisplayName: Descent Sigil
+		Tooltip:
+			'''
+			Rebuilds the world one depth deeper and takes you to its entrance
+			Anything left on the ground is lost, so pick up your loot first
+			'''
+	}
 }
 
 NPCs: {
@@ -11290,6 +11299,10 @@ NPCs: {
 	VoidLeviathan: {
 		DisplayName: Void Leviathan
 	}
+
+	WanderingPeddler: {
+		DisplayName: Wandering Peddler
+	}
 }
 
 Projectiles: {
@@ -12411,6 +12424,10 @@ Tiles: {
 	RelicAltar: {
 		MapEntry: Relic Altar
 	}
+
+	BossSeal: {
+		MapEntry: Boss Seal
+	}
 }
 
 Bestiary: {
@@ -13341,4 +13358,33 @@ Elite: {
 	TurnedOff: The Trials end. Enemies return to normal.
 	StateOn: The Trials are ON for this character
 	StateOff: The Trials are off for this character
+}
+
+Roguelike: {
+	Generating: Digging the first depth
+	DepthStart: Depth {0} of {1}: {2} waits in the boss room.
+	UseSigil: The boss of this depth is down. Use the Descent Sigil to go deeper.
+	Died: You fell at depth {0}. Everything you carried is lost; the run starts over.
+	BossDown: The boss is defeated! The seal opens. Use the Descent Sigil when you are ready to go deeper.
+	RunWon: The Unwritten is defeated. The run is won! The Descent Sigil starts a new run, and you keep your gear.
+	NoCrafting: Not in a roguelike run
+	NewRun: Starts a new run at depth 0 (you keep your gear)
+	NextDepth: Next: depth {0}, {1}
+	ToggleOn: Roguelike Run: ON
+	ToggleOff: Roguelike Run: off
+	ToggleTooltip:
+		'''
+		Land of Original: make this world a roguelike run.
+		The world is a dungeon of rooms with one boss room. Beat the boss to go a depth deeper; there is a depth for every boss.
+		No crafting, mining or building. Chests and a shop hold loot for the next boss.
+		Dying loses everything you carry and starts the run over at depth 0.
+		'''
+	Hud: Depth {0}/{1}  {2}  {3}
+	State.Waiting: (boss room ahead)
+	State.Fighting: (fighting)
+	State.Defeated: (cleared: use the Descent Sigil)
+	Peddler.Chat1: Coins are coins, wherever they come from. Take a look.
+	Peddler.Chat2: I've walked these halls longer than the walls have stood. Buy something before they move again.
+	Peddler.Chat3: One of each, no restocks. If you want it, take it now.
+	Peddler.Chat4: The boss ahead won't wait forever. Neither will my stock.
 }
