@@ -157,6 +157,9 @@ namespace NotOriginal.Common.Roguelike
 			int ammoType = weapon > 0 ? AmmoFor(weapon, tier, rand) : 0;
 			if (ammoType > 0) items.Add((ammoType, Stack(RunDatabase.AmmoStack, rand)));
 			items.Add((ArmorOrAccessory(tier, rand), 1));
+			// Max life and mana only come from chests in a run (no world to dig crystals out of).
+			items.Add((tier >= RunDatabase.ChestLifeFruitFromTier ? ItemID.LifeFruit : ItemID.LifeCrystal, RunDatabase.ChestLifeCrystals));
+			items.Add((ItemID.ManaCrystal, RunDatabase.ChestManaCrystals));
 
 			int slot = 0;
 			foreach (var (type, stack) in items) {

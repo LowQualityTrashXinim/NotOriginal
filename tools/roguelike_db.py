@@ -106,6 +106,7 @@ def main():
     w('\t\tpublic static readonly int[] ManaPotions = { ' + ', '.join('ItemID.' + x for x in p['mana']) + ' };')
     c = loot['chest']
     w(f'\t\tpublic static readonly int[] HealStack = {{ {c["healStack"][0]}, {c["healStack"][1]} }}, ManaStack = {{ {c["manaStack"][0]}, {c["manaStack"][1]} }}, BuffStack = {{ {c["buffStack"][0]}, {c["buffStack"][1]} }}, AmmoStack = {{ {c["ammoStack"][0]}, {c["ammoStack"][1]} }};')
+    w(f'\t\tpublic const int ChestLifeCrystals = {c["lifeCrystals"]}, ChestLifeFruitFromTier = {c["lifeFruitFromTier"]}, ChestManaCrystals = {c["manaCrystals"]};')
     sh = loot['shop']
     w(f'\t\tpublic const int ShopWeapons = {sh["weapons"]}, ShopArmorOrAccessory = {sh["armorOrAccessory"]}, ShopCards = {sh["cards"]}, ShopPotions = {sh["potions"]}, EmpowermentGoldPerTier = {sh["empowermentGoldPerTier"]};')
     w(f'\t\tpublic const float EmpowermentChance = {sh["empowermentChance"]}f;')

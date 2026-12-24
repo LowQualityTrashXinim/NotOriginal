@@ -189,11 +189,12 @@ namespace NotOriginal.Common.Roguelike
 		public static readonly int[] HealPotions = { ItemID.LesserHealingPotion, ItemID.HealingPotion, ItemID.GreaterHealingPotion, ItemID.SuperHealingPotion };
 		public static readonly int[] ManaPotions = { ItemID.LesserManaPotion, ItemID.ManaPotion, ItemID.GreaterManaPotion, ItemID.SuperManaPotion };
 		public static readonly int[] HealStack = { 3, 5 }, ManaStack = { 3, 5 }, BuffStack = { 1, 2 }, AmmoStack = { 150, 250 };
+		public const int ChestLifeCrystals = 1, ChestLifeFruitFromTier = 5, ChestManaCrystals = 1;
 		public const int ShopWeapons = 1, ShopArmorOrAccessory = 2, ShopCards = 1, ShopPotions = 3, EmpowermentGoldPerTier = 15;
 		public const float EmpowermentChance = 0.12f;
 		public static readonly int[] EmpowermentGold = { 40, 90, 180 };
 		public static readonly float[] MinGoldPerTier = { 0.5f, 1f, 2f, 3f, 5f, 7f, 10f, 14f, 18f, 25f };
-		public const int RewardLifeCrystals = 2, RewardLifeFruit = 2, RewardManaCrystals = 1, RewardMaxLife = 500, RewardMaxMana = 200;
+		public const int RewardLifeCrystals = 0, RewardLifeFruit = 0, RewardManaCrystals = 0, RewardMaxLife = 500, RewardMaxMana = 200;
 		public const int StartingHook = ItemID.GrapplingHook;
 		public static readonly (int item, int stack)[] StartingKit = { (ItemID.CopperShortsword, 1), (ItemID.WoodenBow, 1), (ItemID.WoodenArrow, 100), (ItemID.WandofSparking, 1), (ItemID.LesserHealingPotion, 5) };
 

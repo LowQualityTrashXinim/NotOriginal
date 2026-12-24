@@ -61,8 +61,8 @@ on the opposite side. Enemies: normal pool + minibosses.
 
 ## Loot tiers
 
-Each chest: healing potions, mana potions, 1 spell card, the tier's buff potions, 1 weapon (plus ammo if it uses any) and an
-armor piece or accessory. Potion weights are Lesser/normal/Greater/Super (Lesser always the most common, Super the rarest),
+Each chest: healing potions, mana potions, 1 spell card, the tier's buff potions, 1 weapon (plus ammo if it uses any), an
+armor piece or accessory, a Life Crystal (Life Fruit from tier 5 on) and a Mana Crystal. Potion weights are Lesser/normal/Greater/Super (Lesser always the most common, Super the rarest),
 the same for healing and mana. Card weights are card rarity 0/1/2/3. Weapon, armor and accessory pools are built at load
 time from every item in the game (vanilla, this mod, other mods) by rarity.
 

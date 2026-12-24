@@ -286,9 +286,9 @@ namespace NotOriginal.Common.Roguelike
 			foreach (Player p in Main.ActivePlayers) {
 				var source = p.GetSource_Misc("Roguelike");
 				p.QuickSpawnItem(source, ModContent.ItemType<DescentSigil>());
-				if (!Main.hardMode && p.statLifeMax < 400) p.QuickSpawnItem(source, ItemID.LifeCrystal, RunDatabase.RewardLifeCrystals);
-				if (NPC.downedMechBossAny && p.statLifeMax >= 400 && p.statLifeMax < RunDatabase.RewardMaxLife) p.QuickSpawnItem(source, ItemID.LifeFruit, RunDatabase.RewardLifeFruit);
-				if (p.statManaMax < RunDatabase.RewardMaxMana) p.QuickSpawnItem(source, ItemID.ManaCrystal, RunDatabase.RewardManaCrystals);
+				if (RunDatabase.RewardLifeCrystals > 0 && !Main.hardMode && p.statLifeMax < 400) p.QuickSpawnItem(source, ItemID.LifeCrystal, RunDatabase.RewardLifeCrystals);
+				if (RunDatabase.RewardLifeFruit > 0 && NPC.downedMechBossAny && p.statLifeMax >= 400 && p.statLifeMax < RunDatabase.RewardMaxLife) p.QuickSpawnItem(source, ItemID.LifeFruit, RunDatabase.RewardLifeFruit);
+				if (RunDatabase.RewardManaCrystals > 0 && p.statManaMax < RunDatabase.RewardMaxMana) p.QuickSpawnItem(source, ItemID.ManaCrystal, RunDatabase.RewardManaCrystals);
 			}
 			string key = Won ? "Mods.NotOriginal.Roguelike.RunWon" : "Mods.NotOriginal.Roguelike.BossDown";
 			if (Main.netMode == NetmodeID.Server) ChatHelper.BroadcastChatMessage(NetworkText.FromKey(key), new Color(255, 220, 120));
