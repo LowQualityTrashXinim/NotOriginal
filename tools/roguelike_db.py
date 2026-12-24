@@ -113,6 +113,7 @@ def main():
     w('\t\tpublic static readonly float[] MinGoldPerTier = { ' + ', '.join(f'{x}f' for x in sh['minGoldPerTier']) + ' };')
     br = loot['bossReward']
     w(f'\t\tpublic const int RewardLifeCrystals = {br["lifeCrystalsBeforeHardmode"]}, RewardLifeFruit = {br["lifeFruitAfterMech"]}, RewardManaCrystals = {br["manaCrystals"]}, RewardMaxLife = {br["maxLife"]}, RewardMaxMana = {br["maxMana"]};')
+    w(f'\t\tpublic const int StartingHook = ItemID.{loot["startingHook"]};')
     w('\t\tpublic static readonly (int item, int stack)[] StartingKit = { ' + ', '.join(item(x) for x in loot['startingKit']) + ' };')
     w('')
     # rooms

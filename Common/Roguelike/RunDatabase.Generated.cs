@@ -194,6 +194,7 @@ namespace NotOriginal.Common.Roguelike
 		public static readonly int[] EmpowermentGold = { 40, 90, 180 };
 		public static readonly float[] MinGoldPerTier = { 0.5f, 1f, 2f, 3f, 5f, 7f, 10f, 14f, 18f, 25f };
 		public const int RewardLifeCrystals = 2, RewardLifeFruit = 2, RewardManaCrystals = 1, RewardMaxLife = 500, RewardMaxMana = 200;
+		public const int StartingHook = ItemID.GrapplingHook;
 		public static readonly (int item, int stack)[] StartingKit = { (ItemID.CopperShortsword, 1), (ItemID.WoodenBow, 1), (ItemID.WoodenArrow, 100), (ItemID.WandofSparking, 1), (ItemID.LesserHealingPotion, 5) };
 
 		public const int RoomWidth = 48, RoomHeight = 28, RoomWall = 4;

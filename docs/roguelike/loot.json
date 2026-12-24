@@ -1,5 +1,5 @@
 {
- "_doc": "Loot by tier (bosses.json says which tier a depth uses). rarity: item rarity range for weapons, armor and accessories. card: weights for spell card rarity 0-3. heal: weights for Lesser/normal/Greater/Super potions, used for both healing and mana potions (Lesser is always the most common). buffs: how many combat buff potions a chest gets [min,max]. shopPrice: shop price multiplier. buffPotions: the combat potion pool with the first tier each can appear at (vanilla ItemID names, or Mod:ClassName for this mod's potions). Each chest: healing potions, mana potions, 1 card, buffs, 1 weapon (plus ammo if it needs any), and an armor piece or an accessory.",
+ "_doc": "Loot by tier (bosses.json says which tier a depth uses). rarity: item rarity range for weapons, armor and accessories. card: weights for spell card rarity 0-3. heal: weights for Lesser/normal/Greater/Super potions, used for both healing and mana potions (Lesser is always the most common). buffs: how many combat buff potions a chest gets [min,max]. shopPrice: shop price multiplier. buffPotions: the combat potion pool with the first tier each can appear at (vanilla ItemID names, or Mod:ClassName for this mod's potions). Each chest: healing potions, mana potions, 1 card, buffs, 1 weapon (plus ammo if it needs any), and an armor piece or an accessory. startingHook: put in the hook slot after a death, and when a character enters a run without any hook.",
  "tiers": [
   {
    "tier": 0,
@@ -570,5 +570,6 @@
   "WoodenArrow:100",
   "WandofSparking",
   "LesserHealingPotion:5"
- ]
+ ],
+ "startingHook": "GrapplingHook"
 }

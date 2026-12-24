@@ -20,6 +20,7 @@ namespace NotOriginal.Common.Roguelike
 
 		public override void OnEnterWorld() {
 			if (!RunSystem.Active) return;
+			EnsureHook();
 			string boss = Lang.GetNPCNameValue(RunSystem.Boss.Npc.Type);
 			Main.NewText(Language.GetTextValue("Mods.NotOriginal.Roguelike.DepthStart", RunSystem.Depth, RunDatabase.LastDepth, boss), 220, 180, 255);
 			if (RunSystem.State == RunSystem.BossState.Defeated) Main.NewText(Language.GetTextValue("Mods.NotOriginal.Roguelike.UseSigil"), 255, 220, 120);
@@ -75,8 +76,18 @@ namespace NotOriginal.Common.Roguelike
 			foreach (var (item, stack) in RunDatabase.StartingKit) Give(item, stack);
 			Give(RunLoot.Card(0, new UnifiedRandom(Main.rand.Next())), 1);
 			Give(ModContent.ItemType<OmenOfTrials>(), 1);
+			EnsureHook();
 			Player.statLife = Player.statLifeMax;
 			Player.statMana = Player.statManaMax;
+		}
+
+		/// <summary>Chests and side rooms need a hook to reach: give one (in the hook slot) to anyone in a run without one.</summary>
+		void EnsureHook() {
+			if (!Player.miscEquips[4].IsAir) return;
+			foreach (Item i in Player.inventory) {
+				if (!i.IsAir && i.shoot > ProjectileID.None && Main.projHook[i.shoot]) return;
+			}
+			Player.miscEquips[4] = new Item(RunDatabase.StartingHook);
 		}
 
 		public override void PostBuyItem(NPC vendor, Item[] shopInventory, Item item) {
