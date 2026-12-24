@@ -85,4 +85,6 @@ each once. With a 12% chance it also has an Empowerment, for
 40/90/180 gold by cost plus
 15 gold per tier.
 
+Runes are sold only by the shop, never found in chests: 2 per depth, up to rune tier 1/1/2/2/3/3/4/4/5/5 by loot tier, for 3/8/18/35/60 gold by rune tier (times the tier's shop multiplier). The Runebreaker Chisel is always for sale (50 silver) so you can swap runes.
+
 The buff potion pool holds the vanilla combat potions and flasks plus this mod's 40 combat potions (`Mod:ClassName` entries in `buffPotions`, each with the first tier it can appear at).

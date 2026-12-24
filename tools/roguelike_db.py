@@ -110,6 +110,9 @@ def main():
     sh = loot['shop']
     w(f'\t\tpublic const int ShopWeapons = {sh["weapons"]}, ShopArmorOrAccessory = {sh["armorOrAccessory"]}, ShopCards = {sh["cards"]}, ShopPotions = {sh["potions"]}, EmpowermentGoldPerTier = {sh["empowermentGoldPerTier"]};')
     w(f'\t\tpublic const float EmpowermentChance = {sh["empowermentChance"]}f;')
+    w(f'\t\tpublic const int ShopRunes = {sh["runes"]}, ChiselSilver = {sh["chiselSilver"]};')
+    w('\t\tpublic static readonly int[] RuneGold = { ' + ', '.join(map(str, sh['runeGold'])) + ' };')
+    w('\t\tpublic static readonly int[] RuneMaxTier = { ' + ', '.join(map(str, sh['runeMaxTier'])) + ' };')
     w('\t\tpublic static readonly int[] EmpowermentGold = { ' + ', '.join(map(str, sh['empowermentGold'])) + ' };')
     w('\t\tpublic static readonly float[] MinGoldPerTier = { ' + ', '.join(f'{x}f' for x in sh['minGoldPerTier']) + ' };')
     br = loot['bossReward']

@@ -21,6 +21,7 @@ namespace NotOriginal.Common.Roguelike
 		static List<int>[] weapons, armor, accessories;
 		static List<int>[] cards;
 		static List<int>[] empowerments;
+		static List<int>[] runes;
 		static Dictionary<int, List<int>> ammo;
 
 		const int Rarities = 12;
@@ -32,6 +33,7 @@ namespace NotOriginal.Common.Roguelike
 			accessories = NewBuckets(Rarities);
 			cards = NewBuckets(4);
 			empowerments = NewBuckets(4);
+			runes = NewBuckets(6);
 			ammo = new Dictionary<int, List<int>>();
 			for (int type = 1; type < ItemLoader.ItemCount; type++) {
 				if (!ContentSamples.ItemsByType.TryGetValue(type, out Item item) || item.IsAir) continue;
@@ -42,6 +44,10 @@ namespace NotOriginal.Common.Roguelike
 				}
 				if (item.ModItem is Empowerment emp) {
 					empowerments[Math.Clamp(emp.Cost, 1, 3)].Add(type);
+					continue;
+				}
+				if (item.ModItem is Rune rune) {
+					runes[Math.Clamp(rune.Tier, 1, 5)].Add(type);
 					continue;
 				}
 				if (item.ModItem is RelicWeapon || item.ModItem?.GetType().Namespace?.Contains("Roguelike") == true) continue;
@@ -136,6 +142,15 @@ namespace NotOriginal.Common.Roguelike
 			return ItemID.None;
 		}
 
+		/// <summary>A rune for the shop: any rune up to the tier the depth allows (runes never appear in chests).</summary>
+		public static int RuneFor(int tier, UnifiedRandom rand) {
+			Build();
+			int max = RunDatabase.RuneMaxTier[Math.Clamp(tier, 0, RunDatabase.RuneMaxTier.Length - 1)];
+			var pool = new List<int>();
+			for (int t = 1; t <= max; t++) pool.AddRange(runes[t]);
+			return pool.Count == 0 ? ItemID.None : pool[rand.Next(pool.Count)];
+		}
+
 		static int Stack(int[] range, UnifiedRandom rand) => rand.Next(range[0], range[1] + 1);
 
 		/// <summary>
@@ -198,6 +213,14 @@ namespace NotOriginal.Common.Roguelike
 				int p = roll == 0 ? HealPotion(tier, rand) : roll == 1 ? ManaPotion(tier, rand) : BuffPotion(tier, rand);
 				Add(p, true, Math.Max(ContentSamples.ItemsByType[p].value * 2, Item.silver * 50));
 			}
+			for (int i = 0; i < RunDatabase.ShopRunes; i++) {
+				int r = RuneFor(tier, rand);
+				if (r <= 0 || stock.Exists(e => e.Type == r)) continue;
+				int rt = Math.Clamp(((Rune)ContentSamples.ItemsByType[r].ModItem).Tier, 1, 5);
+				Add(r, true, (int)(RunDatabase.RuneGold[rt - 1] * Item.gold * RunDatabase.Tiers[tier].ShopPrice));
+			}
+			// The chisel lets you swap runes; always for sale, never sold out.
+			Add(ModContent.ItemType<Content.Items.Runes.RunebreakerChisel>(), false, RunDatabase.ChiselSilver * Item.silver);
 			if (rand.NextFloat() < RunDatabase.EmpowermentChance) {
 				int e = Empowerment(tier, rand);
 				if (e > 0) {

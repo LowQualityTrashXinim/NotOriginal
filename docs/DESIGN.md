@@ -1358,7 +1358,7 @@ A world option. On the world creation screen, the **Roguelike Run** switch (top 
 - **Rules:** all recipes get a "not in a roguelike run" condition; dungeon tiles and walls can't be mined, hammered, blown up or built on (torches can be placed; torches, pots and plants can be broken); no events, invasions, meteors, Hardmode stripes or Celestial Pillars; no Dungeon Guardian. Biome gates are off. Relic shrines, abandoned structures and the extra spell cards in world chests are skipped.
 - **Enemies:** `EditSpawnPool` is replaced with the depth's pool from `enemies.json` (boss-themed and biome enemies from this mod, vanilla enemies of the theme), minibosses at 3%. No spawns in the spawn room, the shop or during a boss fight. Elites still work if the Trials are on.
 - **Chests** (`RunLoot`): healing and mana potions, 1 card, 1-3 combat buff potions, 1 weapon (and ammo), an armor piece or accessory, a Life Crystal (Life Fruit from tier 5) and a Mana Crystal, from the loot tier of the boss you are about to fight.
-- **Shop:** the **Wandering Peddler** (`Content/NPCs/Roguelike`) stands in the shop room and sells the depth's stock; bought items are gone (`buyOnce` plus `PostBuyItem`). Rare Empowerments at a high price.
+- **Shop:** the **Wandering Peddler** (v0.21.1: also 2 runes per depth, by tier, and the Runebreaker Chisel; runes are shop-only in runs, never in chests) (`Content/NPCs/Roguelike`) stands in the shop room and sells the depth's stock; bought items are gone (`buyOnce` plus `PostBuyItem`). Rare Empowerments at a high price.
 - **Multiplayer:** not supported yet; the in-place rebuild doesn't send the new world to clients.
 - Sprites: `tools/sprites/gen14_roguelike.py`.
 

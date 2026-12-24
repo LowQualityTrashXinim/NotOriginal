@@ -1,5 +1,5 @@
 {
- "_doc": "Loot by tier (bosses.json says which tier a depth uses). rarity: item rarity range for weapons, armor and accessories. card: weights for spell card rarity 0-3. heal: weights for Lesser/normal/Greater/Super potions, used for both healing and mana potions (Lesser is always the most common). buffs: how many combat buff potions a chest gets [min,max]. shopPrice: shop price multiplier. buffPotions: the combat potion pool with the first tier each can appear at (vanilla ItemID names, or Mod:ClassName for this mod's potions). Each chest: healing potions, mana potions, 1 card, buffs, 1 weapon (plus ammo if it needs any), and an armor piece or an accessory. startingHook: put in the hook slot after a death, and when a character enters a run without any hook. Every chest also holds Life Crystals (Life Fruit from lifeFruitFromTier on) and Mana Crystals; bossReward counts are extra crystals from each boss (0 = none).",
+ "_doc": "Loot by tier (bosses.json says which tier a depth uses). rarity: item rarity range for weapons, armor and accessories. card: weights for spell card rarity 0-3. heal: weights for Lesser/normal/Greater/Super potions, used for both healing and mana potions (Lesser is always the most common). buffs: how many combat buff potions a chest gets [min,max]. shopPrice: shop price multiplier. buffPotions: the combat potion pool with the first tier each can appear at (vanilla ItemID names, or Mod:ClassName for this mod's potions). Each chest: healing potions, mana potions, 1 card, buffs, 1 weapon (plus ammo if it needs any), and an armor piece or an accessory. startingHook: put in the hook slot after a death, and when a character enters a run without any hook. Every chest also holds Life Crystals (Life Fruit from lifeFruitFromTier on) and Mana Crystals; bossReward counts are extra crystals from each boss (0 = none). Runes are sold only by the shop: shop.runes per depth, up to rune tier runeMaxTier[loot tier], priced runeGold[rune tier - 1] gold; the Runebreaker Chisel is always for sale (chiselSilver).",
  "tiers": [
   {
    "tier": 0,
@@ -558,7 +558,28 @@
    14,
    18,
    25
-  ]
+  ],
+  "runes": 2,
+  "runeGold": [
+   3,
+   8,
+   18,
+   35,
+   60
+  ],
+  "runeMaxTier": [
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5
+  ],
+  "chiselSilver": 50
  },
  "bossReward": {
   "lifeCrystalsBeforeHardmode": 0,

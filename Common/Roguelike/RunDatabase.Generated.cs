@@ -192,6 +192,9 @@ namespace NotOriginal.Common.Roguelike
 		public const int ChestLifeCrystals = 1, ChestLifeFruitFromTier = 5, ChestManaCrystals = 1;
 		public const int ShopWeapons = 1, ShopArmorOrAccessory = 2, ShopCards = 1, ShopPotions = 3, EmpowermentGoldPerTier = 15;
 		public const float EmpowermentChance = 0.12f;
+		public const int ShopRunes = 2, ChiselSilver = 50;
+		public static readonly int[] RuneGold = { 3, 8, 18, 35, 60 };
+		public static readonly int[] RuneMaxTier = { 1, 1, 2, 2, 3, 3, 4, 4, 5, 5 };
 		public static readonly int[] EmpowermentGold = { 40, 90, 180 };
 		public static readonly float[] MinGoldPerTier = { 0.5f, 1f, 2f, 3f, 5f, 7f, 10f, 14f, 18f, 25f };
 		public const int RewardLifeCrystals = 0, RewardLifeFruit = 0, RewardManaCrystals = 0, RewardMaxLife = 500, RewardMaxMana = 200;
