@@ -249,8 +249,8 @@
    "theme": "Jungle",
    "mod": [
     "Barbspitter",
+    "Combdrone",
     "HiveDrone",
-    "Hivedrone",
     "HoneyBrute",
     "HornetArcher",
     "Mossback",
@@ -375,7 +375,7 @@
    "theme": "Jungle",
    "mod": [
     "Barbspitter",
-    "Hivedrone",
+    "Combdrone",
     "HornetArcher",
     "MossGiantling",
     "Mossback",
@@ -810,8 +810,8 @@
     "Beetlelord",
     "LihzahrdSniper",
     "Lihzahrdsage",
+    "Solarchanter",
     "SunTotem",
-    "Sunpriest",
     "Sunscarab",
     "Sunshard",
     "SunstoneSentry",
@@ -833,8 +833,8 @@
    "mod": [
     "AntlionPit",
     "CurseBearer",
-    "Dustdevil",
     "GhoulRaider",
+    "Gritwhirl",
     "Mirageist",
     "SandstormDjinn",
     "Scarabite",

@@ -12147,9 +12147,6 @@ NPCs: {
 		DisplayName: Tomb Wisp
 	}
 
-	Hivedrone: {
-		DisplayName: Hive Drone
-	}
 
 	Mossback: {
 		DisplayName: Mossback
@@ -12259,13 +12256,7 @@ NPCs: {
 		DisplayName: Mirageist
 	}
 
-	Dustdevil: {
-		DisplayName: Dust Devil
-	}
 
-	Cursebearer: {
-		DisplayName: Cursebearer
-	}
 
 	Ichorspitter: {
 		DisplayName: Ichor Spitter
@@ -12339,9 +12330,6 @@ NPCs: {
 		DisplayName: Hexbinder
 	}
 
-	Sunpriest: {
-		DisplayName: Sun Priest
-	}
 
 	Templeguard: {
 		DisplayName: Temple Guard
@@ -12521,6 +12509,22 @@ NPCs: {
 
 	Mudslinger: {
 		DisplayName: Mudslinger
+	}
+
+	Combdrone: {
+		DisplayName: Comb Drone
+	}
+
+	Gritwhirl: {
+		DisplayName: Gritwhirl
+	}
+
+	Blightcarrier: {
+		DisplayName: Blightcarrier
+	}
+
+	Solarchanter: {
+		DisplayName: Solar Chanter
 	}
 }
 
@@ -14189,7 +14193,6 @@ Bestiary: {
 	Fossilhound: Bones from the old desert, stuck together with hardened sand.
 	Sandspitter: A burrowed antlion head that sprays sand in a fan.
 	Tombwisp: A spark of the old kings' gold. Sometimes it is not quite there.
-	Hivedrone: A hive worker that dives in straight lines.
 	Mossback: A turtle under a carpet of moss. Hurt it enough and it charges.
 	Barbspitter: A jungle bulb that spits thorns.
 	Rotgrub: A fat grub of the corruption. It bursts in a spray of rot.
@@ -14217,8 +14220,6 @@ Bestiary: {
 	Snowblind: It calls a row of hail down across your path.
 	Scarabite: A golden beetle with a venomous sting.
 	Mirageist: A heat-shimmer with a face. Half the time it is only a mirage.
-	Dustdevil: A spinning column of grit. Inside it you can barely see.
-	Cursebearer: It carries cursed flame in its chest and it spills out when it dies.
 	Ichorspitter: A pustule that spits ichor. Your armor softens where it lands.
 	Tidecaller: A drowned priest that raises small tides along the beach.
 	Stormgull: A seabird that brings a lightning strike with it.
@@ -14237,7 +14238,6 @@ Bestiary: {
 	Wraithknight: A knight who died in the dungeon and kept guarding it.
 	Soulcaller: It pulls spirits out of the walls and sends them after you.
 	Hexbinder: Inside its circle you cannot use items. Get out, or kill it fast.
-	Sunpriest: A lihzahrd priest that channels the sun through its staff.
 	Templeguard: The temple's door-keeper. It does not let anyone pass.
 	Eclipseye: An eye from the dark sun. It stares, then a beam follows.
 	Ghoulhound: A hound sewn together from the eclipse's leftovers.
@@ -14283,6 +14283,10 @@ Bestiary: {
 	Wraithmoth: A moth that flickers in and out of the shimmer.
 	Grimwarden: The graveyard's keeper. It does not like visitors.
 	Mudslinger: A pile of mud that throws mud. It is surprisingly accurate.
+	Combdrone: A hive worker that dives in straight lines.
+	Gritwhirl: A spinning column of grit. Inside it you can barely see.
+	Blightcarrier: It carries cursed flame in its chest and it spills out when it dies.
+	Solarchanter: A lihzahrd priest that channels the sun through its staff.
 }
 
 BossChecklist: {
