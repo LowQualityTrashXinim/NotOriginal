@@ -95,9 +95,11 @@ def main():
         w(f'\t\t\tnew LootTier {{ RarityMin = {t["rarity"][0]}, RarityMax = {t["rarity"][1]}, CardWeights = new[] {{ {", ".join(map(str, t["card"]))} }}, '
           f'PotionWeights = new[] {{ {h["Lesser"]}, {h["Normal"]}, {h["Greater"]}, {h["Super"]} }}, BuffMin = {t["buffs"][0]}, BuffMax = {t["buffs"][1]}, ShopPrice = {t["shopPrice"]}f }},')
     w('\t\t};')
-    w('\t\tpublic static readonly (int item, int minTier)[] BuffPotions = {')
+    w('\t\t/// <summary>Resolved on first use, after loading (this mod\'s potions are looked up by name).</summary>')
+    w('\t\tpublic static (int item, int minTier)[] BuffPotions => buffPotions ??= new (int, int)[] {')
     for b in loot['buffPotions']:
-        w(f'\t\t\t(ItemID.{b["item"]}, {b["minTier"]}),')
+        ref = f'MI({s(b["item"][4:])})' if b['item'].startswith('Mod:') else f'ItemID.{b["item"]}'
+        w(f'\t\t\t({ref}, {b["minTier"]}),')
     w('\t\t};')
     p = loot['potions']
     w('\t\tpublic static readonly int[] HealPotions = { ' + ', '.join('ItemID.' + x for x in p['heal']) + ' };')

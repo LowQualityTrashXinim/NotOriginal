@@ -10169,6 +10169,222 @@ Items: {
 			Anything left on the ground is lost, so pick up your loot first
 			'''
 	}
+
+	HeartwoodTonic: {
+		DisplayName: Heartwood Tonic
+		Tooltip: +4 defense and +1 life regeneration
+	}
+
+	RootbarkDraught: {
+		DisplayName: Rootbark Draught
+		Tooltip: +8% melee damage and +5% melee speed
+	}
+
+	LoamhideBrew: {
+		DisplayName: Loamhide Brew
+		Tooltip: 6% less damage taken
+	}
+
+	BurrowersElixir: {
+		DisplayName: Burrower's Elixir
+		Tooltip: +15% critical strike damage
+	}
+
+	GlowcapInfusion: {
+		DisplayName: Glowcap Infusion
+		Tooltip: +10% magic damage and +20 maximum mana
+	}
+
+	SporeglowPhilter: {
+		DisplayName: Sporeglow Philter
+		Tooltip: Debuffs you inflict last 30% longer
+	}
+
+	MirageEssence: {
+		DisplayName: Mirage Essence
+		Tooltip: 6% chance to dodge a hit
+	}
+
+	LampOil: {
+		DisplayName: Lamp Oil
+		Tooltip: +10% summon damage and +1 minion
+	}
+
+	WispfireDraught: {
+		DisplayName: Wispfire Draught
+		Tooltip: Your hits set enemies on fire
+	}
+
+	ThornhideTonic: {
+		DisplayName: Thornhide Tonic
+		Tooltip: Enemies that touch you take 40% of the damage back
+	}
+
+	EmberBronzeElixir: {
+		DisplayName: Ember Bronze Elixir
+		Tooltip: +6% damage and 4 armor penetration
+	}
+
+	FirstBloodPotion: {
+		DisplayName: First Blood Potion
+		Tooltip: Your first hit on each enemy deals 40% more
+	}
+
+	SteadyAimPotion: {
+		DisplayName: Steady Aim Potion
+		Tooltip: +12% damage on hits that are not critical
+	}
+
+	BloodthirstPotion: {
+		DisplayName: Bloodthirst Potion
+		Tooltip: Hits heal 1% of the damage dealt (at most once per second)
+	}
+
+	SwiftStrikePotion: {
+		DisplayName: Swift Strike Potion
+		Tooltip: +8% attack speed
+	}
+
+	OverflowPotion: {
+		DisplayName: Overflow Potion
+		Tooltip: Healing past full life becomes overheal, up to 30
+	}
+
+	BulwarkDraught: {
+		DisplayName: Bulwark Draught
+		Tooltip: +30 barrier (soaks damage before your life, refills when you avoid hits)
+	}
+
+	HuntersMarkPotion: {
+		DisplayName: Hunter's Mark Potion
+		Tooltip: +5% critical strike chance and +10% critical strike damage
+	}
+
+	SirensDraught: {
+		DisplayName: Siren's Draught
+		Tooltip: +12% magic damage and 15% less mana cost
+	}
+
+	ValorElixir: {
+		DisplayName: Valor Elixir
+		Tooltip: +8 defense and +8% melee damage
+	}
+
+	PrismPhilter: {
+		DisplayName: Prism Philter
+		Tooltip: +8% critical strike chance
+	}
+
+	RimeDraught: {
+		DisplayName: Rime Draught
+		Tooltip: Your hits inflict Frostbite
+	}
+
+	ClockworkOil: {
+		DisplayName: Clockwork Oil
+		Tooltip: +12% attack speed
+	}
+
+	ArchiveInk: {
+		DisplayName: Archive Ink
+		Tooltip:
+			'''
+			Hits deal 8% of your weapon damage extra, more for each debuff on the enemy
+			Debuffs you inflict last 20% longer
+			'''
+	}
+
+	BloomNectar: {
+		DisplayName: Bloom Nectar
+		Tooltip:
+			'''
+			+3 life regeneration
+			Healing past full life becomes overheal, up to 40
+			'''
+	}
+
+	ExecutionersDraught: {
+		DisplayName: Executioner's Draught
+		Tooltip: +20% damage to enemies below 30% life
+	}
+
+	PhantomDraught: {
+		DisplayName: Phantom Draught
+		Tooltip: 10% chance to dodge a hit
+	}
+
+	TitanbloodPotion: {
+		DisplayName: Titanblood Potion
+		Tooltip: +60 barrier, each point blocks 15% more damage
+	}
+
+	VenomSpitPotion: {
+		DisplayName: Venom Spit Potion
+		Tooltip: Your hits inflict Venom
+	}
+
+	SnipersTonic: {
+		DisplayName: Sniper's Tonic
+		Tooltip: +15% ranged damage and +10% critical strike damage
+	}
+
+	ConductorsDraught: {
+		DisplayName: Conductor's Draught
+		Tooltip: +15% summon damage, +1 minion and +1 sentry
+	}
+
+	EchoDraught: {
+		DisplayName: Echo Draught
+		Tooltip: +30% invincibility time after being hit
+	}
+
+	PharaohsElixir: {
+		DisplayName: Pharaoh's Elixir
+		Tooltip: +10% damage
+	}
+
+	StarlitDraught: {
+		DisplayName: Starlit Draught
+		Tooltip: +10% critical strike chance and +20% critical strike damage
+	}
+
+	PenumbralDraught: {
+		DisplayName: Penumbral Draught
+		Tooltip: 15% chance to dodge a hit
+	}
+
+	CartographersInk: {
+		DisplayName: Cartographer's Ink
+		Tooltip: +20% movement speed, +10% attack speed and +6% damage
+	}
+
+	GodsparkElixir: {
+		DisplayName: Godspark Elixir
+		Tooltip: +15% damage and +10 defense
+	}
+
+	EldritchDraught: {
+		DisplayName: Eldritch Draught
+		Tooltip: 15% of your damage ignores defense
+	}
+
+	OriginalEssence: {
+		DisplayName: Original Essence
+		Tooltip:
+			'''
+			Hits heal 2% of the damage dealt (at most once per second)
+			Healing past full life becomes overheal, up to 80
+			'''
+	}
+
+	RadiantElixir: {
+		DisplayName: Radiant Elixir
+		Tooltip:
+			'''
+			Kills heal 6 life
+			+8% damage
+			'''
+	}
 }
 
 NPCs: {
@@ -12405,6 +12621,222 @@ Buffs: {
 	ShrineGuardianBuff: {
 		DisplayName: Shrine Guardian
 		Description: The Shrine Guardian fights for you
+	}
+
+	HeartwoodTonicBuff: {
+		DisplayName: Heartwood
+		Description: +4 defense and +1 life regeneration
+	}
+
+	RootbarkDraughtBuff: {
+		DisplayName: Rootbark
+		Description: +8% melee damage and +5% melee speed
+	}
+
+	LoamhideBrewBuff: {
+		DisplayName: Loamhide
+		Description: 6% less damage taken
+	}
+
+	BurrowersElixirBuff: {
+		DisplayName: Burrower
+		Description: +15% critical strike damage
+	}
+
+	GlowcapInfusionBuff: {
+		DisplayName: Glowcap
+		Description: +10% magic damage and +20 maximum mana
+	}
+
+	SporeglowPhilterBuff: {
+		DisplayName: Sporeglow
+		Description: Debuffs you inflict last 30% longer
+	}
+
+	MirageEssenceBuff: {
+		DisplayName: Mirage
+		Description: 6% chance to dodge a hit
+	}
+
+	LampOilBuff: {
+		DisplayName: Lantern Light
+		Description: +10% summon damage and +1 minion
+	}
+
+	WispfireDraughtBuff: {
+		DisplayName: Wispfire
+		Description: Your hits set enemies on fire
+	}
+
+	ThornhideTonicBuff: {
+		DisplayName: Thornhide
+		Description: Enemies that touch you take 40% of the damage back
+	}
+
+	EmberBronzeElixirBuff: {
+		DisplayName: Ember Bronze
+		Description: +6% damage and 4 armor penetration
+	}
+
+	FirstBloodPotionBuff: {
+		DisplayName: First Blood
+		Description: Your first hit on each enemy deals 40% more
+	}
+
+	SteadyAimPotionBuff: {
+		DisplayName: Steady Aim
+		Description: +12% damage on hits that are not critical
+	}
+
+	BloodthirstPotionBuff: {
+		DisplayName: Bloodthirst
+		Description: Hits heal 1% of the damage dealt (at most once per second)
+	}
+
+	SwiftStrikePotionBuff: {
+		DisplayName: Swift Strike
+		Description: +8% attack speed
+	}
+
+	OverflowPotionBuff: {
+		DisplayName: Overflow
+		Description: Healing past full life becomes overheal, up to 30
+	}
+
+	BulwarkDraughtBuff: {
+		DisplayName: Bulwark
+		Description: +30 barrier (soaks damage before your life, refills when you avoid hits)
+	}
+
+	HuntersMarkPotionBuff: {
+		DisplayName: Hunter's Mark
+		Description: +5% critical strike chance and +10% critical strike damage
+	}
+
+	SirensDraughtBuff: {
+		DisplayName: Siren's Song
+		Description: +12% magic damage and 15% less mana cost
+	}
+
+	ValorElixirBuff: {
+		DisplayName: Valor
+		Description: +8 defense and +8% melee damage
+	}
+
+	PrismPhilterBuff: {
+		DisplayName: Prismatic
+		Description: +8% critical strike chance
+	}
+
+	RimeDraughtBuff: {
+		DisplayName: Rime
+		Description: Your hits inflict Frostbite
+	}
+
+	ClockworkOilBuff: {
+		DisplayName: Clockwork
+		Description: +12% attack speed
+	}
+
+	ArchiveInkBuff: {
+		DisplayName: Annotated Wounds
+		Description:
+			'''
+			Hits deal 8% of your weapon damage extra, more for each debuff on the enemy
+			Debuffs you inflict last 20% longer
+			'''
+	}
+
+	BloomNectarBuff: {
+		DisplayName: Bloom
+		Description:
+			'''
+			+3 life regeneration
+			Healing past full life becomes overheal, up to 40
+			'''
+	}
+
+	ExecutionersDraughtBuff: {
+		DisplayName: Executioner
+		Description: +20% damage to enemies below 30% life
+	}
+
+	PhantomDraughtBuff: {
+		DisplayName: Phantom
+		Description: 10% chance to dodge a hit
+	}
+
+	TitanbloodPotionBuff: {
+		DisplayName: Titanblood
+		Description: +60 barrier, each point blocks 15% more damage
+	}
+
+	VenomSpitPotionBuff: {
+		DisplayName: Venom Spit
+		Description: Your hits inflict Venom
+	}
+
+	SnipersTonicBuff: {
+		DisplayName: Sniper
+		Description: +15% ranged damage and +10% critical strike damage
+	}
+
+	ConductorsDraughtBuff: {
+		DisplayName: Conductor
+		Description: +15% summon damage, +1 minion and +1 sentry
+	}
+
+	EchoDraughtBuff: {
+		DisplayName: Echo
+		Description: +30% invincibility time after being hit
+	}
+
+	PharaohsElixirBuff: {
+		DisplayName: Pharaoh's Might
+		Description: +10% damage
+	}
+
+	StarlitDraughtBuff: {
+		DisplayName: Starlit
+		Description: +10% critical strike chance and +20% critical strike damage
+	}
+
+	PenumbralDraughtBuff: {
+		DisplayName: Penumbra
+		Description: 15% chance to dodge a hit
+	}
+
+	CartographersInkBuff: {
+		DisplayName: Charted Course
+		Description: +20% movement speed, +10% attack speed and +6% damage
+	}
+
+	GodsparkElixirBuff: {
+		DisplayName: Godspark
+		Description: +15% damage and +10 defense
+	}
+
+	EldritchDraughtBuff: {
+		DisplayName: Eldritch
+		Description: 15% of your damage ignores defense
+	}
+
+	OriginalEssenceBuff: {
+		DisplayName: Original
+		Description:
+			'''
+			Hits heal 2% of the damage dealt (at most once per second)
+			Healing past full life becomes overheal, up to 80
+			'''
+	}
+
+	RadiantElixirBuff: {
+		DisplayName: Radiance
+		Description:
+			'''
+			Kills heal 6 life
+			+8% damage
+			'''
 	}
 }
 

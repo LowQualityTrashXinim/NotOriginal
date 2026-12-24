@@ -80,6 +80,9 @@ namespace NotOriginal.Common.Roguelike
 	{
 		static NpcRef V(int type) => new NpcRef(type, null);
 		static NpcRef M(string name) => new NpcRef(0, name);
+		/// <summary>This mod's item by class name, or 0.</summary>
+		static int MI(string name) => ModContent.TryFind("NotOriginal", name, out ModItem i) ? i.Type : 0;
+		static (int item, int minTier)[] buffPotions;
 
 		public static int LastDepth => Bosses.Length - 1;
 

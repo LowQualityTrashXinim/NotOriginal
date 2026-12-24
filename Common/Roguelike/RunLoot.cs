@@ -111,7 +111,7 @@ namespace NotOriginal.Common.Roguelike
 		public static int ManaPotion(int tier, UnifiedRandom rand) => RunDatabase.ManaPotions[Weighted(RunDatabase.Tiers[tier].PotionWeights, rand)];
 
 		public static int BuffPotion(int tier, UnifiedRandom rand) {
-			var pool = RunDatabase.BuffPotions.Where(b => b.minTier <= tier).ToList();
+			var pool = RunDatabase.BuffPotions.Where(b => b.item > 0 && b.minTier <= tier).ToList();
 			return pool.Count == 0 ? ItemID.IronskinPotion : pool[rand.Next(pool.Count)].item;
 		}
 

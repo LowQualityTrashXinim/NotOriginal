@@ -1,5 +1,5 @@
 {
- "_doc": "Loot by tier (bosses.json says which tier a depth uses). rarity: item rarity range for weapons, armor and accessories. card: weights for spell card rarity 0-3. heal: weights for Lesser/normal/Greater/Super potions, used for both healing and mana potions (Lesser is always the most common). buffs: how many combat buff potions a chest gets [min,max]. shopPrice: shop price multiplier. buffPotions: the combat potion pool with the first tier each can appear at (mod combat potions go here too). Each chest: healing potions, mana potions, 1 card, buffs, 1 weapon (plus ammo if it needs any), and an armor piece or an accessory.",
+ "_doc": "Loot by tier (bosses.json says which tier a depth uses). rarity: item rarity range for weapons, armor and accessories. card: weights for spell card rarity 0-3. heal: weights for Lesser/normal/Greater/Super potions, used for both healing and mana potions (Lesser is always the most common). buffs: how many combat buff potions a chest gets [min,max]. shopPrice: shop price multiplier. buffPotions: the combat potion pool with the first tier each can appear at (vanilla ItemID names, or Mod:ClassName for this mod's potions). Each chest: healing potions, mana potions, 1 card, buffs, 1 weapon (plus ammo if it needs any), and an armor piece or an accessory.",
  "tiers": [
   {
    "tier": 0,
@@ -338,6 +338,166 @@
   {
    "item": "FlaskofVenom",
    "minTier": 6
+  },
+  {
+   "item": "Mod:HeartwoodTonic",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:RootbarkDraught",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:LoamhideBrew",
+   "minTier": 1
+  },
+  {
+   "item": "Mod:BurrowersElixir",
+   "minTier": 1
+  },
+  {
+   "item": "Mod:GlowcapInfusion",
+   "minTier": 1
+  },
+  {
+   "item": "Mod:SporeglowPhilter",
+   "minTier": 1
+  },
+  {
+   "item": "Mod:MirageEssence",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:LampOil",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:WispfireDraught",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:ThornhideTonic",
+   "minTier": 3
+  },
+  {
+   "item": "Mod:EmberBronzeElixir",
+   "minTier": 3
+  },
+  {
+   "item": "Mod:FirstBloodPotion",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:SteadyAimPotion",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:BloodthirstPotion",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:SwiftStrikePotion",
+   "minTier": 1
+  },
+  {
+   "item": "Mod:OverflowPotion",
+   "minTier": 1
+  },
+  {
+   "item": "Mod:BulwarkDraught",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:HuntersMarkPotion",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:SirensDraught",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:ValorElixir",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:PrismPhilter",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:RimeDraught",
+   "minTier": 5
+  },
+  {
+   "item": "Mod:ClockworkOil",
+   "minTier": 5
+  },
+  {
+   "item": "Mod:ArchiveInk",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:BloomNectar",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:ExecutionersDraught",
+   "minTier": 5
+  },
+  {
+   "item": "Mod:PhantomDraught",
+   "minTier": 5
+  },
+  {
+   "item": "Mod:TitanbloodPotion",
+   "minTier": 5
+  },
+  {
+   "item": "Mod:VenomSpitPotion",
+   "minTier": 5
+  },
+  {
+   "item": "Mod:SnipersTonic",
+   "minTier": 5
+  },
+  {
+   "item": "Mod:ConductorsDraught",
+   "minTier": 5
+  },
+  {
+   "item": "Mod:EchoDraught",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:PharaohsElixir",
+   "minTier": 7
+  },
+  {
+   "item": "Mod:StarlitDraught",
+   "minTier": 7
+  },
+  {
+   "item": "Mod:PenumbralDraught",
+   "minTier": 8
+  },
+  {
+   "item": "Mod:CartographersInk",
+   "minTier": 8
+  },
+  {
+   "item": "Mod:GodsparkElixir",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:EldritchDraught",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:OriginalEssence",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:RadiantElixir",
+   "minTier": 8
   }
  ],
  "potions": {

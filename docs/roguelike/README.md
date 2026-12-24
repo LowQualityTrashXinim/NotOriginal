@@ -85,4 +85,4 @@ each once. With a 12% chance it also has an Empowerment, for
 40/90/180 gold by cost plus
 15 gold per tier.
 
-There are no combat potions in this mod yet; add any you make to `buffPotions` in `loot.json`.
+The buff potion pool holds the vanilla combat potions and flasks plus this mod's 40 combat potions (`Mod:ClassName` entries in `buffPotions`, each with the first tier it can appear at).

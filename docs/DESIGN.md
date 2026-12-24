@@ -1361,3 +1361,13 @@ A world option. On the world creation screen, the **Roguelike Run** switch (top 
 - **Shop:** the **Wandering Peddler** (`Content/NPCs/Roguelike`) stands in the shop room and sells the depth's stock; bought items are gone (`buyOnce` plus `PostBuyItem`). Rare Empowerments at a high price.
 - **Multiplayer:** not supported yet; the in-place rebuild doesn't send the new world to clients.
 - Sprites: `tools/sprites/gen14_roguelike.py`.
+
+## v0.20.0: 40 combat potions
+
+`Common/Templates/CombatPotion.cs` (`CombatPotion` item base, `CombatPotionBuff` buff base, `CombatPotionPlayer` for on-hit debuffs and bonus damage to enemies below 30% life). Each potion is one file in `Content/Items/Potions/` with its item and buff class. All are brewed at a placed bottle from Bottled Water, a vanilla herb and (mostly) a boss material from this mod, so each unlocks after its boss. Effects use the stat system (crit damage, non-crit damage, first-hit damage, thorns, dodge, life steal, iframes, debuff time and damage, true damage, on-kill healing) and the Aegis barrier/overheal.
+
+- Pre-Hardmode (18): Heartwood Tonic, Rootbark Draught, Loamhide Brew, Burrower's Elixir, Glowcap Infusion, Sporeglow Philter, Mirage Essence, Lamp Oil, Wispfire Draught, Thornhide Tonic, Ember Bronze Elixir, First Blood Potion, Steady Aim Potion, Bloodthirst Potion, Swift Strike Potion, Overflow Potion, Bulwark Draught, Hunter's Mark Potion.
+- Hardmode (14): Siren's Draught, Valor Elixir, Prism Philter, Rime Draught, Clockwork Oil, Archive Ink, Bloom Nectar, Executioner's Draught, Phantom Draught, Titanblood Potion, Venom Spit Potion, Sniper's Tonic, Conductor's Draught, Echo Draught.
+- Late (8): Pharaoh's Elixir, Starlit Draught, Penumbral Draught, Cartographer's Ink, Godspark Elixir, Eldritch Draught, Original Essence, Radiant Elixir.
+- Roguelike: all 40 are in the run's buff potion pool (`docs/roguelike/loot.json`), from the tier of the boss whose material they use.
+- Sprites: `tools/sprites/gen15_potions.py` (reads `tools/sprites/potions.json`).
