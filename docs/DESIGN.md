@@ -1371,3 +1371,18 @@ A world option. On the world creation screen, the **Roguelike Run** switch (top 
 - Late (8): Pharaoh's Elixir, Starlit Draught, Penumbral Draught, Cartographer's Ink, Godspark Elixir, Eldritch Draught, Original Essence, Radiant Elixir.
 - Roguelike: all 40 are in the run's buff potion pool (`docs/roguelike/loot.json`), from the tier of the boss whose material they use.
 - Sprites: `tools/sprites/gen15_potions.py` (reads `tools/sprites/potions.json`).
+
+## v0.21.0: Runes (weapon enchantments) and 120 enemies
+
+### Runes
+Modelled on Everlasting's weapon enchantments (a ModType-like effect keyed to an item, a GlobalItem with slots on each weapon, a ModPlayer that runs the held weapon's effects), but the enchantment items are this mod's own **runes**, which are only crafted.
+
+- `Common/Templates/Rune.cs`: abstract `Rune : ModItem` (tier 1-5) with hooks that only run while the weapon is held: `UpdateHeld`, `ModifyDamage`, `ModifyCrit`, `UseSpeed`, `ManaCost`, `SaveAmmo`, `ModifyHit`, `OnHit`, `OnKill`, `Shoot`, `ModifyHurt`, `OnHurt`. Each slot gets a `RuneState` (counters, per-enemy marks, orbiter indices), reset when you switch weapons. Helpers: `Burst`, `Beam`, `Bolt`, `Tornado`, `Strike` (direct hit, no chains), `Orbit` (keeps an orbiter alive while held), `Near`, `Status`.
+- `Common/Systems/RuneSystem.cs`: `RuneGlobalItem` (3 slots on any weapon that isn't a tool, ammo, consumable or spell card; saved by full name, synced), `RuneEtching` (right-click a rune to etch it into the weapon in your selected hotbar slot; no duplicates; the Runebreaker Chisel takes them all out and gives them back), `RunePlayer` (dispatch; projectile hits count when the projectile's source item, from the stat system, is the held weapon), `RuneRecipeGroups` (any copper/gold/adamantite-tier bar).
+- Rune attacks come from `GetSource_Misc("Rune")`, so they never trigger runes again.
+- Crafting: **Rune Etcher** (3x2 station: wood, stone, Fallen Stars at an anvil) makes **Blank Runes** (stone and a Fallen Star, 3 at a time), the **Runebreaker Chisel**, and every rune (a Blank Rune plus materials from its stage of the game).
+- 100 runes in `Content/Items/Runes/`, 20 per tier: on-hit debuffs and procs (arcs, bursts, bolts, beams, falling stars, tornadoes, chain lightning), on-kill effects (heals, explosions, souls, coins), counters (every Nth hit), orbiters, defensive effects when hit, conditional damage (low life, night, airborne, healthy or weakened enemies), and a few stat runes using the stat system (dodge, thorns, life steal, true damage, barrier).
+- Sprites: `tools/sprites/gen16_runes.py` (reads `runes.json`).
+
+### Enemies
+120 more enemies (`tools/sprites/gen17_spec.py`, sprites `gen17_enemies.py`), about 4 per theme across the whole game: pre-boss surface and underground, ice caves, underground desert and jungle, the underground evils, the Aether, post-evil/Skeletron biomes, early Hardmode biomes (including the underground Hallow and Hardmode ice caves and underground desert), mech, post-Plantera, post-Golem, post-Cultist and post-Moon Lord. New spawn themes: Underground2, IceCaves, UGDesert, UGJungle, UGCorrupt, UGCrimson, Aether, HUGHallow, HIceCaves, HUGDesert, PostGolem, PostCultist. 109 of them were added to the roguelike enemy pools by biome and stage (`docs/roguelike/enemies.json`).

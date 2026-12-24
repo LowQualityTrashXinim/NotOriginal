@@ -10385,6 +10385,529 @@ Items: {
 			+8% damage
 			'''
 	}
+
+	EmberRune: {
+		DisplayName: Ember Rune
+		Tooltip: Hits have a 25% chance to set enemies on fire
+	}
+
+	FrostRune: {
+		DisplayName: Frost Rune
+		Tooltip: Hits have a 25% chance to inflict Frostburn
+	}
+
+	VenomRune: {
+		DisplayName: Venom Rune
+		Tooltip: Hits have a 30% chance to poison enemies
+	}
+
+	SparkRune: {
+		DisplayName: Spark Rune
+		Tooltip: Every 5th hit arcs to another enemy for 50% of the damage
+	}
+
+	LeechRune: {
+		DisplayName: Leech Rune
+		Tooltip: Kills heal 3 life
+	}
+
+	NeedleRune: {
+		DisplayName: Needle Rune
+		Tooltip: Getting hit fires 6 needles around you for 60% of your weapon damage
+	}
+
+	GaleRune: {
+		DisplayName: Gale Rune
+		Tooltip: Hits knock enemies back much harder
+	}
+
+	EchoRune: {
+		DisplayName: Echo Rune
+		Tooltip: Hits have a 15% chance to strike again for 40% damage
+	}
+
+	SporeRune: {
+		DisplayName: Spore Rune
+		Tooltip: Kills release a cloud of spores (60% damage)
+	}
+
+	StarfallRune: {
+		DisplayName: Starfall Rune
+		Tooltip: Critical hits call down a falling star (80% damage)
+	}
+
+	GuardRune: {
+		DisplayName: Guard Rune
+		Tooltip: +3 defense; getting hit gives +10 defense for 2 seconds
+	}
+
+	HunterRune: {
+		DisplayName: Hunter Rune
+		Tooltip: +15% damage to enemies above 90% life
+	}
+
+	RippleRune: {
+		DisplayName: Ripple Rune
+		Tooltip: Every 4th hit makes a splash around the enemy (50% damage)
+	}
+
+	PebbleRune: {
+		DisplayName: Pebble Rune
+		Tooltip: Hits have a 20% chance to fling 2 pebbles at nearby enemies (30% damage)
+	}
+
+	GlowRune: {
+		DisplayName: Glow Rune
+		Tooltip: Lights up the area around you; +4% critical strike chance
+	}
+
+	FeatherRune: {
+		DisplayName: Feather Rune
+		Tooltip: You fall slowly while holding the weapon and can jump a little higher
+	}
+
+	HemorrhageRune: {
+		DisplayName: Hemorrhage Rune
+		Tooltip: Critical hits inflict Ichor for 2 seconds
+	}
+
+	FortuneRune: {
+		DisplayName: Fortune Rune
+		Tooltip: Kills have a 15% chance to drop extra coins
+	}
+
+	SwiftRune: {
+		DisplayName: Swift Rune
+		Tooltip: Kills give you 25% more movement speed for 3 seconds
+	}
+
+	WardRune: {
+		DisplayName: Ward Rune
+		Tooltip: Once every 20 seconds, the next hit you take is halved
+	}
+
+	RootbindRune: {
+		DisplayName: Rootbind Rune
+		Tooltip: Hits have a 10% chance to root non-boss enemies for 1 second
+	}
+
+	QuakeRune: {
+		DisplayName: Quake Rune
+		Tooltip: Every 6th hit sends a shockwave through the ground under the enemy (70% damage)
+	}
+
+	MyceliumRune: {
+		DisplayName: Mycelium Rune
+		Tooltip: Kills release 3 homing spores (40% damage)
+	}
+
+	MirageRune: {
+		DisplayName: Mirage Rune
+		Tooltip: 8% chance to dodge hits
+	}
+
+	LanternRune: {
+		DisplayName: Lantern Rune
+		Tooltip: A wisp circles you and burns enemies (30% weapon damage)
+	}
+
+	BellRune: {
+		DisplayName: Bell Rune
+		Tooltip: Every 8th hit rings a bell that blasts everything nearby (100% damage)
+	}
+
+	BriarRune: {
+		DisplayName: Briar Rune
+		Tooltip: Enemies that touch you take 50% of the damage back
+	}
+
+	BloodmoonRune: {
+		DisplayName: Bloodmoon Rune
+		Tooltip: Below half life: +15% damage and hits heal 2% of the damage dealt
+	}
+
+	ShadowRune: {
+		DisplayName: Shadow Rune
+		Tooltip: Critical hits slash through the enemy with a shadow blade (60% damage)
+	}
+
+	GelRune: {
+		DisplayName: Gel Rune
+		Tooltip: Hits have a 25% chance to slow enemies for 2 seconds
+	}
+
+	HiveRune: {
+		DisplayName: Hive Rune
+		Tooltip: Hits have a 20% chance to release a bee
+	}
+
+	BoneRune: {
+		DisplayName: Bone Rune
+		Tooltip: Kills throw 3 bones at nearby enemies (40% damage)
+	}
+
+	InfernoRune: {
+		DisplayName: Inferno Rune
+		Tooltip: Hits have a 20% chance to inflict Hellfire
+	}
+
+	SkyhookRune: {
+		DisplayName: Skyhook Rune
+		Tooltip: +15% damage to enemies in the air
+	}
+
+	WispRune: {
+		DisplayName: Wisp Rune
+		Tooltip: Every 3 seconds, fires a homing wisp at the nearest enemy (50% weapon damage)
+	}
+
+	OverkillRune: {
+		DisplayName: Overkill Rune
+		Tooltip: Damage beyond what it took to kill splashes onto nearby enemies
+	}
+
+	MomentumRune: {
+		DisplayName: Momentum Rune
+		Tooltip: Each hit within a second of the last adds +3% damage, up to +30%
+	}
+
+	BulwarkRune: {
+		DisplayName: Bulwark Rune
+		Tooltip: +25 barrier (soaks damage before your life)
+	}
+
+	HeadsmanRune: {
+		DisplayName: Headsman Rune
+		Tooltip: Non-boss enemies below 10% life die on hit
+	}
+
+	MeteorRune: {
+		DisplayName: Meteor Rune
+		Tooltip: Hits have a 15% chance to call a small meteor onto the enemy (70% damage)
+	}
+
+	CrystalRune: {
+		DisplayName: Crystal Rune
+		Tooltip: Hits have a 25% chance to burst into 3 crystal shards (30% damage)
+	}
+
+	CursedRune: {
+		DisplayName: Cursed Rune
+		Tooltip: Hits have a 30% chance to inflict Cursed Inferno
+	}
+
+	IchorRune: {
+		DisplayName: Ichor Rune
+		Tooltip: Hits have a 30% chance to inflict Ichor
+	}
+
+	TideRune: {
+		DisplayName: Tide Rune
+		Tooltip: Every 5th hit makes a wave around the enemy (60% damage)
+	}
+
+	ValorRune: {
+		DisplayName: Valor Rune
+		Tooltip: After getting hit, your next hit within 3 seconds deals 60% more
+	}
+
+	PrismRune: {
+		DisplayName: Prism Rune
+		Tooltip: Critical hits split into 3 beams to nearby enemies (40% damage)
+	}
+
+	FrostbiteRune: {
+		DisplayName: Frostbite Rune
+		Tooltip: Hits have a 25% chance to inflict Frostbite
+	}
+
+	ChainRune: {
+		DisplayName: Chain Rune
+		Tooltip: Hits chain lightning to 2 more enemies (35% damage), at most twice a second
+	}
+
+	ShadeRune: {
+		DisplayName: Shade Rune
+		Tooltip: After getting hit you vanish for 2 seconds; your next hit deals 40% more
+	}
+
+	ClockworkRune: {
+		DisplayName: Clockwork Rune
+		Tooltip: Every 10th hit fires 4 gears in a cross (50% damage)
+	}
+
+	RimeRune: {
+		DisplayName: Rime Rune
+		Tooltip: Kills freeze non-boss enemies within 6 tiles for 1 second
+	}
+
+	ArchiveRune: {
+		DisplayName: Archive Rune
+		Tooltip: Every 5th hit on the same enemy writes it a page: an ink blast for 150% damage
+	}
+
+	BloomRune: {
+		DisplayName: Bloom Rune
+		Tooltip: Kills heal 2% of your maximum life
+	}
+
+	FangRune: {
+		DisplayName: Fang Rune
+		Tooltip: Hits have a 25% chance to inflict Venom
+	}
+
+	DaybreakRune: {
+		DisplayName: Daybreak Rune
+		Tooltip: Hits have a 20% chance to stick a burning spear into the enemy (Daybreak)
+	}
+
+	ShadowflameRune: {
+		DisplayName: Shadowflame Rune
+		Tooltip: Hits have a 30% chance to inflict Shadowflame
+	}
+
+	GravityRune: {
+		DisplayName: Gravity Rune
+		Tooltip: Every 6th hit pulls nearby enemies toward the one you hit
+	}
+
+	SplinterRune: {
+		DisplayName: Splinter Rune
+		Tooltip: Projectile hits split into 2 small bolts (30% damage)
+	}
+
+	TwinRune: {
+		DisplayName: Twin Rune
+		Tooltip: Ranged and magic weapons fire an extra copy of each shot (40% damage)
+	}
+
+	ArcRune: {
+		DisplayName: Arc Rune
+		Tooltip: Melee swings that hit send a slash wave onward (50% damage)
+	}
+
+	VerdantRune: {
+		DisplayName: Verdant Rune
+		Tooltip: Hits have a 20% chance to release a homing leaf (60% damage)
+	}
+
+	SpectralRune: {
+		DisplayName: Spectral Rune
+		Tooltip: Hits heal 1 life (twice a second at most) and may release a homing spirit (50% damage)
+	}
+
+	TerraRune: {
+		DisplayName: Terra Rune
+		Tooltip: Every 7th hit carves a beam through the enemy (120% damage)
+	}
+
+	FrightRune: {
+		DisplayName: Fright Rune
+		Tooltip: Critical hits terrify non-boss enemies for 1.5 seconds
+	}
+
+	CrushingRune: {
+		DisplayName: Crushing Rune
+		Tooltip: Hits ignore 12 defense; +20% critical damage against enemies with 30 or more defense
+	}
+
+	MarkRune: {
+		DisplayName: Mark Rune
+		Tooltip: Projectile hits mark the enemy for 4 seconds: you deal 10% more to marked enemies
+	}
+
+	SeedRune: {
+		DisplayName: Seed Rune
+		Tooltip: Hits have a 15% chance to scatter 3 thorny seeds (40% damage)
+	}
+
+	ColossusRune: {
+		DisplayName: Colossus Rune
+		Tooltip: Every 12th hit pounds the ground with a fist (150% damage)
+	}
+
+	CogRune: {
+		DisplayName: Cog Rune
+		Tooltip: Two gears circle you and grind enemies (40% weapon damage)
+	}
+
+	HeartbloomRune: {
+		DisplayName: Heartbloom Rune
+		Tooltip: Kills heal 4 life
+	}
+
+	VampireRune: {
+		DisplayName: Vampire Rune
+		Tooltip: Hits heal 1.5% of the damage dealt (at most once per second)
+	}
+
+	BerserkRune: {
+		DisplayName: Berserk Rune
+		Tooltip: +1% damage for every 2% of life you are missing (up to +40%)
+	}
+
+	FrenzyRune: {
+		DisplayName: Frenzy Rune
+		Tooltip: Kills give 20% more attack speed for 3 seconds
+	}
+
+	ReaperRune: {
+		DisplayName: Reaper Rune
+		Tooltip: Kills have a 25% chance to release a homing soul (80% damage)
+	}
+
+	ThunderRune: {
+		DisplayName: Thunder Rune
+		Tooltip: Critical hits call lightning down on the enemy (100% damage)
+	}
+
+	NovaRune: {
+		DisplayName: Nova Rune
+		Tooltip: Every 15th kill releases a nova around you (200% weapon damage)
+	}
+
+	SanctuaryRune: {
+		DisplayName: Sanctuary Rune
+		Tooltip: +1 life regeneration, +2 more while standing still
+	}
+
+	CounterRune: {
+		DisplayName: Counter Rune
+		Tooltip: Getting hit releases a blast around you (150% weapon damage), every 3 seconds at most
+	}
+
+	ReprisalRune: {
+		DisplayName: Reprisal Rune
+		Tooltip: Hits have a 15% chance to strike again for 60% damage
+	}
+
+	GildedRune: {
+		DisplayName: Gilded Rune
+		Tooltip: Kills drop half again as many coins
+	}
+
+	SolarRune: {
+		DisplayName: Solar Rune
+		Tooltip: Hits have a 25% chance to explode (60% damage) and set Daybreak on the enemy
+	}
+
+	VortexRune: {
+		DisplayName: Vortex Rune
+		Tooltip: Projectile hits have a 25% chance to release 2 homing sparks (50% damage)
+	}
+
+	NebulaRune: {
+		DisplayName: Nebula Rune
+		Tooltip: Kills have a 30% chance to give +15% damage for 5 seconds
+	}
+
+	StardustRune: {
+		DisplayName: Stardust Rune
+		Tooltip: Two stars circle you and strike enemies (40% weapon damage)
+	}
+
+	CelestialRune: {
+		DisplayName: Celestial Rune
+		Tooltip: Every 10th hit rains 5 stars around the enemy (60% damage)
+	}
+
+	BeetleRune: {
+		DisplayName: Beetle Rune
+		Tooltip: Getting hit hardens your shell: 15% less damage taken for 3 seconds
+	}
+
+	PharaohRune: {
+		DisplayName: Pharaoh Rune
+		Tooltip: Critical hits raise a sandstorm (60% damage), every 2 seconds at most
+	}
+
+	StarlitRune: {
+		DisplayName: Starlit Rune
+		Tooltip: +10% critical strike chance; critical hits deal 25% more
+	}
+
+	PenumbraRune: {
+		DisplayName: Penumbra Rune
+		Tooltip: At night: +15% damage, and critical hits release 2 homing moths (40% damage)
+	}
+
+	CompassRune: {
+		DisplayName: Compass Rune
+		Tooltip: Every 4 seconds, fires a homing star at the farthest enemy in range (120% weapon damage)
+	}
+
+	GodsparkRune: {
+		DisplayName: Godspark Rune
+		Tooltip: Every 20th hit brings down a pillar of light on the enemy (300% damage)
+	}
+
+	EldritchRune: {
+		DisplayName: Eldritch Rune
+		Tooltip: 20% of your damage ignores defense; hits have a 10% chance to fire an eldritch bolt (70% damage)
+	}
+
+	OriginRune: {
+		DisplayName: Origin Rune
+		Tooltip: Every 30th hit unleashes an original blast at the enemy (400% damage)
+	}
+
+	LunarRune: {
+		DisplayName: Lunar Rune
+		Tooltip: Projectile hits have a 25% chance to split into 3 lunar shards (35% damage)
+	}
+
+	EclipseRune: {
+		DisplayName: Eclipse Rune
+		Tooltip: +10% critical strike chance; critical hits inflict Ichor and Shadowflame
+	}
+
+	SupernovaRune: {
+		DisplayName: Supernova Rune
+		Tooltip: Kills explode (100% damage)
+	}
+
+	TimewarpRune: {
+		DisplayName: Timewarp Rune
+		Tooltip: Kills add 1 second to all your active buffs
+	}
+
+	SovereignRune: {
+		DisplayName: Sovereign Rune
+		Tooltip: +8 defense; once a second, scorches enemies within 8 tiles (30% weapon damage)
+	}
+
+	InfinityRune: {
+		DisplayName: Infinity Rune
+		Tooltip: 25% chance not to use ammo; 20% less mana cost
+	}
+
+	UnwrittenRune: {
+		DisplayName: Unwritten Rune
+		Tooltip: Hits have a 5% chance to tear 8 blank lines around the enemy (150% damage)
+	}
+
+	BlankRune: {
+		DisplayName: Blank Rune
+		Tooltip:
+			'''
+			The base of every rune
+			Cut more at the Rune Etcher
+			'''
+	}
+
+	RunebreakerChisel: {
+		DisplayName: Runebreaker Chisel
+		Tooltip:
+			'''
+			Right-click to take every rune out of the weapon in your selected hotbar slot
+			The runes come back to you
+			'''
+	}
+
+	RuneEtcherItem: {
+		DisplayName: Rune Etcher
+		Tooltip: Used to cut Blank Runes and craft runes
+	}
 }
 
 NPCs: {
@@ -11518,6 +12041,486 @@ NPCs: {
 
 	WanderingPeddler: {
 		DisplayName: Wandering Peddler
+	}
+
+	Thistleback: {
+		DisplayName: Thistleback
+	}
+
+	Dewling: {
+		DisplayName: Dewling
+	}
+
+	Pollenmote: {
+		DisplayName: Pollen Mote
+	}
+
+	Duskhound: {
+		DisplayName: Duskhound
+	}
+
+	Lampwick: {
+		DisplayName: Lampwick
+	}
+
+	Gravemoth: {
+		DisplayName: Gravemoth
+	}
+
+	Puddlehopper: {
+		DisplayName: Puddlehopper
+	}
+
+	Updraft: {
+		DisplayName: Updraft
+	}
+
+	Sandpiper: {
+		DisplayName: Sandpiper
+	}
+
+	Shellgrinder: {
+		DisplayName: Shellgrinder
+	}
+
+	Rootgnawer: {
+		DisplayName: Rootgnawer
+	}
+
+	Claymite: {
+		DisplayName: Claymite
+	}
+
+	Candlelurker: {
+		DisplayName: Candlelurker
+	}
+
+	Echobat: {
+		DisplayName: Echo Bat
+	}
+
+	Gemstalker: {
+		DisplayName: Gemstalker
+	}
+
+	Drillworm: {
+		DisplayName: Drillworm
+	}
+
+	Frostfang: {
+		DisplayName: Frostfang
+	}
+
+	Icicler: {
+		DisplayName: Icicler
+	}
+
+	Snowshrike: {
+		DisplayName: Snowshrike
+	}
+
+	Dunecrawler: {
+		DisplayName: Dunecrawler
+	}
+
+	Sunbleached: {
+		DisplayName: Sunbleached
+	}
+
+	Sporelamp: {
+		DisplayName: Sporelamp
+	}
+
+	Mycowalker: {
+		DisplayName: Mycowalker
+	}
+
+	Fossilhound: {
+		DisplayName: Fossil Hound
+	}
+
+	Sandspitter: {
+		DisplayName: Sandspitter
+	}
+
+	Tombwisp: {
+		DisplayName: Tomb Wisp
+	}
+
+	Hivedrone: {
+		DisplayName: Hive Drone
+	}
+
+	Mossback: {
+		DisplayName: Mossback
+	}
+
+	Barbspitter: {
+		DisplayName: Barbspitter
+	}
+
+	Rotgrub: {
+		DisplayName: Rotgrub
+	}
+
+	Vilespore: {
+		DisplayName: Vilespore
+	}
+
+	Veinlasher: {
+		DisplayName: Veinlasher
+	}
+
+	Gorehopper: {
+		DisplayName: Gorehopper
+	}
+
+	Shimmerling: {
+		DisplayName: Shimmerling
+	}
+
+	Aetherglass: {
+		DisplayName: Aetherglass
+	}
+
+	Inversion: {
+		DisplayName: Inversion
+	}
+
+	Magmite: {
+		DisplayName: Magmite
+	}
+
+	Cinderhawk: {
+		DisplayName: Cinderhawk
+	}
+
+	Ashgolem: {
+		DisplayName: Ash Golem
+	}
+
+	Cryptwarden: {
+		DisplayName: Crypt Warden
+	}
+
+	Bookwyrm: {
+		DisplayName: Bookwyrm
+	}
+
+	Lockjaw: {
+		DisplayName: Lockjaw
+	}
+
+	Bloodbat: {
+		DisplayName: Bloodbat
+	}
+
+	Weeping: {
+		DisplayName: Weeping One
+	}
+
+	GraniteSprite: {
+		DisplayName: Granite Sprite
+	}
+
+	MarbleSentinel: {
+		DisplayName: Marble Sentinel
+	}
+
+	Shardback: {
+		DisplayName: Shardback
+	}
+
+	Prismwing: {
+		DisplayName: Prismwing
+	}
+
+	Lumenshade: {
+		DisplayName: Lumenshade
+	}
+
+	Glacierback: {
+		DisplayName: Glacierback
+	}
+
+	Rimewraith: {
+		DisplayName: Rimewraith
+	}
+
+	Snowblind: {
+		DisplayName: Snowblind
+	}
+
+	Scarabite: {
+		DisplayName: Scarabite
+	}
+
+	Mirageist: {
+		DisplayName: Mirageist
+	}
+
+	Dustdevil: {
+		DisplayName: Dust Devil
+	}
+
+	Cursebearer: {
+		DisplayName: Cursebearer
+	}
+
+	Ichorspitter: {
+		DisplayName: Ichor Spitter
+	}
+
+	Tidecaller: {
+		DisplayName: Tidecaller
+	}
+
+	Stormgull: {
+		DisplayName: Stormgull
+	}
+
+	Brimstoker: {
+		DisplayName: Brimstoker
+	}
+
+	Bloodmaw: {
+		DisplayName: Bloodmaw
+	}
+
+	Shardminer: {
+		DisplayName: Shard Miner
+	}
+
+	Quartzling: {
+		DisplayName: Quartzling
+	}
+
+	Gearhound: {
+		DisplayName: Gearhound
+	}
+
+	Rivetdrone: {
+		DisplayName: Rivet Drone
+	}
+
+	Sawsentry: {
+		DisplayName: Saw Sentry
+	}
+
+	Mirelurker: {
+		DisplayName: Mirelurker
+	}
+
+	Sporequeen: {
+		DisplayName: Spore Queen
+	}
+
+	Chlorovine: {
+		DisplayName: Chlorovine
+	}
+
+	Dreadmare: {
+		DisplayName: Dreadmare
+	}
+
+	Moonhowler: {
+		DisplayName: Moonhowler
+	}
+
+	Wraithknight: {
+		DisplayName: Wraith Knight
+	}
+
+	Soulcaller: {
+		DisplayName: Soulcaller
+	}
+
+	Hexbinder: {
+		DisplayName: Hexbinder
+	}
+
+	Sunpriest: {
+		DisplayName: Sun Priest
+	}
+
+	Templeguard: {
+		DisplayName: Temple Guard
+	}
+
+	Eclipseye: {
+		DisplayName: Eclipseye
+	}
+
+	Ghoulhound: {
+		DisplayName: Ghoul Hound
+	}
+
+	Beetlelord: {
+		DisplayName: Beetle Lord
+	}
+
+	Sunshard: {
+		DisplayName: Sunshard
+	}
+
+	Lihzahrdsage: {
+		DisplayName: Lihzahrd Sage
+	}
+
+	Starzealot: {
+		DisplayName: Star Zealot
+	}
+
+	Voidseer: {
+		DisplayName: Voidseer
+	}
+
+	Pillarshade: {
+		DisplayName: Pillar Shade
+	}
+
+	Starmaw: {
+		DisplayName: Starmaw
+	}
+
+	Moonforged: {
+		DisplayName: Moonforged
+	}
+
+	Riftweaver: {
+		DisplayName: Riftweaver
+	}
+
+	Deepcrawler: {
+		DisplayName: Deepcrawler
+	}
+
+	Coreling: {
+		DisplayName: Coreling
+	}
+
+	Luminant: {
+		DisplayName: Luminant
+	}
+
+	Barkbeetle: {
+		DisplayName: Bark Beetle
+	}
+
+	Wailwind: {
+		DisplayName: Wailwind
+	}
+
+	Glowmole: {
+		DisplayName: Glowmole
+	}
+
+	Crystalwing: {
+		DisplayName: Crystal Wing
+	}
+
+	Frostwisp: {
+		DisplayName: Frost Wisp
+	}
+
+	Saltshaker: {
+		DisplayName: Salt Shaker
+	}
+
+	Kelpstrangler: {
+		DisplayName: Kelp Strangler
+	}
+
+	Nimbus: {
+		DisplayName: Nimbus
+	}
+
+	Scorchwing: {
+		DisplayName: Scorchwing
+	}
+
+	Hollowhelm: {
+		DisplayName: Hollow Helm
+	}
+
+	Thornmaiden: {
+		DisplayName: Thorn Maiden
+	}
+
+	Pyrefly: {
+		DisplayName: Pyrefly
+	}
+
+	Pixiebane: {
+		DisplayName: Pixiebane
+	}
+
+	Slagstrider: {
+		DisplayName: Slagstrider
+	}
+
+	Abyssquid: {
+		DisplayName: Abyssquid
+	}
+
+	Galebird: {
+		DisplayName: Galebird
+	}
+
+	Clockling: {
+		DisplayName: Clockling
+	}
+
+	Rotbloom: {
+		DisplayName: Rotbloom
+	}
+
+	Veinbloom: {
+		DisplayName: Veinbloom
+	}
+
+	Wyrmling: {
+		DisplayName: Wyrmling
+	}
+
+	Plaguebearer: {
+		DisplayName: Plaguebearer
+	}
+
+	Necrowisp: {
+		DisplayName: Necrowisp
+	}
+
+	Sunscarab: {
+		DisplayName: Sun Scarab
+	}
+
+	Celestine: {
+		DisplayName: Celestine
+	}
+
+	Voidhound: {
+		DisplayName: Voidhound
+	}
+
+	Starhusk: {
+		DisplayName: Starhusk
+	}
+
+	Embermite: {
+		DisplayName: Embermite
+	}
+
+	Wraithmoth: {
+		DisplayName: Wraith Moth
+	}
+
+	Grimwarden: {
+		DisplayName: Grim Warden
+	}
+
+	Mudslinger: {
+		DisplayName: Mudslinger
 	}
 }
 
@@ -12860,6 +13863,10 @@ Tiles: {
 	BossSeal: {
 		MapEntry: Boss Seal
 	}
+
+	RuneEtcher: {
+		MapEntry: Rune Etcher
+	}
 }
 
 Bestiary: {
@@ -13156,6 +14163,126 @@ Bestiary: {
 	EclipseReaper: Death's own scythe, swinging by itself under the black sun.
 	CelestialTitan: Made from what was left of the Moon Lord's power.
 	VoidLeviathan: Something that swims between the stars, deep below the world.
+	Thistleback: A hedgehog the size of a dog. Its spines carry sap that stings.
+	Dewling: A drop of morning dew that learned to hop. It splashes when popped.
+	Pollenmote: A drifting puff of pollen. Breathing it in makes your legs heavy.
+	Duskhound: A lean hound that leaps from the dark at whatever moves.
+	Lampwick: A lantern that walked off its post. Its flame-bolts curve after you.
+	Gravemoth: A pale moth that feeds on grave candles and spits soot.
+	Puddlehopper: A frog made of rainwater. Where it lands, puddles freeze.
+	Updraft: A living gust of wind. It throws itself at you from below.
+	Sandpiper: A shore bird that pecks coins out of your pockets and runs.
+	Shellgrinder: A crab with a shell built from other crabs' shells.
+	Rootgnawer: A mole that chews through roots and stone alike.
+	Claymite: A lump of wet clay that clings to boots.
+	Candlelurker: A hooded shape holding a stolen candle. You see the flame before you see it.
+	Echobat: Its screech travels as a ring you can see. Jump it.
+	Gemstalker: Something made of loose gems. It steps through the dark and comes out beside you.
+	Drillworm: It burrows under you; the floor bulges a moment before it bites.
+	Frostfang: An ice-cave wolverine. Its bite chills you to a crawl.
+	Icicler: Hangs from the cave roof and drops icicles on whoever walks below.
+	Snowshrike: A white bird that dives out of snowfall.
+	Dunecrawler: It waits under the sand with only its eyes showing.
+	Sunbleached: A traveller the desert kept. It falls apart into stinging grit.
+	Sporelamp: A mushroom that lobs glowing spores in arcs.
+	Mycowalker: A walking mushroom that feeds spores to the creatures around it.
+	Fossilhound: Bones from the old desert, stuck together with hardened sand.
+	Sandspitter: A burrowed antlion head that sprays sand in a fan.
+	Tombwisp: A spark of the old kings' gold. Sometimes it is not quite there.
+	Hivedrone: A hive worker that dives in straight lines.
+	Mossback: A turtle under a carpet of moss. Hurt it enough and it charges.
+	Barbspitter: A jungle bulb that spits thorns.
+	Rotgrub: A fat grub of the corruption. It bursts in a spray of rot.
+	Vilespore: A cloud of corrupt spores. Inside it, every swing is weaker.
+	Veinlasher: It lashes a vein around you and pulls.
+	Gorehopper: A hopping clot. Touching it opens your wounds.
+	Shimmerling: A flicker of shimmer that never stays in one place.
+	Aetherglass: A floating shard of aether. When it shines, it sends shots back.
+	Inversion: A reflection that stepped out of the shimmer the wrong way round.
+	Magmite: A drip of molten rock that hops toward heat.
+	Cinderhawk: A hawk of ash and coal that spits embers.
+	Ashgolem: Slow and heavy. Each stamp sends fire along the ground.
+	Cryptwarden: A dungeon guard still on duty. Its shield blocks from the front.
+	Bookwyrm: Pages that flap like wings. They spit ink.
+	Lockjaw: A chest that bites. The keys rattle inside it.
+	Bloodbat: A bat drunk on the red moon.
+	Weeping: It cries red tears that arc down onto you.
+	GraniteSprite: Lightning held in a pebble of granite.
+	MarbleSentinel: A statue that throws marble spears.
+	Shardback: A crystal-backed beast that shatters into shards.
+	Prismwing: A butterfly that splits light into three bolts.
+	Lumenshade: A robed light that aims a beam at you, then fires.
+	Glacierback: A walking glacier. Each stomp sends ice along the floor.
+	Rimewraith: A wraith of frozen breath that burns with cold.
+	Snowblind: It calls a row of hail down across your path.
+	Scarabite: A golden beetle with a venomous sting.
+	Mirageist: A heat-shimmer with a face. Half the time it is only a mirage.
+	Dustdevil: A spinning column of grit. Inside it you can barely see.
+	Cursebearer: It carries cursed flame in its chest and it spills out when it dies.
+	Ichorspitter: A pustule that spits ichor. Your armor softens where it lands.
+	Tidecaller: A drowned priest that raises small tides along the beach.
+	Stormgull: A seabird that brings a lightning strike with it.
+	Brimstoker: It marks the ground under you, and the mark erupts.
+	Bloodmaw: All mouth. It gets faster when it smells blood.
+	Shardminer: A miner who struck crystal and kept digging. Its pack is about to blow.
+	Quartzling: A hopping crystal. While it glints, your shots bounce.
+	Gearhound: A mechanical hound left behind by the machines.
+	Rivetdrone: A scout drone that fires rivets.
+	Sawsentry: A mounted saw-launcher. The blades speed up in flight.
+	Mirelurker: It lies in the jungle mud with its back like a log.
+	Sporequeen: It plants spore lamps and fires seeking seeds.
+	Chlorovine: A vine that whips out and drags you closer.
+	Dreadmare: A bad dream with teeth. Its touch drains your mana.
+	Moonhowler: A wolf grown huge on moonlight. Its howl rolls out as a ring.
+	Wraithknight: A knight who died in the dungeon and kept guarding it.
+	Soulcaller: It pulls spirits out of the walls and sends them after you.
+	Hexbinder: Inside its circle you cannot use items. Get out, or kill it fast.
+	Sunpriest: A lihzahrd priest that channels the sun through its staff.
+	Templeguard: The temple's door-keeper. It does not let anyone pass.
+	Eclipseye: An eye from the dark sun. It stares, then a beam follows.
+	Ghoulhound: A hound sewn together from the eclipse's leftovers.
+	Beetlelord: A beetle that wore down Golem's halls with its horn.
+	Sunshard: A piece of the temple's sun stone that came loose and kept burning.
+	Lihzahrdsage: An old sage that still calls on the temple guards.
+	Starzealot: A cultist who survived the ritual. It still calls down the stars.
+	Voidseer: An eye that looked into the void before the Moon Lord did.
+	Pillarshade: A shadow left behind where a celestial pillar stood.
+	Starmaw: A mouth full of stars. It bursts into them when it dies.
+	Moonforged: Armor made of luminite with nothing inside it.
+	Riftweaver: It tears small rifts in the air and steps through them.
+	Deepcrawler: Something from under the world, drawn up by the Moon Lord's fall.
+	Coreling: A hopping lump of the world's molten core.
+	Luminant: A luminite crystal that fires in bursts and sometimes reflects.
+	Barkbeetle: A beetle that bores into trees, and into you.
+	Wailwind: A sad wind that dims the world around it.
+	Glowmole: A mole whose fur glows faintly. It pops up under you.
+	Crystalwing: A cave moth with crystal wings that shatter.
+	Frostwisp: A breath of cold that hunts warmth.
+	Saltshaker: A cactus-like lump that flings salt crystals in arcs.
+	Kelpstrangler: A knot of kelp on the shore. It grabs ankles.
+	Nimbus: A little cloud that rains on you, sharply.
+	Scorchwing: A burning moth of the underworld.
+	Hollowhelm: An empty helmet that hops after intruders.
+	Thornmaiden: She grows thorns under your feet.
+	Pyrefly: A firefly that glows red during the blood moon and pops.
+	Pixiebane: A pixie that turned on its own kind.
+	Slagstrider: Long legs of cooled slag, a belly of fire.
+	Abyssquid: A squid that floats out of the sea at night and squirts ink.
+	Galebird: A giant bird that rides the high winds.
+	Clockling: A wind-up toy with a very short fuse.
+	Rotbloom: A corrupt flower that lobs rotten seeds.
+	Veinbloom: A crimson grower that feeds the creatures near it.
+	Wyrmling: A young frost wyrm, quick and spiteful.
+	Plaguebearer: A walker covered in jungle rot. It poisons the air around it.
+	Necrowisp: A spirit lantern loose in the dungeon.
+	Sunscarab: A scarab that rolls a little sun in front of it.
+	Celestine: A star fragment the ritual set free.
+	Voidhound: A hound from between the stars. It skips through space to reach you.
+	Starhusk: The empty shell of a fallen star, still walking.
+	Embermite: A hot little grain of desert gold.
+	Wraithmoth: A moth that flickers in and out of the shimmer.
+	Grimwarden: The graveyard's keeper. It does not like visitors.
+	Mudslinger: A pile of mud that throws mud. It is surprisingly accurate.
 }
 
 BossChecklist: {
@@ -13819,4 +14946,12 @@ Roguelike: {
 	Peddler.Chat2: I've walked these halls longer than the walls have stood. Buy something before they move again.
 	Peddler.Chat3: One of each, no restocks. If you want it, take it now.
 	Peddler.Chat4: The boss ahead won't wait forever. Neither will my stock.
+}
+
+Rune: {
+	Header: Runes ({0}/{1}):
+	NoWeapon: Select a weapon in your hotbar, then right-click to etch this rune into it
+	Already: Your {0} already has this rune
+	Full: Your {0} has no free rune slot (the Runebreaker Chisel takes runes out)
+	Etch: Right-click to etch into your {0} ({1}/{2} slots used)
 }

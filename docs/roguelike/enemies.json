@@ -13,13 +13,19 @@
    "mod": [
     "AcornSlinger",
     "BarkSentinel",
+    "Barkbeetle",
+    "Dewling",
     "Gnatcloud",
     "Moonmoth",
+    "Mudslinger",
     "Nightcrawler",
+    "Pollenmote",
+    "Puddlehopper",
     "RootSnapper",
     "Sapwalker",
     "Squirrelthief",
-    "Starsnatcher"
+    "Starsnatcher",
+    "Thistleback"
    ],
    "vanilla": [
     "BlueSlime",
@@ -35,14 +41,20 @@
   "KingSlime": {
    "theme": "Forest",
    "mod": [
+    "Barkbeetle",
     "CrownedSlimeling",
+    "Dewling",
     "GelSentry",
     "Gnatcloud",
     "Moonmoth",
+    "Mudslinger",
     "Nightcrawler",
+    "Pollenmote",
+    "Puddlehopper",
     "Sapwalker",
     "Squirrelthief",
-    "Starsnatcher"
+    "Starsnatcher",
+    "Thistleback"
    ],
    "vanilla": [
     "BlueSlime",
@@ -58,18 +70,32 @@
   "Burrowmother": {
    "theme": "Underground",
    "mod": [
+    "Aetherglass",
     "BroodBurrower",
+    "Candlelurker",
+    "Claymite",
+    "Crystalwing",
+    "Drillworm",
+    "Echobat",
     "FuseMiner",
     "GemBeetle",
+    "Gemstalker",
+    "Glowmole",
     "GorgonBust",
     "GraniteSentinel",
+    "GraniteSprite",
     "GraniteWisp",
     "Hoplite",
+    "Inversion",
     "MarblePillar",
+    "MarbleSentinel",
     "Monolith",
     "PebbleSpitter",
+    "Rootgnawer",
+    "Shimmerling",
     "StalactiteBat",
-    "TunnelGrub"
+    "TunnelGrub",
+    "Wraithmoth"
    ],
    "vanilla": [
     "CaveBat",
@@ -88,21 +114,35 @@
   "EyeOfCthulhu": {
    "theme": "Forest",
    "mod": [
+    "Barkbeetle",
+    "Bloodbat",
     "Bloodshot",
     "Clotling",
     "Clotspawn",
+    "Dewling",
+    "Duskhound",
     "Gnatcloud",
     "Gorehound",
     "Gravedigger",
+    "Gravemoth",
+    "Grimwarden",
     "Hemomancer",
+    "Lampwick",
     "Moonmoth",
     "Mourner",
+    "Mudslinger",
     "Nightcrawler",
     "OcularStalker",
+    "Pollenmote",
+    "Puddlehopper",
+    "Pyrefly",
     "RestlessCorpse",
     "Sapwalker",
     "Squirrelthief",
-    "Starsnatcher"
+    "Starsnatcher",
+    "Thistleback",
+    "Wailwind",
+    "Weeping"
    ],
    "vanilla": [
     "BlueSlime",
@@ -125,6 +165,8 @@
     "DizzySporePod",
     "Glowmite",
     "MyceliumCrawler",
+    "Mycowalker",
+    "Sporelamp",
     "Sporeling"
    ],
    "vanilla": [
@@ -143,8 +185,10 @@
     "Eaterling",
     "Moonmoth",
     "Nightcrawler",
+    "Rotgrub",
     "Starsnatcher",
-    "Vilemaw"
+    "Vilemaw",
+    "Vilespore"
    ],
    "vanilla": [
     "DevourerHead",
@@ -158,9 +202,11 @@
    "theme": "Crimson",
    "mod": [
     "CerebralNode",
+    "Gorehopper",
     "Moonmoth",
     "Nightcrawler",
-    "Starsnatcher"
+    "Starsnatcher",
+    "Veinlasher"
    ],
    "vanilla": [
     "BloodCrawler",
@@ -175,11 +221,18 @@
    "theme": "Desert",
    "mod": [
     "DuneBurrower",
+    "Dunecrawler",
+    "Embermite",
+    "Fossilhound",
     "MirageDancer",
     "MirageNest",
     "OasisSerpent",
+    "Saltshaker",
     "Sandling",
+    "Sandspitter",
     "Scorpling",
+    "Sunbleached",
+    "Tombwisp",
     "VeilAssassin"
    ],
    "vanilla": [
@@ -195,11 +248,15 @@
   "QueenBee": {
    "theme": "Jungle",
    "mod": [
+    "Barbspitter",
     "HiveDrone",
+    "Hivedrone",
     "HoneyBrute",
     "HornetArcher",
+    "Mossback",
     "PitcherTrap",
-    "SporeMother"
+    "SporeMother",
+    "Thornmaiden"
    ],
    "vanilla": [
     "Hornet",
@@ -214,21 +271,35 @@
   "Lanternkeeper": {
    "theme": "Forest",
    "mod": [
+    "Barkbeetle",
+    "Bloodbat",
     "Clotling",
     "Clotspawn",
+    "Dewling",
+    "Duskhound",
     "Gnatcloud",
     "Gorehound",
     "Gravedigger",
+    "Gravemoth",
+    "Grimwarden",
     "Hemomancer",
+    "Lampwick",
     "LanternBearer",
     "Lightseeker",
     "Moonmoth",
     "Mourner",
+    "Mudslinger",
     "Nightcrawler",
+    "Pollenmote",
+    "Puddlehopper",
+    "Pyrefly",
     "RestlessCorpse",
     "Sapwalker",
     "Squirrelthief",
     "Starsnatcher",
+    "Thistleback",
+    "Wailwind",
+    "Weeping",
     "WickWraith"
    ],
    "vanilla": [
@@ -247,12 +318,16 @@
   "Skeletron": {
    "theme": "Dungeon",
    "mod": [
+    "Bookwyrm",
     "ChainWraith",
     "Clotling",
     "Clotspawn",
+    "Cryptwarden",
     "Gorehound",
     "Gravedigger",
     "Hemomancer",
+    "Hollowhelm",
+    "Lockjaw",
     "Mourner",
     "RestlessCorpse",
     "ShieldSkeleton",
@@ -275,10 +350,14 @@
    "theme": "Underworld",
    "mod": [
     "AshWraith",
+    "Ashgolem",
     "BellclapperImp",
     "BrimstoneTotem",
+    "Cinderhawk",
     "EmberChimer",
     "MagmaFuse",
+    "Magmite",
+    "Scorchwing",
     "SlagHound"
    ],
    "vanilla": [
@@ -295,11 +374,15 @@
   "Colossus": {
    "theme": "Jungle",
    "mod": [
+    "Barbspitter",
+    "Hivedrone",
     "HornetArcher",
     "MossGiantling",
+    "Mossback",
     "PitcherTrap",
     "SporeMother",
     "ThornSpitter",
+    "Thornmaiden",
     "Vinewhip"
    ],
    "vanilla": [
@@ -317,8 +400,12 @@
    "mod": [
     "Antlerkin",
     "DriftLurker",
+    "Frostfang",
     "Frostkite",
-    "Snowroller"
+    "Frostwisp",
+    "Icicler",
+    "Snowroller",
+    "Snowshrike"
    ],
    "vanilla": [
     "CyanBeetle",
@@ -336,9 +423,13 @@
    "theme": "Underworld",
    "mod": [
     "AshWraith",
+    "Ashgolem",
     "BrimstoneTotem",
+    "Cinderhawk",
     "FleshLeech",
     "MagmaFuse",
+    "Magmite",
+    "Scorchwing",
     "WallEye"
    ],
    "vanilla": [
@@ -356,13 +447,15 @@
    "theme": "Ocean",
    "mod": [
     "AbyssalAngler",
+    "Abyssquid",
     "ChoirFish",
     "Puddlejumper",
     "Rainwraith",
     "Sirenling",
     "Stormcrow",
     "TidalWraith",
-    "TideAcolyte"
+    "TideAcolyte",
+    "Tidecaller"
    ],
    "vanilla": [
     "Crab",
@@ -376,6 +469,7 @@
   "Mirrin": {
    "theme": "Underground",
    "mod": [
+    "Aetherglass",
     "BannerBearer",
     "CrystalBurrower",
     "GeodeGolem",
@@ -383,11 +477,16 @@
     "GraniteSentinel",
     "GraniteWisp",
     "Hoplite",
+    "Inversion",
     "LanceCharger",
     "MarblePillar",
     "Monolith",
+    "Quartzling",
+    "Shardminer",
+    "Shimmerling",
     "SonarBat",
-    "SquireRecruit"
+    "SquireRecruit",
+    "Wraithmoth"
    ],
    "vanilla": [
     "ArmoredSkeleton",
@@ -405,11 +504,15 @@
    "mod": [
     "LensSprite",
     "Lightbearer",
+    "Lumenshade",
     "MirrorUnicorn",
     "PixieMote",
     "PixieSwarm",
+    "Pixiebane",
     "PrismCrawler",
-    "Refractling"
+    "Prismwing",
+    "Refractling",
+    "Shardback"
    ],
    "vanilla": [
     "ChaosElemental",
@@ -429,10 +532,14 @@
    "mod": [
     "CrystalWinglet",
     "Lightbearer",
+    "Lumenshade",
     "MirrorUnicorn",
     "PixieMote",
     "PixieSwarm",
-    "PrismaticSlime"
+    "Pixiebane",
+    "PrismaticSlime",
+    "Prismwing",
+    "Shardback"
    ],
    "vanilla": [
     "ChaosElemental",
@@ -451,15 +558,22 @@
    "theme": "Forest",
    "mod": [
     "BloodShaman",
+    "Bloodmaw",
+    "Clockling",
+    "Dreadmare",
     "FlameSentinel",
+    "Gearhound",
     "Gnatcloud",
     "GoreFuse",
     "LaserSentinel",
     "MechHound",
+    "Moonhowler",
     "Nightmare",
     "OverseerUnit",
+    "Rivetdrone",
     "RocketDrone",
     "Sapwalker",
+    "Sawsentry",
     "ShadeSniper",
     "SoulThief",
     "Squirrelthief",
@@ -480,14 +594,21 @@
    "theme": "Forest",
    "mod": [
     "BloodShaman",
+    "Bloodmaw",
+    "Clockling",
     "Cogling",
+    "Dreadmare",
+    "Gearhound",
     "Gnatcloud",
     "GoreFuse",
     "MechHound",
+    "Moonhowler",
     "Nightmare",
     "OverseerUnit",
+    "Rivetdrone",
     "RocketDrone",
     "Sapwalker",
+    "Sawsentry",
     "ShadeSniper",
     "SoulThief",
     "SpringHopper",
@@ -513,7 +634,11 @@
     "FrostbiteWolf",
     "FrozenSentinel",
     "GlacierGolem",
+    "Glacierback",
     "IcicleBat",
+    "Rimewraith",
+    "Snowblind",
+    "Wyrmling",
     "YetiStomper"
    ],
    "vanilla": [
@@ -531,14 +656,21 @@
    "theme": "Forest",
    "mod": [
     "BloodShaman",
+    "Bloodmaw",
+    "Clockling",
+    "Dreadmare",
+    "Gearhound",
     "Gnatcloud",
     "GoreFuse",
     "MechHound",
+    "Moonhowler",
     "Nightmare",
     "OverseerUnit",
     "ProbeSwarmer",
+    "Rivetdrone",
     "RocketDrone",
     "Sapwalker",
+    "Sawsentry",
     "SegmentCrawler",
     "ShadeSniper",
     "SoulThief",
@@ -560,16 +692,23 @@
    "theme": "Forest",
    "mod": [
     "BloodShaman",
+    "Bloodmaw",
+    "Clockling",
+    "Dreadmare",
+    "Gearhound",
     "Gnatcloud",
     "GoreFuse",
     "MechHound",
+    "Moonhowler",
     "Nightmare",
     "OverseerUnit",
     "PrimeCannon",
     "PrimeSaw",
     "PrimeVice",
+    "Rivetdrone",
     "RocketDrone",
     "Sapwalker",
+    "Sawsentry",
     "ShadeSniper",
     "SoulThief",
     "Squirrelthief",
@@ -589,10 +728,14 @@
   "Plantera": {
    "theme": "Jungle",
    "mod": [
+    "Chlorovine",
     "HornetMatron",
     "JungleMaw",
     "Mantrap",
+    "Mirelurker",
+    "Plaguebearer",
     "SporeTendril",
+    "Sporequeen",
     "Stinglet",
     "VineStrangler"
    ],
@@ -612,10 +755,14 @@
    "mod": [
     "Bookwing",
     "EctoWisp",
+    "Hexbinder",
     "InkScribe",
     "MarginGhoul",
     "NecromancerAdept",
-    "SpectralPaladin"
+    "Necrowisp",
+    "Soulcaller",
+    "SpectralPaladin",
+    "Wraithknight"
    ],
    "vanilla": [
     "BlueArmoredBones",
@@ -635,10 +782,14 @@
    "theme": "Jungle",
    "mod": [
     "BloomGuard",
+    "Chlorovine",
     "HornetMatron",
     "Mantrap",
+    "Mirelurker",
     "PetalSprite",
+    "Plaguebearer",
     "PollenPuffer",
+    "Sporequeen",
     "Stinglet",
     "VineStrangler"
    ],
@@ -656,10 +807,16 @@
   "Golem": {
    "theme": "Temple",
    "mod": [
+    "Beetlelord",
     "LihzahrdSniper",
+    "Lihzahrdsage",
     "SunTotem",
+    "Sunpriest",
+    "Sunscarab",
+    "Sunshard",
     "SunstoneSentry",
     "TempleFist",
+    "Templeguard",
     "TrapGolem"
    ],
    "vanilla": [
@@ -676,8 +833,11 @@
    "mod": [
     "AntlionPit",
     "CurseBearer",
+    "Dustdevil",
     "GhoulRaider",
+    "Mirageist",
     "SandstormDjinn",
+    "Scarabite",
     "SunDisk",
     "TombWarden"
    ],
@@ -697,8 +857,10 @@
    "mod": [
     "CometRunner",
     "Constellate",
+    "Galebird",
     "SkySentinel",
     "StarfallAcolyte",
+    "Stormgull",
     "WyvernHatchling"
    ],
    "vanilla": [
@@ -713,11 +875,13 @@
    "theme": "Ocean",
    "mod": [
     "AbyssalAngler",
+    "Abyssquid",
     "BubbleBomber",
     "Puddlejumper",
     "Rainwraith",
     "Stormcrow",
     "TidalWraith",
+    "Tidecaller",
     "TyphoonSpawn"
    ],
    "vanilla": [
@@ -736,10 +900,14 @@
     "DawnDancer",
     "GoreFuse",
     "Lightbearer",
+    "Lumenshade",
     "MirrorUnicorn",
     "PixieMote",
     "PixieSwarm",
+    "Pixiebane",
+    "Prismwing",
     "RainbowSylph",
+    "Shardback",
     "VampireBat"
    ],
    "vanilla": [
@@ -759,15 +927,23 @@
    "theme": "Dungeon",
    "mod": [
     "BloodShaman",
+    "Celestine",
     "EctoWisp",
     "GoreFuse",
+    "Hexbinder",
     "LunarDevotee",
     "NebulaLeech",
     "NecromancerAdept",
+    "Necrowisp",
+    "Pillarshade",
+    "Soulcaller",
     "SpectralPaladin",
     "StarbornTitan",
+    "Starzealot",
     "VampireBat",
-    "VortexSniper"
+    "Voidseer",
+    "VortexSniper",
+    "Wraithknight"
    ],
    "vanilla": [
     "BlueArmoredBones",
@@ -790,22 +966,31 @@
    "theme": "Forest",
    "mod": [
     "BloodShaman",
+    "Bloodmaw",
+    "Celestine",
     "CoronaWisp",
+    "Dreadmare",
     "DuskStalker",
+    "Eclipseye",
+    "Ghoulhound",
     "Gnatcloud",
     "GoreFuse",
+    "Moonhowler",
     "NebulaLeech",
     "Nightmare",
+    "Pillarshade",
     "Sapwalker",
     "ShadeSniper",
     "ShadowReaper",
     "SoulThief",
     "Squirrelthief",
     "StarbornTitan",
+    "Starzealot",
     "SwampStalker",
     "UmbraBat",
     "UmbralMirror",
     "VampireBat",
+    "Voidseer",
     "VortexSniper"
    ],
    "vanilla": [
@@ -830,17 +1015,25 @@
   "Cartographer": {
    "theme": "Forest",
    "mod": [
+    "Celestine",
     "CompassDrone",
     "Gnatcloud",
     "Mapwraith",
+    "Moonforged",
     "NebulaLeech",
     "Nightmare",
+    "Pillarshade",
+    "Riftweaver",
     "Sapwalker",
     "ShadeSniper",
     "SoulThief",
     "Squirrelthief",
     "StarbornTitan",
+    "Starmaw",
+    "Starzealot",
     "Surveyor",
+    "Voidhound",
+    "Voidseer",
     "VortexSniper"
    ],
    "vanilla": [
@@ -863,18 +1056,29 @@
    "theme": "Forest",
    "mod": [
     "BloodShaman",
+    "Bloodmaw",
+    "Celestine",
+    "Dreadmare",
     "Gnatcloud",
     "GoreFuse",
     "LunarHand",
     "MoonEye",
+    "Moonforged",
+    "Moonhowler",
     "NebulaLeech",
     "Nightmare",
+    "Pillarshade",
+    "Riftweaver",
     "Sapwalker",
     "ShadeSniper",
     "SoulThief",
     "Squirrelthief",
     "StarbornTitan",
+    "Starmaw",
+    "Starzealot",
     "VampireBat",
+    "Voidhound",
+    "Voidseer",
     "VortexSniper"
    ],
    "vanilla": [
@@ -900,13 +1104,23 @@
    "theme": "Forest",
    "mod": [
     "BloodShaman",
+    "Bloodmaw",
+    "Celestine",
+    "Coreling",
+    "Deepcrawler",
+    "Dreadmare",
     "EchoMask",
     "Gnatcloud",
     "GoreFuse",
+    "Luminant",
     "Mimicling",
     "MirrorStalker",
+    "Moonforged",
+    "Moonhowler",
     "NebulaLeech",
     "Nightmare",
+    "Pillarshade",
+    "Riftweaver",
     "Sapwalker",
     "ShadeSniper",
     "SolarFuse",
@@ -915,7 +1129,12 @@
     "StarbornTitan",
     "StardustMote",
     "StardustWeaver",
+    "Starhusk",
+    "Starmaw",
+    "Starzealot",
     "VampireBat",
+    "Voidhound",
+    "Voidseer",
     "VortexSniper"
    ],
    "vanilla": [
@@ -942,13 +1161,23 @@
    "theme": "Forest",
    "mod": [
     "BloodShaman",
+    "Bloodmaw",
+    "Celestine",
+    "Coreling",
+    "Deepcrawler",
+    "Dreadmare",
     "FirstbornKnight",
     "GenesisEye",
     "Gnatcloud",
     "GoreFuse",
+    "Luminant",
+    "Moonforged",
+    "Moonhowler",
     "NebulaLeech",
     "Nightmare",
+    "Pillarshade",
     "PrimalShard",
+    "Riftweaver",
     "Sapwalker",
     "ShadeSniper",
     "SolarFuse",
@@ -957,7 +1186,12 @@
     "StarbornTitan",
     "StardustMote",
     "StardustWeaver",
+    "Starhusk",
+    "Starmaw",
+    "Starzealot",
     "VampireBat",
+    "Voidhound",
+    "Voidseer",
     "VortexSniper"
    ],
    "vanilla": [
@@ -985,11 +1219,21 @@
    "mod": [
     "BlankScribe",
     "BloodShaman",
+    "Bloodmaw",
+    "Celestine",
+    "Coreling",
+    "Deepcrawler",
+    "Dreadmare",
     "Gnatcloud",
     "GoreFuse",
     "HymnChorister",
+    "Luminant",
+    "Moonforged",
+    "Moonhowler",
     "NebulaLeech",
     "Nightmare",
+    "Pillarshade",
+    "Riftweaver",
     "Sapwalker",
     "ShadeSniper",
     "SolarFuse",
@@ -998,8 +1242,13 @@
     "StarbornTitan",
     "StardustMote",
     "StardustWeaver",
+    "Starhusk",
+    "Starmaw",
+    "Starzealot",
     "Unseen",
     "VampireBat",
+    "Voidhound",
+    "Voidseer",
     "VortexSniper"
    ],
    "vanilla": [
