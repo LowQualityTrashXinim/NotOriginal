@@ -1412,3 +1412,6 @@ Four more Relic weapons, one per class, each with 40 trophy effects, found in a 
 - Echo runes renamed (classes and display names) to names of their own, with their own sigil sprites; tooltips use plain words instead of weapon names and round times to 2 decimals.
 - Aurora bolts no longer drift to one side (the old wave bent the velocity every tick).
 - Skyrend Halberd: held sprite of its own; right-click is now a thrust dash; the slam moved to pressing Down in the air.
+
+## v0.22.2
+- Skyrend Halberd: the held sprite is now the item's own art with a 20px longer handle (`halberd(extra)` in `gen19_relics2.py`), drawn diagonally from a grip point and mirrored when facing left.

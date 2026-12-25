@@ -19,51 +19,31 @@ def diag(img, x0, y0, n, col_fn, width=1):
             put(img, x0 + i + w, y0 - i, col_fn(i, w))
 
 
-def halberd():
-    """64x64 polearm pointing up-right, butt at the bottom-left."""
-    img = canvas(64, 64)
+def halberd(extra=0):
+    """(64+extra)-square polearm pointing up-right, butt at the bottom-left. extra lengthens only the shaft: the item
+    uses 0; the held sprite (SkyrendStrike) is the same art with a 20px longer handle."""
+    S = 64 + extra
+    img = canvas(S, S)
+    X = lambda x: x + extra  # the head keeps its place at the top-right
     # shaft
-    diag(img, 1, 62, 46, lambda i, w: WOODR[3] if w == 0 else WOODR[2], 2)
-    for i in range(6, 44, 7):
-        put(img, 1 + i, 62 - i, GOLD[3]); put(img, 2 + i, 62 - i, GOLD[2])
-    ellipse(img, (0, 59, 4, 63), GOLD[3])
+    diag(img, 1, S - 2, 46 + extra, lambda i, w: WOODR[3] if w == 0 else WOODR[2], 2)
+    for i in range(6, 44 + extra, 7):
+        put(img, 1 + i, S - 2 - i, GOLD[3]); put(img, 2 + i, S - 2 - i, GOLD[2])
+    ellipse(img, (0, S - 5, 4, S - 1), GOLD[3])
     # gold collar
-    ellipse(img, (44, 14, 50, 20), GOLD[2]); put(img, 47, 17, RUNE)
+    ellipse(img, (X(44), 14, X(50), 20), GOLD[2]); put(img, X(47), 17, RUNE)
     # spear tip
-    poly(img, [(48, 15), (63, 0), (52, 19)], STEELB[3])
-    poly(img, [(48, 15), (63, 0), (56, 6)], STEELB[4])
+    poly(img, [(X(48), 15), (X(63), 0), (X(52), 19)], STEELB[3])
+    poly(img, [(X(48), 15), (X(63), 0), (X(56), 6)], STEELB[4])
     # axe blade (crescent on the lower-right side of the head)
-    poly(img, [(46, 22), (52, 16), (60, 22), (60, 32), (52, 34)], SKY[2])
-    poly(img, [(50, 22), (54, 18), (59, 23), (59, 30), (54, 31)], SKY[3])
-    line(img, [(59, 22), (59, 31)], SKY[4])
+    poly(img, [(X(46), 22), (X(52), 16), (X(60), 22), (X(60), 32), (X(52), 34)], SKY[2])
+    poly(img, [(X(50), 22), (X(54), 18), (X(59), 23), (X(59), 30), (X(54), 31)], SKY[3])
+    line(img, [(X(59), 22), (X(59), 31)], SKY[4])
     # back spike
-    poly(img, [(42, 14), (36, 6), (45, 12)], STEELB[2])
-    put(img, 53, 25, RUNE); put(img, 55, 27, RUNE)
+    poly(img, [(X(42), 14), (X(36), 6), (X(45), 12)], STEELB[2])
+    put(img, X(53), 25, RUNE); put(img, X(55), 27, RUNE)
     outline(img, OUT)
     return glow(img, hexc('9ad8ff'), 1, 0.25)
-
-
-def halberd_held():
-    """104x26 held halberd pointing right; the grip (where the hand holds it) is at x=38, y=13."""
-    img = canvas(104, 26)
-    rect(img, (2, 12, 80, 13), WOODR[3])
-    rect(img, (2, 14, 80, 14), WOODR[2])
-    for x in range(10, 78, 9):
-        rect(img, (x, 12, x + 1, 14), GOLD[3])
-    rect(img, (33, 11, 43, 15), LEATHER[3])         # leather grip wrap
-    for x in range(34, 43, 2):
-        put(img, x, 11, LEATHER[4])
-    ellipse(img, (0, 10, 5, 16), GOLD[3]); put(img, 2, 13, RUNE)   # butt cap
-    rect(img, (78, 10, 83, 16), GOLD[2]); rect(img, (79, 11, 82, 11), GOLD[4]); put(img, 80, 13, RUNE)  # collar
-    poly(img, [(83, 10), (103, 13), (83, 16)], STEELB[3])  # spear tip
-    poly(img, [(83, 10), (103, 13), (83, 13)], STEELB[4])
-    poly(img, [(76, 16), (90, 16), (94, 20), (92, 25), (80, 24), (76, 20)], SKY[2])  # axe blade (underside)
-    poly(img, [(79, 17), (89, 17), (92, 20), (90, 23), (81, 22)], SKY[3])
-    line(img, [(91, 20), (89, 24)], SKY[4])
-    poly(img, [(77, 10), (72, 2), (82, 10)], STEELB[2])  # back spike (top)
-    put(img, 84, 20, RUNE); put(img, 87, 19, RUNE)
-    outline(img, OUT)
-    return glow(img, hexc('9ad8ff'), 1, 0.2)
 
 
 def revolver():
@@ -155,7 +135,7 @@ def lash_sheet():
 
 
 save(halberd(), 'Items/Relics/SkyrendHalberd')
-save(halberd_held(), 'Items/Relics/SkyrendStrike')
+save(halberd(20), 'Items/Relics/SkyrendStrike')
 save(revolver(), 'Items/Relics/ThunderclapRevolver')
 save(scepter(), 'Items/Relics/AuroraScepter')
 save(bolt(), 'Items/Relics/AuroraBolt')

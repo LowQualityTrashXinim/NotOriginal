@@ -220,13 +220,15 @@ namespace NotOriginal.Content.Items.Relics
 	}
 
 	/// <summary>
-	/// The held halberd: thrust (ai0 = 0), sweep (1), dash (2) or plunge (3); ai1 = duration. Drawn from its own long
-	/// sprite (pointing right, grip at GripX) kept in the player's hand, so a thrust reads as the arm pushing the
-	/// polearm forward rather than a thrown spear.
+	/// The held halberd: thrust (ai0 = 0), sweep (1), dash (2) or plunge (3); ai1 = duration. Drawn from the item's
+	/// own art with a longer handle (diagonal, pointing up-right), held at the grip in the player's hand, so a thrust
+	/// reads as the arm pushing the polearm forward rather than a thrown spear.
 	/// </summary>
 	public class SkyrendStrike : ModProjectile
 	{
-		const float GripX = 38f, Tip = 66f;
+		/// <summary>Where the hand holds it, in the 84x84 sprite (40px up the shaft from the butt), and the reach from there to the spear tip.</summary>
+		static readonly Vector2 GripPixel = new Vector2(30f, 53f);
+		const float Tip = 75f;
 
 		public override void SetDefaults() {
 			Projectile.width = Projectile.height = 16;
@@ -297,9 +299,12 @@ namespace NotOriginal.Content.Items.Relics
 		public override bool PreDraw(ref Color lightColor) {
 			Player p = Main.player[Projectile.owner];
 			Texture2D tex = TextureAssets.Projectile[Type].Value;
-			// Flip vertically when facing left so the axe blade stays on the underside.
-			SpriteEffects fx = Projectile.direction < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
-			Main.EntitySpriteDraw(tex, Grip(p) - Main.screenPosition, null, lightColor, Angle, new Vector2(GripX, tex.Height / 2f), 1f, fx);
+			// The sprite points up-right (-45 degrees). Facing left it is mirrored (pointing up-left, -135 degrees), which
+			// also keeps the axe blade on the underside.
+			bool left = Projectile.direction < 0;
+			float rotation = Angle + (left ? MathHelper.PiOver4 * 3f : MathHelper.PiOver4);
+			Vector2 origin = left ? new Vector2(tex.Width - 1 - GripPixel.X, GripPixel.Y) : GripPixel;
+			Main.EntitySpriteDraw(tex, Grip(p) - Main.screenPosition, null, lightColor, rotation, origin, 1f, left ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
 			return false;
 		}
 	}
