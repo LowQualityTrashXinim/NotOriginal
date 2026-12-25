@@ -218,10 +218,15 @@ namespace NotOriginal.Content.Items.Relics
 		Color Hue => AuroraScepter.Hues[(int)Projectile.ai[0] % 3];
 
 		public override void AI() {
-			Projectile.rotation = Projectile.velocity.ToRotation();
-			// a gentle wave
+			// A gentle wave around a straight path: the velocity is never bent, only a sideways offset is added and
+			// taken back each tick, so the bolt always travels along the line it was aimed at.
 			Projectile.localAI[0]++;
-			Projectile.velocity = Projectile.velocity.RotatedBy(Math.Sin(Projectile.localAI[0] * 0.15f) * 0.03f);
+			Vector2 side = Projectile.velocity.SafeNormalize(Vector2.UnitX).RotatedBy(MathHelper.PiOver2);
+			float ramp = Math.Min(1f, Projectile.localAI[0] / 12f);
+			float offset = (float)Math.Sin(Projectile.localAI[0] * 0.18f) * 7f * ramp;
+			Projectile.position += side * (offset - Projectile.localAI[1]);
+			Projectile.localAI[1] = offset;
+			Projectile.rotation = Projectile.velocity.ToRotation();
 			if (Projectile.ai[0] == 2) {
 				NPC t = W5.ClosestExcept(Projectile.Center, 520f, -1);
 				if (t != null) {

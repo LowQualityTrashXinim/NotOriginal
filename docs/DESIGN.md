@@ -1390,9 +1390,9 @@ Modelled on Everlasting's weapon enchantments (a ModType-like effect keyed to an
 ## v0.22.0: 150 echo runes and four more Relics
 
 ### Echo runes
-Runes that follow Everlasting's enchantment philosophy (each one echoes a vanilla item: it fires that item's own projectile or copies its mechanic), but **without** Everlasting's requirement of a specific weapon: every echo rune works on any weapon, and is crafted at the Rune Etcher from a Blank Rune and ordinary materials (never the item itself).
+Runes that follow Everlasting's enchantment philosophy (each one is inspired by a vanilla item: it fires that item's own projectile or copies its mechanic), but **without** Everlasting's requirement of a specific weapon: every echo rune works on any weapon, and is crafted at the Rune Etcher from a Blank Rune and ordinary materials (never the item itself). They have their own names (Swarmcall, Glintcutter, Threefold...): the vanilla item is only mentioned in each file's summary comment.
 
-- `Content/Items/Runes/Echoes/`: 150 runes (tier 1: 30, 2: 30, 3: 33, 4: 35, 5: 22), one file each, named `<Item>Rune` ("<Item> Rune" in game). Base class `ItemEchoRune : Rune` (in `Rune.cs`) names the echoed item and draws its vanilla sprite on a tier-coloured rune stone (`EchoStone1-5.png`, `tools/sprites/gen18_echo_runes.py`).
+- `Content/Items/Runes/Echoes/`: 150 runes (tier 1: 30, 2: 30, 3: 33, 4: 35, 5: 22), one file each, each with its own name (`/gen/runes2_names.py`) and sigil sprite (`tools/sprites/gen18_echo_runes.py`, from `tools/sprites/runes2.json`: the tablet by tier, the sigil and tint from what the rune does).
 - Effect kinds: while attacking (a projectile every N seconds), three-shot bursts, fans, on-hit procs, skyfall, on-kill, when hurt, on critical hit, debuffs, healing, coins, low-life/standing-still/moving/first-hit/healthy-enemy conditions, night bonuses, defense when hurt, and mark-and-detonate. Cooldowns use the new `RuneState.CD` (counted down by `RunePlayer` each tick) and the `Cool`, `Fire`, `Fan`, `Ring`, `FromSky`, `Aim`, `Attacking` helpers.
 - Recipe groups added: `NotOriginal:EvilBar` (Demonite/Crimtane), `NotOriginal:EvilChunk` (Rotten Chunk/Vertebra).
 - Roguelike: echo runes join the shop's rune pool by tier automatically (they are `Rune`s).
@@ -1401,9 +1401,14 @@ Runes that follow Everlasting's enchantment philosophy (each one echoes a vanill
 ### Relics, second set
 Four more Relic weapons, one per class, each with 40 trophy effects, found in a second set of four shrines (older worlds get them on load; `relicShrines2` flag). The relic panel has 8 tabs.
 
-- **Skyrend Halberd** (melee): thrust and sweep alternate; hits build Momentum (+2% damage a stack, up to 10). Right-click leaps toward the cursor; landing slams the ground (no fall damage during the leap). Projectile `SkyrendStrike`.
+- **Skyrend Halberd** (melee): thrust and sweep alternate; hits build Momentum (+2% damage a stack, up to 10). Right-click dashes toward the cursor spear first (3s cooldown). Pressing Down in the air plunges and slams on landing (no fall damage). Projectile `SkyrendStrike` (thrust, sweep, dash, plunge) has its own long held sprite with the grip in the hand, so the thrust pushes the polearm instead of looking thrown.
 - **Thunderclap Revolver** (ranged): 6-round cylinder, the last round deals +50%, 1s reload. Right-click fans the hammer (empties the cylinder, 80% damage a shot).
-- **Aurora Scepter** (magic): bolts cycle green (pierce), blue (chill), pink (seek). Right-click raises an Aurora Curtain (5s, 40 mana, 8s cooldown) that hurts enemies inside and empowers bolts passing through (+30% damage, split). Projectiles `AuroraBolt`, `AuroraCurtain` (drawn procedurally).
+- **Aurora Scepter** (magic): bolts fly straight and weave around their line (a sideways offset added and taken back each tick, never bending the velocity); they cycle green (pierce), blue (chill), pink (seek). Right-click raises an Aurora Curtain (5s, 40 mana, 8s cooldown) that hurts enemies inside and empowers bolts passing through (+30% damage, split). Projectiles `AuroraBolt`, `AuroraCurtain` (drawn procedurally).
 - **Verdict Lash** (summon whip): hits add Verdict (up to 5, 8s; +3 minion tag damage a stack, `VerdictNPC`). Right-click Judgment strikes every enemy with Verdict near the cursor for 60% weapon damage per stack, using the stacks (6s cooldown). Projectile `VerdictLashWhip` (vanilla whip AI).
 - New `RelicWeapon` helpers: `Shot` (any projectile as a friendly effect), `Twister`, `Lightning`, `Strike`, `AimFrom`.
 - Sprites: `tools/sprites/gen19_relics2.py`.
+
+## v0.22.1: echo rune names, Aurora bolt path, halberd moves
+- Echo runes renamed (classes and display names) to names of their own, with their own sigil sprites; tooltips use plain words instead of weapon names and round times to 2 decimals.
+- Aurora bolts no longer drift to one side (the old wave bent the velocity every tick).
+- Skyrend Halberd: held sprite of its own; right-click is now a thrust dash; the slam moved to pressing Down in the air.

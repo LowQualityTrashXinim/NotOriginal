@@ -16,14 +16,20 @@ namespace NotOriginal.Content.Items.Relics
 {
 	/// <summary>
 	/// Melee relic. Attacks alternate between a long thrust and a wide sweep. Hits build Momentum (+2% damage a stack,
-	/// up to 10, fading after 3s without a hit). Right-click leaps toward the cursor; landing slams the ground.
+	/// up to 10, fading after 3s without a hit). Right-click dashes toward the cursor, spear first (3s cooldown).
+	/// Pressing Down (S) in the air while holding it plunges you to the ground, slamming where you land.
 	/// Every effect below is switched on by its trophy.
 	/// </summary>
 	public class SkyrendHalberd : RelicWeapon
 	{
 		public int momentum, momentumTimer, attacks, thrusts;
-		int leapCooldown, leapTime, heartTimer, heraldTimer;
-		bool leaping, bounced;
+		int dashCooldown, dashTime, plungeTime, plungeCooldown, heartTimer, heraldTimer;
+		bool plunging, bounced, downWas;
+		Vector2 dashDir;
+
+		const int DashLength = 14;
+		/// <summary>Dashing or plunging (for the Colossus effect).</summary>
+		public bool Moving => dashTime > 0 || plunging;
 
 		public int MaxMomentum => Has(Trophy.Original) ? 20 : 10;
 
@@ -48,7 +54,8 @@ namespace NotOriginal.Content.Items.Relics
 		public override bool AltFunctionUse(Player player) => true;
 
 		public override bool CanUseItem(Player player) {
-			if (player.altFunctionUse == 2) return !leaping && leapCooldown <= 0;
+			if (dashTime > 0 || plunging) return false;
+			if (player.altFunctionUse == 2) return dashCooldown <= 0;
 			return player.ownedProjectileCounts[ModContent.ProjectileType<SkyrendStrike>()] == 0;
 		}
 
@@ -67,7 +74,8 @@ namespace NotOriginal.Content.Items.Relics
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			Vector2 aim = AimFrom(player);
 			if (player.altFunctionUse == 2) {
-				Leap(player, aim);
+				Dash(player, aim);
+				Projectile.NewProjectile(source, player.MountedCenter, aim, type, damage * 5 / 4, knockback * 1.5f, player.whoAmI, 2, DashLength + 4);
 				return false;
 			}
 			bool sweep = attacks++ % 2 == 1;
@@ -91,18 +99,23 @@ namespace NotOriginal.Content.Items.Relics
 			return false;
 		}
 
-		// ------------------------------------------------------------------ leap and slam
+		// ------------------------------------------------------------------ dash, plunge and slam
 
-		void Leap(Player p, Vector2 aim) {
-			float power = Has(Trophy.Cartographer) ? 15.5f : 12f;
-			Vector2 v = new Vector2(aim.X * power, Math.Min(aim.Y * power, -7f));
-			p.velocity = v;
-			leaping = true;
+		void Dash(Player p, Vector2 aim) {
+			dashDir = aim;
+			dashTime = DashLength;
+			dashCooldown = Has(Trophy.Sovereign) ? 90 : 180;
+			SoundEngine.PlaySound(SoundID.Item74 with { Pitch = 0.3f, Volume = 0.7f }, p.Center);
+			for (int i = 0; i < 14; i++) Dust.NewDustPerfect(p.Center, DustID.Cloud, -aim.RotatedByRandom(0.6f) * Main.rand.NextFloat(2f, 5f), 0, default, 1.3f).noGravity = true;
+		}
+
+		void Plunge(Player p) {
+			plunging = true;
 			bounced = false;
-			leapTime = 0;
-			leapCooldown = Has(Trophy.Sovereign) ? 120 : 240;
-			SoundEngine.PlaySound(SoundID.DoubleJump, p.Center);
-			for (int i = 0; i < 16; i++) Dust.NewDustPerfect(p.Bottom, DustID.Cloud, Main.rand.NextVector2Circular(3f, 1f), 0, default, 1.4f);
+			plungeTime = 0;
+			p.velocity = new Vector2(p.velocity.X * 0.3f, 16f);
+			SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.5f }, p.Center);
+			Projectile.NewProjectile(p.GetSource_ItemUse(Item), p.MountedCenter, Vector2.UnitY, ModContent.ProjectileType<SkyrendStrike>(), WeaponDamage(p), Item.knockBack, p.whoAmI, 3, 240);
 		}
 
 		void Slam(Player p) {
@@ -127,16 +140,18 @@ namespace NotOriginal.Content.Items.Relics
 			if (Has(Trophy.KingSlime) && !bounced) {
 				bounced = true;
 				p.velocity.Y = -9f;
-				leapTime = 0;
-				return; // stay leaping for one smaller bounce
+				plungeTime = -12; // a short hop up, then down again for a smaller slam
+				return;
 			}
-			leaping = false;
+			plunging = false;
+			plungeCooldown = 30;
 		}
 
 		// ------------------------------------------------------------------ effects
 
 		public override void RelicUpdate(Player player, bool held) {
-			if (leapCooldown > 0) leapCooldown--;
+			if (dashCooldown > 0) dashCooldown--;
+			if (plungeCooldown > 0) plungeCooldown--;
 			if (heartTimer > 0) heartTimer--;
 			if (heraldTimer > 0) heraldTimer--;
 			if (momentumTimer > 0 && --momentumTimer == 0) {
@@ -147,11 +162,28 @@ namespace NotOriginal.Content.Items.Relics
 			if (Has(Trophy.Retinazer) && held && momentum >= MaxMomentum && player.whoAmI == Main.myPlayer && Main.GameUpdateCount % 60 == 0) {
 				Shot(player, ProjectileID.MiniRetinaLaser, player.MountedCenter, AimFrom(player) * 14f, WeaponDamage(player) / 2);
 			}
-			if (!leaping) return;
-			leapTime++;
-			player.fallStart = (int)(player.position.Y / 16f); // no fall damage while leaping
-			if (leapTime % 3 == 0) Dust.NewDustPerfect(player.Bottom, DustID.Cloud, Vector2.Zero, 100, default, 1.1f).noGravity = true;
-			if (leapTime > 8 && player.velocity.Y == 0f || leapTime > 240) Slam(player);
+			// Down (S) pressed in the air while holding the halberd: plunge.
+			if (player.whoAmI == Main.myPlayer) {
+				bool down = player.controlDown;
+				bool airborne = player.velocity.Y != 0f && !player.mount.Active && player.grappling[0] < 0;
+				if (held && down && !downWas && airborne && !plunging && dashTime <= 0 && plungeCooldown <= 0) Plunge(player);
+				downWas = down;
+			}
+			if (dashTime > 0) {
+				dashTime--;
+				float speed = Has(Trophy.Cartographer) ? 19.5f : 15f;
+				player.velocity = dashDir * speed;
+				player.fallStart = (int)(player.position.Y / 16f);
+				player.ChangeDir(dashDir.X >= 0 ? 1 : -1);
+				if (Main.rand.NextBool(2)) Dust.NewDustPerfect(player.Center + Main.rand.NextVector2Circular(10f, 16f), DustID.Cloud, -dashDir * 2f, 100, default, 1.1f).noGravity = true;
+				if (dashTime == 0) player.velocity *= 0.35f;
+			}
+			if (!plunging) return;
+			plungeTime++;
+			player.fallStart = (int)(player.position.Y / 16f); // no fall damage while plunging
+			if (plungeTime > 0) player.velocity.Y = Math.Max(player.velocity.Y, 16f);
+			if (plungeTime % 2 == 0) Dust.NewDustPerfect(player.Bottom, DustID.Cloud, Vector2.Zero, 100, default, 1.1f).noGravity = true;
+			if (plungeTime > 2 && player.velocity.Y == 0f || plungeTime > 300) Slam(player);
 		}
 
 		public override void ModifyRelicHit(Player player, NPC target, ref NPC.HitModifiers modifiers, Projectile proj) {
@@ -179,20 +211,22 @@ namespace NotOriginal.Content.Items.Relics
 
 		public override void OnRelicKill(Player player, NPC target, int damageDone, Projectile proj) {
 			if (Has(Trophy.Matriarch)) player.Heal(3);
-			if (Has(Trophy.Herald) && heraldTimer <= 0) { leapCooldown = 0; heraldTimer = 60; }
+			if (Has(Trophy.Herald) && heraldTimer <= 0) { dashCooldown = 0; heraldTimer = 60; }
 		}
 
 		public override void ModifyRelicHurt(Player player, ref Player.HurtModifiers modifiers, bool held) {
-			if (Has(Trophy.Colossus) && leaping) modifiers.FinalDamage *= 0.75f;
+			if (Has(Trophy.Colossus) && Moving) modifiers.FinalDamage *= 0.75f;
 		}
 	}
 
-	/// <summary>The halberd's thrust (ai0 = 0) or sweep (ai0 = 1). ai1 = duration.</summary>
+	/// <summary>
+	/// The held halberd: thrust (ai0 = 0), sweep (1), dash (2) or plunge (3); ai1 = duration. Drawn from its own long
+	/// sprite (pointing right, grip at GripX) kept in the player's hand, so a thrust reads as the arm pushing the
+	/// polearm forward rather than a thrown spear.
+	/// </summary>
 	public class SkyrendStrike : ModProjectile
 	{
-		public override string Texture => "NotOriginal/Content/Items/Relics/SkyrendHalberd";
-
-		const float Length = 96f;
+		const float GripX = 38f, Tip = 66f;
 
 		public override void SetDefaults() {
 			Projectile.width = Projectile.height = 16;
@@ -207,30 +241,53 @@ namespace NotOriginal.Content.Items.Relics
 			Projectile.timeLeft = 2;
 		}
 
-		bool Sweep => Projectile.ai[0] == 1;
+		int Mode => (int)Projectile.ai[0];
 		float Progress => Projectile.localAI[0] / Math.Max(1f, Projectile.ai[1]);
-		float Angle => Sweep ? Projectile.velocity.ToRotation() + MathHelper.Lerp(-1.9f, 1.9f, MathHelper.SmoothStep(0f, 1f, Progress)) * Projectile.direction : Projectile.velocity.ToRotation();
-		float Reach => Sweep ? Length * 0.85f : Length * (0.55f + 0.75f * (float)Math.Sin(Progress * MathHelper.Pi));
+
+		float Angle {
+			get {
+				float aim = Projectile.velocity.ToRotation();
+				return Mode switch {
+					1 => aim + MathHelper.Lerp(-1.9f, 1.9f, MathHelper.SmoothStep(0f, 1f, Progress)) * Projectile.direction,
+					3 => MathHelper.PiOver2 - 0.35f * Projectile.direction,
+					_ => aim,
+				};
+			}
+		}
+
+		/// <summary>How far the grip is pushed out from the hand along the polearm.</summary>
+		float Push => Mode switch {
+			0 => -12f + 34f * (float)Math.Sin(Math.Min(1f, Progress * 1.25f) * MathHelper.Pi),
+			1 => 2f,
+			2 => 16f,
+			_ => 6f,
+		};
+
+		Vector2 Grip(Player p) => p.MountedCenter + new Vector2(0f, 2f) + Angle.ToRotationVector2() * (6f + Push);
 
 		public override void AI() {
 			Player p = Main.player[Projectile.owner];
 			if (!p.active || p.dead) { Projectile.Kill(); return; }
-			if (Projectile.localAI[0] == 0f) Projectile.direction = Projectile.velocity.X >= 0 ? 1 : -1;
+			if (Projectile.localAI[0] == 0f) Projectile.direction = Mode == 3 ? p.direction : Projectile.velocity.X >= 0 ? 1 : -1;
 			Projectile.localAI[0]++;
-			if (Projectile.localAI[0] < Projectile.ai[1]) Projectile.timeLeft = 2;
+			bool alive = Projectile.localAI[0] < Projectile.ai[1];
+			if (Mode == 3 && Projectile.localAI[0] > 4 && p.velocity.Y <= 0.1f) alive = false; // plunge ends on landing
+			if (alive) Projectile.timeLeft = 2;
 			p.heldProj = Projectile.whoAmI;
-			p.ChangeDir(Projectile.direction);
+			if (Mode != 3) p.ChangeDir(Projectile.direction);
+			p.itemTime = p.itemAnimation = Math.Max(p.itemAnimation, 2);
 			p.itemRotation = (float)Math.Atan2(Math.Sin(Angle) * p.direction, Math.Cos(Angle) * p.direction);
-			p.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Angle - MathHelper.PiOver2);
-			Projectile.Center = p.MountedCenter + Angle.ToRotationVector2() * (Reach - 20f);
+			p.SetCompositeArmFront(true, Push > 10f ? Player.CompositeArmStretchAmount.Full : Player.CompositeArmStretchAmount.ThreeQuarters, Angle - MathHelper.PiOver2);
+			Projectile.Center = Grip(p) + Angle.ToRotationVector2() * (Tip * 0.5f);
 			Projectile.rotation = Angle;
-			if (Main.rand.NextBool(3)) Dust.NewDustPerfect(p.MountedCenter + Angle.ToRotationVector2() * Reach, DustID.GoldFlame, Vector2.Zero, 0, default, 0.9f).noGravity = true;
+			if (Main.rand.NextBool(3)) Dust.NewDustPerfect(Grip(p) + Angle.ToRotationVector2() * Tip, DustID.GoldFlame, Vector2.Zero, 0, default, 0.9f).noGravity = true;
 		}
 
 		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
 			Player p = Main.player[Projectile.owner];
+			Vector2 dir = Angle.ToRotationVector2();
 			float _ = 0f;
-			return Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), p.MountedCenter, p.MountedCenter + Angle.ToRotationVector2() * Reach, 18f, ref _);
+			return Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), Grip(p) - dir * 10f, Grip(p) + dir * Tip, Mode == 1 ? 22f : 16f, ref _);
 		}
 
 		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) {
@@ -240,9 +297,9 @@ namespace NotOriginal.Content.Items.Relics
 		public override bool PreDraw(ref Color lightColor) {
 			Player p = Main.player[Projectile.owner];
 			Texture2D tex = TextureAssets.Projectile[Type].Value;
-			// The sprite points to the top-right, butt at the bottom-left.
-			Vector2 butt = p.MountedCenter + Angle.ToRotationVector2() * (Reach - Length);
-			Main.EntitySpriteDraw(tex, butt - Main.screenPosition, null, lightColor, Angle + MathHelper.PiOver4, new Vector2(0, tex.Height), Length / (tex.Width * 1.414f), SpriteEffects.None);
+			// Flip vertically when facing left so the axe blade stays on the underside.
+			SpriteEffects fx = Projectile.direction < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+			Main.EntitySpriteDraw(tex, Grip(p) - Main.screenPosition, null, lightColor, Angle, new Vector2(GripX, tex.Height / 2f), 1f, fx);
 			return false;
 		}
 	}

@@ -43,6 +43,29 @@ def halberd():
     return glow(img, hexc('9ad8ff'), 1, 0.25)
 
 
+def halberd_held():
+    """104x26 held halberd pointing right; the grip (where the hand holds it) is at x=38, y=13."""
+    img = canvas(104, 26)
+    rect(img, (2, 12, 80, 13), WOODR[3])
+    rect(img, (2, 14, 80, 14), WOODR[2])
+    for x in range(10, 78, 9):
+        rect(img, (x, 12, x + 1, 14), GOLD[3])
+    rect(img, (33, 11, 43, 15), LEATHER[3])         # leather grip wrap
+    for x in range(34, 43, 2):
+        put(img, x, 11, LEATHER[4])
+    ellipse(img, (0, 10, 5, 16), GOLD[3]); put(img, 2, 13, RUNE)   # butt cap
+    rect(img, (78, 10, 83, 16), GOLD[2]); rect(img, (79, 11, 82, 11), GOLD[4]); put(img, 80, 13, RUNE)  # collar
+    poly(img, [(83, 10), (103, 13), (83, 16)], STEELB[3])  # spear tip
+    poly(img, [(83, 10), (103, 13), (83, 13)], STEELB[4])
+    poly(img, [(76, 16), (90, 16), (94, 20), (92, 25), (80, 24), (76, 20)], SKY[2])  # axe blade (underside)
+    poly(img, [(79, 17), (89, 17), (92, 20), (90, 23), (81, 22)], SKY[3])
+    line(img, [(91, 20), (89, 24)], SKY[4])
+    poly(img, [(77, 10), (72, 2), (82, 10)], STEELB[2])  # back spike (top)
+    put(img, 84, 20, RUNE); put(img, 87, 19, RUNE)
+    outline(img, OUT)
+    return glow(img, hexc('9ad8ff'), 1, 0.2)
+
+
 def revolver():
     """40x24 revolver facing right, grip at the bottom-left."""
     img = canvas(40, 24)
@@ -132,6 +155,7 @@ def lash_sheet():
 
 
 save(halberd(), 'Items/Relics/SkyrendHalberd')
+save(halberd_held(), 'Items/Relics/SkyrendStrike')
 save(revolver(), 'Items/Relics/ThunderclapRevolver')
 save(scepter(), 'Items/Relics/AuroraScepter')
 save(bolt(), 'Items/Relics/AuroraBolt')
@@ -139,7 +163,7 @@ save(lash_icon(), 'Items/Relics/VerdictLash')
 save(lash_sheet(), 'Items/Relics/VerdictLashWhip')
 
 from PIL import Image
-names = ['SkyrendHalberd', 'ThunderclapRevolver', 'AuroraScepter', 'AuroraBolt', 'VerdictLash', 'VerdictLashWhip']
+names = ['SkyrendStrike', 'SkyrendHalberd', 'ThunderclapRevolver', 'AuroraScepter', 'AuroraBolt', 'VerdictLash', 'VerdictLashWhip']
 ims = [Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Content', 'Items', 'Relics', n + '.png')) for n in names]
 W = sum(i.width for i in ims) + 10 * len(ims) + 10
 prev = Image.new('RGBA', (W, 100), (40, 36, 50, 255))

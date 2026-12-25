@@ -1,0 +1,25 @@
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using NotOriginal.Common.Templates;
+using NotOriginal.Common.Utilities;
+using NotOriginal.Content.Items.Materials;
+using NotOriginal.Content.Tiles;
+
+namespace NotOriginal.Content.Items.Runes.Echoes
+{
+	/// <summary>Sunlance Rune (inspired by the Heat Ray): While attacking, fires a searing ray at your cursor every 0.33s (30% weapon damage).</summary>
+	public class SunlanceRune : Rune
+	{
+		public override int Tier => 4;
+
+		public override void UpdateHeld(Player p, Item weapon, RuneState st) {
+			if (Attacking(p) && Cool(st, 20)) Fire(p, ProjectileID.HeatRay, p.MountedCenter, Aim(p) * 14f, Pct(HeldDamage(p), 0.3f));
+		}
+
+		public override void AddRecipes() {
+			CreateRecipe().AddIngredient<BlankRune>().AddIngredient(ItemID.LihzahrdBrick, 10).AddIngredient(ItemID.SoulofSight, 2).AddTile<RuneEtcher>().Register();
+		}
+	}
+}

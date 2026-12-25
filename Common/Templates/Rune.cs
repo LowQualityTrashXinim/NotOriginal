@@ -180,34 +180,3 @@ namespace NotOriginal.Common.Templates
 		protected static void Text(Player p, Color c, string key) => CombatText.NewText(p.Hitbox, c, Language.GetTextValue("Mods.NotOriginal.Rune." + key));
 	}
 }
-
-namespace NotOriginal.Common.Templates
-{
-	/// <summary>
-	/// A rune that echoes a vanilla item (in the spirit of Everlasting's enchantments, but crafted, and usable on any weapon).
-	/// Drawn as a rune stone of its tier with the echoed item's own sprite on it.
-	/// </summary>
-	public abstract class ItemEchoRune : Rune
-	{
-		/// <summary>The vanilla item this rune echoes.</summary>
-		protected abstract int EchoItem { get; }
-
-		public override string Texture => "NotOriginal/Content/Items/Runes/Echoes/EchoStone" + Math.Clamp(Tier, 1, 5);
-
-		public override void PostDrawInInventory(Microsoft.Xna.Framework.Graphics.SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale) {
-			DrawEcho(spriteBatch, position, scale, drawColor);
-		}
-
-		public override void PostDrawInWorld(Microsoft.Xna.Framework.Graphics.SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI) {
-			DrawEcho(spriteBatch, Item.Center - Main.screenPosition, scale, lightColor);
-		}
-
-		void DrawEcho(Microsoft.Xna.Framework.Graphics.SpriteBatch sb, Vector2 center, float scale, Color color) {
-			Main.instance.LoadItem(EchoItem);
-			Microsoft.Xna.Framework.Graphics.Texture2D tex = Terraria.GameContent.TextureAssets.Item[EchoItem].Value;
-			Rectangle src = Main.itemAnimations[EchoItem] != null ? Main.itemAnimations[EchoItem].GetFrame(tex) : tex.Frame();
-			float fit = 18f / Math.Max(src.Width, src.Height);
-			sb.Draw(tex, center, src, color, 0f, src.Size() / 2f, Math.Min(1f, fit) * scale * 0.75f, Microsoft.Xna.Framework.Graphics.SpriteEffects.None, 0f);
-		}
-	}
-}

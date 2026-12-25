@@ -10909,787 +10909,155 @@ Items: {
 		Tooltip: Used to cut Blank Runes and craft runes
 	}
 
-	CactusSwordRune: {
-		DisplayName: Cactus Sword Rune
-		Tooltip: Getting hit releases cactus spikes around you (50% weapon damage)
-	}
-
-	EnchantedSwordRune: {
-		DisplayName: Enchanted Sword Rune
-		Tooltip: While attacking, fires an enchanted beam at your cursor every 0.833333s (50% weapon damage)
-	}
-
-	StarfuryRune: {
-		DisplayName: Starfury Rune
-		Tooltip: Hits have a 30% chance to call a star down from the sky onto the enemy (70% damage)
-	}
-
-	IceBladeRune: {
-		DisplayName: Ice Blade Rune
-		Tooltip: While attacking, fires an ice bolt at your cursor every 0.666667s (45% weapon damage)
-	}
-
-	BoneSwordRune: {
-		DisplayName: Bone Sword Rune
-		Tooltip: Kills release crossbones (40% damage)
-	}
-
-	WoodenBoomerangRune: {
-		DisplayName: Wooden Boomerang Rune
-		Tooltip: While attacking, fires a boomerang at your cursor every 1.5s (60% weapon damage)
-	}
-
-	EnchantedBoomerangRune: {
-		DisplayName: Enchanted Boomerang Rune
-		Tooltip: While attacking, fires an enchanted boomerang at your cursor every 1.33333s (70% weapon damage)
-	}
-
-	IceBoomerangRune: {
-		DisplayName: Ice Boomerang Rune
-		Tooltip: Hits have a 15% chance to fire an ice boomerang at the enemy (60% damage) and inflict Frostburn
-	}
-
-	ShroomerangRune: {
-		DisplayName: Shroomerang Rune
-		Tooltip: Kills release a shroomerang (80% damage)
-	}
-
-	BladedGloveRune: {
-		DisplayName: Bladed Glove Rune
-		Tooltip:
-			'''
-			While attacking, fires a thrown knife at your cursor every 0.4s (30% weapon damage)
-			+6% melee speed
-			'''
-	}
-
-	ThornChakramRune: {
-		DisplayName: Thorn Chakram Rune
-		Tooltip: Hits have a 15% chance to fire a thorn chakram at the enemy (60% damage) and inflict poison
-	}
-
-	FlamarangRune: {
-		DisplayName: Flamarang Rune
-		Tooltip: While attacking, fires a flamarang at your cursor every 1.25s (70% weapon damage)
-	}
-
-	BloodButchererRune: {
-		DisplayName: Blood Butcherer Rune
-		Tooltip: Hits have a 35% chance to inflict Blood Butchered
-	}
-
-	LightsBaneRune: {
-		DisplayName: Light's Bane Rune
-		Tooltip:
-			'''
-			Hits have a 20% chance to inflict Shadowflame
-			+5% melee damage
-			'''
-	}
-
-	BladeofGrassRune: {
-		DisplayName: Blade of Grass Rune
-		Tooltip: Hits have a 20% chance to release a spore cloud on the enemy (30% damage) and inflict poison
-	}
-
-	FieryGreatswordRune: {
-		DisplayName: Volcano Rune
-		Tooltip: Hits have a 12% chance to set off a fiery blast on the enemy (100% damage)
-	}
-
-	NightsEdgeRune: {
-		DisplayName: Night's Edge Rune
-		Tooltip: While attacking, fires a night slash at your cursor every 1s (60% weapon damage)
-	}
-
-	SwordfishRune: {
-		DisplayName: Swordfish Rune
-		Tooltip: Hits have a 25% chance to fire a water jet at the enemy (30% damage)
-	}
-
-	PossessedHatchetRune: {
-		DisplayName: Possessed Hatchet Rune
-		Tooltip: While attacking, fires a possessed hatchet at your cursor every 1s (80% weapon damage)
-	}
-
-	BeamSwordRune: {
-		DisplayName: Beam Sword Rune
-		Tooltip: While attacking, fires a sword beam at your cursor every 0.666667s (55% weapon damage)
-	}
-
-	IceSickleRune: {
-		DisplayName: Ice Sickle Rune
-		Tooltip: While attacking, fires an ice sickle at your cursor every 1s (60% weapon damage)
-	}
-
-	DeathSickleRune: {
-		DisplayName: Death Sickle Rune
-		Tooltip: While attacking, fires a death sickle at your cursor every 1s (70% weapon damage)
-	}
-
-	FrostbrandRune: {
-		DisplayName: Frostbrand Rune
-		Tooltip: While attacking, fires a frost bolt at your cursor every 0.583333s (45% weapon damage)
-	}
-
-	BladetongueRune: {
-		DisplayName: Bladetongue Rune
-		Tooltip: Hits have a 25% chance to fire an ichor spray at the enemy (35% damage)
-	}
-
-	TrueNightsEdgeRune: {
-		DisplayName: True Night's Edge Rune
-		Tooltip: While attacking, fires a night beam at your cursor every 0.833333s (70% weapon damage)
-	}
-
-	TrueExcaliburRune: {
-		DisplayName: True Excalibur Rune
-		Tooltip: While attacking, fires a light beam at your cursor every 0.833333s (70% weapon damage)
-	}
-
-	ChlorophyteClaymoreRune: {
-		DisplayName: Chlorophyte Claymore Rune
-		Tooltip: While attacking, fires a chlorophyte orb at your cursor every 0.75s (60% weapon damage)
-	}
-
-	SeedlerRune: {
-		DisplayName: Seedler Rune
-		Tooltip: Hits have a 25% chance to fire a seed pod at the enemy (50% damage)
-	}
-
-	TheHorsemansBladeRune: {
-		DisplayName: The Horseman's Blade Rune
-		Tooltip: Hits have a 25% chance to fire a flaming pumpkin at the enemy (60% damage)
-	}
-
-	ChristmasTreeSwordRune: {
-		DisplayName: Christmas Tree Sword Rune
-		Tooltip: Hits have a 20% chance to fire ornaments at the enemy (40% damage)
-	}
-
-	PaladinsHammerRune: {
-		DisplayName: Paladin's Hammer Rune
-		Tooltip: While attacking, fires a holy hammer at your cursor every 1.33333s (90% weapon damage)
-	}
-
-	TerraBladeRune: {
-		DisplayName: Terra Blade Rune
-		Tooltip: While attacking, fires a terra beam at your cursor every 0.666667s (70% weapon damage)
-	}
-
-	InfluxWaverRune: {
-		DisplayName: Influx Waver Rune
-		Tooltip: Hits have a 20% chance to fire an influx wave at the enemy (60% damage)
-	}
-
-	StarWrathRune: {
-		DisplayName: Star Wrath Rune
-		Tooltip: Hits have a 40% chance to call a wrathful star down from the sky onto the enemy (60% damage)
-	}
-
-	MeowmereRune: {
-		DisplayName: Meowmere Rune
-		Tooltip: While attacking, fires a bouncing cat at your cursor every 0.666667s (60% weapon damage)
-	}
-
-	BananarangRune: {
-		DisplayName: Bananarang Rune
-		Tooltip: While attacking, fires a bananarang at your cursor every 1s (60% weapon damage)
-	}
-
-	LightDiscRune: {
-		DisplayName: Light Disc Rune
-		Tooltip: While attacking, fires a light disc at your cursor every 0.916667s (65% weapon damage)
-	}
-
-	TrimarangRune: {
-		DisplayName: Trimarang Rune
-		Tooltip: While attacking, fires three trimarangs every 2s (40% weapon damage each)
-	}
-
-	VampireKnivesRune: {
-		DisplayName: Vampire Knives Rune
-		Tooltip: Hits have a 20% chance to fire a vampire knife at the enemy (40% damage)
-	}
-
-	ShadowFlameKnifeRune: {
-		DisplayName: Shadowflame Knife Rune
-		Tooltip: Hits have a 20% chance to fire a shadowflame knife at the enemy (45% damage)
-	}
-
-	CutlassRune: {
-		DisplayName: Cutlass Rune
-		Tooltip: Kills have a 8% chance to drop their coins again
-	}
-
-	KeybrandRune: {
-		DisplayName: Keybrand Rune
-		Tooltip: +25% damage to enemies below 30% life
-	}
-
-	KatanaRune: {
-		DisplayName: Katana Rune
-		Tooltip: +40% damage to enemies at full life
-	}
-
-	BreakerBladeRune: {
-		DisplayName: Breaker Blade Rune
-		Tooltip: +30% damage to enemies above 80% life
-	}
-
-	PsychoKnifeRune: {
-		DisplayName: Psycho Knife Rune
-		Tooltip: +30% damage while standing still
-	}
-
-	TentacleSpikeRune: {
-		DisplayName: Tentacle Spike Rune
-		Tooltip:
-			'''
-			Hits have a 30% chance to inflict bleeding
-			+5 armor penetration
-			'''
-	}
-
-	MinisharkRune: {
-		DisplayName: Minishark Rune
-		Tooltip: While attacking, fires a bullet at your cursor every 0.133333s (15% weapon damage)
-	}
-
-	MusketRune: {
-		DisplayName: Musket Rune
-		Tooltip: While attacking, fires a musket ball at your cursor every 0.833333s (60% weapon damage)
-	}
-
-	BoomstickRune: {
-		DisplayName: Boomstick Rune
-		Tooltip: While attacking, fires a spray of pellets every 1.16667s (25% weapon damage each)
-	}
-
-	SandgunRune: {
-		DisplayName: Sandgun Rune
-		Tooltip: While attacking, fires a ball of sand at your cursor every 0.666667s (40% weapon damage)
-	}
-
-	BlowpipeRune: {
-		DisplayName: Blowpipe Rune
-		Tooltip: While attacking, fires a seed at your cursor every 0.333333s (20% weapon damage)
-	}
-
-	SnowballCannonRune: {
-		DisplayName: Snowball Cannon Rune
-		Tooltip: While attacking, fires a snowball at your cursor every 0.333333s (25% weapon damage)
-	}
-
-	StarCannonRune: {
-		DisplayName: Star Cannon Rune
-		Tooltip: While attacking, fires a falling star at your cursor every 0.75s (50% weapon damage)
-	}
-
-	BeesKneesRune: {
-		DisplayName: Bee's Knees Rune
-		Tooltip: While attacking, fires a bee arrow at your cursor every 0.583333s (40% weapon damage)
-	}
-
-	HellwingBowRune: {
-		DisplayName: Hellwing Bow Rune
-		Tooltip: While attacking, fires a hellwing bat at your cursor every 0.666667s (45% weapon damage)
-	}
-
-	MoltenFuryRune: {
-		DisplayName: Molten Fury Rune
-		Tooltip: Hits have a 20% chance to fire a hellfire arrow at the enemy (50% damage)
-	}
-
-	IceBowRune: {
-		DisplayName: Ice Bow Rune
-		Tooltip: While attacking, fires frost arrows every 1s (35% weapon damage each)
-	}
-
-	MarrowRune: {
-		DisplayName: Marrow Rune
-		Tooltip: While attacking, fires a bone arrow at your cursor every 0.5s (45% weapon damage)
-	}
-
-	DaedalusStormbowRune: {
-		DisplayName: Daedalus Stormbow Rune
-		Tooltip: Hits have a 30% chance to call holy arrows down from the sky onto the enemy (40% damage)
-	}
-
-	ShadowFlameBowRune: {
-		DisplayName: Shadowflame Bow Rune
-		Tooltip: Hits have a 25% chance to fire a shadowflame arrow at the enemy (45% damage)
-	}
-
-	PulseBowRune: {
-		DisplayName: Pulse Bow Rune
-		Tooltip: While attacking, fires a pulse bolt at your cursor every 0.666667s (60% weapon damage)
-	}
-
-	ChlorophyteShotbowRune: {
-		DisplayName: Chlorophyte Shotbow Rune
-		Tooltip: While attacking, fires chlorophyte arrows every 1s (35% weapon damage each)
-	}
-
-	TsunamiRune: {
-		DisplayName: Tsunami Rune
-		Tooltip: While attacking, fires a wave of arrows every 1.16667s (35% weapon damage each)
-	}
-
-	PhantasmRune: {
-		DisplayName: Phantasm Rune
-		Tooltip: Hits have a 30% chance to fire a phantasm arrow at the enemy (50% damage)
-	}
-
-	MegasharkRune: {
-		DisplayName: Megashark Rune
-		Tooltip: While attacking, fires a bullet at your cursor every 0.1s (18% weapon damage)
-	}
-
-	VenusMagnumRune: {
-		DisplayName: Venus Magnum Rune
-		Tooltip: While attacking, fires a homing bullet at your cursor every 0.333333s (30% weapon damage)
-	}
-
-	TacticalShotgunRune: {
-		DisplayName: Tactical Shotgun Rune
-		Tooltip: While attacking, fires a burst of buckshot every 1.33333s (25% weapon damage each)
-	}
-
-	SniperRifleRune: {
-		DisplayName: Sniper Rifle Rune
-		Tooltip:
-			'''
-			While attacking, fires a sniper round at your cursor every 1.5s (150% weapon damage)
-			+6% ranged critical strike chance
-			'''
-	}
-
-	StakeLauncherRune: {
-		DisplayName: Stake Launcher Rune
-		Tooltip: Hits have a 20% chance to fire a stake at the enemy (60% damage)
-	}
-
-	OnyxBlasterRune: {
-		DisplayName: Onyx Blaster Rune
-		Tooltip: Hits have a 20% chance to fire an onyx bolt at the enemy (60% damage)
-	}
-
-	PhoenixBlasterRune: {
-		DisplayName: Phoenix Blaster Rune
-		Tooltip: While attacking, fires a phoenix shot at your cursor every 0.5s (35% weapon damage)
-	}
-
-	FlamethrowerRune: {
-		DisplayName: Flamethrower Rune
-		Tooltip: While attacking, fires flames at your cursor every 0.1s (12% weapon damage)
-	}
-
-	RocketLauncherRune: {
-		DisplayName: Rocket Launcher Rune
-		Tooltip: While attacking, fires a rocket at your cursor every 1.5s (100% weapon damage)
-	}
-
-	GrenadeLauncherRune: {
-		DisplayName: Grenade Launcher Rune
-		Tooltip: While attacking, fires a grenade at your cursor every 1.16667s (90% weapon damage)
-	}
-
-	ProximityMineLauncherRune: {
-		DisplayName: Proximity Mine Launcher Rune
-		Tooltip: Kills release a proximity mine (100% damage)
-	}
-
-	SnowmanCannonRune: {
-		DisplayName: Snowman Cannon Rune
-		Tooltip: While attacking, fires a snowman rocket at your cursor every 1.33333s (90% weapon damage)
-	}
-
-	CelebrationRune: {
-		DisplayName: Celebration Rune
-		Tooltip: Kills release fireworks (60% damage)
-	}
-
-	NailGunRune: {
-		DisplayName: Nail Gun Rune
-		Tooltip: While attacking, fires an explosive nail at your cursor every 0.416667s (40% weapon damage)
-	}
-
-	FlareGunRune: {
-		DisplayName: Flare Gun Rune
-		Tooltip: Hits have a 20% chance to fire a flare at the enemy (30% damage) and inflict On Fire!
-	}
-
-	DartRifleRune: {
-		DisplayName: Dart Rifle Rune
-		Tooltip: Hits have a 20% chance to fire a cursed dart at the enemy (40% damage)
-	}
-
-	ElectrosphereLauncherRune: {
-		DisplayName: Electrosphere Launcher Rune
-		Tooltip: Kills release an electrosphere missile (80% damage)
-	}
-
-	ClockworkAssaultRifleRune: {
-		DisplayName: Clockwork Assault Rifle Rune
-		Tooltip: While attacking, fires a three-round burst every 0.75s (25% weapon damage each)
-	}
-
-	XenoStaffRune: {
-		DisplayName: Xeno Staff Rune
-		Tooltip: While attacking, fires a UFO laser at your cursor every 0.5s (45% weapon damage)
-	}
-
-	WandofSparkingRune: {
-		DisplayName: Wand of Sparking Rune
-		Tooltip: While attacking, fires a spark at your cursor every 0.333333s (25% weapon damage)
-	}
-
-	WandofFrostingRune: {
-		DisplayName: Wand of Frosting Rune
-		Tooltip: While attacking, fires a frost spark at your cursor every 0.333333s (25% weapon damage)
-	}
-
-	AmethystStaffRune: {
-		DisplayName: Amethyst Staff Rune
-		Tooltip: While attacking, fires an amethyst bolt at your cursor every 0.583333s (40% weapon damage)
-	}
-
-	SapphireStaffRune: {
-		DisplayName: Sapphire Staff Rune
-		Tooltip: While attacking, fires a sapphire bolt at your cursor every 0.516667s (44% weapon damage)
-	}
-
-	RubyStaffRune: {
-		DisplayName: Ruby Staff Rune
-		Tooltip: While attacking, fires a ruby bolt at your cursor every 0.45s (48% weapon damage)
-	}
-
-	DiamondStaffRune: {
-		DisplayName: Diamond Staff Rune
-		Tooltip: While attacking, fires a diamond bolt at your cursor every 0.416667s (50% weapon damage)
-	}
-
-	WaterBoltRune: {
-		DisplayName: Water Bolt Rune
-		Tooltip:
-			'''
-			While attacking, fires three bouncing water bolts every 2s (50% weapon damage each)
-			8% less mana cost
-			'''
-	}
-
-	DemonScytheRune: {
-		DisplayName: Demon Scythe Rune
-		Tooltip: While attacking, fires a demon scythe at your cursor every 1.16667s (80% weapon damage)
-	}
-
-	BookofSkullsRune: {
-		DisplayName: Book of Skulls Rune
-		Tooltip: Hits have a 20% chance to fire a skull at the enemy (50% damage)
-	}
-
-	MagicMissileRune: {
-		DisplayName: Magic Missile Rune
-		Tooltip: While attacking, fires a guided missile at your cursor every 1s (60% weapon damage)
-	}
-
-	FlamelashRune: {
-		DisplayName: Flamelash Rune
-		Tooltip: While attacking, fires a flamelash at your cursor every 1s (60% weapon damage)
-	}
-
-	AquaScepterRune: {
-		DisplayName: Aqua Scepter Rune
-		Tooltip: While attacking, fires a water stream at your cursor every 0.133333s (12% weapon damage)
-	}
-
-	SpaceGunRune: {
-		DisplayName: Space Gun Rune
-		Tooltip:
-			'''
-			While attacking, fires a laser at your cursor every 0.3s (25% weapon damage)
-			10% less mana cost
-			'''
-	}
-
-	BeeGunRune: {
-		DisplayName: Bee Gun Rune
-		Tooltip: While attacking, fires a bee at your cursor every 0.2s (20% weapon damage)
-	}
-
-	FlowerofFireRune: {
-		DisplayName: Flower of Fire Rune
-		Tooltip: While attacking, fires a fireball at your cursor every 0.666667s (50% weapon damage)
-	}
-
-	ThunderZapperRune: {
-		DisplayName: Thunder Zapper Rune
-		Tooltip: Hits have a 25% chance to fire a static jolt at the enemy (40% damage)
-	}
-
-	WeatherPainRune: {
-		DisplayName: Weather Pain Rune
-		Tooltip: Kills release a tiny tornado (50% damage)
-	}
-
-	CrimsonRodRune: {
-		DisplayName: Crimson Rod Rune
-		Tooltip: Hits have a 30% chance to call blood rain down from the sky onto the enemy (25% damage)
-	}
-
-	FlowerofFrostRune: {
-		DisplayName: Flower of Frost Rune
-		Tooltip: While attacking, fires a frostball at your cursor every 0.666667s (55% weapon damage)
-	}
-
-	CrystalStormRune: {
-		DisplayName: Crystal Storm Rune
-		Tooltip: While attacking, fires a crystal shard at your cursor every 0.133333s (15% weapon damage)
-	}
-
-	CursedFlamesRune: {
-		DisplayName: Cursed Flames Rune
-		Tooltip: Hits have a 25% chance to fire a cursed flame at the enemy (50% damage)
-	}
-
-	GoldenShowerRune: {
-		DisplayName: Golden Shower Rune
-		Tooltip: While attacking, fires a golden shower at your cursor every 0.2s (20% weapon damage)
-	}
-
-	MagnetSphereRune: {
-		DisplayName: Magnet Sphere Rune
-		Tooltip: While attacking, fires a magnet sphere at your cursor every 2.5s (40% weapon damage)
-	}
-
-	HeatRayRune: {
-		DisplayName: Heat Ray Rune
-		Tooltip: While attacking, fires a heat ray at your cursor every 0.333333s (30% weapon damage)
-	}
-
-	LaserRifleRune: {
-		DisplayName: Laser Rifle Rune
-		Tooltip: While attacking, fires a laser at your cursor every 0.266667s (25% weapon damage)
-	}
-
-	MeteorStaffRune: {
-		DisplayName: Meteor Staff Rune
-		Tooltip: Hits have a 25% chance to call a meteor down from the sky onto the enemy (80% damage)
-	}
-
-	VenomStaffRune: {
-		DisplayName: Venom Staff Rune
-		Tooltip: While attacking, fires a venom fang at your cursor every 0.416667s (35% weapon damage)
-	}
-
-	PoisonStaffRune: {
-		DisplayName: Poison Staff Rune
-		Tooltip: While attacking, fires a poison fang at your cursor every 0.416667s (30% weapon damage)
-	}
-
-	UnholyTridentRune: {
-		DisplayName: Unholy Trident Rune
-		Tooltip: While attacking, fires an unholy trident at your cursor every 0.75s (60% weapon damage)
-	}
-
-	FrostStaffRune: {
-		DisplayName: Frost Staff Rune
-		Tooltip: While attacking, fires a frost bolt at your cursor every 0.5s (40% weapon damage)
-	}
-
-	BlizzardStaffRune: {
-		DisplayName: Blizzard Staff Rune
-		Tooltip: Hits have a 30% chance to call icicles down from the sky onto the enemy (30% damage)
-	}
-
-	InfernoForkRune: {
-		DisplayName: Inferno Fork Rune
-		Tooltip: Hits have a 20% chance to fire an inferno bolt at the enemy (70% damage)
-	}
-
-	ShadowbeamStaffRune: {
-		DisplayName: Shadowbeam Staff Rune
-		Tooltip: While attacking, fires a bouncing shadowbeam at your cursor every 0.666667s (50% weapon damage)
-	}
-
-	SpectreStaffRune: {
-		DisplayName: Spectre Staff Rune
-		Tooltip: Kills release lost souls (50% damage)
-	}
-
-	RazorpineRune: {
-		DisplayName: Razorpine Rune
-		Tooltip: While attacking, fires a pine needle at your cursor every 0.133333s (18% weapon damage)
-	}
-
-	LeafBlowerRune: {
-		DisplayName: Leaf Blower Rune
-		Tooltip: While attacking, fires a razor leaf at your cursor every 0.166667s (20% weapon damage)
-	}
-
-	SpiritFlameRune: {
-		DisplayName: Spirit Flame Rune
-		Tooltip: Getting hit releases spirit flames around you (50% weapon damage)
-	}
-
-	SkyFractureRune: {
-		DisplayName: Sky Fracture Rune
-		Tooltip: Hits have a 25% chance to fire a sky shard at the enemy (45% damage)
-	}
-
-	CrystalSerpentRune: {
-		DisplayName: Crystal Serpent Rune
-		Tooltip: Hits have a 20% chance to fire a crystal pulse at the enemy (50% damage)
-	}
-
-	BubbleGunRune: {
-		DisplayName: Bubble Gun Rune
-		Tooltip: While attacking, fires a bubble at your cursor every 0.166667s (20% weapon damage)
-	}
-
-	RazorbladeTyphoonRune: {
-		DisplayName: Razorblade Typhoon Rune
-		Tooltip: While attacking, fires a typhoon at your cursor every 0.833333s (60% weapon damage)
-	}
-
-	ToxicFlaskRune: {
-		DisplayName: Toxic Flask Rune
-		Tooltip: Hits have a 20% chance to fire a toxic flask at the enemy (60% damage)
-	}
-
-	NettleBurstRune: {
-		DisplayName: Nettle Burst Rune
-		Tooltip: Kills release a nettle burst (60% damage)
-	}
-
-	HornetStaffRune: {
-		DisplayName: Hornet Staff Rune
-		Tooltip:
-			'''
-			While attacking, fires a hornet stinger at your cursor every 0.416667s (30% weapon damage)
-			+5% summon damage
-			'''
-	}
-
-	ImpStaffRune: {
-		DisplayName: Imp Staff Rune
-		Tooltip: While attacking, fires an imp fireball at your cursor every 0.583333s (40% weapon damage)
-	}
-
-	OpticStaffRune: {
-		DisplayName: Optic Staff Rune
-		Tooltip: While attacking, fires a retina laser at your cursor every 0.333333s (30% weapon damage)
-	}
-
-	TempestStaffRune: {
-		DisplayName: Tempest Staff Rune
-		Tooltip: Hits have a 20% chance to fire a sharknado shark at the enemy (50% damage)
-	}
-
-	StaffoftheFrostHydraRune: {
-		DisplayName: Staff of the Frost Hydra Rune
-		Tooltip: While attacking, fires a frost blast at your cursor every 0.5s (45% weapon damage)
-	}
-
-	RainbowCrystalStaffRune: {
-		DisplayName: Rainbow Crystal Staff Rune
-		Tooltip: Hits have a 20% chance to set off a rainbow explosion on the enemy (60% damage)
-	}
-
-	MoonlordTurretStaffRune: {
-		DisplayName: Lunar Portal Staff Rune
-		Tooltip: Critical hits fire a lunar laser at the enemy (100% damage), every 0.666667s at most
-	}
-
-	StardustCellStaffRune: {
-		DisplayName: Stardust Cell Staff Rune
-		Tooltip: While attacking, fires a stardust cell at your cursor every 0.333333s (35% weapon damage)
-	}
-
-	DD2FlameburstTowerT1PopperRune: {
-		DisplayName: Flameburst Rod Rune
-		Tooltip: While attacking, fires a flameburst at your cursor every 0.666667s (45% weapon damage)
-	}
-
-	DD2BallistraTowerT1PopperRune: {
-		DisplayName: Ballista Rod Rune
-		Tooltip: While attacking, fires a ballista bolt at your cursor every 1s (80% weapon damage)
-	}
-
-	BlandWhipRune: {
-		DisplayName: Leather Whip Rune
-		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +4 damage
-	}
-
-	ThornWhipRune: {
-		DisplayName: Snapthorn Rune
-		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +6 damage; hits inflict poison
-	}
-
-	BoneWhipRune: {
-		DisplayName: Spinal Tap Rune
-		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +7 damage and have +6% critical strike chance
-	}
-
-	FireWhipRune: {
-		DisplayName: Firecracker Rune
-		Tooltip: Hits tag enemies; hitting a tagged enemy within 3 seconds makes it explode (80% damage)
-	}
-
-	CoolWhipRune: {
-		DisplayName: Cool Whip Rune
-		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +8 damage; hits inflict Frostbite
-	}
-
-	SwordWhipRune: {
-		DisplayName: Durendal Rune
-		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +9 damage; +10% attack speed
-	}
-
-	MaceWhipRune: {
-		DisplayName: Morning Star Rune
-		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +8 damage and have +8% critical strike chance
-	}
-
-	ScytheWhipRune: {
-		DisplayName: Dark Harvest Rune
-		Tooltip: Hits tag enemies for 3 seconds; killing a tagged enemy releases a homing soul (80% damage)
-	}
-
-	RainbowWhipRune: {
-		DisplayName: Kaleidoscope Rune
-		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +14 damage and have +10% critical strike chance
-	}
-
-	SanguineStaffRune: {
-		DisplayName: Sanguine Staff Rune
-		Tooltip: Hits have a 15% chance to heal 3 life
-	}
-
-	AbigailsFlowerRune: {
-		DisplayName: Abigail's Flower Rune
-		Tooltip: +12% damage at night
-	}
-
-	FlinxStaffRune: {
-		DisplayName: Flinx Staff Rune
-		Tooltip: Getting hit gives +8 defense for 2 seconds
-	}
-
-	SlimeStaffRune: {
-		DisplayName: Slime Staff Rune
-		Tooltip:
-			'''
-			Hits have a 40% chance to inflict Slimed
-			+1 minion
-			'''
-	}
-
-	SpiderStaffRune: {
-		DisplayName: Spider Staff Rune
-		Tooltip: Hits have a 25% chance to inflict Venom
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	SkyrendHalberd: {
 		DisplayName: Skyrend Halberd
@@ -11697,7 +11065,8 @@ Items: {
 			'''
 			Attacks alternate between a long thrust and a wide sweep
 			Hits build Momentum: +2% damage a stack, up to 10, fading after 3s without a hit
-			Right-click to leap toward the cursor and slam the ground where you land
+			Right-click to dash toward the cursor, spear first (3s cooldown)
+			Press Down in the air to plunge, slamming the ground where you land
 			A Relic: install boss trophies at a Relic Altar to upgrade it
 			'''
 	}
@@ -11734,6 +11103,788 @@ Items: {
 			a golden strike of 60% weapon damage per stack, using the stacks up (6s cooldown)
 			A Relic: install boss trophies at a Relic Altar to upgrade it
 			'''
+	}
+
+	PricklehideRune: {
+		DisplayName: Pricklehide Rune
+		Tooltip: Getting hit releases cactus spikes around you (50% weapon damage)
+	}
+
+	GlintcutterRune: {
+		DisplayName: Glintcutter Rune
+		Tooltip: While attacking, fires an enchanted beam at your cursor every 0.83s (50% weapon damage)
+	}
+
+	FallstarRune: {
+		DisplayName: Fallstar Rune
+		Tooltip: Hits have a 30% chance to call a star down from the sky onto the enemy (70% damage)
+	}
+
+	FrostnipRune: {
+		DisplayName: Frostnip Rune
+		Tooltip: While attacking, fires an ice bolt at your cursor every 0.67s (45% weapon damage)
+	}
+
+	MarrowsnapRune: {
+		DisplayName: Marrowsnap Rune
+		Tooltip: Kills release crossbones (40% damage)
+	}
+
+	HomewardRune: {
+		DisplayName: Homeward Rune
+		Tooltip: While attacking, fires a boomerang at your cursor every 1.5s (60% weapon damage)
+	}
+
+	GlintreturnRune: {
+		DisplayName: Glintreturn Rune
+		Tooltip: While attacking, fires an glinting boomerang at your cursor every 1.33s (70% weapon damage)
+	}
+
+	RimeturnRune: {
+		DisplayName: Rimeturn Rune
+		Tooltip: Hits have a 15% chance to fire an frozen boomerang at the enemy (60% damage) and inflict Frostburn
+	}
+
+	CapspinnerRune: {
+		DisplayName: Capspinner Rune
+		Tooltip: Kills release a mushroom boomerang (80% damage)
+	}
+
+	QuickhandRune: {
+		DisplayName: Quickhand Rune
+		Tooltip:
+			'''
+			While attacking, fires a thrown knife at your cursor every 0.4s (30% weapon damage)
+			+6% melee speed
+			'''
+	}
+
+	BramblewheelRune: {
+		DisplayName: Bramblewheel Rune
+		Tooltip: Hits have a 15% chance to fire a thorny wheel at the enemy (60% damage) and inflict poison
+	}
+
+	EmberarcRune: {
+		DisplayName: Emberarc Rune
+		Tooltip: While attacking, fires a flaming boomerang at your cursor every 1.25s (70% weapon damage)
+	}
+
+	GorecleaveRune: {
+		DisplayName: Gorecleave Rune
+		Tooltip: Hits have a 35% chance to inflict Blood Butchered
+	}
+
+	DuskbiteRune: {
+		DisplayName: Duskbite Rune
+		Tooltip:
+			'''
+			Hits have a 20% chance to inflict Shadowflame
+			+5% melee damage
+			'''
+	}
+
+	MeadowstingRune: {
+		DisplayName: Meadowsting Rune
+		Tooltip: Hits have a 20% chance to release a spore cloud on the enemy (30% damage) and inflict poison
+	}
+
+	CinderblastRune: {
+		DisplayName: Cinderblast Rune
+		Tooltip: Hits have a 12% chance to set off a fiery blast on the enemy (100% damage)
+	}
+
+	NightfallRune: {
+		DisplayName: Nightfall Rune
+		Tooltip: While attacking, fires a shadow slash at your cursor every 1s (60% weapon damage)
+	}
+
+	TidepierceRune: {
+		DisplayName: Tidepierce Rune
+		Tooltip: Hits have a 25% chance to fire a water jet at the enemy (30% damage)
+	}
+
+	HaunthewRune: {
+		DisplayName: Haunthew Rune
+		Tooltip: While attacking, fires a haunted axe at your cursor every 1s (80% weapon damage)
+	}
+
+	BrightsweepRune: {
+		DisplayName: Brightsweep Rune
+		Tooltip: While attacking, fires a sword beam at your cursor every 0.67s (55% weapon damage)
+	}
+
+	WintercrookRune: {
+		DisplayName: Wintercrook Rune
+		Tooltip: While attacking, fires an frozen crescent at your cursor every 1s (60% weapon damage)
+	}
+
+	GravecrookRune: {
+		DisplayName: Gravecrook Rune
+		Tooltip: While attacking, fires a grave crescent at your cursor every 1s (70% weapon damage)
+	}
+
+	HoarbrandRune: {
+		DisplayName: Hoarbrand Rune
+		Tooltip: While attacking, fires a frost bolt at your cursor every 0.58s (45% weapon damage)
+	}
+
+	IchorlashRune: {
+		DisplayName: Ichorlash Rune
+		Tooltip: Hits have a 25% chance to fire an ichor spray at the enemy (35% damage)
+	}
+
+	DeepnightRune: {
+		DisplayName: Deepnight Rune
+		Tooltip: While attacking, fires a night beam at your cursor every 0.83s (70% weapon damage)
+	}
+
+	DawnoathRune: {
+		DisplayName: Dawnoath Rune
+		Tooltip: While attacking, fires a light beam at your cursor every 0.83s (70% weapon damage)
+	}
+
+	VerdantorbRune: {
+		DisplayName: Verdantorb Rune
+		Tooltip: While attacking, fires a chlorophyte orb at your cursor every 0.75s (60% weapon damage)
+	}
+
+	PodburstRune: {
+		DisplayName: Podburst Rune
+		Tooltip: Hits have a 25% chance to fire a seed pod at the enemy (50% damage)
+	}
+
+	GourdfireRune: {
+		DisplayName: Gourdfire Rune
+		Tooltip: Hits have a 25% chance to fire a flaming pumpkin at the enemy (60% damage)
+	}
+
+	TinselshardRune: {
+		DisplayName: Tinselshard Rune
+		Tooltip: Hits have a 20% chance to fire ornaments at the enemy (40% damage)
+	}
+
+	HallowmaulRune: {
+		DisplayName: Hallowmaul Rune
+		Tooltip: While attacking, fires a holy hammer at your cursor every 1.33s (90% weapon damage)
+	}
+
+	WorldsongRune: {
+		DisplayName: Worldsong Rune
+		Tooltip: While attacking, fires a verdant beam at your cursor every 0.67s (70% weapon damage)
+	}
+
+	WavecircuitRune: {
+		DisplayName: Wavecircuit Rune
+		Tooltip: Hits have a 20% chance to fire an circuit wave at the enemy (60% damage)
+	}
+
+	SkyrageRune: {
+		DisplayName: Skyrage Rune
+		Tooltip: Hits have a 40% chance to call a wrathful star down from the sky onto the enemy (60% damage)
+	}
+
+	PurrboundRune: {
+		DisplayName: Purrbound Rune
+		Tooltip: While attacking, fires a bouncing cat at your cursor every 0.67s (60% weapon damage)
+	}
+
+	CrescentcurveRune: {
+		DisplayName: Crescentcurve Rune
+		Tooltip: While attacking, fires a banana boomerang at your cursor every 1s (60% weapon damage)
+	}
+
+	HalodiscRune: {
+		DisplayName: Halodisc Rune
+		Tooltip: While attacking, fires a spinning disc at your cursor every 0.92s (65% weapon damage)
+	}
+
+	ThreefoldRune: {
+		DisplayName: Threefold Rune
+		Tooltip: While attacking, fires three boomerangs every 2s (40% weapon damage each)
+	}
+
+	ThirstfangRune: {
+		DisplayName: Thirstfang Rune
+		Tooltip: Hits have a 20% chance to fire a vampire knife at the enemy (40% damage)
+	}
+
+	GloomedgeRune: {
+		DisplayName: Gloomedge Rune
+		Tooltip: Hits have a 20% chance to fire a gloom dagger at the enemy (45% damage)
+	}
+
+	PlunderRune: {
+		DisplayName: Plunder Rune
+		Tooltip: Kills have a 8% chance to drop their coins again
+	}
+
+	LastlockRune: {
+		DisplayName: Lastlock Rune
+		Tooltip: +25% damage to enemies below 30% life
+	}
+
+	FirstdrawRune: {
+		DisplayName: Firstdraw Rune
+		Tooltip: +40% damage to enemies at full life
+	}
+
+	WallbreakRune: {
+		DisplayName: Wallbreak Rune
+		Tooltip: +30% damage to enemies above 80% life
+	}
+
+	StillknifeRune: {
+		DisplayName: Stillknife Rune
+		Tooltip: +30% damage while standing still
+	}
+
+	DeeprendRune: {
+		DisplayName: Deeprend Rune
+		Tooltip:
+			'''
+			Hits have a 30% chance to inflict bleeding
+			+5 armor penetration
+			'''
+	}
+
+	PatterRune: {
+		DisplayName: Patter Rune
+		Tooltip: While attacking, fires a bullet at your cursor every 0.13s (15% weapon damage)
+	}
+
+	PowderkegRune: {
+		DisplayName: Powderkeg Rune
+		Tooltip: While attacking, fires a lead ball at your cursor every 0.83s (60% weapon damage)
+	}
+
+	ScattershotRune: {
+		DisplayName: Scattershot Rune
+		Tooltip: While attacking, fires a spray of pellets every 1.17s (25% weapon damage each)
+	}
+
+	DunesprayRune: {
+		DisplayName: Dunespray Rune
+		Tooltip: While attacking, fires a ball of sand at your cursor every 0.67s (40% weapon damage)
+	}
+
+	ReedbreathRune: {
+		DisplayName: Reedbreath Rune
+		Tooltip: While attacking, fires a seed at your cursor every 0.33s (20% weapon damage)
+	}
+
+	DrifthurlRune: {
+		DisplayName: Drifthurl Rune
+		Tooltip: While attacking, fires a snowball at your cursor every 0.33s (25% weapon damage)
+	}
+
+	StarslingRune: {
+		DisplayName: Starsling Rune
+		Tooltip: While attacking, fires a falling star at your cursor every 0.75s (50% weapon damage)
+	}
+
+	HivestringRune: {
+		DisplayName: Hivestring Rune
+		Tooltip: While attacking, fires a bee-laden arrow at your cursor every 0.58s (40% weapon damage)
+	}
+
+	BatcallRune: {
+		DisplayName: Batcall Rune
+		Tooltip: While attacking, fires a fire bat at your cursor every 0.67s (45% weapon damage)
+	}
+
+	MagmadrawRune: {
+		DisplayName: Magmadraw Rune
+		Tooltip: Hits have a 20% chance to fire a hellfire arrow at the enemy (50% damage)
+	}
+
+	ShiverstringRune: {
+		DisplayName: Shiverstring Rune
+		Tooltip: While attacking, fires frost arrows every 1s (35% weapon damage each)
+	}
+
+	OssuaryRune: {
+		DisplayName: Ossuary Rune
+		Tooltip: While attacking, fires a bone arrow at your cursor every 0.5s (45% weapon damage)
+	}
+
+	StormquiverRune: {
+		DisplayName: Stormquiver Rune
+		Tooltip: Hits have a 30% chance to call holy arrows down from the sky onto the enemy (40% damage)
+	}
+
+	GloomstringRune: {
+		DisplayName: Gloomstring Rune
+		Tooltip: Hits have a 25% chance to fire a shadowflame arrow at the enemy (45% damage)
+	}
+
+	HeartbeatRune: {
+		DisplayName: Heartbeat Rune
+		Tooltip: While attacking, fires a pulse bolt at your cursor every 0.67s (60% weapon damage)
+	}
+
+	ThicketvolleyRune: {
+		DisplayName: Thicketvolley Rune
+		Tooltip: While attacking, fires chlorophyte arrows every 1s (35% weapon damage each)
+	}
+
+	FloodtideRune: {
+		DisplayName: Floodtide Rune
+		Tooltip: While attacking, fires a wave of arrows every 1.17s (35% weapon damage each)
+	}
+
+	WraithdrawRune: {
+		DisplayName: Wraithdraw Rune
+		Tooltip: Hits have a 30% chance to fire a phantom arrow at the enemy (50% damage)
+	}
+
+	DownpourRune: {
+		DisplayName: Downpour Rune
+		Tooltip: While attacking, fires a bullet at your cursor every 0.1s (18% weapon damage)
+	}
+
+	BloomshotRune: {
+		DisplayName: Bloomshot Rune
+		Tooltip: While attacking, fires a homing bullet at your cursor every 0.33s (30% weapon damage)
+	}
+
+	BreachsprayRune: {
+		DisplayName: Breachspray Rune
+		Tooltip: While attacking, fires a burst of buckshot every 1.33s (25% weapon damage each)
+	}
+
+	LongsightRune: {
+		DisplayName: Longsight Rune
+		Tooltip:
+			'''
+			While attacking, fires a sniper round at your cursor every 1.5s (150% weapon damage)
+			+6% ranged critical strike chance
+			'''
+	}
+
+	HeartstakeRune: {
+		DisplayName: Heartstake Rune
+		Tooltip: Hits have a 20% chance to fire a stake at the enemy (60% damage)
+	}
+
+	ObsidianRune: {
+		DisplayName: Obsidian Rune
+		Tooltip: Hits have a 20% chance to fire an onyx bolt at the enemy (60% damage)
+	}
+
+	AshwingRune: {
+		DisplayName: Ashwing Rune
+		Tooltip: While attacking, fires a phoenix shot at your cursor every 0.5s (35% weapon damage)
+	}
+
+	WildfireRune: {
+		DisplayName: Wildfire Rune
+		Tooltip: While attacking, fires flames at your cursor every 0.1s (12% weapon damage)
+	}
+
+	SkybreakerRune: {
+		DisplayName: Skybreaker Rune
+		Tooltip: While attacking, fires a rocket at your cursor every 1.5s (100% weapon damage)
+	}
+
+	LobberRune: {
+		DisplayName: Lobber Rune
+		Tooltip: While attacking, fires a grenade at your cursor every 1.17s (90% weapon damage)
+	}
+
+	TripwireRune: {
+		DisplayName: Tripwire Rune
+		Tooltip: Kills release a proximity mine (100% damage)
+	}
+
+	FrostbarrageRune: {
+		DisplayName: Frostbarrage Rune
+		Tooltip: While attacking, fires a snowman rocket at your cursor every 1.33s (90% weapon damage)
+	}
+
+	FestivalRune: {
+		DisplayName: Festival Rune
+		Tooltip: Kills release fireworks (60% damage)
+	}
+
+	RivetRune: {
+		DisplayName: Rivet Rune
+		Tooltip: While attacking, fires an explosive nail at your cursor every 0.42s (40% weapon damage)
+	}
+
+	SignalRune: {
+		DisplayName: Signal Rune
+		Tooltip: Hits have a 20% chance to fire a flare at the enemy (30% damage) and inflict On Fire!
+	}
+
+	BlightdartRune: {
+		DisplayName: Blightdart Rune
+		Tooltip: Hits have a 20% chance to fire a cursed dart at the enemy (40% damage)
+	}
+
+	StormseedRune: {
+		DisplayName: Stormseed Rune
+		Tooltip: Kills release an electrosphere missile (80% damage)
+	}
+
+	CadenceRune: {
+		DisplayName: Cadence Rune
+		Tooltip: While attacking, fires a three-round burst every 0.75s (25% weapon damage each)
+	}
+
+	StarvisitorRune: {
+		DisplayName: Starvisitor Rune
+		Tooltip: While attacking, fires a UFO laser at your cursor every 0.5s (45% weapon damage)
+	}
+
+	KindleRune: {
+		DisplayName: Kindle Rune
+		Tooltip: While attacking, fires a spark at your cursor every 0.33s (25% weapon damage)
+	}
+
+	ChillsparkRune: {
+		DisplayName: Chillspark Rune
+		Tooltip: While attacking, fires a frost spark at your cursor every 0.33s (25% weapon damage)
+	}
+
+	VioletboltRune: {
+		DisplayName: Violetbolt Rune
+		Tooltip: While attacking, fires an amethyst bolt at your cursor every 0.58s (40% weapon damage)
+	}
+
+	AzureboltRune: {
+		DisplayName: Azurebolt Rune
+		Tooltip: While attacking, fires a sapphire bolt at your cursor every 0.52s (44% weapon damage)
+	}
+
+	CrimsonboltRune: {
+		DisplayName: Crimsonbolt Rune
+		Tooltip: While attacking, fires a ruby bolt at your cursor every 0.45s (48% weapon damage)
+	}
+
+	ClearboltRune: {
+		DisplayName: Clearbolt Rune
+		Tooltip: While attacking, fires a diamond bolt at your cursor every 0.42s (50% weapon damage)
+	}
+
+	WaveletRune: {
+		DisplayName: Wavelet Rune
+		Tooltip:
+			'''
+			While attacking, fires three bouncing water bolts every 2s (50% weapon damage each)
+			8% less mana cost
+			'''
+	}
+
+	InfernalRune: {
+		DisplayName: Infernal Rune
+		Tooltip: While attacking, fires a spinning dark crescent at your cursor every 1.17s (80% weapon damage)
+	}
+
+	GrimtomeRune: {
+		DisplayName: Grimtome Rune
+		Tooltip: Hits have a 20% chance to fire a skull at the enemy (50% damage)
+	}
+
+	WayfinderRune: {
+		DisplayName: Wayfinder Rune
+		Tooltip: While attacking, fires a guided missile at your cursor every 1s (60% weapon damage)
+	}
+
+	PyrewhipRune: {
+		DisplayName: Pyrewhip Rune
+		Tooltip: While attacking, fires a guided fireball at your cursor every 1s (60% weapon damage)
+	}
+
+	WellspringRune: {
+		DisplayName: Wellspring Rune
+		Tooltip: While attacking, fires a water stream at your cursor every 0.13s (12% weapon damage)
+	}
+
+	OrbitalRune: {
+		DisplayName: Orbital Rune
+		Tooltip:
+			'''
+			While attacking, fires a laser at your cursor every 0.3s (25% weapon damage)
+			10% less mana cost
+			'''
+	}
+
+	SwarmcallRune: {
+		DisplayName: Swarmcall Rune
+		Tooltip: While attacking, fires a bee at your cursor every 0.2s (20% weapon damage)
+	}
+
+	BlazebloomRune: {
+		DisplayName: Blazebloom Rune
+		Tooltip: While attacking, fires a fireball at your cursor every 0.67s (50% weapon damage)
+	}
+
+	StaticjoltRune: {
+		DisplayName: Staticjolt Rune
+		Tooltip: Hits have a 25% chance to fire a static jolt at the enemy (40% damage)
+	}
+
+	SquallRune: {
+		DisplayName: Squall Rune
+		Tooltip: Kills release a tiny tornado (50% damage)
+	}
+
+	RedcloudRune: {
+		DisplayName: Redcloud Rune
+		Tooltip: Hits have a 30% chance to call blood rain down from the sky onto the enemy (25% damage)
+	}
+
+	FrostbloomRune: {
+		DisplayName: Frostbloom Rune
+		Tooltip: While attacking, fires a frostball at your cursor every 0.67s (55% weapon damage)
+	}
+
+	ShardstormRune: {
+		DisplayName: Shardstorm Rune
+		Tooltip: While attacking, fires a crystal shard at your cursor every 0.13s (15% weapon damage)
+	}
+
+	WitchfireRune: {
+		DisplayName: Witchfire Rune
+		Tooltip: Hits have a 25% chance to fire a cursed flame at the enemy (50% damage)
+	}
+
+	GildingRune: {
+		DisplayName: Gilding Rune
+		Tooltip: While attacking, fires a stream of ichor at your cursor every 0.2s (20% weapon damage)
+	}
+
+	LodestoneRune: {
+		DisplayName: Lodestone Rune
+		Tooltip: While attacking, fires a crackling orb at your cursor every 2.5s (40% weapon damage)
+	}
+
+	SunlanceRune: {
+		DisplayName: Sunlance Rune
+		Tooltip: While attacking, fires a searing ray at your cursor every 0.33s (30% weapon damage)
+	}
+
+	FocuslensRune: {
+		DisplayName: Focuslens Rune
+		Tooltip: While attacking, fires a laser at your cursor every 0.27s (25% weapon damage)
+	}
+
+	MeteorcallRune: {
+		DisplayName: Meteorcall Rune
+		Tooltip: Hits have a 25% chance to call a meteor down from the sky onto the enemy (80% damage)
+	}
+
+	ViperfangRune: {
+		DisplayName: Viperfang Rune
+		Tooltip: While attacking, fires a venom fang at your cursor every 0.42s (35% weapon damage)
+	}
+
+	AdderfangRune: {
+		DisplayName: Adderfang Rune
+		Tooltip: While attacking, fires a poison fang at your cursor every 0.42s (30% weapon damage)
+	}
+
+	HellprongRune: {
+		DisplayName: Hellprong Rune
+		Tooltip: While attacking, fires a cursed prong at your cursor every 0.75s (60% weapon damage)
+	}
+
+	ColdsnapRune: {
+		DisplayName: Coldsnap Rune
+		Tooltip: While attacking, fires a frost bolt at your cursor every 0.5s (40% weapon damage)
+	}
+
+	WhiteoutRune: {
+		DisplayName: Whiteout Rune
+		Tooltip: Hits have a 30% chance to call icicles down from the sky onto the enemy (30% damage)
+	}
+
+	PyreprongRune: {
+		DisplayName: Pyreprong Rune
+		Tooltip: Hits have a 20% chance to fire an inferno bolt at the enemy (70% damage)
+	}
+
+	UmbralbounceRune: {
+		DisplayName: Umbralbounce Rune
+		Tooltip: While attacking, fires a bouncing shadowbeam at your cursor every 0.67s (50% weapon damage)
+	}
+
+	SoulwakeRune: {
+		DisplayName: Soulwake Rune
+		Tooltip: Kills release lost souls (50% damage)
+	}
+
+	NeedlewoodRune: {
+		DisplayName: Needlewood Rune
+		Tooltip: While attacking, fires a pine needle at your cursor every 0.13s (18% weapon damage)
+	}
+
+	GaleleafRune: {
+		DisplayName: Galeleaf Rune
+		Tooltip: While attacking, fires a razor leaf at your cursor every 0.17s (20% weapon damage)
+	}
+
+	WispguardRune: {
+		DisplayName: Wispguard Rune
+		Tooltip: Getting hit releases spirit flames around you (50% weapon damage)
+	}
+
+	SkysplitRune: {
+		DisplayName: Skysplit Rune
+		Tooltip: Hits have a 25% chance to fire a sky shard at the enemy (45% damage)
+	}
+
+	PrismcoilRune: {
+		DisplayName: Prismcoil Rune
+		Tooltip: Hits have a 20% chance to fire a crystal pulse at the enemy (50% damage)
+	}
+
+	FrothRune: {
+		DisplayName: Froth Rune
+		Tooltip: While attacking, fires a bubble at your cursor every 0.17s (20% weapon damage)
+	}
+
+	CycloneRune: {
+		DisplayName: Cyclone Rune
+		Tooltip: While attacking, fires a typhoon at your cursor every 0.83s (60% weapon damage)
+	}
+
+	PlaguevialRune: {
+		DisplayName: Plaguevial Rune
+		Tooltip: Hits have a 20% chance to fire a poison vial at the enemy (60% damage)
+	}
+
+	StingbloomRune: {
+		DisplayName: Stingbloom Rune
+		Tooltip: Kills release a burst of thorns (60% damage)
+	}
+
+	WaspstingRune: {
+		DisplayName: Waspsting Rune
+		Tooltip:
+			'''
+			While attacking, fires a hornet stinger at your cursor every 0.42s (30% weapon damage)
+			+5% summon damage
+			'''
+	}
+
+	ImpishRune: {
+		DisplayName: Impish Rune
+		Tooltip: While attacking, fires an imp fireball at your cursor every 0.58s (40% weapon damage)
+	}
+
+	TwinsightRune: {
+		DisplayName: Twinsight Rune
+		Tooltip: While attacking, fires a retina laser at your cursor every 0.33s (30% weapon damage)
+	}
+
+	SharkstormRune: {
+		DisplayName: Sharkstorm Rune
+		Tooltip: Hits have a 20% chance to fire a sharknado shark at the enemy (50% damage)
+	}
+
+	RimeserpentRune: {
+		DisplayName: Rimeserpent Rune
+		Tooltip: While attacking, fires a frost blast at your cursor every 0.5s (45% weapon damage)
+	}
+
+	SpectrumRune: {
+		DisplayName: Spectrum Rune
+		Tooltip: Hits have a 20% chance to set off a rainbow explosion on the enemy (60% damage)
+	}
+
+	MoonwatchRune: {
+		DisplayName: Moonwatch Rune
+		Tooltip: Critical hits fire a lunar laser at the enemy (100% damage), every 0.67s at most
+	}
+
+	StardriftRune: {
+		DisplayName: Stardrift Rune
+		Tooltip: While attacking, fires a stardust cell at your cursor every 0.33s (35% weapon damage)
+	}
+
+	BeaconRune: {
+		DisplayName: Beacon Rune
+		Tooltip: While attacking, fires a flameburst at your cursor every 0.67s (45% weapon damage)
+	}
+
+	SiegeboltRune: {
+		DisplayName: Siegebolt Rune
+		Tooltip: While attacking, fires a ballista bolt at your cursor every 1s (80% weapon damage)
+	}
+
+	LeatherRune: {
+		DisplayName: Leather Rune
+		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +4 damage
+	}
+
+	ThornlashRune: {
+		DisplayName: Thornlash Rune
+		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +6 damage; hits inflict poison
+	}
+
+	SpineRune: {
+		DisplayName: Spine Rune
+		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +7 damage and have +6% critical strike chance
+	}
+
+	BrandRune: {
+		DisplayName: Brand Rune
+		Tooltip: Hits tag enemies; hitting a tagged enemy within 3 seconds makes it explode (80% damage)
+	}
+
+	FrostlashRune: {
+		DisplayName: Frostlash Rune
+		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +8 damage; hits inflict Frostbite
+	}
+
+	DuelistRune: {
+		DisplayName: Duelist Rune
+		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +9 damage; +10% attack speed
+	}
+
+	MorningstarRune: {
+		DisplayName: Morningstar Rune
+		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +8 damage and have +8% critical strike chance
+	}
+
+	ReapingRune: {
+		DisplayName: Reaping Rune
+		Tooltip: Hits tag enemies for 3 seconds; killing a tagged enemy releases a homing soul (80% damage)
+	}
+
+	KaleidoscopeRune: {
+		DisplayName: Kaleidoscope Rune
+		Tooltip: Hits tag enemies for 3 seconds; your hits on tagged enemies deal +14 damage and have +10% critical strike chance
+	}
+
+	BloodbatRune: {
+		DisplayName: Bloodbat Rune
+		Tooltip: Hits have a 15% chance to heal 3 life
+	}
+
+	MoonflowerRune: {
+		DisplayName: Moonflower Rune
+		Tooltip: +12% damage at night
+	}
+
+	FurcoatRune: {
+		DisplayName: Furcoat Rune
+		Tooltip: Getting hit gives +8 defense for 2 seconds
+	}
+
+	OozeRune: {
+		DisplayName: Ooze Rune
+		Tooltip:
+			'''
+			Hits have a 40% chance to inflict Slimed
+			+1 minion
+			'''
+	}
+
+	WeaverRune: {
+		DisplayName: Weaver Rune
+		Tooltip: Hits have a 25% chance to inflict Venom
 	}
 }
 
@@ -15827,7 +15978,7 @@ Relic: {
 	SkyrendHalberd.Skeletron: The slam deals +50% damage
 	SkyrendHalberd.Deerclops: The slam raises ice spikes along the ground on both sides
 	SkyrendHalberd.Cinderbell: Hits set enemies ablaze
-	SkyrendHalberd.Colossus: Take 25% less damage while leaping
+	SkyrendHalberd.Colossus: Take 25% less damage while dashing or plunging
 	SkyrendHalberd.WallOfFlesh: Every 5th thrust fires a piercing flesh beam (150% damage)
 	SkyrendHalberd.QueenSlime: The slam launches 3 crystal shards
 	SkyrendHalberd.Cantor: Sweeps send out a piercing sound wave (40% damage)
@@ -15843,14 +15994,14 @@ Relic: {
 	SkyrendHalberd.Archivist: Momentum lasts twice as long, and fades by half instead of all at once
 	SkyrendHalberd.Heartbloom: At full Momentum, hits heal you 1 life (3 times a second at most)
 	SkyrendHalberd.Golem: The slam is 50% wider and knocks enemies far away
-	SkyrendHalberd.Sovereign: The leap recharges twice as fast
-	SkyrendHalberd.Herald: Kills recharge the leap (once a second)
+	SkyrendHalberd.Sovereign: The dash recharges twice as fast
+	SkyrendHalberd.Herald: Kills recharge the dash (once a second)
 	SkyrendHalberd.DukeFishron: Sweeps send out a small sharknado
 	SkyrendHalberd.EmpressOfLight: Thrusts fire 3 prismatic lances (25% damage each)
 	SkyrendHalberd.LunaticCultist: The slam calls lightning down on up to 5 nearby enemies
 	SkyrendHalberd.Penumbra: Hits on enemies below 25% life deal +30% damage
 	SkyrendHalberd.MoonLord: The slam releases 8 phantasmal eyes that seek enemies
-	SkyrendHalberd.Cartographer: The leap goes 30% farther
+	SkyrendHalberd.Cartographer: The dash goes 30% farther
 	SkyrendHalberd.Mimesis: Hits have a 1 in 7 chance to strike again for the same damage
 	SkyrendHalberd.Original: Momentum stacks up to 20
 	SkyrendHalberd.Unwritten: The slam leaves a rift that tears at enemies for 3s
