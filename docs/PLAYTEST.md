@@ -1,12 +1,55 @@
-# Playtest guide (v0.9.0, single player)
+# Playtest guide (v0.22.3, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
 
-Everything is built and compiles, but most of wave 7 (100 weapons, 60 accessories) and the 34 sword slashes have never been run in game.
+Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
-## New in v0.8 (start a new world)
-The progression was reworked; see `docs/PROGRESSION.md`. A fresh world is the real test, since old worlds keep the gates they were already past.
+## Newest first
+
+### v0.22.3: spawns and runes
+- [ ] Late game (caverns, night surface, underground jungle): vanilla enemies are the majority again, and this mod's still show up often enough.
+- [ ] Dungeon: no cavern enemies inside, only Dungeon ones.
+- [ ] Early game: enemy variety feels the same as before.
+- [ ] Downpour, Patter, Clearbolt and Crimsonbolt runes are still worth a slot after their cut.
+
+### v0.22: echo runes and four Relics
+- [ ] Echo runes fire toward the cursor, hurt enemies and never hurt you. **Check:** ones that borrow a held or minion projectile (Pyrewhip, Wayfinder, Nightfall, Stardrift, Cyclone).
+- [ ] Skyrend Halberd: held at the grip facing both ways, sweeps line up with the hits, the dash doesn't push you into walls, Down in the air slams once and gives no fall damage.
+- [ ] Thunderclap Revolver: the last round hits harder, the reload always finishes, fanning uses ammo properly.
+- [ ] Aurora Scepter: bolts fly to the cursor while weaving; crossing the curtain splits them once.
+- [ ] Verdict Lash: stacks go up to 5, minions get the bonus, Judgment uses the stacks up.
+- [ ] An older world gets the four new shrines on its first load.
+
+### v0.21: runes and 120 enemies
+- [ ] The Rune Etcher makes Blank Runes and runes; right-clicking etches the weapon in the selected hotbar slot; a fourth or duplicate rune is refused.
+- [ ] The Runebreaker Chisel gives all runes back. Runes survive saving and reloading, and dropping the weapon.
+- [ ] Rune attacks don't set off more runes.
+
+### v0.19 to v0.20: Roguelike Run and combat potions
+- [ ] World creation switch works; the dungeon has 3 chests, 1 shop and a boss room you can reach.
+- [ ] Boss room seals when you walk in and opens on victory or if the boss leaves. The Descent Sigil builds the next depth.
+- [ ] Difficulty with a Life Crystal and Mana Crystal in each chest: note the depth where you usually die and why.
+- [ ] Death wipes the character and gives the starting kit, with a Grappling Hook.
+- [ ] Rooms can't be dug out or softlock you. **Check:** bosses that need space (Destroyer, Duke Fishron, Wall of Flesh).
+- [ ] The 40 combat potions brew at a bottle and their buffs do what they say.
+
+### v0.17 to v0.18: Relics and the stat system
+- [ ] Right-clicking a relic or a Relic Altar opens the panel; all 8 tabs fit, and holding a trophy near an altar installs it.
+- [ ] Installing by crafting keeps the old upgrades.
+- [ ] Build lines: one item per line; a Lens can't be worn with a Grip.
+- [ ] Glyphs only change the held weapon's shots; no shots get stuck or multiply forever.
+- [ ] Omen of Trials switches elites on and off; each affix is readable in a fight.
+- [ ] Barrier and overheal bars match what you take and heal.
+
+### v0.10 to v0.16: spell cards, Empowerments, Resonance, enemies
+- [ ] Spell cards share one cooldown, even after changing accessories. The Copyist moves in and changes stock daily.
+- [ ] Empowerments switch on when favorited, hotbar first, until power runs out. Power stops at 1 + different bosses beaten.
+- [ ] Resonance tooltips turn gold with the partner carried or worn, and the effect shows.
+- [ ] Minibosses are a rare surprise and drop their material, a packet and sometimes an Empowerment.
+
+## World progression (new world)
+The full map is in `PROGRESSION.md`. Old worlds keep the gates they were already past.
 - [ ] Walk into the Corruption/Crimson before Rootwarden: chat warning, Unwelcome debuff, 3 s of grace, then a drain that grows. Leave and it fades.
 - [ ] Same for the Underworld before Burrowmother and the Underground Jungle before Lanternkeeper.
 - [ ] After beating the key boss, the biome is safe.
@@ -15,11 +58,11 @@ The progression was reworked; see `docs/PROGRESSION.md`. A fresh world is the re
 - [ ] King Slime, the Eye, Skeletron, Deerclops etc. drop their new material (in the bag in Expert) and the moved weapons can be crafted.
 - [ ] The Progression config: gates off removes the debuff; scaling at 0% gives vanilla bosses.
 - [ ] A few seconds into a new world, the Rootwarden announcement appears. Later ones appear after King Slime, the evil boss, Hardmode, Plantera and Golem.
-- [ ] The four pre-Hardmode structures exist (forest shrine, graveyard shrine, desert ruin, underground burrow) and their chests hold the summon + materials. Tell me if one is missing, buried, floating or cut into something.
-- [ ] Sealed Reliquaries on the surface can't be opened or mined before Hardmode, and turn into chests (with the chat line) when Hardmode starts.
+- [ ] The five pre-Hardmode structures exist (living wood stump, grey brick chapel, desert pyramid, burrow under spawn, mushroom house) and their chests hold the summon + materials. Tell me if one is missing, buried, floating or cut into something.
+- [ ] Sealed Reliquaries (four on the surface, one on the sky island) can't be opened or mined before Hardmode, and turn into chests (with the chat line) when Hardmode starts.
 - [ ] Area creatures drop the summon materials at a fair rate.
 
-## New in v0.9: progression lines
+### Progression lines
 - [ ] Each line boss drops its key (or the last boss its core), in Expert too.
 - [ ] The next summon can't be crafted without the key in your inventory, and the key stays after crafting.
 - [ ] The key's tooltip and the chat line after each boss tell you clearly where to go next.
@@ -54,8 +97,8 @@ Crashes and errors: the tModLoader log is `Documents/My Games/Terraria/tModLoade
 **Boss: Rootwarden.** Beatable with wooden/copper gear but not trivial. Canopy Slam lands on the ground on uneven terrain.
 
 **Gear to try**
-- Melee: Pebblebreaker, Gale Saber, Slimesplitter. **Check:** Gale Saber's Tailwind isn't too strong this early.
-- Ranged: Farshot Sling, Gelshot Blaster, Tinkerer's Scattergun, Frostbite Blowgun (uses seeds), Acorn Slingshot (the bounce bonus is worth aiming for, not overpowered).
+- Melee: Pebblebreaker, Gale Saber. **Check:** Gale Saber's Tailwind isn't too strong this early.
+- Ranged: Farshot Sling (Stone Pebbles), Acorn Slingshot (the bounce bonus is worth aiming for, not overpowered).
 - Magic: Tinderwand, Glass Wand, Verdant Wand (+2 life shouldn't make Rootwarden trivial).
 - Summon: Acorn Squirrel Staff, Dragonfly Staff.
 - Accessories: Lucky Pebble, Feather Anklet, Static Coil, Bandolier, Mana Thimble, Hunter's Whistle, Mushroom Charm, Sandbag Belt, Firefly Locket, Heartbeat Drum, Granite Core, Cactus Shell, Gold Tooth, Marble Laurel, Rooted Sandals, Acorn Locket.
@@ -66,7 +109,8 @@ Crashes and errors: the tModLoader log is `Documents/My Games/Terraria/tModLoade
 
 **Gear to try**
 - Tremor Cleaver, Burrow Bow, Loamcaller, Mole Whistle, Quake Boots (Loamhide).
-- Wishing Wand (stars circle the cursor; right-click launches them), Mycelial Network (Glowcap).
+- After King Slime: Slimesplitter, Gelshot Blaster. After the Eye: Tinkerer's Scattergun.
+- Wishing Wand (stars circle you; right-click launches them), Mycelial Network (Glowcap).
 - Swarmstring (bees), Apiary Staff (after Queen Bee).
 - **Check:** Burrow Bow arrows that hit the floor come up under an enemy; Tremor Cleaver tremors follow slopes and steps.
 - Glowcap Mace: batting caps feels intentional, not lucky. Spore Wand and Spore Mortar: right-click fires nothing extra.
@@ -75,7 +119,8 @@ Crashes and errors: the tModLoader log is `Documents/My Games/Terraria/tModLoade
 **Bosses: Mirage Matriarch (the shadow is the only tell; is the second Mirage Beams volley too dense?), The Lanternkeeper.**
 
 **Gear to try**
-- Cratermaker (right-click midair dives; **Check:** no fall damage and the crater fires on landing), Waxwick Dirk, Candlelight Pistol, Candlelight Codex (hold), Siphon Rod (hold), Heatshimmer Tome, Leather Lash, Candle Sentry Staff, Meteor Shard Staff.
+- Cratermaker (right-click midair dives; **Check:** no fall damage and the crater fires on landing), Waxwick Dirk, Candlelight Pistol, Candlelight Codex (hold), Siphon Rod (hold), Heatshimmer Tome, Candle Sentry Staff, Meteor Shard Staff.
+- After Deerclops: Frostbite Blowgun (uses seeds), Leather Lash.
 - Accessories: Wisp Ward (eats one enemy shot every 10 s), Mirage Cloak.
 - **Check:** holding Candlelight Codex and Siphon Rod drains mana at a sensible rate and stops cleanly when you let go or switch items.
 
@@ -94,22 +139,23 @@ Crashes and errors: the tModLoader log is `Documents/My Games/Terraria/tModLoade
 **Bosses: Cantor of the Deep (paired rings need a dodge window), Ser Mirrin (stance follows your weapon class; hitting Guard triggers a Counter), Refractor (Prism Cage is fair to stay inside).** Echo Chorus always has a safe pocket.
 
 **Gear to try**
-- Undertow, Coral Halberd, Spectrum Katana (all three colours on one enemy), Nightjar Rifle (night), Riptide Speargun (**Check:** reeling light enemies vs being pulled to bosses), Refraction Longbow (right-click prism), Twilight Duality (opposite orbs fuse), Abyssal Conch, Spectral Lattice, Geomancer's Prism, Silkspinner Staff, Anglerfish Staff, Prism Familiar Staff.
+- Undertow, Coral Halberd, Nightjar Rifle (night), Riptide Speargun (**Check:** reeling light enemies vs being pulled to bosses), Twilight Duality (opposite orbs fuse), Abyssal Conch, Geomancer's Prism, Silkspinner Staff, Chainmail Whip.
 - Accessories: Crystal Heart Locket, Pixie Charm, Venom Gland, Titan Grip, Tidepool Charm, Duelist's Sash, Challenge Gauntlet, Spectrum Lens.
-- Riptide Trident's surge doesn't carry you into lava or off ledges too easily.
 
 ## 6. After the mechanical bosses
 **Bosses: Tick & Tock (loot only after both die; the survivor speeds up), Rimeheart (Frost Beams escapable in phase 2; Absolute Zero not too much).**
 
 **Gear to try**
-- Clockhand Blade (tick then tock), Penitent Blade (judgment blade falls 2 s later), Glacier Maul (freeze, then shatter), Gatling Crank (**Check:** is the overheat too punishing?), Pocketwatch Revolver (shots on the tick crit), Avalanche Launcher, Seraph Longbow, Fairy Ring Staff, Repeating Hymn, Blizzard Codex (hold), Unicorn Foal Staff, Chainmail Whip, Pendulum Sentry Staff, Snowman Sentry Staff.
+- Clockhand Blade (tick then tock), Penitent Blade (judgment blade falls 2 s later), Glacier Maul (freeze, then shatter), Gatling Crank (**Check:** is the overheat too punishing?), Pocketwatch Revolver (shots on the tick crit), Avalanche Launcher, Seraph Longbow, Fairy Ring Staff, Repeating Hymn, Blizzard Codex (hold), Unicorn Foal Staff, Pendulum Sentry Staff, Snowman Sentry Staff.
 - Accessories: Retaliation Spring, Arcane Prism, Frost Core Pendant, Phoenix Plume (fire trail while flying), Gearbox, Echo Charm, Tuning Peg, Permafrost Band, Snowglobe.
 
 ## 7. After Plantera
 **Bosses: The Archivist (Margin Notes: crossing through burst cells is an escape; desperation line appears once), Heartbloom (shield drops once all pods are dead).**
 
 **Gear to try**
-- Mossheart Claymore, Footnote (right-click cites), Thornbloom Scythe (hold to spin), Wraith Reaver (right-click releases souls), Overgrowth Shotgun, Marginalia Crossbow, Nectar Sprayer (puddles heal), Spectral Arbalest, Mycelial Sniper, Photosynthesis Tome (light level), Erasure (hold), Séance Tome, Flytrap Staff, Thornbloom Lash, Haunted Lantern Staff.
+- Mossheart Claymore, Footnote (right-click cites), Thornbloom Scythe (hold to spin), Overgrowth Shotgun, Marginalia Crossbow, Nectar Sprayer (puddles heal), Mycelial Sniper, Photosynthesis Tome (light level), Erasure (hold), Flytrap Staff, Thornbloom Lash.
+- After Duke Fishron: Riptide Trident (its surge shouldn't carry you into lava or off ledges too easily), Leviathan Harpoon, Anglerfish Staff.
+- After the Empress: Spectrum Katana (all three colours on one enemy), Refraction Longbow (right-click prism), Spectral Lattice, Prism Familiar Staff.
 - Accessories: Sunleaf Bloom, Turtle Shell Pendant, Ectoplasm Veil, Beetle Carapace, Index Card, Errant Quill, Pollinator's Wreath, Thorny Corsage.
 - **Check:** Erasure's defense shred (up to 30) isn't too strong on bosses.
 
@@ -124,6 +170,7 @@ Crashes and errors: the tModLoader log is `Documents/My Games/Terraria/tModLoade
 **Bosses: Penumbra (safe circles protect you in the dark half), The Cartographer.**
 
 **Gear to try**
+- After the Cultist: Wraith Reaver (right-click releases souls), Spectral Arbalest, Séance Tome, Haunted Lantern Staff.
 - Eclipse Rend (gold and violet slashes alternate), Moth Lantern Tome, Duskwing Staff, Penumbral Shroud.
 - Longitude (four points join into beams), Cartographer's Quill (**fixed:** hold to draw, release to burn; it should now hurt everything along the line), Surveyor Sentry Staff, Meridian Line.
 

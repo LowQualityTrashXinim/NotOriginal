@@ -92,7 +92,19 @@ namespace NotOriginal.Common.Templates
 			if (spawnInfo.Invasion || spawnInfo.PlayerInTown || spawnInfo.Sky && Kind != Archetype.Flier || !Gate) {
 				return 0f;
 			}
-			return Where(spawnInfo) ? Chance : 0f;
+			return Where(spawnInfo) && !StrayInDungeon(spawnInfo) ? Chance : 0f;
+		}
+
+		/// <summary>
+		/// The Dungeon also counts as the caverns (or the surface, near its door), so enemies that only look at depth or
+		/// time would turn up inside. One that would spawn here even if this weren't the Dungeon doesn't belong in it.
+		/// </summary>
+		bool StrayInDungeon(NPCSpawnInfo s) {
+			if (!s.Player.ZoneDungeon) return false;
+			s.Player.ZoneDungeon = false;
+			bool stray = Where(s);
+			s.Player.ZoneDungeon = true;
+			return stray;
 		}
 
 		public override void AI() {

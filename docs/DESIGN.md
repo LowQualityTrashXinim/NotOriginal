@@ -1,42 +1,124 @@
 # Not Original — Design Document
 
-What to test, and how to report it: see `docs/PLAYTEST.md`.
-
 *Living document. Updated as content is built.*
+
+**Current as of v0.22.3.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+
+Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
+
+# Part 1: the current build
 
 ## Theme: Echoes
 
-Everything in this world is a copy of something older. The mod follows that idea from start to finish:
+Everything in this world is a copy of something older. The True God made this land as a prototype and abandoned it; its residents can only copy, and they take the player for their God come back to judge them.
 
-- **The Rootwarden** is the forest's first guardian, the last thing in the world that is truly *original*. It's an early, pre-King Slime fight.
-- In Hardmode, the clash of Light and Night souls leaves **Echo Crystals** behind. These are resonating shards that repeat whatever touches them, so Hardmode gear *echoes* its hits.
-- After the Moon Lord falls, something that has watched every battle wakes up: **Mimesis, the Hollow Reflection**. It fights with imitations of the bosses you've already beaten, and once hurt it splits off a mirror-image that copies its attacks.
+- **The Rootwarden** is the forest's first guardian and the first boss.
+- In Hardmode, **Echo Crystals** repeat whatever touches them, so gear made from them echoes its hits.
+- After the Moon Lord come **Mimesis**, who fights with copies of the bosses you've beaten, **The Original**, and **The Unwritten**, the god the residents wrote for themselves: an unfinished copy, not the True God.
 
-The name "Un-original" is a nod to that: the final boss is literally unoriginal.
+## What's in it
 
-## Progression overview
+| Content | Count |
+|---|---|
+| Bosses | 21 (Tick & Tock count as one) |
+| Weapons | 292, 73 per class, plus 8 Relic weapons (2 per class) |
+| Armor sets | 12 |
+| Accessories | 225: 139 standalone, 37 template combos, 18 build line, 17 glyphs and splitters, 9 alchemy, 5 Aegis |
+| Spell cards | 220, plus 140 accessories that only change spell cards |
+| Empowerments | 110 (50 cost 1 power, 37 cost 2, 23 cost 3) |
+| Runes | 250 (tier 1 to 5: 50 / 50 / 53 / 55 / 42) |
+| Potions | 40 effect potions and 40 combat potions |
+| Enemies | 390, 30 of them minibosses |
+| Roguelike Run | 38 depths, one boss each |
 
-| Stage | Boss / gate | Material | Weapons | Armor |
-|---|---|---|---|---|
-| Pre-Hardmode (before King Slime) | **Rootwarden** | Heartwood | Thornlash (melee), Barkbow (ranged), Sproutling Staff (summon) | Heartwood |
-| Hardmode, after any mech boss | — | Echo Crystal | Echo Cleaver (melee), Twin Refrain (ranged), Resonance Tome (magic) | Resonant |
-| Post-Moon Lord | — | Echo Crystal + fragments | Paradox Lens (magic), Doppelganger (ranged) | — |
-| Post-Moon Lord endgame | **Mimesis** | Mirror Essence | Mirrorbreaker (melee), Reflection Scepter (summon) | Mimetic |
+## Bosses, in order
 
-Class split: 3 melee, 3 ranged, 2 magic, 2 summon = 10 weapons.
+Normal mode numbers. "Needs" is what must be beaten, plus any line key you must hold to craft the summon.
 
-## Materials
+| Boss | Needs | Where | Summon | Material | Life | Defense | Damage | Role |
+|---|---|---|---|---|---|---|---|---|
+| Rootwarden | nothing | forest surface, day | Ancient Acorn | Heartwood | 1,400 | 5 | 15 | opens the Corruption/Crimson |
+| Burrowmother | King Slime | underground | Wriggling Lure | Loamhide | 2,600 | 8 | 22 | opens the Underworld |
+| Gloomcap Sovereign | Eye of Cthulhu | Glowing Mushroom biome | Luminous Spore Bulb | Glowcap Fiber | 3,800 | 10 | 24 | Wild Line 1 |
+| Mirage Matriarch | evil boss | Desert | Shimmering Scarab | Mirage Silk | 4,500 | 12 | 28 | Recorded Line 1; opens the Underground Desert |
+| The Lanternkeeper | evil boss | surface, night | Unlit Lantern | Wisp Wax | 5,200 | 10 | 26 | opens the Underground Jungle |
+| Cinderbell | Skeletron | Underworld | Tarnished Clapper | Ember Bronze | 6,000 | 14 | 35 | Resonant Line 1 |
+| Verdant Colossus | Skeletron, Spore Heart | Jungle | Mossy Effigy | Thornhide | 8,500 | 16 | 34 | Wild Line 2 |
+| Cantor of the Deep | Hardmode, Ember Tuning Fork | Ocean | Siren Conch | Siren Scale | 24,000 | 22 | 55 | Resonant Line 2 |
+| Ser Mirrin | Hardmode | underground | Duelist's Gauntlet | Valor Shard | 26,000 | 26 | 60 | opens the corrupted depths |
+| Refractor | Hardmode | Hallow | Prismatic Lens | Prism Shard | 28,000 | 24 | 60 | opens the Underground Hallow |
+| Tick & Tock (each) | any mech boss | anywhere, night | Winding Key | Cog Alloy | 22,000 | 30 | 55 | Resonant Line 4 (core) |
+| Rimeheart | Hallowed Bars, Drowned Hymnal | Snow | Frigid Locket | Rime Shard | 36,000 | 28 | 70 | Resonant Line 3; opens the frozen depths |
+| The Archivist | Plantera, Mirage Page | Dungeon | Forbidden Index | Archive Fragment | 46,000 | 34 | 85 | Recorded Line 2 |
+| Heartbloom | Plantera | Underground Jungle | Withered Bloom | Bloom Core | 52,000 | 34 | 80 | opens the Temple |
+| The Dune Sovereign | Golem, Annotated Index | Desert, day | Cartouche of Kings | Pharaoh's Gilt | 72,000 | 40 | 95 | Recorded Line 3 |
+| Starfall Herald | Golem | space | Herald's Beacon | Starlit Plume | 70,000 | 45 | 100 | opens the Celestial Pillars |
+| Penumbra | Lunatic Cultist | anywhere, night | Smoked Glass | Penumbral Silk | 110,000 | 50 | 110 | Wild Line 3 (core) |
+| The Cartographer | Celestial Pillars | anywhere | Uncharted Map | Starchart Vellum | 160,000 | 60 | 130 | Recorded Line 4 (core) |
+| Mimesis | Moon Lord | Altar of Reflection, night | Mirror Sigil | Mirror Essence | 220,000 | 80 | 160 | endgame |
+| The Original | Mimesis | anywhere, night | Blank Page | Origin Fragment | 480,000 | 100 | 200 | endgame |
+| The Unwritten | The Original | anywhere, night | Unanswered Prayer | Godspark | 900,000 | 120 | 240 | final boss |
 
-| Item | Source | Use |
+Seven of them are needed for a full run (Rootwarden, Burrowmother, Lanternkeeper, Refractor, Ser Mirrin, Heartbloom, Starfall Herald). The rest are optional.
+
+## Build systems
+
+| System | How you use it | Where it comes from |
 |---|---|---|
-| Heartwood | Rootwarden (12–18, or from the bag) | Heartwood armor, Rootwarden weapons re-craft |
-| Echo Crystal | Crafted at a Mythril/Orichalcum Anvil: 2 Hallowed Bar + Crystal Shard + Soul of Light + Soul of Night → 3 | Hardmode gear, post-ML gear, Mimesis summon |
-| Mirror Essence | Mimesis (20–28, or from the bag) | Mimetic armor |
+| **Resonance** | Carry or equip a weapon's partner item. Every one of the 292 weapons has 2 links | The partners themselves: trophies, materials, sister weapons |
+| **Attunements** | Use once to unlock a perk for all of this mod's weapons, again to switch it | Cores of the three progression lines |
+| **Empowerments** | Favorite them in the inventory; each takes 1 to 3 power (12 at most, and at most 1 + different bosses beaten) | Empowerment Orbs from every boss, rarely elites and minibosses |
+| **Runes** | Etch up to 3 different ones into a weapon by right-clicking; they work while it's held | Crafted only, at the Rune Etcher |
+| **Relic weapons** | Install up to 40 boss trophies into each | Eight shrines in the caverns |
+| **Spell cards** | Reusable, no mana, one shared cooldown | Packets (every boss, 1% from enemies), 30% of world chests, the Copyist |
+| **Combos** | One accessory with both parts' effects plus its own | Tinkerer's Workshop |
+| **Build lines** | Six lines of three tiers, one item per line: Precision, Steady Hand, Opener, Executioner, Bramble, Phantom | Anvil, then Tinkerer's Workshop |
+| **Glyphs and splitters** | Change how a weapon's shots fly or how many there are; one of each works at a time | Crafted |
+| **Alchemy and Aegis** | Change debuffs and potions; barrier and overheal | Crafted |
+| **Trials** | The Omen of Trials switches elite enemies on or off | Every new character starts with it |
+
+## Balance rules
+- **Trophies drop 1 in 10, like vanilla. This is intended**, for relics too: a fully upgraded relic is a long hunt.
+- **Relics** start at 11 to 16 damage. Trophies add 3 / 5 / 7 / 9 / 12 / 16 by stage (+285 with all 40), and each also gives +1% critical strike chance and an effect of its own.
+- **Timed runes** ("while attacking, fires...") hit for a share of weapon damage on a fixed timer, whatever the weapon's speed. As a guide, total weapon damage per second if everything hits is about 40 to 90% at tier 1 and up to 100% at tier 2, 110% at tier 3, 120% at tier 4 and 150% at tier 5. Check new ones against this.
+- **Effects don't chain.** Attacks made by runes, relics, empowerments and Resonance use their own source, so they never set off more of the same.
+- **Enemy spawns:** this mod's enemies take at most 40% of spawns (`Common/GlobalNPCs/SpawnShare.cs`). An enemy's own weight (0.08 for the first 40, usually 0.025 or 0.018 for later ones, 0.004 for minibosses) sets how common it is next to the others. In the Dungeon, only enemies made for the Dungeon spawn.
+- **Losing everything on death in a Roguelike Run is intended.**
+
+## Materials made by crafting
+**Echo Crystal:** 2 Hallowed Bar + Crystal Shard + Soul of Light + Soul of Night make 3, at a Mythril/Orichalcum Anvil. Every other material of the mod is dropped by a boss, or by the creatures around it (summon materials).
+
+## Technical notes
+- Targets **tModLoader stable** (uses `IsArmorSet` / `UpdateArmorSet(Player)`).
+- Multiplayer has never been tested. Roguelike Runs don't support it.
+- Boss AI runs on the server and syncs with `netUpdate`. Projectiles are spawned only where `Main.netMode != MultiplayerClient`.
+- Boss Checklist support is optional (detected at runtime via `ModLoader.TryGetMod`).
+- Sprites are generated with Python/Pillow (`tools/sprites/`). Armor equip sheets recolor tModLoader ExampleMod's MIT-licensed layout templates.
+
+## File layout (since v0.6.6)
+The source follows ExampleMod's layout: the folder is the namespace, and each file is named after the class it holds.
+- `Content/Items/Weapons/{Melee,Ranged,Magic,Summon}`: one file per weapon. A projectile or buff that only that weapon uses lives in the weapon's file, after the weapon (for example `Riposte.cs` holds `Riposte` and `RiposteSlash`). Sprites sit next to the file.
+- `Content/Items/{Accessories,Consumables,Materials,Placeable,Armor}`: one file per item. A potion's buff lives in the potion's file; boss bags and summon items are consumables; trophies are placeable. Armor is flat, like ExampleMod.
+- `Content/NPCs/<Boss>/`: one folder per boss, with the projectiles only that boss fires in the boss's file. Clockwork (Tick and Tock), Heartbloom (with Pollen Pod) and the Unwritten (with its Shade) share a folder. `Content/NPCs/Enemies`: one file per enemy.
+- `Content/Items/Accessories/{Combos,Builds,Glyphs,Alchemy,Aegis}`, `Empowerments/Tier1-3`, `Lines`, `Potions` (combat potions), `Relics`, `Runes`, `Runes/Echoes`, `SpellCards`: one folder per system.
+- `Common/Roguelike`: the Roguelike Run mode. `Common/Global`: the author's own stat system. `Common/UI`: the relic panel.
+- `Content/Projectiles` and `Content/Buffs`: projectiles and buffs used by more than one item or NPC (or only by hooks), each in its own file with its sprite.
+- `Content/Tiles`: trophies, relics and other tiles.
+- `Common/Players`, `Common/GlobalNPCs`, `Common/GlobalItems`, `Common/GlobalProjectiles`, `Common/Systems`, `Common/ItemDropRules`: hook classes, one per file.
+- `Common/Templates`: abstract base classes (sword, gun, minion, whip, boss bases and so on). `Common/Utilities`: static helpers, enums and structs.
+- The build logs below name the old wave files (`Wave5Weapons.cs` and so on); those classes now live in the files above, under the same class names, so saves and localization are unchanged.
+- `tools/sprites/texture_moves.json` maps the old sprite paths to the new ones; the generators' `save()` uses it, so they still write to the right place.
+
+# Part 2: history
+
+Everything below was written when that wave or version was made. Item numbers were corrected where they changed, but progression tables here show the mod at that time.
+
+# Wave 1
 
 ## Bosses
 
 ### The Rootwarden (pre-King Slime)
-- **Summon:** *Ancient Acorn* (5 Acorn + 20 Wood + 1 Daybloom at a Work Bench). Use it on the **surface during the day**, anywhere that isn't the Corruption, Crimson, Hallow, desert, snow or jungle.
+- **Summon:** *Ancient Acorn* (5 Acorn + 20 Wood + 2 Rootknot at a Work Bench). Use it on the **surface during the day**, anywhere that isn't the Corruption, Crimson, Hallow, desert, snow or jungle.
 - **Stats (Normal):** 1,400 HP, 5 defense, 15 contact damage. Vanilla Expert/Master scaling applies.
 - **Phase 1 attacks** (in a loop):
   1. *Seed Volley* hovers above you and fires 3 fans of 3 thorn seeds.
@@ -85,24 +167,6 @@ All three sets are **multi-class** (generic damage), so any class can use them.
 | **Resonant** (post-mech) | Visor 11, Chestplate 18, Greaves 13 | +7% damage / +5% crit / +6% move speed | *Resonance:* 20% chance for any hit to echo for 40% damage |
 | **Mimetic** (post-Mimesis) | Mask 23, Plate 33, Greaves 24 | +12% damage / +10% crit / +12% move speed | *Mirror Ward:* every 25 seconds, the next hit is fully negated and bursts into shards that hit nearby enemies |
 
-## Technical notes
-- Targets **tModLoader stable** (uses `IsArmorSet` / `UpdateArmorSet(Player)`).
-- Boss AI runs on the server and syncs with `netUpdate`. Projectiles are spawned only where `Main.netMode != MultiplayerClient`.
-- Boss Checklist support is optional (detected at runtime via `ModLoader.TryGetMod`).
-- Sprites are generated with Python/Pillow (`tools/sprites/`). Armor equip sheets recolor tModLoader ExampleMod's MIT-licensed layout templates.
-
-## File layout (since v0.6.6)
-The source follows ExampleMod's layout: the folder is the namespace, and each file is named after the class it holds.
-- `Content/Items/Weapons/{Melee,Ranged,Magic,Summon}`: one file per weapon. A projectile or buff that only that weapon uses lives in the weapon's file, after the weapon (for example `Riposte.cs` holds `Riposte` and `RiposteSlash`). Sprites sit next to the file.
-- `Content/Items/{Accessories,Consumables,Materials,Placeable,Armor}`: one file per item. A potion's buff lives in the potion's file; boss bags and summon items are consumables; trophies are placeable. Armor is flat, like ExampleMod.
-- `Content/NPCs/<Boss>/`: one folder per boss, with the projectiles only that boss fires in the boss's file. Clockwork (Tick and Tock), Heartbloom (with Pollen Pod) and the Unwritten (with its Shade) share a folder. `Content/NPCs/Enemies`: one file per enemy.
-- `Content/Projectiles` and `Content/Buffs`: projectiles and buffs used by more than one item or NPC (or only by hooks), each in its own file with its sprite.
-- `Content/Tiles`: trophies, relics and other tiles.
-- `Common/Players`, `Common/GlobalNPCs`, `Common/GlobalItems`, `Common/GlobalProjectiles`, `Common/Systems`, `Common/ItemDropRules`: hook classes, one per file.
-- `Common/Templates`: abstract base classes (sword, gun, minion, whip, boss bases and so on). `Common/Utilities`: static helpers, enums and structs.
-- The build logs below name the old wave files (`Wave5Weapons.cs` and so on); those classes now live in the files above, under the same class names, so saves and localization are unchanged.
-- `tools/sprites/texture_moves.json` maps the old sprite paths to the new ones; the generators' `save()` uses it, so they still write to the right place.
-
 ## Build log
 
 **v0.1 (first playable build)**
@@ -110,13 +174,15 @@ The source follows ExampleMod's layout: the folder is the namespace, and each fi
 - Left out for now (possible later additions): Master Mode relics and pets, boss masks, custom music, gore sprites.
 
 ### How to test quickly
-1. Rootwarden: craft an **Ancient Acorn** (5 Acorn + 20 Wood + 1 Daybloom at a Work Bench). Use it on the forest surface during the day.
+1. Rootwarden: craft an **Ancient Acorn** (5 Acorn + 20 Wood + 2 Rootknot at a Work Bench). Use it on the forest surface during the day.
 2. Echo gear: craft **Echo Crystals** at a Mythril/Orichalcum Anvil from Hallowed Bars, a Crystal Shard and Souls of Light and Night.
 3. Mimesis: needs Moon Lord defeated in the world. Craft and place the **Altar of Reflection**, craft a **Mirror Sigil**, then right-click the altar at night.
 
 # Wave 2
 
 ## Updated progression
+
+*As of v0.2. The current order is in Part 1.*
 
 | Stage | Boss | Material | Melee | Ranged | Magic | Summon | Armor |
 |---|---|---|---|---|---|---|---|
@@ -134,7 +200,7 @@ New items are in **bold**. In total: 30 weapons (8 melee, 8 ranged, 7 magic, 7 s
 ## New bosses
 
 ### Gloomcap Sovereign (post-Eye of Cthulhu)
-- **Summon:** *Luminous Spore Bulb* (15 Glowing Mushroom + 2 Lens at a Work Bench). Use it inside a **Glowing Mushroom biome**.
+- **Summon:** *Luminous Spore Bulb* (15 Glowing Mushroom + 2 Lens at a Work Bench). Use it inside a **Glowing Mushroom biome** after the Eye of Cthulhu.
 - **Stats (Normal):** 3,800 HP, 10 defense, 24 contact damage.
 - **Attacks:**
   1. *Spore Rain:* hovers above you and drops slow, lingering spore clouds.
@@ -144,7 +210,7 @@ New items are in **bold**. In total: 30 weapons (8 melee, 8 ranged, 7 magic, 7 s
 - **Drops:** Glowcap Fiber, plus one of Mycelium, Shroomshot, Spore Wand or Glowcap Staff.
 
 ### Cantor of the Deep (early Hardmode)
-- **Summon:** *Siren Conch* (5 Coral + 3 Seashell + 4 Soul of Light + 4 Soul of Night at an anvil). Use it at the **Ocean** in Hardmode.
+- **Summon:** *Siren Conch* (5 Coral + 3 Seashell + 4 Soul of Light + 4 Soul of Night at an anvil, holding the Ember Tuning Fork). Use it at the **Ocean** in Hardmode.
 - **Stats:** 24,000 HP, 22 defense, 55 contact damage.
 - **Attacks:**
   1. *Sonic Rings:* expanding rings of sound that you have to jump through or outrun.
@@ -154,7 +220,7 @@ New items are in **bold**. In total: 30 weapons (8 melee, 8 ranged, 7 magic, 7 s
 - **Drops:** Siren Scale, plus one of Tidebreaker, Siren's Call, Tidal Hymn or Coral Spire Staff.
 
 ### The Archivist (post-Plantera)
-- **Summon:** *Forbidden Index* (3 Book + 6 Ectoplasm + 5 Echo Crystal at a Bookcase). Use it in the **Dungeon** after Plantera.
+- **Summon:** *Forbidden Index* (3 Book + 6 Ectoplasm + 5 Echo Crystal at a Bookcase, holding the Mirage Page). Use it in the **Dungeon** after Plantera.
 - **Stats:** 46,000 HP, 34 defense, 85 contact damage.
 - **Attacks:**
   1. *Page Storm:* fans of fast pages.
@@ -167,7 +233,7 @@ New items are in **bold**. In total: 30 weapons (8 melee, 8 ranged, 7 magic, 7 s
 
 | Name | Class | Dmg | Use | Gimmick |
 |---|---|---|---|---|
-| Thornpike | Melee spear | 14 | 24 | Poisons on hit. Rework: Tipper: hits at full reach deal 50% more |
+| Thornpike | Melee spear | 14 | 26 | Poisons on hit. Rework: Tipper: hits at full reach deal 50% more |
 | Acorn Slingshot | Ranged | 9 | 22 | No ammo needed; acorns bounce twice. Rework: Each bounce before a hit adds 40% |
 | Verdant Wand | Magic | 12 | 24 | Gently homing leaves. Rework: Four leaves on one enemy in 3 s: leaf burst, +2 life |
 | Briar Whip | Summon whip | 10 | 30 | Tag: minions deal +3 damage to the struck enemy. Rework: Hits shed two splinters at nearby enemies |
@@ -215,6 +281,8 @@ New items are in **bold**. In total: 30 weapons (8 melee, 8 ranged, 7 magic, 7 s
 
 ## Updated boss order
 
+*As of v0.3. The current order is in Part 1.*
+
 Rootwarden (pre-King Slime) → Gloomcap Sovereign (post-Eye) → **Cinderbell** (post-Skeletron) → Cantor of the Deep (early HM) → **Rimeheart** (post-mech) → The Archivist (post-Plantera) → **Starfall Herald** (post-Golem) → Mimesis (post-Moon Lord)
 
 ## New bosses
@@ -229,7 +297,7 @@ Rootwarden (pre-King Slime) → Gloomcap Sovereign (post-Eye) → **Cinderbell**
 - **Phase 2 (below 50%), "Cracked Bell":** every toll also sprays embers, and *Resonance Cascade* adds three rings in quick succession.
 
 ### Rimeheart (post-mech, Snow biome)
-- **Summon:** *Frigid Locket* (30 Ice Block + 5 Hallowed Bar + 3 Soul of Light + 3 Soul of Night at a Mythril/Orichalcum Anvil). Use it in the **Snow biome**.
+- **Summon:** *Frigid Locket* (30 Ice Block + 5 Hallowed Bar + 3 Rime Splinter at a Mythril/Orichalcum Anvil, holding the Drowned Hymnal). Use it in the **Snow biome**.
 - **Stats:** 36,000 HP, 28 defense, 70 contact damage. Material: **Rime Shard**.
 - **Attacks:**
   1. *Icicle Rain:* warning streaks, then icicles drop from above.
@@ -238,7 +306,7 @@ Rootwarden (pre-King Slime) → Gloomcap Sovereign (post-Eye) → **Cinderbell**
 - **Phase 2 (below 50%), "Refraction":** four beams turning in alternating directions, and denser icicles.
 
 ### Starfall Herald (post-Golem, Space)
-- **Summon:** *Herald's Beacon* (15 Fallen Star + 10 Echo Crystal + 3 Beetle Husk at a Mythril/Orichalcum Anvil). Use it at **Space height** after Golem.
+- **Summon:** *Herald's Beacon* (15 Fallen Star + 3 Starshard + 3 Beetle Husk at a Mythril/Orichalcum Anvil). Use it at **Space height** after Golem.
 - **Stats:** 70,000 HP, 45 defense, 100 contact damage. Material: **Starlit Plume**.
 - **Attacks:**
   1. *Constellation:* star nodes appear around you, then the lines between them ignite.
@@ -316,7 +384,9 @@ Each one has a unique mechanic and is not an upgrade or downgrade of anything in
 
 # Wave 4
 
-## Final boss order
+## Boss order
+
+*As of v0.4. The current order is in Part 1.*
 
 Rootwarden (pre-King Slime) → Gloomcap Sovereign (post-Eye) → **Mirage Matriarch** (post-evil boss) → Cinderbell (post-Skeletron) → Cantor of the Deep / **Refractor** (early HM) → Rimeheart (post-mech) → The Archivist (post-Plantera) → Starfall Herald (post-Golem) → Mimesis (post-Moon Lord) → **The Original** (post-Mimesis, final boss)
 
@@ -333,7 +403,7 @@ Rootwarden (pre-King Slime) → Gloomcap Sovereign (post-Eye) → **Mirage Matri
   4. *Scarab Swarm (below 50%):* homing scarabs.
 
 ### Refractor (early Hardmode, Hallow)
-- **Summon:** *Prismatic Lens* (10 Crystal Shard + 10 Pixie Dust + 5 Soul of Light at an anvil). Use it in the **Hallow**.
+- **Summon:** *Prismatic Lens* (3 Prism Mote + 10 Pixie Dust + 10 Glass at an anvil). Use it in the **Hallow**.
 - **Stats:** 28,000 HP, 24 defense, 60 contact damage. Material: **Prism Shard**.
 - **Attacks:**
   1. *Refraction:* a warning line, then a laser that splits into two refracted lasers where it ends.
@@ -592,7 +662,7 @@ Some ideas were inspired by the author's other mod (Everlasting / Roguelike). Th
 | 19 | The Original | after Mimesis | Night |
 | **20** | **The Unwritten** | after The Original | Night |
 
-The Unwritten is the "true god" from the Note's lore: the god who abandoned this land. You summon it with a prayer built around the Note.
+The Unwritten is the god the residents wrote for themselves, an unfinished copy and not the True God (since v0.9.13). You summon it with a prayer built around the Note.
 
 ## Adjustments to existing content
 - **Arena enrage (all bosses):** if you leave a boss's home biome mid-fight, its projectiles hit 50% harder and it glows red until you come back.
@@ -1303,7 +1373,7 @@ The eleven off-path bosses form three optional lines (map and tables in `docs/PR
 ## v0.15.0: 100 more enemies
 - One class per enemy in `Content/NPCs/Enemies/`, all on `W6Enemy`. New helpers there: `Every`, `Zone`, `Ring`, `Waves`, `Fall`, `Beam`, `Aim`, `Lunge`, `Blink`, `HealAllies`, `Summon<T>`, and overridable `ContactDebuff`, `DeathBolts`, `AmbushRange` (waits, faded, until you come close), `StealthRange` (fades out at range).
 - 63 are themed on the mod's 21 bosses (3 each), 27 on vanilla bosses and 10 are mechanical (Destroyer, Twins and Skeletron Prime remnants plus Mech Hound, Rocket Drone and the Overseer Unit, which builds Probe Swarmers). Each spawns where its boss lives, only after that boss is defeated, and drops that boss's material (vanilla ones drop a fitting vanilla item; mech ones drop souls or Hallowed Bars).
-- Stats come from the theme's place in progression (7 tiers) times a per-archetype factor; attacks use the enemy's own contact damage, so they scale with it. Spawn chance is low (0.025, or 0.018 for heavies and turrets) so they mix in with vanilla spawns instead of replacing them.
+- Stats come from the theme's place in progression (7 tiers) times a per-archetype factor; attacks use the enemy's own contact damage, so they scale with it. Spawn chance is low (0.025, or 0.018 for heavies and turrets) so they mix in with vanilla spawns instead of replacing them (since v0.22.3 their total is also capped at 40%).
 - Sprites: `tools/sprites/gen10_enemies.py` (reads `gen10_spec.py`, the list the enemies were first written from; the .cs files are what the game uses).
 
 ## v0.16.0: 100 more enemies and 30 minibosses
@@ -1322,7 +1392,7 @@ Four weapons, one per class, found once per world in Relic shrines. They don't g
 - **Horizon Bow** (ranged): hold to draw (`HorizonDraw`, three levels); full draw fires a piercing `HorizonArrow` with a light trail; right-click marks an enemy and arrows curve toward it (`RelicShot` handles homing, bounces and landing effects).
 - **First Codex** (magic): writes `CodexGlyph`s at the cursor that fire `GlyphBolt`s; right-click Recites (every glyph beams at the cursor).
 - **Shrine Bell** (summon): one `ShrineGuardian` that each extra cast empowers (`GuardianSlot` holds the minion slots); dashes and `GuardianOrb`s.
-- **Relic panel** (`Common/UI/RelicPanel.cs`, v0.17.1): right-click a relic in the inventory, or a Relic Altar, to open it. Tabs for the four relics, a header with the upgrade totals, and a 8x5 grid of all 40 trophies (installed ones glow; hover for the effect). Near an altar, clicking an empty slot while holding that trophy installs it (`RelicWeapon.Install`), as a shortcut to crafting. Drag it by the header; the X, Escape or closing the inventory hides it. The relic's own tooltip is now just the totals and a hint, since 40 effect lines didn't fit.
+- **Relic panel** (`Common/UI/RelicPanel.cs`, v0.17.1): right-click a relic in the inventory, or a Relic Altar, to open it. Tabs for the relics (eight since v0.22), a header with the upgrade totals, and a 8x5 grid of all 40 trophies (installed ones glow; hover for the effect). Near an altar, clicking an empty slot while holding that trophy installs it (`RelicWeapon.Install`), as a shortcut to crafting. Drag it by the header; the X, Escape or closing the inventory hides it. The relic's own tooltip is now just the totals and a hint, since 40 effect lines didn't fit.
 - Effect text: `Mods.NotOriginal.Relic.{Weapon}.{Trophy}` (160 lines). Sprites: `tools/sprites/gen12_relics.py`.
 
 ## v0.18.0: content on the imported stat system
@@ -1401,7 +1471,7 @@ Runes that follow Everlasting's enchantment philosophy (each one is inspired by 
 ### Relics, second set
 Four more Relic weapons, one per class, each with 40 trophy effects, found in a second set of four shrines (older worlds get them on load; `relicShrines2` flag). The relic panel has 8 tabs.
 
-- **Skyrend Halberd** (melee): thrust and sweep alternate; hits build Momentum (+2% damage a stack, up to 10). Right-click dashes toward the cursor spear first (3s cooldown). Pressing Down in the air plunges and slams on landing (no fall damage). Projectile `SkyrendStrike` (thrust, sweep, dash, plunge) has its own long held sprite with the grip in the hand, so the thrust pushes the polearm instead of looking thrown.
+- **Skyrend Halberd** (melee): thrust and sweep alternate; hits build Momentum (+2% damage a stack, up to 10). Right-click dashes toward the cursor spear first (3s cooldown). Pressing Down in the air plunges and slams on landing (no fall damage). Projectile `SkyrendStrike` (thrust, sweep, dash, plunge) is drawn from the item's own art with a longer handle, held at the grip.
 - **Thunderclap Revolver** (ranged): 6-round cylinder, the last round deals +50%, 1s reload. Right-click fans the hammer (empties the cylinder, 80% damage a shot).
 - **Aurora Scepter** (magic): bolts fly straight and weave around their line (a sideways offset added and taken back each tick, never bending the velocity); they cycle green (pierce), blue (chill), pink (seek). Right-click raises an Aurora Curtain (5s, 40 mana, 8s cooldown) that hurts enemies inside and empowers bolts passing through (+30% damage, split). Projectiles `AuroraBolt`, `AuroraCurtain` (drawn procedurally).
 - **Verdict Lash** (summon whip): hits add Verdict (up to 5, 8s; +3 minion tag damage a stack, `VerdictNPC`). Right-click Judgment strikes every enemy with Verdict near the cursor for 60% weapon damage per stack, using the stacks (6s cooldown). Projectile `VerdictLashWhip` (vanilla whip AI).
@@ -1415,3 +1485,9 @@ Four more Relic weapons, one per class, each with 40 trophy effects, found in a 
 
 ## v0.22.2
 - Skyrend Halberd: the held sprite is now the item's own art with a 20px longer handle (`halberd(extra)` in `gen19_relics2.py`), drawn diagonally from a grip point and mirrored when facing left.
+
+## v0.22.3: spawn share, rune numbers, documents
+- **Spawns:** `Common/GlobalNPCs/SpawnShare.cs` holds this mod's enemies to 40% of spawns, scaling them all by the same amount. Before, late-game places with many of them were at about 57% (caverns) to 68% (underground jungle). Early game was already around 20 to 25% and doesn't change. Roguelike Runs have their own pool and aren't affected.
+- **Dungeon:** `W6Enemy.StrayInDungeon` keeps out enemies that only look at depth or time. In the late game 43 of the 60 that could spawn there were cavern enemies.
+- **Runes:** four timed runes were far above their tier: Downpour 18% to 11%, Patter 15% to 10%, Clearbolt 50% to 38%, Crimsonbolt 48% to 39% (weapon damage per shot).
+- **Documents:** this file split into the current build and history; `PROGRESSION.md`, `CLASS_GUIDE.md` and `PLAYTEST.md` brought up to this version.

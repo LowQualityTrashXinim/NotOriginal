@@ -9,12 +9,12 @@ using NotOriginal.Content.Tiles;
 
 namespace NotOriginal.Content.Items.Runes.Echoes
 {
-	/// <summary>Patter Rune (inspired by the Minishark): While attacking, fires a bullet at your cursor every 0.13s (15% weapon damage).</summary>
+	/// <summary>Patter Rune (inspired by the Minishark): While attacking, fires a bullet at your cursor every 0.13s (10% weapon damage).</summary>
 	public class PatterRune : Rune
 	{
 
 		public override void UpdateHeld(Player p, Item weapon, RuneState st) {
-			if (Attacking(p) && Cool(st, 8)) Fire(p, ProjectileID.Bullet, p.MountedCenter, Aim(p) * 12f, Pct(HeldDamage(p), 0.15f));
+			if (Attacking(p) && Cool(st, 8)) Fire(p, ProjectileID.Bullet, p.MountedCenter, Aim(p) * 12f, Pct(HeldDamage(p), 0.1f));
 		}
 
 		public override void AddRecipes() {

@@ -9,12 +9,12 @@ using NotOriginal.Content.Tiles;
 
 namespace NotOriginal.Content.Items.Runes.Echoes
 {
-	/// <summary>Clearbolt Rune (inspired by the Diamond Staff): While attacking, fires a diamond bolt at your cursor every 0.42s (50% weapon damage).</summary>
+	/// <summary>Clearbolt Rune (inspired by the Diamond Staff): While attacking, fires a diamond bolt at your cursor every 0.42s (38% weapon damage).</summary>
 	public class ClearboltRune : Rune
 	{
 
 		public override void UpdateHeld(Player p, Item weapon, RuneState st) {
-			if (Attacking(p) && Cool(st, 25)) Fire(p, ProjectileID.DiamondBolt, p.MountedCenter, Aim(p) * 12f, Pct(HeldDamage(p), 0.5f));
+			if (Attacking(p) && Cool(st, 25)) Fire(p, ProjectileID.DiamondBolt, p.MountedCenter, Aim(p) * 12f, Pct(HeldDamage(p), 0.38f));
 		}
 
 		public override void AddRecipes() {

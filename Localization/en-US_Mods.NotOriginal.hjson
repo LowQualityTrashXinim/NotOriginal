@@ -11349,7 +11349,7 @@ Items: {
 
 	PatterRune: {
 		DisplayName: Patter Rune
-		Tooltip: While attacking, fires a bullet at your cursor every 0.13s (15% weapon damage)
+		Tooltip: While attacking, fires a bullet at your cursor every 0.13s (10% weapon damage)
 	}
 
 	PowderkegRune: {
@@ -11439,7 +11439,7 @@ Items: {
 
 	DownpourRune: {
 		DisplayName: Downpour Rune
-		Tooltip: While attacking, fires a bullet at your cursor every 0.1s (18% weapon damage)
+		Tooltip: While attacking, fires a bullet at your cursor every 0.1s (11% weapon damage)
 	}
 
 	BloomshotRune: {
@@ -11558,12 +11558,12 @@ Items: {
 
 	CrimsonboltRune: {
 		DisplayName: Crimsonbolt Rune
-		Tooltip: While attacking, fires a ruby bolt at your cursor every 0.45s (48% weapon damage)
+		Tooltip: While attacking, fires a ruby bolt at your cursor every 0.45s (39% weapon damage)
 	}
 
 	ClearboltRune: {
 		DisplayName: Clearbolt Rune
-		Tooltip: While attacking, fires a diamond bolt at your cursor every 0.42s (50% weapon damage)
+		Tooltip: While attacking, fires a diamond bolt at your cursor every 0.42s (38% weapon damage)
 	}
 
 	WaveletRune: {

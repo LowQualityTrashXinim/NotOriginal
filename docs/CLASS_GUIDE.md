@@ -1,5 +1,7 @@
 # Class progression guide
 
+*Checked against v0.22.3.*
+
 What a well-geared player of each class carries at each stage, so we can compare the run you actually play against what the mod
 was built for. Benchmarks are for **Expert mode**, with vanilla armour and accessories filling the gaps the mod leaves (as in
 your runs). "Good" is a target, not a requirement: skilled players will beat bosses below it.
@@ -53,7 +55,7 @@ Each line: **armour** · main weapons · accessories. Weapons in *italics* come 
 ### Stage 1: before Rootwarden
 - **Any:** wood/copper/tin · accessories *Lucky Pebble*, *Static Coil*, *Cactus Shell*, *Mushroom Charm*, *Sandbag Belt*, *Firefly Locket*
 - **Melee:** *Pebblebreaker*, copper/tin broadsword
-- **Ranged:** *Farshot Sling* with Stone Pebbles, *Frostbite Blowgun* (snow), Acorn Slingshot
+- **Ranged:** *Farshot Sling* with Stone Pebbles, Acorn Slingshot
 - **Magic:** *Glass Wand*, *Tinderwand*, Dandelion Wand
 - **Summon:** *Dragonfly Staff*, *Acorn Squirrel Staff*, Pinecone Sentry Staff
 
@@ -62,14 +64,14 @@ Each line: **armour** · main weapons · accessories. Weapons in *italics* come 
 - **Melee:** Thornlash, *Gale Saber*, Tremor Cleaver, Glowcap Mace
 - **Ranged:** Barkbow, Burrow Bow, Shroomshot, Spore Mortar, *Gelshot Blaster*
 - **Magic:** Verdant Wand, Loamcaller, Spore Wand, *Wishing Wand* · Sporeweave set after Gloomcap
-- **Summon:** Sproutling Staff, Mole Whistle, *Leather Lash*, Mycelial Lash, Glowcap Staff
+- **Summon:** Sproutling Staff, Mole Whistle, Mycelial Lash, Glowcap Staff
 
 ### Stage 3: the evil boss to Queen Bee
 - **Any:** gold, then shadow/crimson · Mirage Cloak, Wisp Ward, Wisp in a Jar, Ambusher's Veil
 - **Melee:** Wickblade, Sandstride Scimitar, *Cratermaker*
-- **Ranged:** Mirage set · Wispfire Bow, Sidewinder, Candlelight Pistol, *Swarmstring*
+- **Ranged:** Mirage set · Wispfire Bow, Sidewinder, Candlelight Pistol, *Swarmstring*, Frostbite Blowgun (Deerclops)
 - **Magic:** jungle armour · *Siphon Rod*, Wisp Lantern, Hourglass of Sand
-- **Summon:** bee armour · Keeper's Censer, *Meteor Shard Staff*, Candle Sentry Staff, *Apiary Staff*
+- **Summon:** bee armour · Keeper's Censer, *Meteor Shard Staff*, Candle Sentry Staff, *Apiary Staff*, Leather Lash (Deerclops)
 
 ### Stage 4: Skeletron to Wall of Flesh
 - **Any:** *Bone Dice*, *Obsidian Heart*, Ember Pouch, Briar Mantle, Grave Lantern, Execution Scroll
@@ -80,24 +82,24 @@ Each line: **armour** · main weapons · accessories. Weapons in *italics* come 
 
 ### Stage 5: early Hardmode (Cantor, Ser Mirrin, Refractor, mechanical bosses)
 - **Any:** class emblem · *Crystal Heart Locket*, Duelist's Sash, Spectrum Lens, Refracting Lens, Tolling Charm, Siren's Lullaby
-- **Melee:** Tidecaller set · *Titan Grip*, *Venom Gland* · Echo Knight's Blade, Spectrum Katana, Riposte, Tidebreaker, *Undertow*
-- **Ranged:** adamantite/titanium · Leviathan Harpoon, Refraction Longbow, Duelist's Longbow, *Nightjar Rifle*
-- **Magic:** forbidden or adamantite/titanium · Feint Tome, Spectral Lattice, Abyssal Conch, Tidal Hymn, *Twilight Duality*
-- **Summon:** Prism set · *Chainmail Whip*, Squire's Banner, Anglerfish Staff, Jellyfish Staff, Prism Whip
+- **Melee:** Tidecaller set · *Titan Grip*, *Venom Gland* · Echo Knight's Blade, Riposte, Tidebreaker, Undertow, Glimmer Saber (Queen Slime)
+- **Ranged:** adamantite/titanium · Duelist's Longbow, Spectrum Repeater, Nightjar Rifle, Kaleidoscope (Queen Slime)
+- **Magic:** forbidden or adamantite/titanium · Feint Tome, Abyssal Conch, Tidal Hymn, Twilight Duality, Geomancer's Prism (Queen Slime)
+- **Summon:** Prism set · Chainmail Whip, Squire's Banner, Coral Spire Staff, Jellyfish Staff, Prism Whip
 
 ### Stage 6: after the mechanical bosses (Tick & Tock, Rimeheart, Plantera)
 - **Any:** hallowed or Resonant · Echo Charm, Gearbox, Tuning Peg, Permafrost Band, Snowglobe, *Retaliation Spring*
 - **Melee:** Gearwork Gauntlet · Rimecleaver, Echo Cleaver, Gearsaw, Clockhand Blade, *Penitent Blade*
 - **Ranged:** Frostbore Rifle, Escapement, Pocketwatch Revolver, *Seraph Longbow*
 - **Magic:** Rimeglass set · *Arcane Prism* · Chrono Spark, Chain Codex, Recall Scepter, Resonance Tome
-- **Summon:** Clockwork Sentry Rod, Chorus Lash, Cryo Totem Rod, Drone Remote, *Unicorn Foal Staff*
+- **Summon:** Clockwork Sentry Rod, Chorus Lash, Cryo Totem Rod, Drone Remote, Unicorn Foal Staff, Metronome Lash (line reward)
 
 ### Stage 7: after Plantera (Archivist, Heartbloom, Golem)
 - **Any:** Index Card, Errant Quill, Pollen Sachet, *Turtle Shell Pendant*, *Ectoplasm Veil*
-- **Melee:** chlorophyte or turtle · Palimpsest, Overgrowth, Petalstorm, Lexicon Glaive, Footnote
-- **Ranged:** shroomite · *Mycelial Sniper*, Pollen Cannon, Typesetter, Quill Repeater
-- **Magic:** spectre · Inkwell, Bloomheart Staff, Unfinished Manuscript, Phantom Quill
-- **Summon:** Scrivener set · Pollinator's Wreath · Erratum, Mandrake Staff, Thornbloom Lash, Paper Crane Staff
+- **Melee:** chlorophyte or turtle · Palimpsest, Overgrowth, Petalstorm, Lexicon Glaive, Footnote, Spectrum Katana (Empress), Riptide Trident (Duke Fishron)
+- **Ranged:** shroomite · *Mycelial Sniper*, Pollen Cannon, Typesetter, Quill Repeater, Leviathan Harpoon (Duke Fishron), Refraction Longbow (Empress)
+- **Magic:** spectre · Inkwell, Bloomheart Staff, Unfinished Manuscript, Phantom Quill, Spectral Lattice (Empress)
+- **Summon:** Scrivener set · Pollinator's Wreath · Erratum, Mandrake Staff, Thornbloom Lash, Paper Crane Staff, Anglerfish Staff (Duke Fishron), Prism Familiar Staff (Empress)
 
 ### Stage 8: after Golem (Dune Sovereign, Starfall Herald, Lunatic Cultist)
 - **Any:** *Beetle Carapace*, Sand Timer, Scarab Brooch, Watcher's Eye, Sun Disk Amulet
@@ -124,6 +126,36 @@ Each line: **armour** · main weapons · accessories. Weapons in *italics* come 
 - **Any:** Primordial set · Godspark Locket, Halo of the Forsaken
 - **Melee:** Apotheosis, Unwritten Verdict · **Ranged:** Last Rites · **Magic:** Amen, Scripture of Silence · **Summon:** Choir of the Forsaken
 
+## The other build systems, by stage
+
+The loadouts above are the baseline. These sit on top of them and suit every class unless noted.
+
+| Stage | Empowerment power (most) | Runes you can make | Combat potions to try | Also |
+|---|---|---|---|---|
+| 1 | 1 | Tier 1: Ember, Frost, Hunter, Leech, Kindle, Clearbolt | First Blood, Steady Aim, Hunter's Mark | A Relic weapon if you find a shrine |
+| 2 to 4 | 1 + bosses beaten | Tier 2: Momentum, Bulwark, Hive, Swarmcall, Orbital | Loamhide Brew, Glowcap Infusion, Mirage Essence, Thornhide Tonic, Ember Bronze Elixir | Tier 1 build line accessories, first glyphs and combos |
+| 5 | up to 12 | Tier 3: Chain, Twin (ranged and magic), Ichor, Halodisc, Downpour | Siren's Draught, Valor Elixir, Prism Philter | Tier 2 build lines |
+| 6 to 7 | 12 | Tier 4: Vampire, Crushing, Terra, Worldsong, Bloomshot | Rime Draught, Clockwork Oil, Archive Ink, Bloom Nectar | Tier 3 build lines (after Plantera) |
+| 8 to 11 | 12 | Tier 5: Origin, Godspark, Starlit, Purrbound, Needlewood | Pharaoh's Elixir, Starlit Draught, Penumbral Draught, Godspark Elixir | Attunements from the lines |
+
+- **Three runes per weapon**, no duplicates. They only work while that weapon is held, so summoners get the most from them on a whip.
+- Runes that fire on a timer give the same damage per second to fast and slow weapons with equal damage, so slow, heavy weapons get a little more out of them.
+
+### Relic weapons
+
+Base damage / use time before any trophy. Two per class, one of each per world.
+
+| Class | First set (v0.17) | Second set (v0.22) |
+|---|---|---|
+| Melee | Oathbound Blade 16/24 | Skyrend Halberd 16/26 |
+| Ranged | Horizon Bow 13/20 | Thunderclap Revolver 15/16 |
+| Magic | First Codex 14/22 | Aurora Scepter 14/22 |
+| Summon | Shrine Bell 11/- | Verdict Lash 14/30 (whip) |
+
+Each trophy adds base damage by when its boss is fought, +1% critical strike chance and its own effect: **+3** before the Wall of Flesh, **+5** early Hardmode, **+7** mechanical bosses, **+9** Plantera to Empress, **+12** Cultist and Penumbra, **+16** Moon Lord and later. With every trophy that's +285.
+
+Trophies drop 1 in 10, as in vanilla, so on a normal playthrough a relic has a handful of them and is a weapon you use for its effects. Farm bosses if you want one as your main weapon.
+
 ## Run log template
 
 Copy one per boss into your feedback:
@@ -134,6 +166,7 @@ Life / defense: 240 / 14
 Class: mixed (ranged + summon)
 Weapons: Burrow Bow, Mole Whistle
 Armour: gold     Accessories: ...
+Runes / Empowerments / Relic trophies: ...
 How it felt: fair / too easy / too hard, and why
 ```
 

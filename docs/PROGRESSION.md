@@ -1,6 +1,6 @@
-# Progression (v0.8)
+# Progression (v0.22.3)
 
-This is the progression map for Land of Original. In v0.8 the mod's bosses stop being side content: several of them now hold the key to a biome, and every boss's gear is strongest in its own territory. Vanilla bosses got tougher to match, and the vanilla bosses that had no material of their own now drop one.
+This is the progression map for Land of Original. Several of the mod's bosses hold the key to a biome, and every boss's gear is strongest in its own territory. Vanilla bosses are tougher to match, and the vanilla bosses that had no material of their own drop one. For life, defense and summon of every boss, see the table in `DESIGN.md`.
 
 Everything here can be tuned in the **Progression** config (server side): biome gates on/off, faction bonus %, and vanilla boss scaling %.
 
@@ -13,18 +13,25 @@ Pre-Hardmode
   **Rootwarden** (daytime forest)  ──opens──▶  Corruption / Crimson  ──▶  Eater of Worlds / Brain of Cthulhu
   King Slime ──▶ **Burrowmother** (underground) ──opens──▶  Underworld  ──▶  Wall of Flesh
   evil boss ──▶ **Lanternkeeper** (night surface) ──opens──▶  Underground Jungle  ──▶  Queen Bee, later Plantera
+  Eye of Cthulhu ──▶ **Gloomcap Sovereign** (Glowing Mushroom)
   evil boss ──▶ **Mirage Matriarch** (desert surface) ──opens──▶  Underground Desert
-  Skeletron ──▶ Dungeon (vanilla) ; **Cinderbell** (Underworld), **Verdant Colossus** (Jungle)
+  Skeletron ──▶ Dungeon (vanilla) ; **Cinderbell** (Underworld) ; Gloomcap's key + Skeletron ──▶ **Verdant Colossus** (Jungle)
 
 Hardmode
   **Refractor** (Hallow) ──opens──▶  Underground Hallow  ──▶  Souls of Light, Queen Slime's crystal  ──▶  Twins, Prime
   **Ser Mirrin** (underground) ──opens──▶  the corrupted depths  ──▶  Souls of Night  ──▶  Destroyer, Prime
-  **Rimeheart** (snow) ──opens──▶  the frozen depths (Hardmode underground snow)
+  Cinderbell ──▶ **Cantor of the Deep** (ocean) ; + Hallowed Bars ──▶ **Rimeheart** (snow) ──opens──▶  the frozen depths (Hardmode underground snow)
   Plantera ──▶ **Heartbloom** (underground jungle) ──opens──▶  Lihzahrd Temple  ──▶  Golem
+  any mechanical boss ──▶ **Tick & Tock** (night) ; Matriarch's key + Plantera ──▶ **The Archivist** (Dungeon)
   Golem ──▶ **Starfall Herald** (space) ──opens──▶  Celestial Pillars  ──▶  Moon Lord
+  Archivist's key + Golem ──▶ **The Dune Sovereign** (desert, day)
+  Lunatic Cultist ──▶ **Penumbra** (night) ; Celestial Pillars ──▶ **The Cartographer**
+
+After the Moon Lord
+  **Mimesis** (Altar of Reflection) ──▶ **The Original** ──▶ **The Unwritten**
 ```
 
-So a full run now has to go through Rootwarden, Burrowmother, Lanternkeeper, Refractor, Ser Mirrin, Heartbloom and Starfall Herald. Matriarch and Rimeheart gate optional areas, and the rest stay optional but give faction bonuses and the materials for their gear.
+So a full run has to go through Rootwarden, Burrowmother, Lanternkeeper, Refractor, Ser Mirrin, Heartbloom and Starfall Herald. Matriarch and Rimeheart gate optional areas, and the rest stay optional but give faction bonuses and the materials for their gear.
 
 ## Biome gates
 
@@ -100,9 +107,9 @@ Players now reach each vanilla boss with key-boss gear on, so vanilla bosses get
 
 These stack with Expert/Master scaling. Duke and the Empress get less because they're already the hardest fights of their stage.
 
-## New vanilla boss materials
+## Vanilla boss materials
 
-Ten vanilla bosses had no material of their own. They now drop one (in the treasure bag in Expert/Master; the Cultist has no bag, so it always drops it, and drops enough for all four of its weapons). Bosses that already have an exclusive material (Eater of Worlds, Brain of Cthulhu, Queen Bee, the mechs, Golem, Moon Lord) get nothing.
+Ten vanilla bosses that have no material of their own drop one (in the treasure bag in Expert/Master; the Cultist has no bag, so it always drops it, and drops enough for all four of its weapons). Bosses that already have an exclusive material (Eater of Worlds, Brain of Cthulhu, Queen Bee, the mechs, Golem, Moon Lord) get nothing.
 
 | Boss | Material | Drops | Weapons it moves there (old → new damage) |
 |---|---|---|---|
@@ -205,7 +212,28 @@ Hard links in recipes: Siren Conch needs the Ember Tuning Fork, Frigid Locket th
 - Annotate (Recorded): hits mark the enemy for 5 seconds; marked enemies take 8% more damage from you.
 - Spore (Wild): kills burst into a spore cloud for 50% of the hit and heal you 3 life.
 
+## Side systems along the way
+
+None of these is needed to progress. They unlock alongside the bosses.
+
+| System | When it starts | How it grows |
+|---|---|---|
+| Trials (elite enemies) | From the start: new characters carry the Omen of Trials | 8% of normal enemies, 12% in Hardmode, sometimes with two affixes |
+| Resonance | From the first weapon with a partner | New partners with each boss |
+| Runes | Fallen Stars and an anvil for the Rune Etcher | Tiers 1 to 5 follow the materials: early, late pre-Hardmode, early Hardmode, mechanical bosses to Plantera, endgame |
+| Relic weapons | As soon as you find a shrine in the caverns; there are 8 | One trophy at a time (1 in 10 per boss, as in vanilla) |
+| Empowerments | First boss | Power goes up to 1 + different bosses beaten, 12 at most |
+| Spell cards | First packet; the Copyist moves in once you carry a card or packet or have beaten an early boss | Fixed damage grows with the world, from x1 to x10 after the Moon Lord |
+| Combat potions | Rootwarden (a few need only vanilla materials) | Mostly one or two per boss material |
+| Build lines, glyphs, alchemy, Aegis | Pre-Hardmode at an anvil | Upgrades with Hardmode souls and post-Plantera materials |
+
+**Enemies.** Most of this mod's enemies appear once their boss is beaten or their stage is reached, so each area keeps gaining new ones. Together they take at most 40% of spawns (v0.22.3), and only Dungeon enemies spawn in the Dungeon. Thirty minibosses are very rare and come one at a time.
+
+**Roguelike Run** is a separate world option with its own order: 38 depths, one boss each. Biome gates, shrines and structures are off there. See `roguelike/README.md`.
+
 ## Decided
+- **Trophies stay at the vanilla rate of 1 in 10**, also for Relic weapons (v0.22.3).
+- **Enemy share stays at 40% or less** of spawns (v0.22.3).
 - **Barkbow** stays as it is (v0.8.1).
 - **Woodpecker Repeater** keeps its stats but now also needs 6 Watcher's Iris, so it comes after the Eye of Cthulhu instead of competing with Barkbow (v0.8.1).
 
