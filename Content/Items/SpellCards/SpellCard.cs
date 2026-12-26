@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -22,6 +23,8 @@ namespace NotOriginal.Content.Items.SpellCards
 		public int Rarity;
 		public float BaseDamage;
 		public Action<CardCtx> Effect;
+		/// <summary>The playstyle it is made for, if any (shown in the tooltip).</summary>
+		public Common.Templates.Playstyle? Style;
 		public int Index;
 		public int ItemType;
 	}
@@ -116,6 +119,7 @@ namespace NotOriginal.Content.Items.SpellCards
 			if (def.BaseDamage > 0f) {
 				tooltips.Add(new TooltipLine(Mod, "CardScale", Language.GetTextValue("Mods.NotOriginal.Misc.CardScale")) { OverrideColor = Color.Gray });
 			}
+			if (def.Style is Common.Templates.Playstyle style) Common.Templates.StyleTip.Add(Mod, tooltips, style, Common.Utilities.Kit.WorldTier());
 		}
 
 		static Color TypeColor(CardType t) {
@@ -139,7 +143,7 @@ namespace NotOriginal.Content.Items.SpellCards
 
 		public void Load(Mod mod) {
 			Cards.Clear();
-			foreach (CardDef d in SpellCardList.All()) {
+			foreach (CardDef d in SpellCardList.All().Concat(StyleCardList.All())) {
 				d.Index = Cards.Count;
 				Cards.Add(d);
 				SpellCard item = new SpellCard(d);

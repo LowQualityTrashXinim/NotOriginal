@@ -1,4 +1,4 @@
-# Playtest guide (v0.24.0, single player)
+# Playtest guide (v0.25.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,19 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.25: playstyles (Tank, Living Weapon, Debuffer)
+Passive attacks and afflictions ignore Target Dummies, so test on real enemies.
+- [ ] Tooltips: the playstyle's name under the item's name, damage per stack on afflicting items, keywords while holding Left Shift.
+- [ ] Held items: work in hand and for 5s after switching, show in your hand at a good size, and put Spent Relic on you when used. Using one with no enemy near costs nothing.
+- [ ] Tank: thorns and blasts after a hit feel strong for your defense. **Check:** bosses that touch you a lot (King Slime, Destroyer), and 5 or more Tank accessories at once.
+- [ ] A block shows "Blocked" and Guard Broken; a last stand saves you once and shows Borrowed Time.
+- [ ] Living Weapon: attacks start on their own when enemies come within 40 tiles. **Check:** frame rate and readability with 7 of them, +6 Amount and high Tempo.
+- [ ] Debuffer: the numbers above enemies count up and match what you applied. **Check:** worms (stacks sit on the head), Hex bursting at the end, Burn jumping on death, detonators on a full boss.
+- [ ] Afflictions alone kill at about the pace of a weapon of the same stage. This is the balance I'm least sure of.
+- [ ] Kills by passive attacks and afflictions set off "Killing an enemy" effects once each.
+- [ ] An upgrade line item replaces the one before it without doubling anything.
+- [ ] Roguelike Run: held items and playstyle accessories show up as loot.
 
 ### v0.24: ore, gem and upgrade-line accessories
 - [ ] Early on, the ore shields are worth a slot next to vanilla accessories but don't crowd them all out. **Check:** wearing 3 or 4 ore shields at once.

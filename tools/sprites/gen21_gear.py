@@ -350,39 +350,44 @@ def single(kind, m, g, x):
 
 
 KIND = dict(ring=ring, pendant=pendant, brooch=brooch, bangle=bangle, cuff=cuff, whistle=whistle, fist=fist, weight=weight, earring=earring, bulb=bulb, signet=signet, tiara=tiara)
-items = json.load(open('tools/sprites/gear.json'))
-sheet = Image.open('tools/sprites/templates/ExampleShield_Shield.png').convert('RGBA')
-greys = sorted({p for p in sheet.getdata() if p[3]}, key=lambda p: sum(p[:3]))
-prev = {}
-for it in items:
-    root, t = it['root'] or it['cls'], it['tier']
-    look = it['look']; look = [look] if isinstance(look, str) else look
-    if it['shield']: kind, mt, gm = 'shield', look[0], 'none'
-    elif look[0] in ('ring', 'pendant', 'brooch'): kind, mt, gm = look[0], {'amethyst': 'tin', 'topaz': 'copper', 'sapphire': 'silver', 'emerald': 'tungsten', 'ruby': 'gold', 'diamond': 'platinum', 'amber': 'gold'}.get(look[1], look[1]), look[1]
-    else: kind, mt, gm = look[0], look[1], look[2] if len(look) > 2 else 'none'
-    x = look[2] if len(look) > 2 else None
-    if t: mt, gm = LOOK[root][t - 1]
-    m, g = M[mt], G.get(gm, G['ruby'])
-    if kind == 'shield': img = shield(m, g, t, root)
-    elif kind == 'crown': img = tiara(m, g, t, x, True)
-    elif kind in KIND: img = KIND[kind](m, g, t, x)
-    else: img = single(kind, m, g, x)
-    outline(img, OUT)
-    path = f'Content/Items/Accessories/{it["folder"]}/{it["cls"]}'
-    img.save(path + '.png')
-    prev.setdefault(root, []).append(img)
-    if it['shield']:  # worn: the template's greys become this shield's metal, its brightest pixels the gem
-        cols = {p: (OUT if k < len(greys) * 0.25 else m[min(4, int((k / len(greys)) * 5.5))]) for k, p in enumerate(greys)}
-        if t: cols[greys[-1]] = g[1]
-        w = sheet.copy(); w.putdata([cols[p] if p[3] else p for p in sheet.getdata()]); w.save(path + '_Shield.png')
 
-for name, src in (('ScutumCooldown', 'Ores/GildedScutum'), ('StillnessCooldown', 'Upgrades/EonstonePendant'), ('UndyingCooldown', 'Upgrades/PendantOfTheUndying')):
-    b = Image.new('RGBA', (32, 32), (16, 12, 20, 255)); rect(b, (2, 2, 29, 29), hexc('3c3848')); rect(b, (4, 4, 27, 27), hexc('24202e'))
-    i = Image.open(f'Content/Items/Accessories/{src}.png'); b.alpha_composite(i, (3, 3)); line(b, [(5, 27), (27, 5)], hexc('d03a3a'), 2); b.save(f'Content/Buffs/Gear/{name}.png')
+def main():
+    items = json.load(open('tools/sprites/gear.json'))
+    sheet = Image.open('tools/sprites/templates/ExampleShield_Shield.png').convert('RGBA')
+    greys = sorted({p for p in sheet.getdata() if p[3]}, key=lambda p: sum(p[:3]))
+    prev = {}
+    for it in items:
+        root, t = it['root'] or it['cls'], it['tier']
+        look = it['look']; look = [look] if isinstance(look, str) else look
+        if it['shield']: kind, mt, gm = 'shield', look[0], 'none'
+        elif look[0] in ('ring', 'pendant', 'brooch'): kind, mt, gm = look[0], {'amethyst': 'tin', 'topaz': 'copper', 'sapphire': 'silver', 'emerald': 'tungsten', 'ruby': 'gold', 'diamond': 'platinum', 'amber': 'gold'}.get(look[1], look[1]), look[1]
+        else: kind, mt, gm = look[0], look[1], look[2] if len(look) > 2 else 'none'
+        x = look[2] if len(look) > 2 else None
+        if t: mt, gm = LOOK[root][t - 1]
+        m, g = M[mt], G.get(gm, G['ruby'])
+        if kind == 'shield': img = shield(m, g, t, root)
+        elif kind == 'crown': img = tiara(m, g, t, x, True)
+        elif kind in KIND: img = KIND[kind](m, g, t, x)
+        else: img = single(kind, m, g, x)
+        outline(img, OUT)
+        path = f'Content/Items/Accessories/{it["folder"]}/{it["cls"]}'
+        img.save(path + '.png')
+        prev.setdefault(root, []).append(img)
+        if it['shield']:  # worn: the template's greys become this shield's metal, its brightest pixels the gem
+            cols = {p: (OUT if k < len(greys) * 0.25 else m[min(4, int((k / len(greys)) * 5.5))]) for k, p in enumerate(greys)}
+            if t: cols[greys[-1]] = g[1]
+            w = sheet.copy(); w.putdata([cols[p] if p[3] else p for p in sheet.getdata()]); w.save(path + '_Shield.png')
 
-lines = [v for v in prev.values() if len(v) == 5]; ones = [v[0] for v in prev.values() if len(v) == 1]
-P = Image.new('RGBA', (5 * 5 * 28 + 60, 5 * 30 + 40), (52, 48, 66, 255))
-for k, v in enumerate(lines):
-    for t, i in enumerate(v): P.alpha_composite(i, (k % 5 * (5 * 28 + 12) + t * 28 + 1, k // 5 * 30 + 2))
-for k, i in enumerate(ones): P.alpha_composite(i, (k * 28 + 1, 5 * 30 + 8))
-P.resize((P.width * 2, P.height * 2), Image.NEAREST).save('/tmp/gear.png')
+    for name, src in (('ScutumCooldown', 'Ores/GildedScutum'), ('StillnessCooldown', 'Upgrades/EonstonePendant'), ('UndyingCooldown', 'Upgrades/PendantOfTheUndying')):
+        b = Image.new('RGBA', (32, 32), (16, 12, 20, 255)); rect(b, (2, 2, 29, 29), hexc('3c3848')); rect(b, (4, 4, 27, 27), hexc('24202e'))
+        i = Image.open(f'Content/Items/Accessories/{src}.png'); b.alpha_composite(i, (3, 3)); line(b, [(5, 27), (27, 5)], hexc('d03a3a'), 2); b.save(f'Content/Buffs/Gear/{name}.png')
+
+    lines = [v for v in prev.values() if len(v) == 5]; ones = [v[0] for v in prev.values() if len(v) == 1]
+    P = Image.new('RGBA', (5 * 5 * 28 + 60, 5 * 30 + 40), (52, 48, 66, 255))
+    for k, v in enumerate(lines):
+        for t, i in enumerate(v): P.alpha_composite(i, (k % 5 * (5 * 28 + 12) + t * 28 + 1, k // 5 * 30 + 2))
+    for k, i in enumerate(ones): P.alpha_composite(i, (k * 28 + 1, 5 * 30 + 8))
+    P.resize((P.width * 2, P.height * 2), Image.NEAREST).save('/tmp/gear.png')
+
+
+if __name__ == '__main__': main()

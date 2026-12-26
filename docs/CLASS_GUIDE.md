@@ -1,6 +1,6 @@
 # Class progression guide
 
-*Checked against v0.24.0. The benchmarks are for normal worlds, not Living On Edge.*
+*Checked against v0.25.0 (the playstyle items below are new and not played yet). The benchmarks are for normal worlds, not Living On Edge.*
 
 What a well-geared player of each class carries at each stage, so we can compare the run you actually play against what the mod
 was built for. Benchmarks are for **Expert mode**, with vanilla armour and accessories filling the gaps the mod leaves (as in
@@ -143,7 +143,7 @@ The loadouts above are the baseline. These sit on top of them and suit every cla
 
 ### Upgrade lines
 
-Start one early and it stays useful all game. Every line has 4 upgrades; the item's tooltip names the next. The full list is in `DESIGN.md`, v0.24.0.
+Start one early and it stays useful all game. Every line has 4 upgrades; the item's tooltip names the next. The full lists are in `DESIGN.md`, v0.24.0 and v0.25.0.
 
 | Class | Good lines (first item) |
 |---|---|
@@ -153,6 +153,21 @@ Start one early and it stays useful all game. Every line has 4 upgrades; the ite
 | Ranged | Topaz Ring, Amethyst Ring, Verdigris Band |
 | Magic | Platinum Tiara, Sapphire Ring, Sapphire Pendant |
 | Summon | Tin Whistle, Amber Brooch |
+
+### Playstyles
+Tank, Living Weapon and Debuffer items work with any class. Their rarity is their stage: Green (stages 1 and 2), Orange (3 and 4), Pink (5), Lime (6 to 8), Red (9 and later). A starting set for each:
+
+| Stage | Tank | Living Weapon | Debuffer |
+|---|---|---|---|
+| Green | Briar Bracer, Oaken Ward, Thistle Belt, Stone Totem | Paper Star, Loose Blade Ring, Whirligig Seed, Conjurer's Wand | Snake Tooth, Barber's Razor, Apothecary's Ring, Witch's Ladle |
+| Orange | Hedgehog Mantle, Vengeful Effigy, Iron Maiden Effigy | Carousel Bell, Imp's Matchbox, Music Box of the Deep | Plague Doctor's Mask, Cinder Lantern, Book of Boils |
+| Pink | Porcupine Plate, Stormward Bell, Cavalier Standard | Second Shadow Cloak, Storm Jar, Lunar Astrolabe | Detonator Key, Witch's Black Book, Alembic of Contagion |
+| Lime | Spiked Tortoise Shell, Temple Guardian Mask, Holy Grail | Perpetual Gear, Kaleidoscope Eye, Metronome of Ruin | Archlich's Phylactery Box, Unstable Isotope Vial, Reactor Core Orb |
+| Red | Heart of the World Turtle, Throne of Thorns Crown, World Turtle Totem | Infinite Hourglass, Eye of the Living Storm, Scepter of the Idle God | Codex of Every Curse, Star Eater's Tooth, Big Crunch Hourglass |
+
+- **Tank:** defense is your damage, so armor and shields count twice. Bring one block and one last stand; more of either share a cooldown.
+- **Living Weapon:** first something that attacks, then Might and Tempo, then Amount. Amount does nothing for blasts.
+- **Debuffer:** pick two or three afflictions and stack Potency; several weak ones only pay off with items that count different afflictions. Fast weapons apply more.
 
 ### Relic weapons
 

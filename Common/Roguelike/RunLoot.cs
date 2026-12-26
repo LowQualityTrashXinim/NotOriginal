@@ -58,7 +58,7 @@ namespace NotOriginal.Common.Roguelike
 				}
 				if (item.rare < 0 || item.vanity || item.questItem || item.mountType >= 0 || item.makeNPC > 0) continue;
 				int rare = Math.Clamp(item.rare, 0, Rarities - 1);
-				if (item.accessory) {
+				if (item.accessory || item.ModItem is HeldTool) {
 					accessories[rare].Add(type);
 				}
 				else if ((item.headSlot >= 0 || item.bodySlot >= 0 || item.legSlot >= 0) && item.defense > 0) {

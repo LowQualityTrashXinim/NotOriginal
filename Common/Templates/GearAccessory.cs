@@ -22,7 +22,7 @@ namespace NotOriginal.Common.Templates
 	/// calling base. Items of the same line can't be worn together.</para>
 	/// Attacks made here use the "Gear" source, so they never set off more accessory effects.
 	/// </summary>
-	public abstract class GearAccessory : ModItem
+	public abstract class GearAccessory : ModItem, IGear
 	{
 		protected abstract int Rarity { get; }
 		protected virtual int Defense => 0;
@@ -67,12 +67,15 @@ namespace NotOriginal.Common.Templates
 		/// <summary>A hit of yours. proj is null for direct melee swings. Never called for attacks made by effects.</summary>
 		public virtual void OnHit(Player p, NPC target, NPC.HitInfo hit, int dmg, Projectile proj) { }
 		public virtual void OnKill(Player p, NPC target, NPC.HitInfo hit, Projectile proj) { }
+		/// <summary>Any kill of yours, including those by passive attacks and afflictions (<see cref="OnKill"/> only sees your own hits).</summary>
+		public virtual void OnSlay(Player p, NPC target) { }
 		public virtual void ModifyHurt(Player p, ref Player.HurtModifiers m) { }
 		public virtual void OnHurt(Player p, Player.HurtInfo info) { }
 		/// <summary>Return true to dodge the hit.</summary>
 		public virtual bool Dodge(Player p, Player.HurtInfo info) => false;
 		/// <summary>Return false to stop the death.</summary>
 		public virtual bool PreKill(Player p) => true;
+		public virtual void OnDrink(Player p) { }
 		public virtual void OnMana(Player p, Item item, int spent) { }
 		public virtual void ModifyPotion(Player p, ref int heal) { }
 
@@ -83,7 +86,15 @@ namespace NotOriginal.Common.Templates
 		protected static bool Roll(float chance) => Main.rand.NextFloat() < chance;
 		/// <summary>A share of a damage number, but never less than min, so early effects aren't useless.</summary>
 		protected static int Pct(int damage, float share, int min = 1) => Math.Max(min, (int)(damage * share));
-		protected static int Weapon(Player p) => p.HeldItem.damage > 0 ? p.GetWeaponDamage(p.HeldItem) : 0;
+		/// <summary>Your weapon's damage. While you hold something that isn't a weapon, the strongest one on your hotbar counts.</summary>
+		protected static int Weapon(Player p) {
+			if (p.HeldItem.damage > 0) return p.GetWeaponDamage(p.HeldItem);
+			int best = 0;
+			for (int i = 0; i < 10; i++) {
+				if (p.inventory[i].damage > 0 && p.inventory[i].ammo == AmmoID.None) best = Math.Max(best, p.GetWeaponDamage(p.inventory[i]));
+			}
+			return best;
+		}
 		protected static List<NPC> Near(Vector2 at, float tiles, int except = -1) => SpellGearPlayer.Near(at, tiles, except);
 		protected static CardNPC Status(NPC n) => n.GetGlobalNPC<CardNPC>();
 		protected static GearNPC Marks(NPC n) => n.GetGlobalNPC<GearNPC>();

@@ -498,6 +498,306 @@
   {
    "item": "Mod:RadiantElixir",
    "minTier": 8
+  },
+  {
+   "item": "Mod:BarkmailTonic",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:CactusBrew",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:ShepherdsMilk",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:GravelGruel",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:BravadoAle",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:QuillbackTonic",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:MoltenSkinDraught",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:MarrowBroth",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:BullsBlood",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:ShieldwallMead",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:PrismskinElixir",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:MartyrsWine",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:GrudgeJuice",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:RimeguardElixir",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:SecondBreathTonic",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:HoplitesRationFlask",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:TitansSweat",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:GhostplateElixir",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:RosethornCordial",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:JuggernautFuel",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:TidewallElixir",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:SunguardAmbrosia",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:MilkOfTheWorldTurtle",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:GravityWellTonic",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:ImmortalsHangover",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:FireflySyrup",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:JitterbeanTea",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:WideningWater",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:PebbleSoda",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:SparklingCiderOfSparks",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:SwarmHoney",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:KindlingLiqueur",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:OrbitJuice",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:LoafersLager",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:RunnersNitro",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:DoubleVisionAbsinthe",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:PrismaticPunch",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:BottledTempest",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:KnifeThrowersSchnapps",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:MoonshineOfTheDead",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:BlossomCordial",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:PerpetualMotionOil",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:GiantsMeasure",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:ThunderheadTonic",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:DynamoFluid",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:PhantomOrchestraWine",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:NectarOfManyHands",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:LiquidStarlight",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:EssenceOfAutumnBlades",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:QuasarEspresso",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:BarbersRinse",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:ToadstoolTea",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:ChiliVinegar",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:Slush",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:BittersOfSpite",
+   "minTier": 0
+  },
+  {
+   "item": "Mod:JinxJuice",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:EelBroth",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:CorpseReviver",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:SlowFerment",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:SmogInABottle",
+   "minTier": 2
+  },
+  {
+   "item": "Mod:ContagionCulture",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:VolatileSolvent",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:OverflowingHumours",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:LeechTincture",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:QuicksilverPoison",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:FrostburnToddy",
+   "minTier": 4
+  },
+  {
+   "item": "Mod:VenomConcentrate",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:CurseExtract",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:PandemicDraught",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:HemophiliaSerum",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:GalvanicFluid",
+   "minTier": 6
+  },
+  {
+   "item": "Mod:CocktailOfSevenIlls",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:PlasmaFeverShot",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:LunarEmbalmingFluid",
+   "minTier": 9
+  },
+  {
+   "item": "Mod:ChainReactionFlask",
+   "minTier": 9
   }
  ],
  "potions": {

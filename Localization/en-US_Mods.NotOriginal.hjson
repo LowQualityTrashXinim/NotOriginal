@@ -13251,6 +13251,4964 @@ Items: {
 			After healing 30 life this way, blood bursts from you, dealing 150% weapon damage within 10 tiles
 			'''
 	}
+
+	ThistleBelt: {
+		DisplayName: Thistle Belt
+		Tooltip:
+			'''
+			+2 defense
+			Getting hit strikes the attacker or the nearest enemy for (7 + 150% of your defense) damage
+			'''
+	}
+
+	PebblehideBoots: {
+		DisplayName: Pebblehide Boots
+		Tooltip:
+			'''
+			+2 defense
+			While standing still: +4 defense
+			'''
+	}
+
+	BoarTuskCollar: {
+		DisplayName: Boar Tusk Collar
+		Tooltip:
+			'''
+			+10% Thorns
+			Getting hit releases a bone blast around you, dealing (5 + 120% of your defense) damage within 5 tiles and throwing enemies back (CD: 2s)
+			'''
+	}
+
+	MillersStone: {
+		DisplayName: Miller's Stone
+		Tooltip:
+			'''
+			+3 defense
+			Immune to knockback
+			[-] -5% movement speed
+			'''
+	}
+
+	CopperBellOfWarning: {
+		DisplayName: Copper Bell of Warning
+		Tooltip:
+			'''
+			+1 defense
+			Getting hit gives you +25% movement speed and +4 defense for 3s (CD: 5s)
+			'''
+	}
+
+	BrambleKnot: {
+		DisplayName: Bramble Knot
+		Tooltip: Getting hit strikes the attacker or the nearest enemy for (5 + 120% of your defense) damage and roots non-boss enemies within 5 tiles for 1s (CD: 5s)
+	}
+
+	SandstoneIdol: {
+		DisplayName: Sandstone Idol
+		Tooltip:
+			'''
+			+2 defense
+			For every 25% of your max life lost to hits, releases a sand blast around you, dealing (11 + 240% of your defense) damage within 8 tiles
+			'''
+	}
+
+	WhettedBuckleBelt: {
+		DisplayName: Whetted Buckle Belt
+		Tooltip:
+			'''
+			+1 defense
+			Every 6th weapon hit gives you +5 defense for 4s
+			'''
+	}
+
+	TortoiseDoll: {
+		DisplayName: Tortoise Doll
+		Tooltip:
+			'''
+			+2 defense
+			+10 max life
+			While standing still, every 8s, heals 12 life over 4s
+			'''
+	}
+
+	WatchmansLantern: {
+		DisplayName: Watchman's Lantern
+		Tooltip:
+			'''
+			+2 defense
+			Every 4s, releases a light blast around you, dealing (4 + 90% of your defense) damage within 7 tiles
+			'''
+	}
+
+	RibcagePendant: {
+		DisplayName: Ribcage Pendant
+		Tooltip:
+			'''
+			+20 max life
+			Getting hit fires 6 bone bolts in every direction, dealing (3 + 75% of your defense) damage each (CD: 2s)
+			'''
+	}
+
+	DentedMedallion: {
+		DisplayName: Dented Medallion
+		Tooltip:
+			'''
+			+1 defense
+			+1 defense for each enemy within 25 tiles, up to 6 enemies
+			'''
+	}
+
+	HearthstoneHeart: {
+		DisplayName: Hearthstone Heart
+		Tooltip:
+			'''
+			+15 max life
+			+0.5 life regeneration per second
+			Heals back 20% of the damage you take from hits over 6s
+			Drinking a healing potion gives you +6 defense for 10s
+			'''
+	}
+
+	HedgehogMantle: {
+		DisplayName: Hedgehog Mantle
+		Tooltip:
+			'''
+			+3 defense
+			+10% Thorns
+			Getting hit fires 8 leaf bolts in every direction, dealing (8 + 90% of your defense) damage each (CD: 2s)
+			'''
+	}
+
+	ObsidianSkullOfSpite: {
+		DisplayName: Obsidian Skull of Spite
+		Tooltip:
+			'''
+			+3 defense
+			Getting hit releases a fire blast around you, dealing (14 + 150% of your defense) damage within 7 tiles, inflicting 2 Burn (CD: 3s)
+			'''
+	}
+
+	BeekeepersMask: {
+		DisplayName: Beekeeper's Mask
+		Tooltip:
+			'''
+			+2 defense
+			+1 life regeneration per second
+			Getting hit summons 2 brass spirits that hunt for 3s, dealing (7 + 75% of your defense) damage (CD: 2s)
+			'''
+	}
+
+	BoneGorget: {
+		DisplayName: Bone Gorget
+		Tooltip:
+			'''
+			+4 defense
+			x0.92 contact damage taken
+			'''
+	}
+
+	MeteorCoreBelt: {
+		DisplayName: Meteor Core Belt
+		Tooltip:
+			'''
+			+3 defense
+			For every 20% of your max life lost to hits, drops 3 fire beams from the sky on random enemies, dealing (16 + 180% of your defense) damage each
+			'''
+	}
+
+	DrownedAnchor: {
+		DisplayName: Drowned Anchor
+		Tooltip:
+			'''
+			+5 defense
+			Immune to knockback
+			Every 5s, drags non-boss enemies within 20 tiles to you
+			[-] -8% movement speed
+			'''
+	}
+
+	VengefulEffigy: {
+		DisplayName: Vengeful Effigy
+		Tooltip:
+			'''
+			+15% Thorns
+			+5% Thorns for every 10% of life you are missing
+			'''
+	}
+
+	WardensKey: {
+		DisplayName: Warden's Key
+		Tooltip:
+			'''
+			+2 defense
+			+20 Barrier
+			Getting hit leaves a dome of 6 tiles for 2s that destroys enemy projectiles (CD: 9s)
+			'''
+	}
+
+	TendonChain: {
+		DisplayName: Tendon Chain
+		Tooltip:
+			'''
+			+2 defense
+			Your weapon hits have a 15% chance to give you +6 defense for 4s and heal 3 life (CD: 2s)
+			'''
+	}
+
+	TurtleDrum: {
+		DisplayName: Turtle Drum
+		Tooltip:
+			'''
+			+3 defense
+			While 5 or more enemies are within 25 tiles, every 3s, releases a sound blast around you, dealing (9 + 105% of your defense) damage within 9 tiles and throwing enemies back
+			'''
+	}
+
+	ScarabShell: {
+		DisplayName: Scarab Shell
+		Tooltip:
+			'''
+			+4 defense
+			Blocks a hit completely and fires 10 sand bolts in every direction, dealing (11 + 120% of your defense) damage each (CD: 22s, shared by everything that blocks)
+			'''
+	}
+
+	GrudgeLedger: {
+		DisplayName: Grudge Ledger
+		Tooltip:
+			'''
+			+2 defense
+			Getting hit strikes the attacker or the nearest enemy for (16 + 180% of your defense) damage and inflicts 2 Rot on the attacker or the nearest enemy
+			Afflicted enemies deal x0.95 contact damage to you
+			'''
+	}
+
+	HoneyedHeart: {
+		DisplayName: Honeyed Heart
+		Tooltip:
+			'''
+			+25 max life
+			Drinking a healing potion heals 40 life over 8s
+			Healing potions heal 10% more
+			'''
+	}
+
+	PincushionGlove: {
+		DisplayName: Pincushion Glove
+		Tooltip:
+			'''
+			+2 defense
+			Every 5th weapon hit fires 8 steel bolts in every direction, dealing (7 + 75% of your defense) damage each
+			'''
+	}
+
+	PorcupinePlate: {
+		DisplayName: Porcupine Plate
+		Tooltip:
+			'''
+			+5 defense
+			+15% Thorns
+			Getting hit strikes the attacker or the nearest enemy for (31 + 180% of your defense) damage, inflicting 3 Bleed and fires 8 steel bolts in every direction, dealing (13 + 75% of your defense) damage each (CD: 1s)
+			'''
+	}
+
+	CrystalCarapace: {
+		DisplayName: Crystal Carapace
+		Tooltip:
+			'''
+			+6 defense
+			Getting hit bursts into 8 light rays 14 tiles long, dealing (20 + 120% of your defense) damage each (CD: 2s)
+			'''
+	}
+
+	PaladinsOathPendant: {
+		DisplayName: Paladin's Oath Pendant
+		Tooltip:
+			'''
+			+4 defense
+			+40 Barrier
+			Getting hit refills your Barrier (CD: 9s)
+			'''
+	}
+
+	MountainKingsBelt: {
+		DisplayName: Mountain King's Belt
+		Tooltip:
+			'''
+			+6 defense
+			+5 max life for every 10 defense you have
+			Immune to knockback
+			'''
+	}
+
+	StormwardBell: {
+		DisplayName: Stormward Bell
+		Tooltip:
+			'''
+			+4 defense
+			x0.88 projectile damage taken
+			Getting hit sends a lightning beam through up to 4 enemies, dealing (23 + 135% of your defense) damage each, inflicting 1 Shock (CD: 1.5s)
+			'''
+	}
+
+	FrozenRibs: {
+		DisplayName: Frozen Ribs
+		Tooltip:
+			'''
+			+5 defense
+			Getting hit releases an ice blast around you, dealing (26 + 150% of your defense) damage within 10 tiles, inflicting 3 Frost (CD: 3s)
+			'''
+	}
+
+	BloodOathCollar: {
+		DisplayName: Blood Oath Collar
+		Tooltip:
+			'''
+			+30 max life
+			+1.5% damage for every 10% of life you are missing
+			Heals back 25% of the damage you take from hits over 5s
+			'''
+	}
+
+	BastionBoots: {
+		DisplayName: Bastion Boots
+		Tooltip:
+			'''
+			+4 defense
+			While standing still: +10 defense, +20% Thorns
+			While standing still, every 2s, releases a steel blast around you, dealing (15 + 90% of your defense) damage within 8 tiles
+			'''
+	}
+
+	MirrorOfReprisal: {
+		DisplayName: Mirror of Reprisal
+		Tooltip:
+			'''
+			+3 defense
+			Blocks a hit completely and fires 12 light bolts in every direction, dealing (26 + 150% of your defense) damage each (CD: 18s, shared by everything that blocks)
+			'''
+	}
+
+	BerserkersSkull: {
+		DisplayName: Berserker's Skull
+		Tooltip:
+			'''
+			+4 defense
+			Getting hit gives you +12% damage and +10% attack speed for 5s
+			'''
+	}
+
+	HungerIdol: {
+		DisplayName: Hunger Idol
+		Tooltip:
+			'''
+			+4 defense
+			+0.5 life regeneration per second for each enemy within 25 tiles, up to 6 enemies
+			Killing an enemy heals 4 life
+			'''
+	}
+
+	GravekeepersLantern: {
+		DisplayName: Gravekeeper's Lantern
+		Tooltip:
+			'''
+			+4 defense
+			For every 20% of your max life lost to hits, summons 4 moon spirits that hunt for 5s, dealing (20 + 120% of your defense) damage
+			'''
+	}
+
+	IronrootSeed: {
+		DisplayName: Ironroot Seed
+		Tooltip:
+			'''
+			+5 defense
+			+1 life regeneration per second
+			While standing still: +4 life regeneration per second
+			Getting hit roots non-boss enemies within 8 tiles for 1.5s (CD: 6s)
+			'''
+	}
+
+	VanguardsHorn: {
+		DisplayName: Vanguard's Horn
+		Tooltip:
+			'''
+			+4 defense
+			While 5 or more enemies are within 25 tiles, every 6s, drags non-boss enemies within 28 tiles to you and gives you +8 defense for 4s
+			'''
+	}
+
+	SpikedTortoiseShell: {
+		DisplayName: Spiked Tortoise Shell
+		Tooltip:
+			'''
+			+8 defense
+			+25% Thorns
+			Getting hit strikes the attacker or the nearest enemy for (90 + 300% of your defense) damage
+			While standing still: +3 life regeneration per second
+			'''
+	}
+
+	ReliquaryOfSaints: {
+		DisplayName: Reliquary of Saints
+		Tooltip:
+			'''
+			+5 defense
+			+40 max life
+			Survives a killing blow with 30% life and releases a light blast around you, dealing (90 + 300% of your defense) damage within 14 tiles (CD: 180s, shared by everything that does this)
+			'''
+	}
+
+	TempleGuardianMask: {
+		DisplayName: Temple Guardian Mask
+		Tooltip:
+			'''
+			+8 defense
+			A single hit can't take more than 40% of your max life
+			Getting hit bursts into 6 fire rays 18 tiles long, dealing (40 + 135% of your defense) damage each (CD: 2s)
+			'''
+	}
+
+	ChlorophyteHeartvineKnot: {
+		DisplayName: Chlorophyte Heartvine Knot
+		Tooltip:
+			'''
+			+4 defense
+			+2 life regeneration per second
+			Getting hit roots non-boss enemies within 10 tiles for 2s and inflicts 3 Toxin on every enemy within 10 tiles (CD: 5s)
+			'''
+	}
+
+	SpectralBulwarkPin: {
+		DisplayName: Spectral Bulwark Pin
+		Tooltip:
+			'''
+			+5 defense
+			+70 Barrier
+			Getting hit summons 3 moon spirits that hunt for 4s, dealing (31 + 105% of your defense) damage (CD: 2s)
+			Blocks a hit completely (CD: 16s, shared by everything that blocks)
+			'''
+	}
+
+	DreadnoughtGear: {
+		DisplayName: Dreadnought Gear
+		Tooltip:
+			'''
+			+10 defense
+			+4% Thorns for every 10 defense you have
+			Immune to knockback
+			[-] -8% movement speed
+			'''
+	}
+
+	WarlordsStandardBadge: {
+		DisplayName: Warlord's Standard Badge
+		Tooltip:
+			'''
+			+5 defense
+			Every 4th weapon hit releases a steel blast around you, dealing (36 + 120% of your defense) damage within 8 tiles and gives you +8 defense for 4s
+			'''
+	}
+
+	PumpkingsGrinMask: {
+		DisplayName: Pumpking's Grin Mask
+		Tooltip:
+			'''
+			+6 defense
+			Getting hit fires 5 sticky, exploding fire bolts at the nearest enemies, dealing (31 + 105% of your defense) damage each, inflicting 2 Burn (CD: 2s)
+			'''
+	}
+
+	LeviathanScute: {
+		DisplayName: Leviathan Scute
+		Tooltip:
+			'''
+			+7 defense
+			x0.85 projectile damage taken
+			For every 20% of your max life lost to hits, releases a water blast around you, dealing (90 + 300% of your defense) damage within 16 tiles and throwing enemies back and heals 5% of your max life
+			'''
+	}
+
+	CogOfTheUndefeated: {
+		DisplayName: Cog of the Undefeated
+		Tooltip:
+			'''
+			+5 defense
+			+6% damage
+			While above 80% life: +10 defense
+			While below 50% life: +10% damage reduction
+			'''
+	}
+
+	GolemsFist: {
+		DisplayName: Golem's Fist
+		Tooltip:
+			'''
+			+6 defense
+			Your weapon hits have a 20% chance to release a fire blast around you, dealing (45 + 150% of your defense) damage within 7 tiles and throwing enemies back (CD: 0.5s)
+			'''
+	}
+
+	WeepingAngelDoll: {
+		DisplayName: Weeping Angel Doll
+		Tooltip:
+			'''
+			+5 defense
+			While standing still: +10% damage reduction, +30% Thorns
+			While standing still, every 4s, leaves a field of 12 tiles for 3s that slows enemies and their projectiles
+			'''
+	}
+
+	BloodiedBannerSash: {
+		DisplayName: Bloodied Banner Sash
+		Tooltip:
+			'''
+			+5 defense
+			Getting hit gives you +30% Thorns and +10% damage for 6s and inflicts 3 Bleed on every enemy within 12 tiles (CD: 3s)
+			'''
+	}
+
+	HeartOfTheWorldTurtle: {
+		DisplayName: Heart of the World Turtle
+		Tooltip:
+			'''
+			+10 defense
+			+60 max life
+			+5% Thorns for every 100 max life you have
+			A single hit can't take more than 35% of your max life
+			'''
+	}
+
+	SolarReprisalPendant: {
+		DisplayName: Solar Reprisal Pendant
+		Tooltip:
+			'''
+			+8 defense
+			+30% Thorns
+			Getting hit strikes the attacker or the nearest enemy for (170 + 300% of your defense) damage, inflicting 4 Burn and bursts into 8 fire rays 22 tiles long, dealing (85 + 150% of your defense) damage each (CD: 1s)
+			'''
+	}
+
+	EventHorizonBelt: {
+		DisplayName: Event Horizon Belt
+		Tooltip:
+			'''
+			+10 defense
+			While 5 or more enemies are within 25 tiles, every 4s, drags non-boss enemies within 30 tiles to you and releases a void blast around you, dealing (127 + 225% of your defense) damage within 8 tiles
+			Immune to knockback
+			'''
+	}
+
+	MantleOfAThousandScars: {
+		DisplayName: Mantle of a Thousand Scars
+		Tooltip:
+			'''
+			+6 defense
+			+1.5% damage reduction for every 10% of life you are missing
+			+8% Thorns for every 10% of life you are missing
+			Heals back 35% of the damage you take from hits over 5s
+			'''
+	}
+
+	StardustBastionKey: {
+		DisplayName: Stardust Bastion Key
+		Tooltip:
+			'''
+			+8 defense
+			+120 Barrier
+			Getting hit leaves a dome of 9 tiles for 3s that destroys enemy projectiles and refills your Barrier (CD: 9s)
+			'''
+	}
+
+	LunaticsMirror: {
+		DisplayName: Lunatic's Mirror
+		Tooltip:
+			'''
+			+6 defense
+			Blocks a hit completely and sends a lightning beam through up to 8 enemies, dealing (136 + 240% of your defense) damage each, inflicting 3 Shock and removes one debuff from you (CD: 12s, shared by everything that blocks)
+			'''
+	}
+
+	AegisOfFinalDawn: {
+		DisplayName: Aegis of Final Dawn
+		Tooltip:
+			'''
+			+12 defense
+			Survives a killing blow with 50% life and bursts into 16 light rays 30 tiles long, dealing (255 + 450% of your defense) damage each and gives you +20% damage reduction for 6s (CD: 150s, shared by everything that does this)
+			'''
+	}
+
+	NebulaPenanceSkull: {
+		DisplayName: Nebula Penance Skull
+		Tooltip:
+			'''
+			+8 defense
+			Getting hit fires 6 homing petal bolts at the nearest enemies, dealing (76 + 135% of your defense) damage each (CD: 1s)
+			For every 15% of your max life lost to hits, heals 8% of your max life
+			'''
+	}
+
+	VortexRetortBell: {
+		DisplayName: Vortex Retort Bell
+		Tooltip:
+			'''
+			+8 defense
+			x0.8 projectile damage taken
+			Getting hit drops 5 lightning beams from the sky on random enemies, dealing (85 + 150% of your defense) damage each, inflicting 2 Shock (CD: 1.5s)
+			'''
+	}
+
+	ColossusTreads: {
+		DisplayName: Colossus Treads
+		Tooltip:
+			'''
+			+14 defense
+			Every 12 tiles you move, releases a sand blast around you, dealing (102 + 180% of your defense) damage within 10 tiles and throwing enemies back
+			Immune to knockback
+			[-] -5% movement speed
+			'''
+	}
+
+	UndyingColossusHeart: {
+		DisplayName: Undying Colossus Heart
+		Tooltip:
+			'''
+			+80 max life
+			+3 life regeneration per second
+			Killing an enemy heals 20 life over 4s
+			Getting hit releases a petal blast around you, dealing (136 + 240% of your defense) damage within 12 tiles (CD: 2s)
+			'''
+	}
+
+	ThroneOfThornsCrown: {
+		DisplayName: Throne of Thorns Crown
+		Tooltip:
+			'''
+			+6 defense
+			+40% Thorns
+			+3 defense for each enemy within 25 tiles, up to 8 enemies
+			Every 2s, releases a leaf blast around you, dealing (76 + 135% of your defense) damage within 12 tiles, inflicting 2 Bleed
+			'''
+	}
+
+	MoonlordsGrudgeEye: {
+		DisplayName: Moonlord's Grudge Eye
+		Tooltip:
+			'''
+			+8 defense
+			Getting hit strikes the attacker or the nearest enemy for (255 + 450% of your defense) damage and inflicts 5 Hex on the attacker or the nearest enemy (CD: 1s)
+			Afflicted enemies deal x0.88 contact damage to you
+			'''
+	}
+
+	SparrowFeather: {
+		DisplayName: Sparrow Feather
+		Tooltip:
+			'''
+			+5% movement speed
+			Every 1.6s, fires 2 homing steel bolts at the nearest enemies, dealing 7 damage each
+			'''
+	}
+
+	FlintBox: {
+		DisplayName: Flint Box
+		Tooltip:
+			'''
+			Every 2.5s, releases a fire blast around you, dealing 9 damage within 6 tiles
+			Your weapon hits have a 15% chance to burst the enemy with fire, dealing 8 damage within 4 tiles
+			'''
+	}
+
+	HoppingCoin: {
+		DisplayName: Hopping Coin
+		Tooltip: Every 1.8s, fires 1 bouncing brass bolt at the nearest enemies, dealing 12 damage
+	}
+
+	AntFarmBottle: {
+		DisplayName: Ant Farm Bottle
+		Tooltip: Every 5s, summons 1 sand spirit that hunts for 4s, dealing 7 damage
+	}
+
+	WhirligigSeed: {
+		DisplayName: Whirligig Seed
+		Tooltip: 2 leaf orbs circle you at 5 tiles, dealing 8 damage
+	}
+
+	LittleThundercloudBottle: {
+		DisplayName: Little Thundercloud Bottle
+		Tooltip:
+			'''
+			Every 3s, drops 1 lightning beam from the sky on random enemies, dealing 21 damage
+			While in the air: +15% Might
+			'''
+	}
+
+	SkippingStone: {
+		DisplayName: Skipping Stone
+		Tooltip: Every 14 tiles you move, fires 2 bouncing water bolts at the nearest enemies, dealing 9 damage each
+	}
+
+	JugglersKnivesBelt: {
+		DisplayName: Juggler's Knives Belt
+		Tooltip: Every 1.2s, fires 1 lobbed steel bolt at the nearest enemies, dealing 9 damage
+	}
+
+	PocketSlingshotPin: {
+		DisplayName: Pocket Slingshot Pin
+		Tooltip:
+			'''
+			+8% Tempo
+			Every 1.4s, fires 1 long-range bone bolt at the nearest enemies, dealing 9 damage, more the farther they fly
+			'''
+	}
+
+	WindUpMouseKey: {
+		DisplayName: Wind-up Mouse Key
+		Tooltip: Every 3s, fires 2 rolling brass bolts at the nearest enemies, dealing 9 damage each
+	}
+
+	GlowwormLantern: {
+		DisplayName: Glowworm Lantern
+		Tooltip:
+			'''
+			+8% Might
+			Every 2.2s, fires 2 homing star bolts at the nearest enemies, dealing 7 damage each
+			At night: +10% Might
+			'''
+	}
+
+	SnappingFlytrapSeed: {
+		DisplayName: Snapping Flytrap Seed
+		Tooltip: Every 2s, slashes 7 tiles to both sides with leaf, dealing 12 damage
+	}
+
+	ApprenticesDiary: {
+		DisplayName: Apprentice's Diary
+		Tooltip:
+			'''
+			+10% Might
+			+10% Reach
+			'''
+	}
+
+	CarouselBell: {
+		DisplayName: Carousel Bell
+		Tooltip:
+			'''
+			+6% Tempo
+			3 sound orbs circle you at 7 tiles, dealing 16 damage
+			'''
+	}
+
+	FallingStarPin: {
+		DisplayName: Falling Star Pin
+		Tooltip: Every 2.4s, drops 2 star beams from the sky on random enemies, dealing 25 damage each
+	}
+
+	RestlessBoneBracelet: {
+		DisplayName: Restless Bone Bracelet
+		Tooltip: Every 1.6s, fires 3 lobbed bone bolts at the nearest enemies, dealing 12 damage each
+	}
+
+	HornetHive: {
+		DisplayName: Hornet Hive
+		Tooltip: Every 4s, summons 2 brass spirits that hunt for 4s, dealing 14 damage, inflicting 1 Toxin
+	}
+
+	ImpsMatchbox: {
+		DisplayName: Imp's Matchbox
+		Tooltip: Every 1.5s, fires 2 homing fire bolts at the nearest enemies, dealing 14 damage each, inflicting 1 Burn
+	}
+
+	MinefieldBoots: {
+		DisplayName: Minefield Boots
+		Tooltip: Every 16 tiles you move, drops a fire mine that bursts when an enemy comes near, dealing 39 damage within 6 tiles
+	}
+
+	TwinBowBrooch: {
+		DisplayName: Twin Bow Brooch
+		Tooltip: Every 1.8s, fires 2 piercing leaf bolts at the nearest enemies, dealing 22 damage each
+	}
+
+	PhantomWhipBelt: {
+		DisplayName: Phantom Whip Belt
+		Tooltip: Every 1.8s, slashes 10 tiles to both sides with void, dealing 22 damage
+	}
+
+	RestlessCompass: {
+		DisplayName: Restless Compass
+		Tooltip:
+			'''
+			+6% movement speed
+			While moving fast: +20% Might
+			'''
+	}
+
+	TickingMetronome: {
+		DisplayName: Ticking Metronome
+		Tooltip: +14% Tempo
+	}
+
+	MagnifyingEye: {
+		DisplayName: Magnifying Eye
+		Tooltip:
+			'''
+			+20% Reach
+			+5% Might
+			'''
+	}
+
+	EmberCog: {
+		DisplayName: Ember Cog
+		Tooltip: Every 9s, places a fire turret that fires bolts every 0.75s for 6s, dealing 14 damage
+	}
+
+	BlizzardGlobe: {
+		DisplayName: Blizzard Globe
+		Tooltip: Every 2.6s, releases an ice blast around you, dealing 16 damage within 9 tiles, inflicting 2 Frost
+	}
+
+	LazySwordsmansGlove: {
+		DisplayName: Lazy Swordsman's Glove
+		Tooltip:
+			'''
+			While you haven't attacked for 1s: +25% Might
+			Every 1.5s, slashes 8 tiles to both sides with steel, dealing 19 damage
+			'''
+	}
+
+	SecondShadowCloak: {
+		DisplayName: Second Shadow Cloak
+		Tooltip:
+			'''
+			+1 Amount
+			Every 2s, fires 2 homing ink bolts at the nearest enemies, dealing 26 damage each
+			'''
+	}
+
+	OrreryOrb: {
+		DisplayName: Orrery Orb
+		Tooltip:
+			'''
+			+8% Might
+			4 star orbs circle you at 9 tiles, dealing 28 damage
+			'''
+	}
+
+	ClockworkHummingbirdFeather: {
+		DisplayName: Clockwork Hummingbird Feather
+		Tooltip: Every 0.7s, fires 1 homing brass bolt at the nearest enemies, dealing 28 damage
+	}
+
+	PrismSeed: {
+		DisplayName: Prism Seed
+		Tooltip: Every 2.2s, bursts into 6 light rays 16 tiles long, dealing 31 damage each
+	}
+
+	StormJar: {
+		DisplayName: Storm Jar
+		Tooltip: Every 1.8s, sends a lightning beam through up to 5 enemies, dealing 31 damage each
+	}
+
+	DjinnLamp: {
+		DisplayName: Djinn Lamp
+		Tooltip:
+			'''
+			+10% Reach
+			Every 4s, sends a sand tornado at the nearest enemy that drags enemies along, dealing 26 damage 4 times per second for 3s
+			'''
+	}
+
+	FractalSnowflake: {
+		DisplayName: Fractal Snowflake
+		Tooltip: Every 2s, fires 1 splitting ice bolt at the nearest enemies, dealing 36 damage, inflicting 1 Frost
+	}
+
+	EverburningCandle: {
+		DisplayName: Everburning Candle
+		Tooltip:
+			'''
+			+1.5% Might for each enemy within 25 tiles, up to 8 enemies
+			Every 1s, releases a fire blast around you, dealing 18 damage within 7 tiles, inflicting 1 Burn
+			'''
+	}
+
+	DancingSkull: {
+		DisplayName: Dancing Skull
+		Tooltip: Every 5s, summons 3 bone spirits that hunt for 4s, dealing 31 damage
+	}
+
+	CherryBlossomFan: {
+		DisplayName: Cherry Blossom Fan
+		Tooltip: Every 2.4s, fires 10 petal bolts in every direction, dealing 26 damage each
+	}
+
+	MarksmansGhostEye: {
+		DisplayName: Marksman's Ghost Eye
+		Tooltip: Every 1.8s, fires 1 long-range moon bolt at the nearest enemies, dealing 67 damage, more the farther they fly
+	}
+
+	ConductorsBatonPin: {
+		DisplayName: Conductor's Baton Pin
+		Tooltip:
+			'''
+			+10% Tempo
+			Every 8th weapon hit fires 12 sound bolts in every direction, dealing 41 damage each
+			'''
+	}
+
+	HarvestMoonHorn: {
+		DisplayName: Harvest Moon Horn
+		Tooltip:
+			'''
+			+8% Might
+			Killing an enemy gives you +15% Might for 6s
+			'''
+	}
+
+	TrapmastersCoffer: {
+		DisplayName: Trapmaster's Coffer
+		Tooltip: Every 3s, drops a brass mine that bursts when an enemy comes near, dealing 57 damage within 7 tiles, inflicting 2 Bleed
+	}
+
+	ArmoryOfTheAbsentKing: {
+		DisplayName: Armory of the Absent King
+		Tooltip:
+			'''
+			+10% Might
+			Every 1.4s, fires 3 piercing steel bolts at the nearest enemies, dealing 54 damage each
+			'''
+	}
+
+	CathedralCarillonBell: {
+		DisplayName: Cathedral Carillon Bell
+		Tooltip: Every 2.8s, releases a sound blast around you, dealing 81 damage within 14 tiles
+	}
+
+	PlanterasCradleSeed: {
+		DisplayName: Plantera's Cradle Seed
+		Tooltip: Every 1.4s, fires 3 lobbed leaf bolts at the nearest enemies, dealing 45 damage each, inflicting 1 Toxin
+	}
+
+	SolarSailCape: {
+		DisplayName: Solar Sail Cape
+		Tooltip:
+			'''
+			+8% movement speed
+			Every 18 tiles you move, bursts into 8 fire rays 18 tiles long, dealing 72 damage each
+			'''
+	}
+
+	GhostlightProcessionLantern: {
+		DisplayName: Ghostlight Procession Lantern
+		Tooltip: Every 4s, summons 4 moon spirits that hunt for 5s, dealing 45 damage
+	}
+
+	TeslaHeart: {
+		DisplayName: Tesla Heart
+		Tooltip: Every 1.2s, sends a lightning beam through up to 6 enemies, dealing 45 damage each, inflicting 1 Shock
+	}
+
+	PerpetualGear: {
+		DisplayName: Perpetual Gear
+		Tooltip:
+			'''
+			+20% Tempo
+			While you haven't attacked for 1s: +15% Tempo
+			'''
+	}
+
+	KaleidoscopeEye: {
+		DisplayName: Kaleidoscope Eye
+		Tooltip:
+			'''
+			+1 Amount
+			+15% Reach
+			Every 3s, bursts into 8 light rays 20 tiles long, dealing 54 damage each
+			'''
+	}
+
+	FrostfireTwinOrbs: {
+		DisplayName: Frostfire Twin Orbs
+		Tooltip:
+			'''
+			3 fire orbs circle you at 8 tiles, dealing 54 damage, inflicting 1 Burn
+			2 ice orbs circle you at 13 tiles, dealing 72 damage, inflicting 1 Frost
+			'''
+	}
+
+	SiegeEngineCog: {
+		DisplayName: Siege Engine Cog
+		Tooltip:
+			'''
+			Every 8s, places a lightning rod that calls down lightning every 0.75s for 6s, dealing 72 damage
+			Every 2.4s, fires 1 sticky, exploding brass bolt at the nearest enemies, dealing 90 damage
+			'''
+	}
+
+	HurricanePlume: {
+		DisplayName: Hurricane Plume
+		Tooltip:
+			'''
+			Every 3s, sends a water tornado at the nearest enemy that drags enemies along, dealing 49 damage 4 times per second for 3s
+			While in the air: +15% Might
+			'''
+	}
+
+	PuppeteersGloves: {
+		DisplayName: Puppeteer's Gloves
+		Tooltip:
+			'''
+			+12% Might
+			Every 9s, places an ink drone that follows you and fires bolts every 0.75s for 8s, dealing 54 damage
+			'''
+	}
+
+	SwarmMothersEgg: {
+		DisplayName: Swarm Mother's Egg
+		Tooltip:
+			'''
+			+1 Amount
+			Killing an enemy summons 1 spore spirit that hunts for 5s, dealing 62 damage
+			'''
+	}
+
+	GalaxyMobile: {
+		DisplayName: Galaxy Mobile
+		Tooltip:
+			'''
+			5 star orbs circle you at 10 tiles, dealing 102 damage
+			4 moon orbs circle you at 16 tiles, dealing 118 damage
+			'''
+	}
+
+	BookOfLivingBlades: {
+		DisplayName: Book of Living Blades
+		Tooltip:
+			'''
+			+15% Might
+			Every 1s, fires 4 homing steel bolts at the nearest enemies, dealing 85 damage each
+			'''
+	}
+
+	SupernovaSeed: {
+		DisplayName: Supernova Seed
+		Tooltip:
+			'''
+			+15% Reach
+			Every 3s, releases a fire blast around you, dealing 237 damage within 18 tiles, inflicting 3 Burn
+			Every 8th kill releases a fire blast around you, dealing 425 damage within 26 tiles
+			'''
+	}
+
+	CometShowerBottle: {
+		DisplayName: Comet Shower Bottle
+		Tooltip:
+			'''
+			Every 1.2s, drops 3 star beams from the sky on random enemies, dealing 102 damage each
+			Every 24 tiles you move, releases a star blast around you, dealing 204 damage within 12 tiles
+			'''
+	}
+
+	InfiniteHourglass: {
+		DisplayName: Infinite Hourglass
+		Tooltip:
+			'''
+			+30% Tempo
+			+1 Amount
+			'''
+	}
+
+	ConquerorsConstellationCrown: {
+		DisplayName: Conqueror's Constellation Crown
+		Tooltip:
+			'''
+			+20% Might
+			Every 5th kill drops 8 star beams from the sky on random enemies, dealing 170 damage each
+			'''
+	}
+
+	SingularityMarble: {
+		DisplayName: Singularity Marble
+		Tooltip: Every 5s, drags non-boss enemies within 35 tiles to you and fires 16 void bolts in every direction, dealing 153 damage each
+	}
+
+	StormcallersDrum: {
+		DisplayName: Stormcaller's Drum
+		Tooltip:
+			'''
+			+10% Tempo
+			Every 0.9s, sends a lightning beam through up to 8 enemies, dealing 68 damage each, inflicting 1 Shock
+			'''
+	}
+
+	ChoirOfTheVoidBell: {
+		DisplayName: Choir of the Void Bell
+		Tooltip:
+			'''
+			Every 2s, releases a void blast around you, dealing 136 damage within 16 tiles, inflicting 2 Hex
+			Every 4s, summons 3 void spirits that hunt for 4s, dealing 102 damage
+			'''
+	}
+
+	WanderingArmoryBelt: {
+		DisplayName: Wandering Armory Belt
+		Tooltip:
+			'''
+			+10% movement speed
+			+10% Might
+			Every 10 tiles you move, fires 6 piercing steel bolts at the nearest enemies, dealing 102 damage each
+			'''
+	}
+
+	EyeOfTheLivingStorm: {
+		DisplayName: Eye of the Living Storm
+		Tooltip:
+			'''
+			+2 Amount
+			[-] -10% Might
+			'''
+	}
+
+	IdleKingsScepterCharm: {
+		DisplayName: Idle King's Scepter Charm
+		Tooltip:
+			'''
+			While you haven't attacked for 1s: +40% Might, +20% Reach
+			Every 1.5s, bursts into 10 light rays 22 tiles long, dealing 118 damage each
+			'''
+	}
+
+	VampireHuntersMedallion: {
+		DisplayName: Vampire Hunter's Medallion
+		Tooltip:
+			'''
+			+15% Might
+			+15% Tempo
+			Killing an enemy heals 3 life
+			'''
+	}
+
+	RustyNeedle: {
+		DisplayName: Rusty Needle
+		Tooltip:
+			'''
+			Your weapon hits have a 30% chance to inflict 2 Bleed
+			While below 50% life: +6% critical strike chance
+			'''
+	}
+
+	NettlePouch: {
+		DisplayName: Nettle Pouch
+		Tooltip:
+			'''
+			+8% Potency
+			Your weapon hits have a 25% chance to inflict 2 Toxin
+			Getting hit inflicts 2 Toxin on every enemy within 6 tiles (CD: 3s)
+			'''
+	}
+
+	SmolderingCoal: {
+		DisplayName: Smoldering Coal
+		Tooltip: Your weapon hits have a 25% chance to inflict 2 Burn
+	}
+
+	ChilblainMitts: {
+		DisplayName: Chilblain Mitts
+		Tooltip:
+			'''
+			Your weapon hits have a 25% chance to inflict 2 Frost
+			Every 20 tiles you move, inflicts 1 Frost on every enemy within 6 tiles
+			'''
+	}
+
+	StaticSockDoll: {
+		DisplayName: Static Sock Doll
+		Tooltip: Every 14 tiles you move, inflicts 2 Shock on every enemy within 9 tiles
+	}
+
+	MoldyTooth: {
+		DisplayName: Moldy Tooth
+		Tooltip:
+			'''
+			+0.5% weapon damage for each affliction stack on the enemy, up to +8%
+			Your weapon hits have a 20% chance to inflict 2 Rot
+			'''
+	}
+
+	HexDoll: {
+		DisplayName: Hex Doll
+		Tooltip:
+			'''
+			Your weapon hits have a 20% chance to inflict 2 Hex
+			Killing an enemy inflicts 1 Hex on every enemy within 6 tiles
+			'''
+	}
+
+	RatTailKnot: {
+		DisplayName: Rat Tail Knot
+		Tooltip:
+			'''
+			+15% Lasting
+			Killing an enemy inflicts 2 Toxin on every enemy within 7 tiles
+			'''
+	}
+
+	LeakyVial: {
+		DisplayName: Leaky Vial
+		Tooltip: Every 3s, inflicts 1 Toxin on every enemy within 7 tiles
+	}
+
+	ApothecarysRing: {
+		DisplayName: Apothecary's Ring
+		Tooltip: +12% Potency
+	}
+
+	StoppedPocketWatch: {
+		DisplayName: Stopped Pocket Watch
+		Tooltip: +25% Lasting
+	}
+
+	LeechJar: {
+		DisplayName: Leech Jar
+		Tooltip: Every 6th weapon hit inflicts 3 Bleed and heals 2 life
+	}
+
+	PoxMask: {
+		DisplayName: Pox Mask
+		Tooltip:
+			'''
+			Getting hit inflicts 3 Rot on every enemy within 8 tiles (CD: 3s)
+			Afflicted enemies deal x0.95 contact damage to you
+			'''
+	}
+
+	SerratedRing: {
+		DisplayName: Serrated Ring
+		Tooltip:
+			'''
+			+3% critical strike chance
+			Your weapon hits have a 35% chance to inflict 2 Bleed
+			Every 10th weapon hit fires 6 steel bolts in every direction, dealing 16 damage each, inflicting 1 Bleed
+			'''
+	}
+
+	WidowsFang: {
+		DisplayName: Widow's Fang
+		Tooltip:
+			'''
+			Your weapon hits have a 35% chance to inflict 3 Toxin
+			While below 50% life: +20% Potency
+			'''
+	}
+
+	CinderLantern: {
+		DisplayName: Cinder Lantern
+		Tooltip:
+			'''
+			Every 2.5s, inflicts 2 Burn on every enemy within 10 tiles
+			At night: +10% Potency
+			'''
+	}
+
+	DeepWinterVial: {
+		DisplayName: Deep Winter Vial
+		Tooltip:
+			'''
+			Every 3s, inflicts 2 Frost on every enemy within 10 tiles
+			Afflicted enemies deal x0.94 contact damage to you
+			'''
+	}
+
+	LivewireBracelet: {
+		DisplayName: Livewire Bracelet
+		Tooltip: Critical hits inflict 3 Shock (CD: 0.5s)
+	}
+
+	GraverotCandle: {
+		DisplayName: Graverot Candle
+		Tooltip:
+			'''
+			+8% Potency
+			Killing an enemy bursts the enemy with spore, dealing 25 damage within 6 tiles, inflicting 3 Rot
+			'''
+	}
+
+	CurseKnot: {
+		DisplayName: Curse-knot
+		Tooltip:
+			'''
+			+10% Lasting
+			Your weapon hits have a 30% chance to inflict 2 Hex
+			'''
+	}
+
+	CarrionFeather: {
+		DisplayName: Carrion Feather
+		Tooltip: Killing an enemy spreads 50% of its afflictions to enemies within 12 tiles
+	}
+
+	PlagueDoctorsMask: {
+		DisplayName: Plague Doctor's Mask
+		Tooltip:
+			'''
+			+10% Potency
+			+2 to the maximum stacks of every affliction
+			'''
+	}
+
+	BloodlettersQuill: {
+		DisplayName: Bloodletter's Quill
+		Tooltip:
+			'''
+			+0.5% weapon damage for each affliction stack on the enemy, up to +10%
+			Every 4th weapon hit inflicts 4 Bleed
+			'''
+	}
+
+	FeverBell: {
+		DisplayName: Fever Bell
+		Tooltip:
+			'''
+			Every 4s, bursts up to 5 enemies that have both Burn and Toxin, dealing 33 damage within 5 tiles of each
+			Your weapon hits have a 20% chance to inflict 1 Burn
+			'''
+	}
+
+	AlchemistsLedger: {
+		DisplayName: Alchemist's Ledger
+		Tooltip:
+			'''
+			+3% weapon damage for each different affliction on the enemy
+			+12% Lasting
+			'''
+	}
+
+	WaspComb: {
+		DisplayName: Wasp Comb
+		Tooltip:
+			'''
+			+5% Potency
+			Every 8th weapon hit summons 3 brass spirits that hunt for 4s, dealing 11 damage, inflicting 2 Toxin
+			'''
+	}
+
+	TwoHeadedSnakeRing: {
+		DisplayName: Two-Headed Snake Ring
+		Tooltip:
+			'''
+			+6% Potency
+			Every 3rd weapon hit inflicts 1 Toxin and 1 Bleed
+			'''
+	}
+
+	HemorrhageClaw: {
+		DisplayName: Hemorrhage Claw
+		Tooltip:
+			'''
+			Your weapon hits have a 40% chance to inflict 3 Bleed
+			Hitting an enemy with 15 or more affliction stacks detonates its afflictions, dealing 60% of their remaining damage at once (CD: 4s)
+			'''
+	}
+
+	CursedFlameCenser: {
+		DisplayName: Cursed Flame Censer
+		Tooltip:
+			'''
+			+8% Potency
+			Every 2s, inflicts 2 Burn on every enemy within 12 tiles
+			'''
+	}
+
+	IchorPhial: {
+		DisplayName: Ichor Phial
+		Tooltip:
+			'''
+			+0.6% weapon damage for each affliction stack on the enemy, up to +15%
+			Your weapon hits have a 35% chance to inflict 3 Rot
+			Critical hits inflict 2 Rot (CD: 1s)
+			'''
+	}
+
+	ConductiveCollar: {
+		DisplayName: Conductive Collar
+		Tooltip:
+			'''
+			Your weapon hits have a 30% chance to inflict 2 Shock
+			Every 3s, bursts up to 5 enemies that have both Shock and Frost, dealing 52 damage within 6 tiles of each
+			'''
+	}
+
+	BrittleCrystalHeart: {
+		DisplayName: Brittle Crystal Heart
+		Tooltip:
+			'''
+			Hitting an enemy with 12 or more affliction stacks bursts the enemy with ice, dealing 72 damage within 8 tiles, inflicting 3 Frost (CD: 3s)
+			Your weapon hits have a 25% chance to inflict 2 Frost
+			'''
+	}
+
+	WitchsBlackBook: {
+		DisplayName: Witch's Black Book
+		Tooltip:
+			'''
+			+10% Potency
+			Your weapon hits have a 30% chance to inflict 3 Hex
+			'''
+	}
+
+	DetonatorKey: {
+		DisplayName: Detonator Key
+		Tooltip:
+			'''
+			+15% Lasting
+			Every 8s, detonates all afflictions within 30 tiles, dealing 80% of their remaining damage at once
+			'''
+	}
+
+	FesteringSkull: {
+		DisplayName: Festering Skull
+		Tooltip: Killing an enemy spreads 60% of its afflictions to enemies within 14 tiles and heals 3 life
+	}
+
+	MiasmaCloak: {
+		DisplayName: Miasma Cloak
+		Tooltip:
+			'''
+			+1 defense for each afflicted enemy within 40 tiles, up to 8 enemies
+			Every 1.5s, inflicts 2 Toxin on every enemy within 9 tiles
+			'''
+	}
+
+	SevenPlaguesMedallion: {
+		DisplayName: Seven Plagues Medallion
+		Tooltip:
+			'''
+			+3 to the maximum stacks of every affliction
+			+3% weapon damage for each different affliction on the enemy
+			'''
+	}
+
+	SanguineLeechRing: {
+		DisplayName: Sanguine Leech Ring
+		Tooltip:
+			'''
+			Every 2s, heals 1 life for each afflicted enemy within 25 tiles, up to 6
+			Your weapon hits have a 25% chance to inflict 2 Bleed
+			'''
+	}
+
+	PermafrostBrooch: {
+		DisplayName: Permafrost Brooch
+		Tooltip:
+			'''
+			+30% Lasting
+			Critical hits inflict 3 Frost (CD: 0.5s)
+			'''
+	}
+
+	WildfireSeed: {
+		DisplayName: Wildfire Seed
+		Tooltip:
+			'''
+			Your weapon hits have a 30% chance to inflict 3 Burn
+			Killing an enemy bursts the enemy with fire, dealing 41 damage within 8 tiles, inflicting 3 Burn
+			'''
+	}
+
+	VenomousHeartroot: {
+		DisplayName: Venomous Heartroot
+		Tooltip:
+			'''
+			+15% Potency
+			+3 to the maximum stacks of every affliction
+			Your weapon hits have a 30% chance to inflict 4 Toxin
+			'''
+	}
+
+	ExsanguinatorsGlove: {
+		DisplayName: Exsanguinator's Glove
+		Tooltip:
+			'''
+			Your weapon hits have a 40% chance to inflict 3 Bleed
+			Critical hits detonate its afflictions, dealing 40% of their remaining damage at once (CD: 3s)
+			'''
+	}
+
+	ArchlichsPhylacteryBox: {
+		DisplayName: Archlich's Phylactery Box
+		Tooltip:
+			'''
+			Your weapon hits have a 30% chance to inflict 4 Hex
+			Killing an enemy inflicts 3 Hex on every enemy within 12 tiles
+			'''
+	}
+
+	ChernobogsCandle: {
+		DisplayName: Chernobog's Candle
+		Tooltip:
+			'''
+			+2% Potency for each afflicted enemy within 40 tiles, up to 10 enemies
+			Every 2s, inflicts 3 Burn on every enemy within 14 tiles
+			'''
+	}
+
+	AbsoluteZeroOrb: {
+		DisplayName: Absolute Zero Orb
+		Tooltip:
+			'''
+			Every 3s, inflicts 3 Frost on every enemy within 14 tiles
+			Hitting an enemy with 20 or more affliction stacks bursts the enemy with ice, dealing 162 damage within 10 tiles (CD: 4s)
+			'''
+	}
+
+	IonStormPendant: {
+		DisplayName: Ion Storm Pendant
+		Tooltip:
+			'''
+			+8% Potency
+			Every 2s, sends a lightning beam through up to 6 enemies, dealing 36 damage each, inflicting 2 Shock
+			'''
+	}
+
+	NecroticLedger: {
+		DisplayName: Necrotic Ledger
+		Tooltip:
+			'''
+			+30% Lasting
+			+12% Potency
+			Killing an enemy gives you +10% Potency for 5s
+			'''
+	}
+
+	PatientZerosMask: {
+		DisplayName: Patient Zero's Mask
+		Tooltip:
+			'''
+			+2 to the maximum stacks of every affliction
+			Killing an enemy spreads 100% of its afflictions to enemies within 18 tiles
+			'''
+	}
+
+	UnstableIsotopeVial: {
+		DisplayName: Unstable Isotope Vial
+		Tooltip:
+			'''
+			Every 6s, detonates all afflictions within 35 tiles, dealing 100% of their remaining damage at once
+			Your weapon hits have a 30% chance to inflict 2 Toxin
+			'''
+	}
+
+	CorrodedCrown: {
+		DisplayName: Corroded Crown
+		Tooltip:
+			'''
+			+0.6% weapon damage for each affliction stack on the enemy, up to +20%
+			Your weapon hits have a 35% chance to inflict 3 Rot
+			Afflicted enemies deal x0.9 contact damage to you
+			'''
+	}
+
+	AlchemicalReactorGear: {
+		DisplayName: Alchemical Reactor Gear
+		Tooltip:
+			'''
+			Every 3s, bursts up to 5 enemies that have both Burn and Frost, dealing 125 damage within 8 tiles of each
+			Every 3s, bursts up to 5 enemies that have both Toxin and Bleed, dealing 125 damage within 8 tiles of each
+			'''
+	}
+
+	MarrowDrinkersFang: {
+		DisplayName: Marrow Drinker's Fang
+		Tooltip:
+			'''
+			Your weapon hits have a 30% chance to inflict 3 Bleed
+			Every 1.5s, heals 1 life for each afflicted enemy within 30 tiles, up to 8
+			'''
+	}
+
+	PrismOfMaladies: {
+		DisplayName: Prism of Maladies
+		Tooltip: Every 3rd weapon hit inflicts 1 Bleed, 1 Burn, 1 Frost and 1 Shock
+	}
+
+	EntropyHourglass: {
+		DisplayName: Entropy Hourglass
+		Tooltip:
+			'''
+			+50% Lasting
+			+15% Potency
+			'''
+	}
+
+	BlackDeathLantern: {
+		DisplayName: Black Death Lantern
+		Tooltip: Every 2s, inflicts 3 Toxin and 2 Rot on every enemy within 18 tiles
+	}
+
+	StarEatersTooth: {
+		DisplayName: Star Eater's Tooth
+		Tooltip:
+			'''
+			Hitting an enemy with 20 or more affliction stacks spreads 50% of its afflictions to enemies within 16 tiles and detonates its afflictions, dealing 100% of their remaining damage at once (CD: 4s)
+			Your weapon hits have a 30% chance to inflict 3 Hex
+			'''
+	}
+
+	CodexOfEveryCurse: {
+		DisplayName: Codex of Every Curse
+		Tooltip:
+			'''
+			+5 to the maximum stacks of every affliction
+			+5% weapon damage for each different affliction on the enemy
+			Your weapon hits have a 30% chance to inflict 3 Hex
+			'''
+	}
+
+	SolarFeverHeart: {
+		DisplayName: Solar Fever Heart
+		Tooltip:
+			'''
+			+3% Potency for each afflicted enemy within 40 tiles, up to 10 enemies
+			Your weapon hits have a 40% chance to inflict 4 Burn
+			'''
+	}
+
+	VortexStaticCrown: {
+		DisplayName: Vortex Static Crown
+		Tooltip:
+			'''
+			+5% critical strike chance
+			Critical hits inflict 4 Shock and burst the enemy with lightning, dealing 102 damage within 8 tiles, inflicting 2 Shock (CD: 0.5s)
+			'''
+	}
+
+	NebulaContagionFlower: {
+		DisplayName: Nebula Contagion Flower
+		Tooltip:
+			'''
+			+15% Potency
+			Killing an enemy spreads 100% of its afflictions to enemies within 20 tiles and heals 15 life over 3s
+			'''
+	}
+
+	StardustFrostbiteFang: {
+		DisplayName: Stardust Frostbite Fang
+		Tooltip:
+			'''
+			Your weapon hits have a 40% chance to inflict 4 Frost
+			Every 3s, bursts up to 5 enemies that have both Frost and Bleed, dealing 272 damage within 8 tiles of each
+			'''
+	}
+
+	ApocalypseBell: {
+		DisplayName: Apocalypse Bell
+		Tooltip:
+			'''
+			Every 5s, detonates all afflictions within 50 tiles, dealing 130% of their remaining damage at once
+			Every 1.5s, inflicts 2 Burn on every enemy within 16 tiles
+			'''
+	}
+
+	HeartFullOfKnives: {
+		DisplayName: Heart Full of Knives
+		Tooltip:
+			'''
+			+0.8% weapon damage for each affliction stack on the enemy, up to +30%
+			Your weapon hits have a 50% chance to inflict 4 Bleed
+			'''
+	}
+
+	PhilosophersPoisonVial: {
+		DisplayName: Philosopher's Poison Vial
+		Tooltip:
+			'''
+			+30% Potency
+			Your weapon hits have a 25% chance to inflict 5 Toxin
+			Drinking a healing potion inflicts 8 Toxin on every enemy within 24 tiles
+			'''
+	}
+
+	ReapersTallyRing: {
+		DisplayName: Reaper's Tally Ring
+		Tooltip:
+			'''
+			+10% Potency
+			Hitting an enemy with 25 or more affliction stacks bursts the enemy with void, dealing 425 damage within 10 tiles, inflicting 4 Hex (CD: 3s)
+			'''
+	}
+
+	MoonblightEye: {
+		DisplayName: Moonblight Eye
+		Tooltip:
+			'''
+			+20% Lasting
+			Every 2s, inflicts 2 Hex on every enemy within 25 tiles
+			Afflicted enemies deal x0.85 contact damage to you
+			'''
+	}
+
+	BriarBracer: {
+		DisplayName: Briar Bracer
+		Tooltip:
+			'''
+			+1 defense
+			+10% Thorns
+			Getting hit strikes the attacker or the nearest enemy for (7 + 150% of your defense) damage
+			'''
+	}
+
+	BriarsteelBracer: {
+		DisplayName: Briarsteel Bracer
+		Tooltip:
+			'''
+			+2 defense
+			+15% Thorns
+			Getting hit strikes the attacker or the nearest enemy for (16 + 180% of your defense) damage, inflicting 2 Bleed
+			'''
+	}
+
+	BramblelordBracer: {
+		DisplayName: Bramblelord Bracer
+		Tooltip:
+			'''
+			+3 defense
+			+20% Thorns
+			Getting hit strikes the attacker or the nearest enemy for (39 + 225% of your defense) damage, inflicting 3 Bleed
+			Getting hit fires 8 leaf bolts in every direction, dealing (13 + 75% of your defense) damage each (CD: 2s)
+			'''
+	}
+
+	ThornheartBracer: {
+		DisplayName: Thornheart Bracer
+		Tooltip:
+			'''
+			+5 defense
+			+30% Thorns
+			Getting hit strikes the attacker or the nearest enemy for (81 + 270% of your defense) damage, inflicting 4 Bleed
+			Getting hit fires 10 leaf bolts in every direction, dealing (22 + 75% of your defense) damage each (CD: 2s)
+			'''
+	}
+
+	BracerOfTheWorldBramble: {
+		DisplayName: Bracer of the World Bramble
+		Tooltip:
+			'''
+			+7 defense
+			+45% Thorns
+			Getting hit strikes the attacker or the nearest enemy for (187 + 330% of your defense) damage, inflicting 5 Bleed
+			Getting hit fires 14 leaf bolts in every direction, dealing (42 + 75% of your defense) damage each (CD: 2s)
+			Getting hit roots non-boss enemies within 12 tiles for 2s (CD: 5s)
+			'''
+	}
+
+	OakenWard: {
+		DisplayName: Oaken Ward
+		Tooltip:
+			'''
+			+2 defense
+			Blocks a hit completely and strikes the attacker or the nearest enemy for (7 + 150% of your defense) damage (CD: 30s, shared by everything that blocks)
+			'''
+	}
+
+	BoneboundWard: {
+		DisplayName: Bonebound Ward
+		Tooltip:
+			'''
+			+3 defense
+			Blocks a hit completely and strikes the attacker or the nearest enemy for (21 + 225% of your defense) damage (CD: 26s, shared by everything that blocks)
+			'''
+	}
+
+	PaladinWard: {
+		DisplayName: Paladin Ward
+		Tooltip:
+			'''
+			+5 defense
+			Blocks a hit completely and releases a light blast around you, dealing (31 + 180% of your defense) damage within 9 tiles (CD: 20s, shared by everything that blocks)
+			'''
+	}
+
+	GhostplateWard: {
+		DisplayName: Ghostplate Ward
+		Tooltip:
+			'''
+			+7 defense
+			+50 Barrier
+			Blocks a hit completely and releases a light blast around you, dealing (72 + 240% of your defense) damage within 11 tiles (CD: 16s, shared by everything that blocks)
+			'''
+	}
+
+	WardEternal: {
+		DisplayName: Ward Eternal
+		Tooltip:
+			'''
+			+10 defense
+			+100 Barrier
+			Blocks a hit completely and bursts into 12 light rays 24 tiles long, dealing (170 + 300% of your defense) damage each (CD: 12s, shared by everything that blocks)
+			'''
+	}
+
+	TrollBloodFlask: {
+		DisplayName: Troll Blood Flask
+		Tooltip:
+			'''
+			+10 max life
+			+0.5 life regeneration per second
+			Heals back 10% of the damage you take from hits over 5s
+			'''
+	}
+
+	HydraBloodFlask: {
+		DisplayName: Hydra Blood Flask
+		Tooltip:
+			'''
+			+20 max life
+			+1 life regeneration per second
+			Heals back 15% of the damage you take from hits over 5s
+			Healing potions heal 8% more
+			'''
+	}
+
+	UnicornBloodFlask: {
+		DisplayName: Unicorn Blood Flask
+		Tooltip:
+			'''
+			+35 max life
+			+1.5 life regeneration per second
+			Heals back 20% of the damage you take from hits over 5s
+			Healing potions heal 12% more
+			'''
+	}
+
+	PhoenixBloodFlask: {
+		DisplayName: Phoenix Blood Flask
+		Tooltip:
+			'''
+			+50 max life
+			+2.5 life regeneration per second
+			Heals back 25% of the damage you take from hits over 5s
+			Healing potions heal 16% more
+			Survives a killing blow with 25% life (CD: 240s, shared by everything that does this)
+			'''
+	}
+
+	TitanBloodFlask: {
+		DisplayName: Titan Blood Flask
+		Tooltip:
+			'''
+			+80 max life
+			+4 life regeneration per second
+			Heals back 35% of the damage you take from hits over 5s
+			Healing potions heal 25% more
+			Survives a killing blow with 50% life (CD: 180s, shared by everything that does this)
+			'''
+	}
+
+	GongOfTin: {
+		DisplayName: Gong of Tin
+		Tooltip:
+			'''
+			+1 defense
+			Getting hit releases a sound blast around you, dealing (5 + 120% of your defense) damage within 6 tiles and throwing enemies back (CD: 2s)
+			'''
+	}
+
+	GongOfBrimstone: {
+		DisplayName: Gong of Brimstone
+		Tooltip:
+			'''
+			+2 defense
+			Getting hit releases a fire blast around you, dealing (14 + 150% of your defense) damage within 8 tiles and throwing enemies back (CD: 2s)
+			'''
+	}
+
+	GongOfCrystal: {
+		DisplayName: Gong of Crystal
+		Tooltip:
+			'''
+			+4 defense
+			Getting hit releases a light blast around you, dealing (31 + 180% of your defense) damage within 10 tiles and throwing enemies back (CD: 2s)
+			Every 5s, releases a sound blast around you, dealing (18 + 105% of your defense) damage within 10 tiles
+			'''
+	}
+
+	GongOfTheJungleLord: {
+		DisplayName: Gong of the Jungle Lord
+		Tooltip:
+			'''
+			+6 defense
+			Getting hit releases a spore blast around you, dealing (67 + 225% of your defense) damage within 12 tiles and throwing enemies back (CD: 2s)
+			Every 5s, releases a sound blast around you, dealing (31 + 105% of your defense) damage within 12 tiles
+			'''
+	}
+
+	GongOfTheHeavens: {
+		DisplayName: Gong of the Heavens
+		Tooltip:
+			'''
+			+8 defense
+			Getting hit releases a star blast around you, dealing (170 + 300% of your defense) damage within 16 tiles and throwing enemies back (CD: 2s)
+			Every 5s, releases a sound blast around you, dealing (59 + 105% of your defense) damage within 16 tiles
+			While 5 or more enemies are within 25 tiles, every 5s, drags non-boss enemies within 28 tiles to you and gives you +10% damage reduction for 3s
+			'''
+	}
+
+	PenitentsCord: {
+		DisplayName: Penitent's Cord
+		Tooltip:
+			'''
+			+10 max life
+			+1 defense for every 10% of life you are missing
+			+2% Thorns for every 10% of life you are missing
+			'''
+	}
+
+	FlagellantsCord: {
+		DisplayName: Flagellant's Cord
+		Tooltip:
+			'''
+			+15 max life
+			+1 defense for every 10% of life you are missing
+			+3% Thorns for every 10% of life you are missing
+			For every 30% of your max life lost to hits, releases a light blast around you, dealing (19 + 210% of your defense) damage within 8 tiles
+			'''
+	}
+
+	MartyrsCord: {
+		DisplayName: Martyr's Cord
+		Tooltip:
+			'''
+			+25 max life
+			+1.5 defense for every 10% of life you are missing
+			+4% Thorns for every 10% of life you are missing
+			For every 25% of your max life lost to hits, releases a light blast around you, dealing (46 + 270% of your defense) damage within 10 tiles
+			'''
+	}
+
+	SaintsCord: {
+		DisplayName: Saint's Cord
+		Tooltip:
+			'''
+			+35 max life
+			+2 defense for every 10% of life you are missing
+			+5% Thorns for every 10% of life you are missing
+			For every 25% of your max life lost to hits, releases a light blast around you, dealing (99 + 330% of your defense) damage within 12 tiles
+			Getting hit down to less than 50% life heals 10% of your max life (CD: 9s)
+			'''
+	}
+
+	CordOfTheLastMartyr: {
+		DisplayName: Cord of the Last Martyr
+		Tooltip:
+			'''
+			+50 max life
+			+3 defense for every 10% of life you are missing
+			+8% Thorns for every 10% of life you are missing
+			For every 20% of your max life lost to hits, releases a light blast around you, dealing (255 + 450% of your defense) damage within 16 tiles
+			Getting hit down to less than 50% life heals 20% of your max life (CD: 9s)
+			'''
+	}
+
+	RampartBoots: {
+		DisplayName: Rampart Boots
+		Tooltip:
+			'''
+			+1 defense
+			While standing still: +3 defense, +10% Thorns
+			'''
+	}
+
+	HellforgedRampartBoots: {
+		DisplayName: Hellforged Rampart Boots
+		Tooltip:
+			'''
+			+2 defense
+			While standing still: +5 defense, +15% Thorns
+			Immune to knockback
+			'''
+	}
+
+	AdamantRampartBoots: {
+		DisplayName: Adamant Rampart Boots
+		Tooltip:
+			'''
+			+4 defense
+			While standing still: +8 defense, +20% Thorns
+			Immune to knockback
+			While standing still, every 3s, releases a steel blast around you, dealing (18 + 105% of your defense) damage within 8 tiles
+			'''
+	}
+
+	BeetleRampartBoots: {
+		DisplayName: Beetle Rampart Boots
+		Tooltip:
+			'''
+			+6 defense
+			While standing still: +12 defense, +25% Thorns
+			Immune to knockback
+			While standing still, every 2.5s, releases a steel blast around you, dealing (31 + 105% of your defense) damage within 10 tiles
+			'''
+	}
+
+	RampartBootsOfTheImmovable: {
+		DisplayName: Rampart Boots of the Immovable
+		Tooltip:
+			'''
+			+8 defense
+			While standing still: +18 defense, +40% Thorns
+			Immune to knockback
+			While standing still, every 1.5s, releases a steel blast around you, dealing (59 + 105% of your defense) damage within 14 tiles
+			While standing still: +6 life regeneration per second
+			'''
+	}
+
+	DuelistsKnuckle: {
+		DisplayName: Duelist's Knuckle
+		Tooltip:
+			'''
+			+1 defense
+			Every 6th weapon hit gives you +4 defense for 4s and releases a brass blast around you, dealing (3 + 75% of your defense) damage within 4 tiles
+			'''
+	}
+
+	GladiatorsKnuckle: {
+		DisplayName: Gladiator's Knuckle
+		Tooltip:
+			'''
+			+2 defense
+			Every 6th weapon hit gives you +5 defense for 4s and releases a brass blast around you, dealing (8 + 90% of your defense) damage within 5 tiles
+			Your weapon hits have a 10% chance to heal 2 life (CD: 1s)
+			'''
+	}
+
+	ChampionsKnuckle: {
+		DisplayName: Champion's Knuckle
+		Tooltip:
+			'''
+			+4 defense
+			Every 5th weapon hit gives you +7 defense for 4s and releases a brass blast around you, dealing (20 + 120% of your defense) damage within 6 tiles
+			Your weapon hits have a 12% chance to heal 3 life (CD: 1s)
+			'''
+	}
+
+	WarlordsKnuckle: {
+		DisplayName: Warlord's Knuckle
+		Tooltip:
+			'''
+			+5 defense
+			+1% damage for every 10 defense you have
+			Every 5th weapon hit gives you +9 defense for 4s and releases a brass blast around you, dealing (45 + 150% of your defense) damage within 8 tiles
+			Your weapon hits have a 15% chance to heal 5 life (CD: 1s)
+			'''
+	}
+
+	GodbreakerKnuckle: {
+		DisplayName: Godbreaker Knuckle
+		Tooltip:
+			'''
+			+8 defense
+			+1.5% damage for every 10 defense you have
+			Every 4th weapon hit gives you +12 defense for 4s and releases a brass blast around you, dealing (110 + 195% of your defense) damage within 10 tiles
+			Your weapon hits have a 20% chance to heal 8 life (CD: 1s)
+			'''
+	}
+
+	PaperStar: {
+		DisplayName: Paper Star
+		Tooltip: Every 2s, fires 1 homing star bolt at the nearest enemies, dealing 9 damage
+	}
+
+	TinStar: {
+		DisplayName: Tin Star
+		Tooltip:
+			'''
+			+5% Might
+			Every 1.8s, fires 2 homing star bolts at the nearest enemies, dealing 15 damage each
+			'''
+	}
+
+	PixieStar: {
+		DisplayName: Pixie Star
+		Tooltip:
+			'''
+			+8% Might
+			Every 1.5s, fires 3 homing star bolts at the nearest enemies, dealing 26 damage each
+			'''
+	}
+
+	HallowedStar: {
+		DisplayName: Hallowed Star
+		Tooltip:
+			'''
+			+10% Might
+			Every 1.3s, fires 3 homing star bolts at the nearest enemies, dealing 54 damage each
+			Every 3s, drops 3 star beams from the sky on random enemies, dealing 72 damage each
+			'''
+	}
+
+	StarOfTheFirstNight: {
+		DisplayName: Star of the First Night
+		Tooltip:
+			'''
+			+15% Might
+			Every 1s, fires 5 homing star bolts at the nearest enemies, dealing 85 damage each
+			Every 3s, drops 6 star beams from the sky on random enemies, dealing 136 damage each
+			'''
+	}
+
+	LooseBladeRing: {
+		DisplayName: Loose Blade Ring
+		Tooltip: 1 steel orb circles you at 5 tiles, dealing 11 damage
+	}
+
+	OrbitingBladeRing: {
+		DisplayName: Orbiting Blade Ring
+		Tooltip: 2 steel orbs circle you at 6 tiles, dealing 19 damage
+	}
+
+	DancingBladeRing: {
+		DisplayName: Dancing Blade Ring
+		Tooltip:
+			'''
+			+8% Reach
+			3 steel orbs circle you at 7 tiles, dealing 31 damage, inflicting 1 Bleed
+			'''
+	}
+
+	StormingBladeRing: {
+		DisplayName: Storming Blade Ring
+		Tooltip:
+			'''
+			+12% Reach
+			4 steel orbs circle you at 8 tiles, dealing 54 damage, inflicting 1 Bleed
+			Every 2s, fires 2 piercing steel bolts at the nearest enemies, dealing 54 damage each
+			'''
+	}
+
+	RingOfTheBladeHalo: {
+		DisplayName: Ring of the Blade Halo
+		Tooltip:
+			'''
+			+20% Reach
+			6 steel orbs circle you at 9 tiles, dealing 102 damage, inflicting 2 Bleed
+			Every 1.4s, fires 4 piercing steel bolts at the nearest enemies, dealing 102 damage each
+			'''
+	}
+
+	RainStick: {
+		DisplayName: Rain Stick
+		Tooltip: Every 3s, drops 1 lightning beam from the sky on random enemies, dealing 16 damage
+	}
+
+	SquallStick: {
+		DisplayName: Squall Stick
+		Tooltip:
+			'''
+			+5% Tempo
+			Every 2.7s, drops 2 lightning beams from the sky on random enemies, dealing 25 damage each
+			'''
+	}
+
+	MonsoonStick: {
+		DisplayName: Monsoon Stick
+		Tooltip:
+			'''
+			+8% Tempo
+			Every 2.4s, drops 2 lightning beams from the sky on random enemies, dealing 52 damage each, inflicting 1 Shock
+			'''
+	}
+
+	TyphoonStick: {
+		DisplayName: Typhoon Stick
+		Tooltip:
+			'''
+			+12% Tempo
+			Every 2s, drops 3 lightning beams from the sky on random enemies, dealing 72 damage each, inflicting 1 Shock
+			Every 5s, sends a water tornado at the nearest enemy that drags enemies along, dealing 45 damage 4 times per second for 3s
+			'''
+	}
+
+	StickOfTheEndlessStorm: {
+		DisplayName: Stick of the Endless Storm
+		Tooltip:
+			'''
+			+18% Tempo
+			Every 1.5s, drops 5 lightning beams from the sky on random enemies, dealing 118 damage each, inflicting 2 Shock
+			Every 5s, sends a water tornado at the nearest enemy that drags enemies along, dealing 85 damage 4 times per second for 3s
+			'''
+	}
+
+	MatchstickDoll: {
+		DisplayName: Matchstick Doll
+		Tooltip: Every 2.6s, releases a fire blast around you, dealing 9 damage within 5 tiles
+	}
+
+	CandlewaxDoll: {
+		DisplayName: Candlewax Doll
+		Tooltip: Every 2.4s, releases a fire blast around you, dealing 19 damage within 6 tiles, inflicting 1 Burn
+	}
+
+	EmberheartDoll: {
+		DisplayName: Emberheart Doll
+		Tooltip:
+			'''
+			+10% Reach
+			Every 2s, releases a fire blast around you, dealing 36 damage within 8 tiles, inflicting 1 Burn
+			'''
+	}
+
+	PyreDoll: {
+		DisplayName: Pyre Doll
+		Tooltip:
+			'''
+			+15% Reach
+			Every 1.8s, releases a fire blast around you, dealing 62 damage within 10 tiles, inflicting 2 Burn
+			Killing an enemy bursts the enemy with fire, dealing 62 damage within 6 tiles
+			'''
+	}
+
+	DollOfTheBurningSun: {
+		DisplayName: Doll of the Burning Sun
+		Tooltip:
+			'''
+			+20% Reach
+			Every 1.4s, releases a fire blast around you, dealing 136 damage within 14 tiles, inflicting 3 Burn
+			Killing an enemy bursts the enemy with fire, dealing 118 damage within 6 tiles
+			'''
+	}
+
+	ClayDroneCore: {
+		DisplayName: Clay Drone Core
+		Tooltip: Every 10s, places a sand drone that follows you and fires bolts every 0.75s for 6s, dealing 8 damage
+	}
+
+	BronzeDroneCore: {
+		DisplayName: Bronze Drone Core
+		Tooltip:
+			'''
+			+6% Might
+			Every 10s, places a brass drone that follows you and fires bolts every 0.75s for 7s, dealing 16 damage
+			'''
+	}
+
+	CrystalDroneCore: {
+		DisplayName: Crystal Drone Core
+		Tooltip:
+			'''
+			+10% Might
+			Every 9s, places a light drone that follows you and fires bolts every 0.75s for 8s, dealing 31 damage
+			Every 9s, places a light prism that fires beams every 0.75s for 6s, dealing 26 damage
+			'''
+	}
+
+	PrimeDroneCore: {
+		DisplayName: Prime Drone Core
+		Tooltip:
+			'''
+			+12% Might
+			Every 9s, places a steel drone that follows you and fires bolts every 0.75s for 8s, dealing 62 damage
+			Every 9s, places a light prism that fires beams every 0.75s for 6s, dealing 45 damage
+			'''
+	}
+
+	MartianMothershipCore: {
+		DisplayName: Martian Mothership Core
+		Tooltip:
+			'''
+			+18% Might
+			+1 Amount
+			Every 8s, places a lightning drone that follows you and fires bolts every 0.75s for 8s, dealing 136 damage
+			Every 9s, places a light prism that fires beams every 0.75s for 6s, dealing 85 damage
+			'''
+	}
+
+	WispInACage: {
+		DisplayName: Wisp in a Cage
+		Tooltip: Every 6s, summons 1 moon spirit that hunts for 4s, dealing 7 damage
+	}
+
+	WispsInACage: {
+		DisplayName: Wisps in a Cage
+		Tooltip:
+			'''
+			+4% movement speed
+			Every 5.5s, summons 2 moon spirits that hunt for 4s, dealing 12 damage
+			'''
+	}
+
+	WillOWispCage: {
+		DisplayName: Will-o'-Wisp Cage
+		Tooltip:
+			'''
+			+6% movement speed
+			Every 5s, summons 2 moon spirits that hunt for 5s, dealing 31 damage
+			'''
+	}
+
+	PoltergeistCage: {
+		DisplayName: Poltergeist Cage
+		Tooltip:
+			'''
+			+8% movement speed
+			Every 4.5s, summons 3 moon spirits that hunt for 5s, dealing 54 damage, inflicting 1 Hex
+			Every 6th kill fires 10 moon bolts in every direction, dealing 62 damage each
+			'''
+	}
+
+	CageOfTheWildHunt: {
+		DisplayName: Cage of the Wild Hunt
+		Tooltip:
+			'''
+			+10% movement speed
+			Every 4s, summons 5 moon spirits that hunt for 5s, dealing 102 damage, inflicting 2 Hex
+			Every 4th kill fires 10 moon bolts in every direction, dealing 118 damage each
+			'''
+	}
+
+	BeggarsHourglass: {
+		DisplayName: Beggar's Hourglass
+		Tooltip:
+			'''
+			+6% Tempo
+			+4% Might
+			'''
+	}
+
+	MerchantsHourglass: {
+		DisplayName: Merchant's Hourglass
+		Tooltip:
+			'''
+			+9% Tempo
+			+6% Might
+			'''
+	}
+
+	SorcerersHourglass: {
+		DisplayName: Sorcerer's Hourglass
+		Tooltip:
+			'''
+			+12% Tempo
+			+8% Might
+			While you haven't attacked for 1s: +8% Tempo
+			'''
+	}
+
+	PharaohsHourglass: {
+		DisplayName: Pharaoh's Hourglass
+		Tooltip:
+			'''
+			+16% Tempo
+			+12% Might
+			+1 Amount
+			While you haven't attacked for 1s: +12% Tempo
+			'''
+	}
+
+	HourglassOfEons: {
+		DisplayName: Hourglass of Eons
+		Tooltip:
+			'''
+			+25% Tempo
+			+15% Might
+			+1 Amount
+			While you haven't attacked for 1s: +20% Tempo
+			Every 8s, leaves a field of 20 tiles for 3s that slows enemies and their projectiles
+			'''
+	}
+
+	SnakeTooth: {
+		DisplayName: Snake Tooth
+		Tooltip: Your weapon hits have a 20% chance to inflict 2 Toxin
+	}
+
+	ViperTooth: {
+		DisplayName: Viper Tooth
+		Tooltip:
+			'''
+			+5% Potency
+			Your weapon hits have a 25% chance to inflict 3 Toxin
+			'''
+	}
+
+	BasiliskTooth: {
+		DisplayName: Basilisk Tooth
+		Tooltip:
+			'''
+			+8% Potency
+			Your weapon hits have a 30% chance to inflict 3 Toxin
+			Killing an enemy inflicts 3 Toxin on every enemy within 8 tiles
+			'''
+	}
+
+	WyvernTooth: {
+		DisplayName: Wyvern Tooth
+		Tooltip:
+			'''
+			+12% Potency
+			Your weapon hits have a 35% chance to inflict 4 Toxin
+			Killing an enemy inflicts 4 Toxin on every enemy within 10 tiles
+			'''
+	}
+
+	ToothOfJormungandr: {
+		DisplayName: Tooth of Jormungandr
+		Tooltip:
+			'''
+			+20% Potency
+			+5 to the maximum stacks of every affliction
+			Your weapon hits have a 45% chance to inflict 5 Toxin
+			Killing an enemy inflicts 6 Toxin on every enemy within 14 tiles
+			'''
+	}
+
+	BarbersRazor: {
+		DisplayName: Barber's Razor
+		Tooltip: Your weapon hits have a 20% chance to inflict 2 Bleed
+	}
+
+	ButchersRazor: {
+		DisplayName: Butcher's Razor
+		Tooltip:
+			'''
+			+2% critical strike chance
+			Your weapon hits have a 25% chance to inflict 2 Bleed
+			'''
+	}
+
+	SurgeonsRazor: {
+		DisplayName: Surgeon's Razor
+		Tooltip:
+			'''
+			+3% critical strike chance
+			+0.5% weapon damage for each affliction stack on the enemy, up to +10%
+			Your weapon hits have a 30% chance to inflict 3 Bleed
+			'''
+	}
+
+	HeadsmansRazor: {
+		DisplayName: Headsman's Razor
+		Tooltip:
+			'''
+			+4% critical strike chance
+			+0.6% weapon damage for each affliction stack on the enemy, up to +15%
+			Your weapon hits have a 35% chance to inflict 3 Bleed
+			Critical hits detonate its afflictions, dealing 30% of their remaining damage at once (CD: 3s)
+			'''
+	}
+
+	RazorOfTheRedMoon: {
+		DisplayName: Razor of the Red Moon
+		Tooltip:
+			'''
+			+8% critical strike chance
+			+0.8% weapon damage for each affliction stack on the enemy, up to +25%
+			Your weapon hits have a 40% chance to inflict 5 Bleed
+			Critical hits detonate its afflictions, dealing 50% of their remaining damage at once (CD: 3s)
+			'''
+	}
+
+	PipeOfEmbers: {
+		DisplayName: Pipe of Embers
+		Tooltip: Every 3s, inflicts 1 Burn on every enemy within 7 tiles
+	}
+
+	PipeOfBrimstone: {
+		DisplayName: Pipe of Brimstone
+		Tooltip:
+			'''
+			+8% Lasting
+			Every 2.7s, inflicts 2 Burn on every enemy within 9 tiles
+			'''
+	}
+
+	PipeOfCursedSmoke: {
+		DisplayName: Pipe of Cursed Smoke
+		Tooltip:
+			'''
+			+12% Lasting
+			Every 2.4s, inflicts 2 Burn on every enemy within 11 tiles
+			'''
+	}
+
+	PipeOfThePumpkinMoon: {
+		DisplayName: Pipe of the Pumpkin Moon
+		Tooltip:
+			'''
+			+18% Lasting
+			Every 2s, inflicts 3 Burn on every enemy within 13 tiles
+			Every 4s, bursts up to 5 enemies that have both Burn and Toxin, dealing 108 damage within 7 tiles of each
+			'''
+	}
+
+	PipeOfSolarAsh: {
+		DisplayName: Pipe of Solar Ash
+		Tooltip:
+			'''
+			+30% Lasting
+			Every 1.5s, inflicts 4 Burn on every enemy within 18 tiles
+			Every 4s, bursts up to 5 enemies that have both Burn and Toxin, dealing 204 damage within 7 tiles of each
+			'''
+	}
+
+	MourningLocket: {
+		DisplayName: Mourning Locket
+		Tooltip: Your weapon hits have a 20% chance to inflict 1 Hex
+	}
+
+	WidowsLocket: {
+		DisplayName: Widow's Locket
+		Tooltip:
+			'''
+			Your weapon hits have a 22% chance to inflict 2 Hex
+			Afflicted enemies deal x0.96 contact damage to you
+			'''
+	}
+
+	BansheesLocket: {
+		DisplayName: Banshee's Locket
+		Tooltip:
+			'''
+			Your weapon hits have a 25% chance to inflict 3 Hex
+			Afflicted enemies deal x0.94 contact damage to you
+			Killing an enemy inflicts 2 Hex on every enemy within 9 tiles
+			'''
+	}
+
+	LocketOfTheDrownedBride: {
+		DisplayName: Locket of the Drowned Bride
+		Tooltip:
+			'''
+			Your weapon hits have a 30% chance to inflict 3 Hex
+			Afflicted enemies deal x0.91 contact damage to you
+			Killing an enemy inflicts 3 Hex on every enemy within 11 tiles
+			'''
+	}
+
+	LocketOfTheUnwept: {
+		DisplayName: Locket of the Unwept
+		Tooltip:
+			'''
+			Your weapon hits have a 35% chance to inflict 5 Hex
+			Afflicted enemies deal x0.87 contact damage to you
+			Killing an enemy inflicts 4 Hex on every enemy within 15 tiles
+			Every 6s, detonates all afflictions within 40 tiles, dealing 100% of their remaining damage at once
+			'''
+	}
+
+	IciclePin: {
+		DisplayName: Icicle Pin
+		Tooltip: Your weapon hits have a 20% chance to inflict 2 Frost
+	}
+
+	HoarfrostPin: {
+		DisplayName: Hoarfrost Pin
+		Tooltip:
+			'''
+			+2 defense
+			Your weapon hits have a 25% chance to inflict 2 Frost
+			'''
+	}
+
+	GlacierPin: {
+		DisplayName: Glacier Pin
+		Tooltip:
+			'''
+			+3 defense
+			Your weapon hits have a 30% chance to inflict 3 Frost
+			Hitting an enemy with 12 or more affliction stacks bursts the enemy with ice, dealing 52 damage within 6 tiles, inflicting 2 Frost (CD: 3s)
+			'''
+	}
+
+	FrostQueensPin: {
+		DisplayName: Frost Queen's Pin
+		Tooltip:
+			'''
+			+5 defense
+			+1% damage reduction for each afflicted enemy within 40 tiles, up to 6 enemies
+			Your weapon hits have a 30% chance to inflict 3 Frost
+			Hitting an enemy with 12 or more affliction stacks bursts the enemy with ice, dealing 108 damage within 8 tiles, inflicting 2 Frost (CD: 3s)
+			'''
+	}
+
+	PinOfTheLongWinter: {
+		DisplayName: Pin of the Long Winter
+		Tooltip:
+			'''
+			+7 defense
+			+1.5% damage reduction for each afflicted enemy within 40 tiles, up to 6 enemies
+			Your weapon hits have a 35% chance to inflict 5 Frost
+			Hitting an enemy with 15 or more affliction stacks bursts the enemy with ice, dealing 306 damage within 10 tiles, inflicting 2 Frost (CD: 3s)
+			'''
+	}
+
+	QuacksSatchel: {
+		DisplayName: Quack's Satchel
+		Tooltip:
+			'''
+			+6% Potency
+			+6% Lasting
+			'''
+	}
+
+	HerbalistsSatchel: {
+		DisplayName: Herbalist's Satchel
+		Tooltip:
+			'''
+			+9% Potency
+			+9% Lasting
+			+1.5% weapon damage for each different affliction on the enemy
+			'''
+	}
+
+	ToxicologistsSatchel: {
+		DisplayName: Toxicologist's Satchel
+		Tooltip:
+			'''
+			+12% Potency
+			+12% Lasting
+			+2% weapon damage for each different affliction on the enemy
+			Killing an enemy spreads 30% of its afflictions to enemies within 10 tiles
+			'''
+	}
+
+	PlaguebearersSatchel: {
+		DisplayName: Plaguebearer's Satchel
+		Tooltip:
+			'''
+			+16% Potency
+			+16% Lasting
+			+3% weapon damage for each different affliction on the enemy
+			Killing an enemy spreads 50% of its afflictions to enemies within 12 tiles
+			'''
+	}
+
+	SatchelOfTheFinalCure: {
+		DisplayName: Satchel of the Final Cure
+		Tooltip:
+			'''
+			+25% Potency
+			+25% Lasting
+			+4% weapon damage for each different affliction on the enemy
+			+4 to the maximum stacks of every affliction
+			Killing an enemy spreads 100% of its afflictions to enemies within 18 tiles
+			'''
+	}
+
+	StoneTotem: {
+		DisplayName: Stone Totem
+		Tooltip:
+			'''
+			Use: gives you +10 defense for 6s (CD: 14s, shared by all held items)
+			While held:
+			[+] +4 defense
+			'''
+	}
+
+	SparringDummyPost: {
+		DisplayName: Sparring Dummy Post
+		Tooltip:
+			'''
+			Use: releases a sand blast around you, dealing (10 + 225% of your defense) damage within 8 tiles and throwing enemies back (CD: 12s, shared by all held items)
+			While held:
+			[+] Getting hit strikes the attacker or the nearest enemy for (8 + 180% of your defense) damage
+			'''
+	}
+
+	VillageWatchBanner: {
+		DisplayName: Village Watch Banner
+		Tooltip:
+			'''
+			Use: leaves a dome of 9 tiles for 4s that destroys enemy projectiles (CD: 18s, shared by all held items)
+			While held:
+			[+] +3 defense
+			[+] +1 life regeneration per second
+			'''
+	}
+
+	HedgeLantern: {
+		DisplayName: Hedge Lantern
+		Tooltip:
+			'''
+			Use: fires 12 leaf bolts in every direction, dealing (5 + 120% of your defense) damage each (CD: 12s, shared by all held items)
+			While held:
+			[+] +20% Thorns
+			'''
+	}
+
+	OldSeaAnchor: {
+		DisplayName: Old Sea Anchor
+		Tooltip:
+			'''
+			Use: drags non-boss enemies within 28 tiles to you (CD: 12s, shared by all held items)
+			While held:
+			[+] +5 defense
+			[+] Immune to knockback
+			'''
+	}
+
+	BoneTotem: {
+		DisplayName: Bone Totem
+		Tooltip:
+			'''
+			Use: fires 14 bone bolts in every direction, dealing (14 + 150% of your defense) damage each, inflicting 2 Bleed (CD: 14s, shared by all held items)
+			While held:
+			[+] Getting hit fires 6 bone bolts in every direction, dealing (8 + 90% of your defense) damage each (CD: 1s)
+			'''
+	}
+
+	HellguardBanner: {
+		DisplayName: Hellguard Banner
+		Tooltip:
+			'''
+			Use: releases a fire blast around you, dealing (28 + 300% of your defense) damage within 12 tiles, inflicting 3 Burn and throwing enemies back (CD: 16s, shared by all held items)
+			While held:
+			[+] +5 defense
+			[+] +15% Thorns
+			'''
+	}
+
+	HoneyCenser: {
+		DisplayName: Honey Censer
+		Tooltip:
+			'''
+			Use: heals 20% of your max life (CD: 20s, shared by all held items)
+			While held:
+			[+] +3 defense
+			[+] +3 life regeneration per second
+			'''
+	}
+
+	WarDrumOfTheHorde: {
+		DisplayName: War Drum of the Horde
+		Tooltip:
+			'''
+			Use: drags non-boss enemies within 30 tiles to you and gives you +12 defense and +30% Thorns for 6s (CD: 14s, shared by all held items)
+			While held:
+			[+] +1 defense for each enemy within 25 tiles, up to 8 enemies
+			'''
+	}
+
+	IronMaidenEffigy: {
+		DisplayName: Iron Maiden Effigy
+		Tooltip:
+			'''
+			Use: bursts into 10 steel rays 14 tiles long, dealing (19 + 210% of your defense) damage each, inflicting 3 Bleed (CD: 14s, shared by all held items)
+			While held:
+			[+] Getting hit strikes the attacker or the nearest enemy for (21 + 225% of your defense) damage, inflicting 2 Bleed
+			'''
+	}
+
+	CrystalAegisOrb: {
+		DisplayName: Crystal Aegis Orb
+		Tooltip:
+			'''
+			Use: refills your Barrier (CD: 14s, shared by all held items)
+			While held:
+			[+] +5 defense
+			[+] +60 Barrier
+			'''
+	}
+
+	CavalierStandard: {
+		DisplayName: Cavalier Standard
+		Tooltip:
+			'''
+			Use: gives you +15% damage reduction and +15% damage for 6s (CD: 15s, shared by all held items)
+			While held:
+			[+] +7 defense
+			'''
+	}
+
+	FrozenReliquary: {
+		DisplayName: Frozen Reliquary
+		Tooltip:
+			'''
+			Use: releases an ice blast around you, dealing (41 + 240% of your defense) damage within 16 tiles, inflicting 5 Frost (CD: 14s, shared by all held items)
+			While held:
+			[+] Getting hit releases an ice blast around you, dealing (20 + 120% of your defense) damage within 9 tiles, inflicting 2 Frost (CD: 1.5s)
+			'''
+	}
+
+	SacrificialChalice: {
+		DisplayName: Sacrificial Chalice
+		Tooltip:
+			'''
+			Use: gives you +25% damage and +40% Thorns for 8s and inflicts 4 Bleed on every enemy within 14 tiles (CD: 16s, shared by all held items)
+			While held:
+			[+] +2 defense for every 10% of life you are missing
+			[+] +30 max life
+			'''
+	}
+
+	MirrorOfTheVainQueen: {
+		DisplayName: Mirror of the Vain Queen
+		Tooltip:
+			'''
+			Use: leaves a dome of 10 tiles for 4s that destroys enemy projectiles and fires 16 light bolts in every direction, dealing (26 + 150% of your defense) damage each (CD: 16s, shared by all held items)
+			While held:
+			[+] x0.8 projectile damage taken
+			'''
+	}
+
+	RootBoundScepter: {
+		DisplayName: Root-bound Scepter
+		Tooltip:
+			'''
+			Use: roots non-boss enemies within 18 tiles for 3s and releases a leaf blast around you, dealing (26 + 150% of your defense) damage within 18 tiles, inflicting 3 Toxin (CD: 13s, shared by all held items)
+			While held:
+			[+] +4 defense
+			[+] +2 life regeneration per second
+			'''
+	}
+
+	BeetleKingTotem: {
+		DisplayName: Beetle King Totem
+		Tooltip:
+			'''
+			Use: gives you +25% damage reduction for 5s (CD: 16s, shared by all held items)
+			While held:
+			[+] +10 defense
+			[+] +20% Thorns
+			'''
+	}
+
+	HolyGrail: {
+		DisplayName: Holy Grail
+		Tooltip:
+			'''
+			Use: heals 30% of your max life and removes one debuff from you (CD: 24s, shared by all held items)
+			While held:
+			[+] +6 defense
+			[+] +40 max life
+			'''
+	}
+
+	LihzahrdIdol: {
+		DisplayName: Lihzahrd Idol
+		Tooltip:
+			'''
+			Use: bursts into 12 fire rays 24 tiles long, dealing (90 + 300% of your defense) damage each, inflicting 3 Burn (CD: 14s, shared by all held items)
+			While held:
+			[+] Every 2s, bursts into 4 fire rays 12 tiles long, dealing (31 + 105% of your defense) damage each
+			'''
+	}
+
+	DungeonPortcullisKey: {
+		DisplayName: Dungeon Portcullis Key
+		Tooltip:
+			'''
+			Use: raises a steel wall on the nearest enemy's side for 7s that destroys enemy projectiles, dealing (67 + 225% of your defense) damage to what touches it (CD: 14s, shared by all held items)
+			While held:
+			[+] +8 defense
+			[+] Getting hit roots non-boss enemies within 8 tiles for 1.5s (CD: 3s)
+			'''
+	}
+
+	PumpkinMoonScarecrow: {
+		DisplayName: Pumpkin Moon Scarecrow
+		Tooltip:
+			'''
+			Use: drags non-boss enemies within 35 tiles to you and releases a fire blast around you, dealing (108 + 360% of your defense) damage within 12 tiles and throwing enemies back (CD: 14s, shared by all held items)
+			While held:
+			[+] +8 defense
+			[+] +30% Thorns
+			'''
+	}
+
+	SolarBastionBanner: {
+		DisplayName: Solar Bastion Banner
+		Tooltip:
+			'''
+			Use: leaves a dome of 14 tiles for 6s that destroys enemy projectiles and gives you +20 defense and +10% damage reduction for 6s (CD: 18s, shared by all held items)
+			While held:
+			[+] +12 defense
+			'''
+	}
+
+	WorldTurtleTotem: {
+		DisplayName: World Turtle Totem
+		Tooltip:
+			'''
+			Use: releases a leaf blast around you, dealing (340 + 600% of your defense) damage within 24 tiles and throwing enemies back (CD: 18s, shared by all held items)
+			While held:
+			[+] +80 max life
+			[+] +8 defense
+			[+] A single hit can't take more than 35% of your max life
+			'''
+	}
+
+	BlackHoleCenser: {
+		DisplayName: Black Hole Censer
+		Tooltip:
+			'''
+			Use: drags non-boss enemies within 45 tiles to you and releases a void blast around you, dealing (255 + 450% of your defense) damage within 14 tiles (CD: 16s, shared by all held items)
+			While held:
+			[+] +10 defense
+			[+] Every 3s, drags non-boss enemies within 20 tiles to you
+			'''
+	}
+
+	StandardOfTheLastLegion: {
+		DisplayName: Standard of the Last Legion
+		Tooltip:
+			'''
+			Use: refills your Barrier, heals 20% of your max life and gives you +20% damage and +50% Thorns for 8s (CD: 18s, shared by all held items)
+			While held:
+			[+] +3 defense for each enemy within 25 tiles, up to 8 enemies
+			[+] +100 Barrier
+			'''
+	}
+
+	ConjurersWand: {
+		DisplayName: Conjurer's Wand
+		Tooltip:
+			'''
+			Use: fires 5 homing star bolts at the nearest enemies, dealing 11 damage each (CD: 10s, shared by all held items)
+			While held:
+			[+] +10% Might
+			'''
+	}
+
+	BirdWhistleFlute: {
+		DisplayName: Bird Whistle Flute
+		Tooltip:
+			'''
+			Use: summons 2 petal spirits that hunt for 6s, dealing 8 damage (CD: 12s, shared by all held items)
+			While held:
+			[+] +12% Tempo
+			'''
+	}
+
+	CampfireTome: {
+		DisplayName: Campfire Tome
+		Tooltip:
+			'''
+			Use: releases a fire blast around you, dealing 22 damage within 10 tiles, inflicting 2 Burn (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 2s, releases a fire blast around you, dealing 8 damage within 7 tiles
+			'''
+	}
+
+	StormWeathervane: {
+		DisplayName: Storm Weathervane
+		Tooltip:
+			'''
+			Use: drops 4 lightning beams from the sky on random enemies, dealing 14 damage each (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 2.5s, drops 1 lightning beam from the sky on random enemies, dealing 16 damage
+			'''
+	}
+
+	TinSoldierBox: {
+		DisplayName: Tin Soldier Box
+		Tooltip:
+			'''
+			Use: places a steel turret that fires bolts every 0.75s for 8s, dealing 8 damage (CD: 16s, shared by all held items)
+			While held:
+			[+] +8% Might
+			[+] +8% Tempo
+			'''
+	}
+
+	BoneConductorsBaton: {
+		DisplayName: Bone Conductor's Baton
+		Tooltip:
+			'''
+			Use: fires 14 bone bolts in every direction, dealing 25 damage each (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 1.4s, fires 2 lobbed bone bolts at the nearest enemies, dealing 16 damage each
+			'''
+	}
+
+	ImpLantern: {
+		DisplayName: Imp Lantern
+		Tooltip:
+			'''
+			Use: summons 3 fire spirits that hunt for 6s, dealing 16 damage, inflicting 1 Burn (CD: 12s, shared by all held items)
+			While held:
+			[+] +15% Might
+			'''
+	}
+
+	MeteoriteOrb: {
+		DisplayName: Meteorite Orb
+		Tooltip:
+			'''
+			Use: drops 6 fire beams from the sky on random enemies, dealing 33 damage each (CD: 12s, shared by all held items)
+			While held:
+			[+] 2 fire orbs circle you at 7 tiles, dealing 19 damage
+			'''
+	}
+
+	MusicBoxOfTheDeep: {
+		DisplayName: Music Box of the Deep
+		Tooltip:
+			'''
+			Use: releases a water blast around you, dealing 39 damage within 16 tiles (CD: 14s, shared by all held items)
+			While held:
+			[+] +18% Tempo
+			'''
+	}
+
+	TomeOfPaperCranes: {
+		DisplayName: Tome of Paper Cranes
+		Tooltip:
+			'''
+			Use: fires 8 homing light bolts at the nearest enemies, dealing 14 damage each (CD: 10s, shared by all held items)
+			While held:
+			[+] Every 1s, fires 1 homing light bolt at the nearest enemies, dealing 16 damage
+			'''
+	}
+
+	ClockworkCommandRod: {
+		DisplayName: Clockwork Command Rod
+		Tooltip:
+			'''
+			Use: places a brass turret that fires bolts every 0.75s for 8s, dealing 31 damage and places a brass prism that fires beams every 0.75s for 8s, dealing 31 damage (CD: 16s, shared by all held items)
+			While held:
+			[+] +15% Tempo
+			[+] +10% Might
+			'''
+	}
+
+	CrystalBall: {
+		DisplayName: Crystal Ball
+		Tooltip:
+			'''
+			Use: bursts into 12 light rays 24 tiles long, dealing 62 damage each (CD: 13s, shared by all held items)
+			While held:
+			[+] +25% Reach
+			[+] +10% Might
+			'''
+	}
+
+	SandstormBottle: {
+		DisplayName: Sandstorm Bottle
+		Tooltip:
+			'''
+			Use: sends a sand tornado at the nearest enemy that drags enemies along, dealing 41 damage 4 times per second for 3s and fires 10 sand bolts in every direction, dealing 36 damage each (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 4s, sends a sand tornado at the nearest enemy that drags enemies along, dealing 26 damage 4 times per second for 3s
+			'''
+	}
+
+	BladeDancersFan: {
+		DisplayName: Blade Dancer's Fan
+		Tooltip:
+			'''
+			Use: fires 8 piercing steel bolts at the nearest enemies, dealing 41 damage each (CD: 12s, shared by all held items)
+			While held:
+			[+] 3 steel orbs circle you at 7 tiles, dealing 36 damage, inflicting 1 Bleed
+			'''
+	}
+
+	LunarAstrolabe: {
+		DisplayName: Lunar Astrolabe
+		Tooltip:
+			'''
+			Use: gives you +2 Amount and +20% Tempo for 8s (CD: 14s, shared by all held items)
+			While held:
+			[+] +15% Might
+			'''
+	}
+
+	PixieScepter: {
+		DisplayName: Pixie Scepter
+		Tooltip:
+			'''
+			Use: summons 5 petal spirits that hunt for 6s, dealing 31 damage (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 1.5s, fires 2 homing petal bolts at the nearest enemies, dealing 28 damage each
+			'''
+	}
+
+	HallowedArmoryScroll: {
+		DisplayName: Hallowed Armory Scroll
+		Tooltip:
+			'''
+			Use: fires 12 piercing light bolts at the nearest enemies, dealing 62 damage each (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 1.2s, fires 2 piercing light bolts at the nearest enemies, dealing 62 damage each
+			'''
+	}
+
+	TeslaRod: {
+		DisplayName: Tesla Rod
+		Tooltip:
+			'''
+			Use: sends a lightning beam through up to 12 enemies, dealing 99 damage each, inflicting 2 Shock (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 1.4s, sends a lightning beam through up to 5 enemies, dealing 54 damage each
+			'''
+	}
+
+	GhostShepherdsCrook: {
+		DisplayName: Ghost Shepherd's Crook
+		Tooltip:
+			'''
+			Use: summons 7 moon spirits that hunt for 6s, dealing 62 damage (CD: 14s, shared by all held items)
+			While held:
+			[+] Killing an enemy summons 1 moon spirit that hunts for 4s, dealing 54 damage
+			'''
+	}
+
+	SeedCannonHorn: {
+		DisplayName: Seed Cannon Horn
+		Tooltip:
+			'''
+			Use: fires 8 sticky, exploding leaf bolts at the nearest enemies, dealing 90 damage each, inflicting 2 Toxin (CD: 12s, shared by all held items)
+			While held:
+			[+] +18% Might
+			'''
+	}
+
+	MetronomeOfRuin: {
+		DisplayName: Metronome of Ruin
+		Tooltip:
+			'''
+			Use: gives you +50% Tempo for 7s (CD: 16s, shared by all held items)
+			While held:
+			[+] +20% Tempo
+			'''
+	}
+
+	OrreryOfDeadStars: {
+		DisplayName: Orrery of Dead Stars
+		Tooltip:
+			'''
+			Use: drops 16 star beams from the sky on random enemies, dealing 170 damage each (CD: 14s, shared by all held items)
+			While held:
+			[+] +20% Reach
+			[+] 6 star orbs circle you at 11 tiles, dealing 118 damage
+			'''
+	}
+
+	GrimoireOfEndlessBlades: {
+		DisplayName: Grimoire of Endless Blades
+		Tooltip:
+			'''
+			Use: fires 30 steel bolts in every direction, dealing 136 damage each (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 0.8s, fires 3 homing steel bolts at the nearest enemies, dealing 102 damage each
+			'''
+	}
+
+	HeartOfTheStormJar: {
+		DisplayName: Heart of the Storm Jar
+		Tooltip:
+			'''
+			Use: sends a lightning beam through up to 15 enemies, dealing 204 damage each, inflicting 3 Shock and drops 8 lightning beams from the sky on random enemies, dealing 170 damage each (CD: 12s, shared by all held items)
+			While held:
+			[+] +20% Might
+			[+] +15% Tempo
+			'''
+	}
+
+	ScepterOfTheIdleGod: {
+		DisplayName: Scepter of the Idle God
+		Tooltip:
+			'''
+			Use: gives you +3 Amount and +40% Might for 8s (CD: 18s, shared by all held items)
+			While held:
+			[+] +1 Amount
+			[+] While you haven't attacked for 1s: +30% Might, +20% Tempo
+			'''
+	}
+
+	SmokingCenser: {
+		DisplayName: Smoking Censer
+		Tooltip:
+			'''
+			Use: inflicts 4 Burn on every enemy within 12 tiles (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 2s, inflicts 1 Burn on every enemy within 8 tiles
+			'''
+	}
+
+	WitchsLadle: {
+		DisplayName: Witch's Ladle
+		Tooltip:
+			'''
+			Use: inflicts 5 Toxin on every enemy within 12 tiles (CD: 12s, shared by all held items)
+			While held:
+			[+] +15% Potency
+			'''
+	}
+
+	VoodooNeedleDoll: {
+		DisplayName: Voodoo Needle Doll
+		Tooltip:
+			'''
+			Use: inflicts 4 Hex on every enemy within 14 tiles (CD: 12s, shared by all held items)
+			While held:
+			[+] +25% Lasting
+			'''
+	}
+
+	BarbersBasin: {
+		DisplayName: Barber's Basin
+		Tooltip:
+			'''
+			Use: inflicts 4 Bleed on every enemy within 10 tiles (CD: 12s, shared by all held items)
+			While held:
+			[+] While 5 or more enemies are within 25 tiles: +20% Potency
+			'''
+	}
+
+	FrostedMirror: {
+		DisplayName: Frosted Mirror
+		Tooltip:
+			'''
+			Use: inflicts 4 Frost on every enemy within 12 tiles (CD: 12s, shared by all held items)
+			While held:
+			[+] Afflicted enemies deal x0.92 contact damage to you
+			'''
+	}
+
+	PlagueRatWhistle: {
+		DisplayName: Plague Rat Whistle
+		Tooltip:
+			'''
+			Use: summons 3 spore spirits that hunt for 6s, dealing 11 damage, inflicting 2 Toxin (CD: 13s, shared by all held items)
+			While held:
+			[+] Every 2s, inflicts 2 Toxin on every enemy within 9 tiles
+			'''
+	}
+
+	BookOfBoils: {
+		DisplayName: Book of Boils
+		Tooltip:
+			'''
+			Use: inflicts 3 Rot and 3 Toxin on every enemy within 14 tiles (CD: 12s, shared by all held items)
+			While held:
+			[+] +15% Potency
+			'''
+	}
+
+	HellfireBrazier: {
+		DisplayName: Hellfire Brazier
+		Tooltip:
+			'''
+			Use: releases a fire blast around you, dealing 28 damage within 14 tiles, inflicting 5 Burn (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 1.5s, inflicts 1 Burn on every enemy within 10 tiles
+			'''
+	}
+
+	FuseBox: {
+		DisplayName: Fuse Box
+		Tooltip:
+			'''
+			Use: detonates all afflictions within 30 tiles, dealing 100% of their remaining damage at once (CD: 10s, shared by all held items)
+			While held:
+			[+] +20% Lasting
+			[+] +8% Potency
+			'''
+	}
+
+	GraveBell: {
+		DisplayName: Grave Bell
+		Tooltip:
+			'''
+			Use: inflicts 5 Hex on every enemy within 16 tiles (CD: 12s, shared by all held items)
+			While held:
+			[+] Killing an enemy inflicts 2 Hex on every enemy within 9 tiles
+			'''
+	}
+
+	CursedInkwell: {
+		DisplayName: Cursed Inkwell
+		Tooltip:
+			'''
+			Use: fires 14 ink bolts in every direction, dealing 26 damage each, inflicting 3 Hex (CD: 12s, shared by all held items)
+			While held:
+			[+] +15% Potency
+			[+] +2 to the maximum stacks of every affliction
+			'''
+	}
+
+	AlembicOfContagion: {
+		DisplayName: Alembic of Contagion
+		Tooltip:
+			'''
+			Use: inflicts 4 Toxin and 3 Burn on every enemy within 14 tiles (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 3s, bursts up to 5 enemies that have both Toxin and Burn, dealing 62 damage within 7 tiles of each
+			'''
+	}
+
+	IchorThurible: {
+		DisplayName: Ichor Thurible
+		Tooltip:
+			'''
+			Use: releases a brass blast around you, dealing 41 damage within 16 tiles, inflicting 5 Rot (CD: 12s, shared by all held items)
+			While held:
+			[+] Every 2s, inflicts 2 Rot on every enemy within 11 tiles
+			[+] Afflicted enemies deal x0.93 contact damage to you
+			'''
+	}
+
+	ScalpelCase: {
+		DisplayName: Scalpel Case
+		Tooltip:
+			'''
+			Use: fires 6 homing steel bolts at the nearest enemies, dealing 26 damage each, inflicting 3 Bleed (CD: 10s, shared by all held items)
+			While held:
+			[+] +5% critical strike chance
+			[+] Critical hits inflict 2 Bleed
+			'''
+	}
+
+	FrozenMetronome: {
+		DisplayName: Frozen Metronome
+		Tooltip:
+			'''
+			Use: inflicts 5 Frost on every enemy within 18 tiles and leaves a field of 16 tiles for 4s that slows enemies and their projectiles (CD: 14s, shared by all held items)
+			While held:
+			[+] +30% Lasting
+			'''
+	}
+
+	LeechKingsGoblet: {
+		DisplayName: Leech King's Goblet
+		Tooltip:
+			'''
+			Use: inflicts 4 Bleed on every enemy within 16 tiles and heals 60 life over 5s (CD: 14s, shared by all held items)
+			While held:
+			[+] Every 1.5s, heals 1 life for each afflicted enemy within 28 tiles, up to 6
+			'''
+	}
+
+	SeanceTableLantern: {
+		DisplayName: Seance Table Lantern
+		Tooltip:
+			'''
+			Use: summons 5 moon spirits that hunt for 6s, dealing 36 damage, inflicting 2 Hex (CD: 12s, shared by all held items)
+			While held:
+			[+] +3% Potency for each afflicted enemy within 40 tiles, up to 8 enemies
+			'''
+	}
+
+	ReactorCoreOrb: {
+		DisplayName: Reactor Core Orb
+		Tooltip:
+			'''
+			Use: detonates all afflictions within 40 tiles, dealing 140% of their remaining damage at once (CD: 10s, shared by all held items)
+			While held:
+			[+] +15% Potency
+			[+] +15% Lasting
+			'''
+	}
+
+	VenomGlandFlute: {
+		DisplayName: Venom Gland Flute
+		Tooltip:
+			'''
+			Use: fires 10 homing spore bolts at the nearest enemies, dealing 36 damage each, inflicting 3 Toxin (CD: 12s, shared by all held items)
+			While held:
+			[+] +4 to the maximum stacks of every affliction
+			[+] +10% Potency
+			'''
+	}
+
+	NecronomiconPage: {
+		DisplayName: Necronomicon Page
+		Tooltip:
+			'''
+			Use: inflicts 5 Hex and 4 Rot on every enemy within 20 tiles (CD: 13s, shared by all held items)
+			While held:
+			[+] Killing an enemy spreads 60% of its afflictions to enemies within 14 tiles
+			'''
+	}
+
+	StormCoilRod: {
+		DisplayName: Storm Coil Rod
+		Tooltip:
+			'''
+			Use: sends a lightning beam through up to 12 enemies, dealing 62 damage each, inflicting 5 Shock (CD: 11s, shared by all held items)
+			While held:
+			[+] Every 1.6s, inflicts 2 Shock on every enemy within 14 tiles
+			'''
+	}
+
+	CenserOfTheFourHorsemen: {
+		DisplayName: Censer of the Four Horsemen
+		Tooltip:
+			'''
+			Use: inflicts 4 Bleed, 4 Toxin, 4 Rot and 4 Hex on every enemy within 24 tiles (CD: 14s, shared by all held items)
+			While held:
+			[+] +20% Potency
+			'''
+	}
+
+	BigCrunchHourglass: {
+		DisplayName: Big Crunch Hourglass
+		Tooltip:
+			'''
+			Use: detonates all afflictions within 60 tiles, dealing 200% of their remaining damage at once (CD: 14s, shared by all held items)
+			While held:
+			[+] +40% Lasting
+			[+] +3 to the maximum stacks of every affliction
+			'''
+	}
+
+	SupernovaBrazier: {
+		DisplayName: Supernova Brazier
+		Tooltip:
+			'''
+			Use: releases a fire blast around you, dealing 272 damage within 26 tiles, inflicting 8 Burn (CD: 12s, shared by all held items)
+			While held:
+			[+] +15% Potency
+			[+] Every 1.2s, inflicts 3 Burn on every enemy within 16 tiles
+			'''
+	}
+
+	SkullOfTheFirstPlague: {
+		DisplayName: Skull of the First Plague
+		Tooltip:
+			'''
+			Use: inflicts 8 Toxin on every enemy within 26 tiles and gives you +40% Potency for 8s (CD: 13s, shared by all held items)
+			While held:
+			[+] +3% Potency for each afflicted enemy within 40 tiles, up to 10 enemies
+			[+] Killing an enemy spreads 80% of its afflictions to enemies within 18 tiles
+			'''
+	}
+
+	BarkmailTonic: {
+		DisplayName: Barkmail Tonic
+		Tooltip:
+			'''
+			+5 defense
+			Getting hit strikes the attacker or the nearest enemy for (5 + 120% of your defense) damage
+			'''
+	}
+
+	CactusBrew: {
+		DisplayName: Cactus Brew
+		Tooltip: +25% Thorns
+	}
+
+	ShepherdsMilk: {
+		DisplayName: Shepherd's Milk
+		Tooltip:
+			'''
+			+20 max life
+			Heals back 12% of the damage you take from hits over 6s
+			'''
+	}
+
+	GravelGruel: {
+		DisplayName: Gravel Gruel
+		Tooltip: While standing still: +8 defense, +1 life regeneration per second
+	}
+
+	BravadoAle: {
+		DisplayName: Bravado Ale
+		Tooltip:
+			'''
+			+1 defense for each enemy within 25 tiles, up to 8 enemies
+			+2% Thorns for each enemy within 25 tiles, up to 8 enemies
+			'''
+	}
+
+	QuillbackTonic: {
+		DisplayName: Quillback Tonic
+		Tooltip: Getting hit fires 8 bone bolts in every direction, dealing (9 + 105% of your defense) damage each (CD: 1s)
+	}
+
+	MoltenSkinDraught: {
+		DisplayName: Molten Skin Draught
+		Tooltip:
+			'''
+			+4 defense
+			Getting hit releases a fire blast around you, dealing (12 + 135% of your defense) damage within 7 tiles, inflicting 2 Burn (CD: 1.5s)
+			'''
+	}
+
+	MarrowBroth: {
+		DisplayName: Marrow Broth
+		Tooltip:
+			'''
+			+3 defense
+			+1.5 life regeneration per second
+			Afflicted enemies deal x0.95 contact damage to you
+			'''
+	}
+
+	BullsBlood: {
+		DisplayName: Bull's Blood
+		Tooltip:
+			'''
+			Immune to knockback
+			Getting hit gives you +20% movement speed and +8% damage for 4s
+			'''
+	}
+
+	ShieldwallMead: {
+		DisplayName: Shieldwall Mead
+		Tooltip:
+			'''
+			+40 Barrier
+			Getting hit refills your Barrier (CD: 9s)
+			'''
+	}
+
+	PrismskinElixir: {
+		DisplayName: Prismskin Elixir
+		Tooltip:
+			'''
+			x0.88 projectile damage taken
+			Getting hit bursts into 6 light rays 14 tiles long, dealing (18 + 105% of your defense) damage each (CD: 1.5s)
+			'''
+	}
+
+	MartyrsWine: {
+		DisplayName: Martyr's Wine
+		Tooltip:
+			'''
+			+1.5 defense for every 10% of life you are missing
+			+1% damage for every 10% of life you are missing
+			'''
+	}
+
+	GrudgeJuice: {
+		DisplayName: Grudge Juice
+		Tooltip:
+			'''
+			+40% Thorns
+			+3 defense
+			'''
+	}
+
+	RimeguardElixir: {
+		DisplayName: Rimeguard Elixir
+		Tooltip:
+			'''
+			+5 defense
+			Getting hit releases an ice blast around you, dealing (20 + 120% of your defense) damage within 10 tiles, inflicting 3 Frost (CD: 2s)
+			'''
+	}
+
+	SecondBreathTonic: {
+		DisplayName: Second Breath Tonic
+		Tooltip:
+			'''
+			Heals back 25% of the damage you take from hits over 5s
+			Healing potions heal 12% more
+			'''
+	}
+
+	HoplitesRationFlask: {
+		DisplayName: Hoplite's Ration Flask
+		Tooltip:
+			'''
+			+0.8% damage for every 10 defense you have
+			Every 5th weapon hit gives you +8 defense for 4s
+			'''
+	}
+
+	TitansSweat: {
+		DisplayName: Titan's Sweat
+		Tooltip:
+			'''
+			+8 defense
+			A single hit can't take more than 45% of your max life
+			[-] -5% movement speed
+			'''
+	}
+
+	GhostplateElixir: {
+		DisplayName: Ghostplate Elixir
+		Tooltip:
+			'''
+			+80 Barrier
+			x0.94 contact damage taken
+			'''
+	}
+
+	RosethornCordial: {
+		DisplayName: Rosethorn Cordial
+		Tooltip: Getting hit strikes the attacker or the nearest enemy for (67 + 225% of your defense) damage, inflicting 3 Bleed and heals 4 life (CD: 1s)
+	}
+
+	JuggernautFuel: {
+		DisplayName: Juggernaut Fuel
+		Tooltip:
+			'''
+			While moving fast: +8 defense
+			Every 20 tiles you move, releases a steel blast around you, dealing (40 + 135% of your defense) damage within 9 tiles
+			'''
+	}
+
+	TidewallElixir: {
+		DisplayName: Tidewall Elixir
+		Tooltip: For every 20% of your max life lost to hits, releases a water blast around you, dealing (81 + 270% of your defense) damage within 16 tiles and throwing enemies back and heals 4% of your max life
+	}
+
+	SunguardAmbrosia: {
+		DisplayName: Sunguard Ambrosia
+		Tooltip:
+			'''
+			+12 defense
+			Getting hit bursts into 8 fire rays 20 tiles long, dealing (85 + 150% of your defense) damage each, inflicting 3 Burn (CD: 1.5s)
+			'''
+	}
+
+	MilkOfTheWorldTurtle: {
+		DisplayName: Milk of the World Turtle
+		Tooltip:
+			'''
+			+60 max life
+			+2 life regeneration per second
+			+4% Thorns for every 100 max life you have
+			'''
+	}
+
+	GravityWellTonic: {
+		DisplayName: Gravity Well Tonic
+		Tooltip:
+			'''
+			+6 defense
+			While 5 or more enemies are within 25 tiles, every 4s, drags non-boss enemies within 28 tiles to you and releases a void blast around you, dealing (102 + 180% of your defense) damage within 8 tiles
+			'''
+	}
+
+	ImmortalsHangover: {
+		DisplayName: Immortal's Hangover
+		Tooltip:
+			'''
+			+1.2% damage reduction for every 10% of life you are missing
+			Survives a killing blow with 35% life (CD: 180s, shared by everything that does this)
+			'''
+	}
+
+	FireflySyrup: {
+		DisplayName: Firefly Syrup
+		Tooltip: +12% Might
+	}
+
+	JitterbeanTea: {
+		DisplayName: Jitterbean Tea
+		Tooltip: +12% Tempo
+	}
+
+	WideningWater: {
+		DisplayName: Widening Water
+		Tooltip: +18% Reach
+	}
+
+	PebbleSoda: {
+		DisplayName: Pebble Soda
+		Tooltip: Every 1.6s, fires 1 bouncing sand bolt at the nearest enemies, dealing 12 damage
+	}
+
+	SparklingCiderOfSparks: {
+		DisplayName: Sparkling Cider of Sparks
+		Tooltip: Every 2.4s, sends a lightning beam through up to 3 enemies, dealing 9 damage each
+	}
+
+	SwarmHoney: {
+		DisplayName: Swarm Honey
+		Tooltip: Every 4s, summons 2 brass spirits that hunt for 4s, dealing 14 damage
+	}
+
+	KindlingLiqueur: {
+		DisplayName: Kindling Liqueur
+		Tooltip: Every 1.5s, releases a fire blast around you, dealing 14 damage within 6 tiles, inflicting 1 Burn
+	}
+
+	OrbitJuice: {
+		DisplayName: Orbit Juice
+		Tooltip: 3 star orbs circle you at 6 tiles, dealing 15 damage
+	}
+
+	LoafersLager: {
+		DisplayName: Loafer's Lager
+		Tooltip: While you haven't attacked for 1s: +30% Might
+	}
+
+	RunnersNitro: {
+		DisplayName: Runner's Nitro
+		Tooltip:
+			'''
+			+8% movement speed
+			Every 12 tiles you move, fires 2 piercing steel bolts at the nearest enemies, dealing 19 damage each
+			'''
+	}
+
+	DoubleVisionAbsinthe: {
+		DisplayName: Double Vision Absinthe
+		Tooltip: +1 Amount
+	}
+
+	PrismaticPunch: {
+		DisplayName: Prismatic Punch
+		Tooltip: Every 2s, bursts into 6 light rays 14 tiles long, dealing 31 damage each
+	}
+
+	BottledTempest: {
+		DisplayName: Bottled Tempest
+		Tooltip:
+			'''
+			+8% Tempo
+			Every 4s, sends a water tornado at the nearest enemy that drags enemies along, dealing 28 damage 4 times per second for 3s
+			'''
+	}
+
+	KnifeThrowersSchnapps: {
+		DisplayName: Knife Thrower's Schnapps
+		Tooltip: Every 1s, fires 2 piercing steel bolts at the nearest enemies, dealing 28 damage each
+	}
+
+	MoonshineOfTheDead: {
+		DisplayName: Moonshine of the Dead
+		Tooltip:
+			'''
+			Killing an enemy summons 1 moon spirit that hunts for 4s, dealing 31 damage
+			At night: +15% Might
+			'''
+	}
+
+	BlossomCordial: {
+		DisplayName: Blossom Cordial
+		Tooltip:
+			'''
+			+6% Might
+			Every 2.2s, fires 8 petal bolts in every direction, dealing 28 damage each
+			'''
+	}
+
+	PerpetualMotionOil: {
+		DisplayName: Perpetual Motion Oil
+		Tooltip:
+			'''
+			+25% Tempo
+			While moving fast: +10% Tempo
+			'''
+	}
+
+	GiantsMeasure: {
+		DisplayName: Giant's Measure
+		Tooltip:
+			'''
+			+25% Reach
+			+12% Might
+			'''
+	}
+
+	ThunderheadTonic: {
+		DisplayName: Thunderhead Tonic
+		Tooltip: Every 1.5s, drops 3 lightning beams from the sky on random enemies, dealing 54 damage each, inflicting 1 Shock
+	}
+
+	DynamoFluid: {
+		DisplayName: Dynamo Fluid
+		Tooltip: While moving fast: +15% Might, +15% Tempo
+	}
+
+	PhantomOrchestraWine: {
+		DisplayName: Phantom Orchestra Wine
+		Tooltip:
+			'''
+			Every 3s, releases a sound blast around you, dealing 81 damage within 15 tiles
+			Every 10th weapon hit fires 12 sound bolts in every direction, dealing 62 damage each
+			'''
+	}
+
+	NectarOfManyHands: {
+		DisplayName: Nectar of Many Hands
+		Tooltip:
+			'''
+			+2 Amount
+			+10% Reach
+			'''
+	}
+
+	LiquidStarlight: {
+		DisplayName: Liquid Starlight
+		Tooltip:
+			'''
+			+15% Might
+			Every 1s, drops 2 star beams from the sky on random enemies, dealing 118 damage each
+			'''
+	}
+
+	EssenceOfAutumnBlades: {
+		DisplayName: Essence of Autumn Blades
+		Tooltip:
+			'''
+			+15% Reach
+			5 steel orbs circle you at 9 tiles, dealing 102 damage, inflicting 1 Bleed
+			'''
+	}
+
+	QuasarEspresso: {
+		DisplayName: Quasar Espresso
+		Tooltip:
+			'''
+			+30% Tempo
+			+10% Might
+			'''
+	}
+
+	BarbersRinse: {
+		DisplayName: Barber's Rinse
+		Tooltip: Your weapon hits have a 25% chance to inflict 2 Bleed
+	}
+
+	ToadstoolTea: {
+		DisplayName: Toadstool Tea
+		Tooltip: Your weapon hits have a 25% chance to inflict 2 Toxin
+	}
+
+	ChiliVinegar: {
+		DisplayName: Chili Vinegar
+		Tooltip: Your weapon hits have a 25% chance to inflict 2 Burn
+	}
+
+	Slush: {
+		DisplayName: Slush
+		Tooltip: Your weapon hits have a 25% chance to inflict 2 Frost
+	}
+
+	BittersOfSpite: {
+		DisplayName: Bitters of Spite
+		Tooltip: +15% Potency
+	}
+
+	JinxJuice: {
+		DisplayName: Jinx Juice
+		Tooltip: Your weapon hits have a 30% chance to inflict 2 Hex
+	}
+
+	EelBroth: {
+		DisplayName: Eel Broth
+		Tooltip: Your weapon hits have a 30% chance to inflict 2 Shock
+	}
+
+	CorpseReviver: {
+		DisplayName: Corpse Reviver
+		Tooltip:
+			'''
+			Your weapon hits have a 25% chance to inflict 2 Rot
+			Killing an enemy heals 2 life
+			'''
+	}
+
+	SlowFerment: {
+		DisplayName: Slow Ferment
+		Tooltip: +40% Lasting
+	}
+
+	SmogInABottle: {
+		DisplayName: Smog in a Bottle
+		Tooltip: Every 2s, inflicts 2 Toxin on every enemy within 9 tiles
+	}
+
+	ContagionCulture: {
+		DisplayName: Contagion Culture
+		Tooltip: Killing an enemy spreads 60% of its afflictions to enemies within 14 tiles
+	}
+
+	VolatileSolvent: {
+		DisplayName: Volatile Solvent
+		Tooltip: Every 7s, detonates all afflictions within 30 tiles, dealing 90% of their remaining damage at once
+	}
+
+	OverflowingHumours: {
+		DisplayName: Overflowing Humours
+		Tooltip: +4 to the maximum stacks of every affliction
+	}
+
+	LeechTincture: {
+		DisplayName: Leech Tincture
+		Tooltip: Every 2s, heals 1 life for each afflicted enemy within 26 tiles, up to 6
+	}
+
+	QuicksilverPoison: {
+		DisplayName: Quicksilver Poison
+		Tooltip:
+			'''
+			+0.6% weapon damage for each affliction stack on the enemy, up to +15%
+			+6% attack speed
+			'''
+	}
+
+	FrostburnToddy: {
+		DisplayName: Frostburn Toddy
+		Tooltip:
+			'''
+			Your weapon hits have a 25% chance to inflict 2 Frost and 2 Burn
+			Every 3s, bursts up to 5 enemies that have both Frost and Burn, dealing 52 damage within 6 tiles of each
+			'''
+	}
+
+	VenomConcentrate: {
+		DisplayName: Venom Concentrate
+		Tooltip:
+			'''
+			Your weapon hits have a 40% chance to inflict 4 Toxin
+			Killing an enemy inflicts 3 Toxin on every enemy within 10 tiles
+			'''
+	}
+
+	CurseExtract: {
+		DisplayName: Curse Extract
+		Tooltip:
+			'''
+			Your weapon hits have a 30% chance to inflict 4 Hex
+			Afflicted enemies deal x0.93 contact damage to you
+			'''
+	}
+
+	PandemicDraught: {
+		DisplayName: Pandemic Draught
+		Tooltip:
+			'''
+			+10% Lasting
+			Killing an enemy spreads 100% of its afflictions to enemies within 20 tiles
+			'''
+	}
+
+	HemophiliaSerum: {
+		DisplayName: Hemophilia Serum
+		Tooltip:
+			'''
+			Your weapon hits have a 35% chance to inflict 3 Bleed
+			Critical hits inflict 3 Bleed (CD: 0.5s)
+			'''
+	}
+
+	GalvanicFluid: {
+		DisplayName: Galvanic Fluid
+		Tooltip:
+			'''
+			+8% Potency
+			Every 1.5s, inflicts 2 Shock on every enemy within 13 tiles
+			'''
+	}
+
+	CocktailOfSevenIlls: {
+		DisplayName: Cocktail of Seven Ills
+		Tooltip:
+			'''
+			+3% weapon damage for each different affliction on the enemy
+			Every 4th weapon hit inflicts 2 Bleed, 2 Burn, 2 Toxin and 2 Frost
+			'''
+	}
+
+	PlasmaFeverShot: {
+		DisplayName: Plasma Fever Shot
+		Tooltip:
+			'''
+			+15% Potency
+			Your weapon hits have a 40% chance to inflict 4 Burn
+			'''
+	}
+
+	LunarEmbalmingFluid: {
+		DisplayName: Lunar Embalming Fluid
+		Tooltip:
+			'''
+			+25% Potency
+			+25% Lasting
+			'''
+	}
+
+	ChainReactionFlask: {
+		DisplayName: Chain Reaction Flask
+		Tooltip: Hitting an enemy with 20 or more affliction stacks spreads 40% of its afflictions to enemies within 14 tiles and detonates its afflictions, dealing 80% of their remaining damage at once (CD: 4s)
+	}
+
+	StubbornRoots: {
+		DisplayName: Stubborn Roots
+		Tooltip:
+			'''
+			+4 defense
+			While standing still: +6 defense
+			'''
+	}
+
+	ToothForATooth: {
+		DisplayName: Tooth for a Tooth
+		Tooltip: Getting hit strikes the attacker or the nearest enemy for ({0} + 180% of your defense) damage
+	}
+
+	BarbedSkin: {
+		DisplayName: Barbed Skin
+		Tooltip: +25% Thorns
+	}
+
+	PainTolerance: {
+		DisplayName: Pain Tolerance
+		Tooltip: Heals back 20% of the damage you take from hits over 5s
+	}
+
+	Packbreaker: {
+		DisplayName: Packbreaker
+		Tooltip:
+			'''
+			+1 defense for each enemy within 25 tiles, up to 8 enemies
+			Getting hit releases a bone blast around you, dealing ({0} + 105% of your defense) damage within 6 tiles and throwing enemies back (CD: 2s)
+			'''
+	}
+
+	ShieldBash: {
+		DisplayName: Shield Bash
+		Tooltip: Every 6th weapon hit releases a steel blast around you, dealing ({0} + 150% of your defense) damage within 6 tiles and throwing enemies back and gives you +5 defense for 4s
+	}
+
+	ScarTissue: {
+		DisplayName: Scar Tissue
+		Tooltip: +1.5 defense for every 10% of life you are missing
+	}
+
+	SecondSkin: {
+		DisplayName: Second Skin
+		Tooltip: +30 Barrier
+	}
+
+	KineticPlating: {
+		DisplayName: Kinetic Plating
+		Tooltip: For every 20% of your max life lost to hits, releases a steel blast around you, dealing ({0} + 330% of your defense) damage within 12 tiles and throwing enemies back
+	}
+
+	PorcupineStance: {
+		DisplayName: Porcupine Stance
+		Tooltip:
+			'''
+			Getting hit fires 12 bone bolts in every direction, dealing ({0} + 120% of your defense) damage each, inflicting 1 Bleed (CD: 1s)
+			While standing still: +30% Thorns
+			'''
+	}
+
+	ReflexGuard: {
+		DisplayName: Reflex Guard
+		Tooltip: Blocks a hit completely and strikes the attacker or the nearest enemy for ({0} + 375% of your defense) damage (CD: 20s, shared by everything that blocks)
+	}
+
+	BloodlettingArmor: {
+		DisplayName: Bloodletting Armor
+		Tooltip:
+			'''
+			Getting hit inflicts 4 Bleed on every enemy within 12 tiles (CD: 2s)
+			Afflicted enemies deal x0.94 contact damage to you
+			'''
+	}
+
+	VengeanceEngine: {
+		DisplayName: Vengeance Engine
+		Tooltip: Getting hit gives you +15% damage and +20% Thorns for 5s
+	}
+
+	LivingFortress: {
+		DisplayName: Living Fortress
+		Tooltip:
+			'''
+			+5 max life for every 10 defense you have
+			+5 defense
+			'''
+	}
+
+	MagnetizedPlate: {
+		DisplayName: Magnetized Plate
+		Tooltip: While 5 or more enemies are within 25 tiles, every 5s, drags non-boss enemies within 26 tiles to you and gives you +8 defense for 3s
+	}
+
+	Arrowproof: {
+		DisplayName: Arrowproof
+		Tooltip:
+			'''
+			x0.85 projectile damage taken
+			Getting hit leaves a dome of 7 tiles for 2s that destroys enemy projectiles (CD: 9s)
+			'''
+	}
+
+	BloodPrice: {
+		DisplayName: Blood Price
+		Tooltip:
+			'''
+			+1.5% damage for every 10% of life you are missing
+			Killing an enemy heals 4 life
+			'''
+	}
+
+	AvatarOfSpite: {
+		DisplayName: Avatar of Spite
+		Tooltip:
+			'''
+			+5% Thorns for every 10 defense you have
+			Getting hit bursts into 8 fire rays 18 tiles long, dealing ({0} + 150% of your defense) damage each (CD: 1.5s)
+			'''
+	}
+
+	ImmovableObject: {
+		DisplayName: Immovable Object
+		Tooltip:
+			'''
+			+8 defense
+			Immune to knockback
+			A single hit can't take more than 35% of your max life
+			'''
+	}
+
+	LastOneStanding: {
+		DisplayName: Last One Standing
+		Tooltip: Survives a killing blow with 40% life and releases a light blast around you, dealing ({0} + 450% of your defense) damage within 20 tiles (CD: 180s, shared by everything that does this)
+	}
+
+	ColossalVitality: {
+		DisplayName: Colossal Vitality
+		Tooltip:
+			'''
+			+80 max life
+			+1 defense for every 100 max life you have
+			'''
+	}
+
+	WrathOfTheAnvil: {
+		DisplayName: Wrath of the Anvil
+		Tooltip:
+			'''
+			+1.2% damage for every 10 defense you have
+			Every 5th weapon hit releases a steel blast around you, dealing ({0} + 225% of your defense) damage within 10 tiles
+			'''
+	}
+
+	HaloOfNails: {
+		DisplayName: Halo of Nails
+		Tooltip:
+			'''
+			+20% Thorns
+			4 steel orbs circle you at 7 tiles, dealing ({0} + 150% of your defense) damage, inflicting 2 Bleed
+			'''
+	}
+
+	UnbrokenVow: {
+		DisplayName: Unbroken Vow
+		Tooltip:
+			'''
+			+100 Barrier
+			Getting hit refills your Barrier and releases a light blast around you, dealing ({0} + 210% of your defense) damage within 12 tiles (CD: 9s)
+			'''
+	}
+
+	WorldShell: {
+		DisplayName: World Shell
+		Tooltip:
+			'''
+			+12 defense
+			+5% damage reduction
+			'''
+	}
+
+	RestlessArsenal: {
+		DisplayName: Restless Arsenal
+		Tooltip: Every 1.6s, fires 2 homing steel bolts at the nearest enemies, dealing {0} damage each
+	}
+
+	QuickClockwork: {
+		DisplayName: Quick Clockwork
+		Tooltip: +12% Tempo
+	}
+
+	HeavyOrbit: {
+		DisplayName: Heavy Orbit
+		Tooltip: 2 sand orbs circle you at 6 tiles, dealing {0} damage
+	}
+
+	Overcharge: {
+		DisplayName: Overcharge
+		Tooltip: +12% Might
+	}
+
+	WideAwake: {
+		DisplayName: Wide Awake
+		Tooltip: +20% Reach
+	}
+
+	TrailOfSparks: {
+		DisplayName: Trail of Sparks
+		Tooltip: Every 12 tiles you move, drops 1 lightning beam from the sky on random enemies, dealing {0} damage
+	}
+
+	PocketVolcano: {
+		DisplayName: Pocket Volcano
+		Tooltip: Every 2.4s, releases a fire blast around you, dealing {0} damage within 7 tiles, inflicting 1 Burn
+	}
+
+	LazyGenius: {
+		DisplayName: Lazy Genius
+		Tooltip: While you haven't attacked for 1s: +20% Might, +10% Tempo
+	}
+
+	ConstellationWeaver: {
+		DisplayName: Constellation Weaver
+		Tooltip: Every 2s, bursts into 6 star rays 16 tiles long, dealing {0} damage each
+	}
+
+	FamiliarSpirits: {
+		DisplayName: Familiar Spirits
+		Tooltip: Every 4s, summons 3 moon spirits that hunt for 4s, dealing {0} damage
+	}
+
+	OneMoreBolt: {
+		DisplayName: One More Bolt
+		Tooltip: +1 Amount
+	}
+
+	ThunderClock: {
+		DisplayName: Thunder Clock
+		Tooltip: Every 1.8s, sends a lightning beam through up to 5 enemies, dealing {0} damage each
+	}
+
+	SentryProtocol: {
+		DisplayName: Sentry Protocol
+		Tooltip:
+			'''
+			Every 9s, places a brass turret that fires bolts every 0.75s for 7s, dealing {0} damage
+			Every 9s, places a lightning rod that calls down lightning every 0.75s for 7s, dealing {1} damage
+			'''
+	}
+
+	RollingSaws: {
+		DisplayName: Rolling Saws
+		Tooltip: Every 2.2s, fires 2 rolling steel bolts at the nearest enemies, dealing {0} damage each, inflicting 1 Bleed
+	}
+
+	KillingRhythm: {
+		DisplayName: Killing Rhythm
+		Tooltip: Killing an enemy gives you +20% Tempo and +10% Might for 5s
+	}
+
+	RainOfPetals: {
+		DisplayName: Rain of Petals
+		Tooltip: Every 1.4s, fires 6 petal bolts in every direction, dealing {0} damage each
+	}
+
+	WanderingMines: {
+		DisplayName: Wandering Mines
+		Tooltip: Every 15 tiles you move, drops a fire mine that bursts when an enemy comes near, dealing {0} damage within 7 tiles, inflicting 2 Burn
+	}
+
+	PerpetualBarrage: {
+		DisplayName: Perpetual Barrage
+		Tooltip: Every 0.8s, fires 3 homing light bolts at the nearest enemies, dealing {0} damage each
+	}
+
+	ManyHanded: {
+		DisplayName: Many-Handed
+		Tooltip:
+			'''
+			+2 Amount
+			+10% Tempo
+			'''
+	}
+
+	EyeOfTheHurricane: {
+		DisplayName: Eye of the Hurricane
+		Tooltip:
+			'''
+			+15% Reach
+			+10% Might
+			Every 3s, sends a water tornado at the nearest enemy that drags enemies along, dealing {0} damage 4 times per second for 3s
+			'''
+	}
+
+	CelestialMechanism: {
+		DisplayName: Celestial Mechanism
+		Tooltip:
+			'''
+			4 star orbs circle you at 8 tiles, dealing {0} damage
+			4 moon orbs circle you at 14 tiles, dealing {1} damage
+			'''
+	}
+
+	FuryWithoutHands: {
+		DisplayName: Fury Without Hands
+		Tooltip:
+			'''
+			While you haven't attacked for 1s: +40% Might, +20% Tempo
+			While you haven't attacked for 1s, every 1.2s, fires 2 homing void bolts at the nearest enemies, dealing {0} damage each
+			'''
+	}
+
+	StarfallProtocol: {
+		DisplayName: Starfall Protocol
+		Tooltip: Every 1.4s, drops 4 star beams from the sky on random enemies, dealing {0} damage each
+	}
+
+	DominoEffect: {
+		DisplayName: Domino Effect
+		Tooltip:
+			'''
+			+12% Might
+			Killing an enemy fires 8 fire bolts in every direction, dealing {0} damage each
+			'''
+	}
+
+	MasterOfPuppets: {
+		DisplayName: Master of Puppets
+		Tooltip:
+			'''
+			+20% Tempo
+			Every 8s, places an ink drone that follows you and fires bolts every 0.75s for 8s, dealing {0} damage
+			'''
+	}
+
+	OpenWounds: {
+		DisplayName: Open Wounds
+		Tooltip: Your weapon hits have a 30% chance to inflict 2 Bleed
+	}
+
+	ToxicTouch: {
+		DisplayName: Toxic Touch
+		Tooltip: Your weapon hits have a 30% chance to inflict 2 Toxin
+	}
+
+	Pyromaniac: {
+		DisplayName: Pyromaniac
+		Tooltip: Your weapon hits have a 30% chance to inflict 2 Burn
+	}
+
+	ColdHands: {
+		DisplayName: Cold Hands
+		Tooltip: Your weapon hits have a 30% chance to inflict 2 Frost
+	}
+
+	EvilEye: {
+		DisplayName: Evil Eye
+		Tooltip: Your weapon hits have a 25% chance to inflict 2 Hex
+	}
+
+	SlowBurn: {
+		DisplayName: Slow Burn
+		Tooltip: +30% Lasting
+	}
+
+	StrongDose: {
+		DisplayName: Strong Dose
+		Tooltip: +15% Potency
+	}
+
+	Opportunist: {
+		DisplayName: Opportunist
+		Tooltip: +0.5% weapon damage for each affliction stack on the enemy, up to +12%
+	}
+
+	Contagious: {
+		DisplayName: Contagious
+		Tooltip: Killing an enemy spreads 60% of its afflictions to enemies within 14 tiles
+	}
+
+	PressureCooker: {
+		DisplayName: Pressure Cooker
+		Tooltip: Every 7s, detonates all afflictions within 30 tiles, dealing 100% of their remaining damage at once
+	}
+
+	MiasmicPresence: {
+		DisplayName: Miasmic Presence
+		Tooltip:
+			'''
+			+5% Potency
+			Every 1.8s, inflicts 2 Toxin on every enemy within 10 tiles
+			'''
+	}
+
+	ChemicalRomance: {
+		DisplayName: Chemical Romance
+		Tooltip:
+			'''
+			Every 3s, bursts up to 5 enemies that have both Burn and Toxin, dealing {0} damage within 7 tiles of each
+			Your weapon hits have a 20% chance to inflict 1 Burn and 1 Toxin
+			'''
+	}
+
+	Shatterpoint: {
+		DisplayName: Shatterpoint
+		Tooltip:
+			'''
+			Hitting an enemy with 12 or more affliction stacks bursts the enemy with ice, dealing {0} damage within 8 tiles, inflicting 2 Frost (CD: 3s)
+			Your weapon hits have a 20% chance to inflict 2 Frost
+			'''
+	}
+
+	LiveWire: {
+		DisplayName: Live Wire
+		Tooltip:
+			'''
+			+5% critical strike chance
+			Critical hits inflict 3 Shock (CD: 0.5s)
+			'''
+	}
+
+	WeakeningGrip: {
+		DisplayName: Weakening Grip
+		Tooltip:
+			'''
+			Your weapon hits have a 30% chance to inflict 3 Rot
+			Afflicted enemies deal x0.92 contact damage to you
+			'''
+	}
+
+	FeastOnMisery: {
+		DisplayName: Feast on Misery
+		Tooltip:
+			'''
+			+1 defense for each afflicted enemy within 40 tiles, up to 8 enemies
+			Every 2s, heals 1 life for each afflicted enemy within 28 tiles, up to 6
+			'''
+	}
+
+	Diagnosis: {
+		DisplayName: Diagnosis
+		Tooltip:
+			'''
+			+3.5% weapon damage for each different affliction on the enemy
+			+15% Lasting
+			'''
+	}
+
+	CriticalCondition: {
+		DisplayName: Critical Condition
+		Tooltip: Hitting an enemy with 18 or more affliction stacks spreads 30% of its afflictions to enemies within 12 tiles and detonates its afflictions, dealing 100% of their remaining damage at once (CD: 4s)
+	}
+
+	PatientZero: {
+		DisplayName: Patient Zero
+		Tooltip: Killing an enemy spreads 100% of its afflictions to enemies within 22 tiles and heals 4 life
+	}
+
+	BottomlessMalice: {
+		DisplayName: Bottomless Malice
+		Tooltip:
+			'''
+			+6 to the maximum stacks of every affliction
+			+10% Potency
+			'''
+	}
+
+	FourHumours: {
+		DisplayName: Four Humours
+		Tooltip: Every 3rd weapon hit inflicts 2 Bleed, 2 Burn, 2 Toxin and 2 Frost
+	}
+
+	DoomsdayClock: {
+		DisplayName: Doomsday Clock
+		Tooltip:
+			'''
+			+20% Lasting
+			Every 6s, detonates all afflictions within 50 tiles, dealing 150% of their remaining damage at once
+			'''
+	}
+
+	AuraOfRuin: {
+		DisplayName: Aura of Ruin
+		Tooltip: Every 1.5s, inflicts 2 Bleed and 2 Hex on every enemy within 15 tiles
+	}
+
+	EpidemicScholar: {
+		DisplayName: Epidemic Scholar
+		Tooltip:
+			'''
+			+4% Potency for each afflicted enemy within 40 tiles, up to 10 enemies
+			+1.5% damage for each afflicted enemy within 40 tiles, up to 10 enemies
+			'''
+	}
+
+	Unmaker: {
+		DisplayName: Unmaker
+		Tooltip:
+			'''
+			+30% Potency
+			+0.6% weapon damage for each affliction stack on the enemy, up to +20%
+			'''
+	}
+
+	BristlingGuard: {
+		DisplayName: Bristling Guard
+		Tooltip:
+			'''
+			Fires 12 leaf bolts in every direction, dealing ({0} + 200% of your defense) damage each
+			Gives you +8 defense for 6s
+			'''
+	}
+
+	Stonewall: {
+		DisplayName: Stonewall
+		Tooltip: Gives you +15 defense and -10% movement speed for 7s
+	}
+
+	Goad: {
+		DisplayName: Goad
+		Tooltip:
+			'''
+			Drags non-boss enemies within 30 tiles to you
+			Gives you +8 defense and +30% Thorns for 6s
+			'''
+	}
+
+	ShieldSlam: {
+		DisplayName: Shield Slam
+		Tooltip: Releases a steel blast around you, dealing ({0} + 200% of your defense) damage within 8 tiles and throwing enemies back
+	}
+
+	MendingMoss: {
+		DisplayName: Mending Moss
+		Tooltip:
+			'''
+			Heals 60 life over 8s
+			Gives you +4 defense for 8s
+			'''
+	}
+
+	NettleRug: {
+		DisplayName: Nettle Rug
+		Tooltip: 6 times over 3s, releases a leaf blast around you, dealing ({0} + 200% of your defense) damage within 8 tiles, inflicting 1 Bleed
+	}
+
+	HoldTheLine: {
+		DisplayName: Hold the Line
+		Tooltip: Raises a steel wall on the nearest enemy's side for 8s that destroys enemy projectiles, dealing ({0} + 200% of your defense) damage to what touches it
+	}
+
+	BloodForIron: {
+		DisplayName: Blood for Iron
+		Tooltip:
+			'''
+			Gives you +12 defense and +40% Thorns for 8s
+			Inflicts 3 Bleed on every enemy within 12 tiles
+			'''
+	}
+
+	SwiftRetribution: {
+		DisplayName: Swift Retribution
+		Tooltip: Bursts into 8 light rays 18 tiles long, dealing ({0} + 200% of your defense) damage each
+	}
+
+	BarrierScript: {
+		DisplayName: Barrier Script
+		Tooltip:
+			'''
+			Gives you +80 Barrier for 10s
+			After 0.2s, refills your Barrier
+			'''
+	}
+
+	SeismicStomp: {
+		DisplayName: Seismic Stomp
+		Tooltip: 3 times over 1.5s, releases a sand blast around you, dealing ({0} + 200% of your defense) damage within 12 tiles and throwing enemies back
+	}
+
+	Oathkeeper: {
+		DisplayName: Oathkeeper
+		Tooltip:
+			'''
+			Leaves a dome of 12 tiles for 5s that destroys enemy projectiles
+			Gives you +6 life regeneration per second for 5s
+			'''
+	}
+
+	IronWill: {
+		DisplayName: Iron Will
+		Tooltip:
+			'''
+			Removes one debuff from you
+			Gives you +15% damage reduction for 6s
+			'''
+	}
+
+	HedgeMaze: {
+		DisplayName: Hedge Maze
+		Tooltip:
+			'''
+			Roots non-boss enemies within 20 tiles for 3s
+			Releases a leaf blast around you, dealing ({0} + 200% of your defense) damage within 20 tiles, inflicting 2 Toxin
+			'''
+	}
+
+	TauntingRoar: {
+		DisplayName: Taunting Roar
+		Tooltip:
+			'''
+			Drags non-boss enemies within 40 tiles to you
+			After 0.6s, releases a sound blast around you, dealing (150% of {0} + 300% of your defense) damage within 10 tiles and throwing enemies back
+			'''
+	}
+
+	CrimsonBulwark: {
+		DisplayName: Crimson Bulwark
+		Tooltip:
+			'''
+			Heals 20% of your max life
+			Gives you +60% Thorns for 8s
+			'''
+	}
+
+	FrozenPhalanx: {
+		DisplayName: Frozen Phalanx
+		Tooltip:
+			'''
+			Releases an ice blast around you, dealing ({0} + 200% of your defense) damage within 16 tiles, inflicting 5 Frost
+			Gives you +14 defense for 8s
+			'''
+	}
+
+	AvengingHalo: {
+		DisplayName: Avenging Halo
+		Tooltip: 8 times over 4s, bursts into 6 light rays 14 tiles long, dealing ({0} + 200% of your defense) damage each
+	}
+
+	JuggernautMarch: {
+		DisplayName: Juggernaut March
+		Tooltip:
+			'''
+			Gives you +20 defense and +30% movement speed for 6s
+			Gives you +15% damage for 6s
+			'''
+	}
+
+	MoltenCarapace: {
+		DisplayName: Molten Carapace
+		Tooltip:
+			'''
+			8 times over 6s, releases a fire blast around you, dealing ({0} + 200% of your defense) damage within 9 tiles, inflicting 2 Burn
+			Gives you +10 defense for 6s
+			'''
+	}
+
+	GrandReprisal: {
+		DisplayName: Grand Reprisal
+		Tooltip: Releases a steel blast around you, dealing ({0} + 200% of your defense) damage within 20 tiles, inflicting 5 Bleed and throwing enemies back
+	}
+
+	EarthenColossus: {
+		DisplayName: Earthen Colossus
+		Tooltip:
+			'''
+			Gives you +30 defense and +80% Thorns for 10s
+			5 times over 10s, releases a sand blast around you, dealing ({0} + 200% of your defense) damage within 16 tiles and throwing enemies back
+			'''
+	}
+
+	Unyielding: {
+		DisplayName: Unyielding
+		Tooltip:
+			'''
+			Gives you +35% damage reduction for 6s
+			Heals 25% of your max life
+			'''
+	}
+
+	CrownOfBrambles: {
+		DisplayName: Crown of Brambles
+		Tooltip: 10 times over 6s, fires 14 leaf bolts in every direction, dealing ({0} + 200% of your defense) damage each, inflicting 2 Bleed
+	}
+
+	AegisOfTheAncients: {
+		DisplayName: Aegis of the Ancients
+		Tooltip:
+			'''
+			Leaves a dome of 18 tiles for 8s that destroys enemy projectiles
+			Gives you +200 Barrier for 10s
+			After 0.2s, refills your Barrier
+			'''
+	}
+
+	LooseArrows: {
+		DisplayName: Loose Arrows
+		Tooltip: 5 times over 2s, fires 2 piercing leaf bolts at the nearest enemies, dealing {0} damage each
+	}
+
+	PaperSwarm: {
+		DisplayName: Paper Swarm
+		Tooltip: Fires 8 homing light bolts at the nearest enemies, dealing {0} damage each
+	}
+
+	SpinningTop: {
+		DisplayName: Spinning Top
+		Tooltip: 3 times over 8.7s, surrounds you with 3 steel orbs at 6 tiles, dealing {0} damage
+	}
+
+	PocketDrone: {
+		DisplayName: Pocket Drone
+		Tooltip: Places a brass drone that follows you and fires bolts every 0.75s for 10s, dealing {0} damage
+	}
+
+	FirecrackerString: {
+		DisplayName: Firecracker String
+		Tooltip: 8 times over 2s, fires 1 sticky, exploding fire bolt at the nearest enemies, dealing {0} damage, inflicting 1 Burn
+	}
+
+	PickUpThePace: {
+		DisplayName: Pick Up the Pace
+		Tooltip: Gives you +30% Tempo for 8s
+	}
+
+	Drizzle: {
+		DisplayName: Drizzle
+		Tooltip: 8 times over 3.2s, drops 1 water beam from the sky on random enemies, dealing {0} damage
+	}
+
+	ExtraHelping: {
+		DisplayName: Extra Helping
+		Tooltip: Gives you +2 Amount for 8s
+	}
+
+	BladeCarousel: {
+		DisplayName: Blade Carousel
+		Tooltip: 3 times over 8.7s, surrounds you with 5 steel orbs at 8 tiles, dealing {0} damage and inflicting 1 Bleed
+	}
+
+	WildHunt: {
+		DisplayName: Wild Hunt
+		Tooltip: Summons 5 moon spirits that hunt for 8s, dealing {0} damage
+	}
+
+	LightningLoom: {
+		DisplayName: Lightning Loom
+		Tooltip: 6 times over 3s, sends a lightning beam through up to 5 enemies, dealing {0} damage each
+	}
+
+	Magnify: {
+		DisplayName: Magnify
+		Tooltip: Gives you +50% Reach and +15% Might for 8s
+	}
+
+	MinefieldWaltz: {
+		DisplayName: Minefield Waltz
+		Tooltip: 8 times over 3.2s, drops a fire mine that bursts when an enemy comes near, dealing {0} damage within 6 tiles
+	}
+
+	Pinwheel: {
+		DisplayName: Pinwheel
+		Tooltip: 8 times over 2.4s, fires 5 petal bolts in every direction, dealing {0} damage each
+	}
+
+	TwinCyclones: {
+		DisplayName: Twin Cyclones
+		Tooltip: 2 times over 1.2s, sends a water tornado at the nearest enemy that drags enemies along, dealing {0} damage 4 times per second for 3s
+	}
+
+	Autopilot: {
+		DisplayName: Autopilot
+		Tooltip: Gives you +40% Tempo and +25% Might for 10s
+	}
+
+	MeteorMetronome: {
+		DisplayName: Meteor Metronome
+		Tooltip: 10 times over 6s, drops 2 fire beams from the sky on random enemies, dealing {0} damage each, inflicting 1 Burn
+	}
+
+	PhantomBattery: {
+		DisplayName: Phantom Battery
+		Tooltip:
+			'''
+			Places a moon turret that fires bolts every 0.75s for 10s, dealing {0} damage
+			Places a lightning rod that calls down lightning every 0.75s for 10s, dealing {0} damage
+			Places a light prism that fires beams every 0.75s for 10s, dealing {0} damage
+			'''
+	}
+
+	HundredSwords: {
+		DisplayName: Hundred Swords
+		Tooltip: 20 times over 3s, fires 5 homing steel bolts at the nearest enemies, dealing {0} damage each
+	}
+
+	NovaPulse: {
+		DisplayName: Nova Pulse
+		Tooltip: 6 times over 4.8s, releases a star blast around you, dealing {0} damage within 14 tiles
+	}
+
+	HauntedParade: {
+		DisplayName: Haunted Parade
+		Tooltip: 4 times over 6s, summons 3 ink spirits that hunt for 5s, dealing {0} damage, inflicting 1 Hex
+	}
+
+	HandsOfAHundred: {
+		DisplayName: Hands of a Hundred
+		Tooltip: Gives you +4 Amount and +30% Tempo for 10s
+	}
+
+	FallingHeavens: {
+		DisplayName: Falling Heavens
+		Tooltip: 16 times over 4.8s, drops 4 star beams from the sky on random enemies, dealing {0} damage each
+	}
+
+	WorldEngine: {
+		DisplayName: World Engine
+		Tooltip:
+			'''
+			10 times over 8s, bursts into 10 light rays 26 tiles long, dealing {0} damage each
+			Gives you +30% Might for 8s
+			'''
+	}
+
+	LivingArsenal: {
+		DisplayName: Living Arsenal
+		Tooltip: 16 times over 8s, fires 4 homing steel bolts at the nearest enemies, dealing {0} damage each and sends a lightning beam through up to 4 enemies, dealing {0} damage each
+	}
+
+	Papercuts: {
+		DisplayName: Papercuts
+		Tooltip: Fires 6 piercing light bolts at the nearest enemies, dealing {0} damage each, inflicting 2 Bleed
+	}
+
+	BadMushrooms: {
+		DisplayName: Bad Mushrooms
+		Tooltip: Inflicts 5 Toxin on every enemy within 9 tiles of the cursor
+	}
+
+	HotPotato: {
+		DisplayName: Hot Potato
+		Tooltip: Bursts a fire blast at the cursor, dealing {0} damage within 7 tiles, inflicting 4 Burn
+	}
+
+	ColdSnapDraft: {
+		DisplayName: Cold Snap Draft
+		Tooltip: Inflicts 5 Frost on every enemy within 16 tiles
+	}
+
+	JinxedInk: {
+		DisplayName: Jinxed Ink
+		Tooltip: Inflicts 4 Hex on every enemy within 10 tiles of the cursor
+	}
+
+	LightTheFuse: {
+		DisplayName: Light the Fuse
+		Tooltip: Detonates all afflictions within 35 tiles, dealing 100% of their remaining damage at once
+	}
+
+	RustRain: {
+		DisplayName: Rust Rain
+		Tooltip: 5 times over 2.5s, drops 3 brass beams from the sky on random enemies, dealing {0} damage each, inflicting 2 Rot
+	}
+
+	Steeping: {
+		DisplayName: Steeping
+		Tooltip: Gives you +50% Lasting for 10s
+	}
+
+	BleedTheBeast: {
+		DisplayName: Bleed the Beast
+		Tooltip: Bursts a petal blast at the cursor, dealing {0} damage within 6 tiles, inflicting 6 Bleed
+	}
+
+	CreepingFog: {
+		DisplayName: Creeping Fog
+		Tooltip: 8 times over 6s, inflicts 2 Toxin on every enemy within 14 tiles
+	}
+
+	Hexagram: {
+		DisplayName: Hexagram
+		Tooltip: Bursts into 6 void rays 22 tiles long, dealing {0} damage each, inflicting 4 Hex
+	}
+
+	Overdose: {
+		DisplayName: Overdose
+		Tooltip: Gives you +40% Potency for 8s
+	}
+
+	StaticField: {
+		DisplayName: Static Field
+		Tooltip: 6 times over 4.5s, inflicts 2 Shock on every enemy within 16 tiles
+	}
+
+	BrittleBones: {
+		DisplayName: Brittle Bones
+		Tooltip:
+			'''
+			Bursts a bone blast at the cursor, dealing {0} damage within 10 tiles, inflicting 5 Rot
+			Inflicts 2 Frost on every enemy within 20 tiles
+			'''
+	}
+
+	SteamExplosion: {
+		DisplayName: Steam Explosion
+		Tooltip:
+			'''
+			Inflicts 3 Burn on every enemy within 10 tiles of the cursor
+			Inflicts 3 Frost on every enemy within 10 tiles of the cursor
+			After 0.5s, bursts up to 5 enemies that have both Burn and Frost, dealing {0} damage within 8 tiles of each
+			'''
+	}
+
+	Outbreak: {
+		DisplayName: Outbreak
+		Tooltip:
+			'''
+			Inflicts 5 Toxin on every enemy within 26 tiles
+			Inflicts 3 Rot on every enemy within 26 tiles
+			Gives you +30% Lasting for 10s
+			'''
+	}
+
+	Hemorrhage: {
+		DisplayName: Hemorrhage
+		Tooltip:
+			'''
+			Inflicts 8 Bleed on every enemy within 12 tiles of the cursor
+			After 3s, detonates all afflictions within 40 tiles, dealing 130% of their remaining damage at once
+			'''
+	}
+
+	SevenCurses: {
+		DisplayName: Seven Curses
+		Tooltip: 7 times over 2.8s, fires 3 homing void bolts at the nearest enemies, dealing {0} damage each, inflicting 2 Hex
+	}
+
+	WildfireSeason: {
+		DisplayName: Wildfire Season
+		Tooltip: 6 times over 4.2s, fires 8 fire bolts in every direction, dealing {0} damage each, inflicting 3 Burn
+	}
+
+	LeechPact: {
+		DisplayName: Leech Pact
+		Tooltip:
+			'''
+			Inflicts 5 Bleed on every enemy within 22 tiles
+			8 times over 8s, heals 1 life for each afflicted enemy within 30 tiles, up to 10
+			'''
+	}
+
+	CriticalMass: {
+		DisplayName: Critical Mass
+		Tooltip:
+			'''
+			Gives you +8 to the maximum stacks of every affliction and +20% Potency for 8s
+			After 8s, detonates all afflictions within 50 tiles, dealing 150% of their remaining damage at once
+			'''
+	}
+
+	BlackPlague: {
+		DisplayName: Black Plague
+		Tooltip: 10 times over 8s, inflicts 3 Toxin and 2 Hex on every enemy within 22 tiles
+	}
+
+	ChainExtinction: {
+		DisplayName: Chain Extinction
+		Tooltip:
+			'''
+			4 times over 8s, inflicts 4 Burn and 4 Shock on every enemy within 30 tiles
+			After 8.5s, detonates all afflictions within 60 tiles, dealing 200% of their remaining damage at once
+			'''
+	}
+
+	TheFourRiders: {
+		DisplayName: The Four Riders
+		Tooltip:
+			'''
+			4 times over 3.2s, fires 16 bone bolts in every direction, dealing {0} damage each, inflicting 3 Bleed
+			Inflicts 5 Toxin on every enemy within 30 tiles
+			Inflicts 5 Rot on every enemy within 30 tiles
+			Inflicts 5 Hex on every enemy within 30 tiles
+			'''
+	}
+
+	TerminalDiagnosis: {
+		DisplayName: Terminal Diagnosis
+		Tooltip: Gives you +80% Potency and +50% Lasting and +5 to the maximum stacks of every affliction for 10s
+	}
 }
 
 NPCs: {
@@ -16346,6 +21304,572 @@ Buffs: {
 		DisplayName: Spent Ember
 		Description: The Pendant of the Undying can't save you again yet
 	}
+
+	BarkmailTonicBuff: {
+		DisplayName: Barkmail Tonic
+		Description:
+			'''
+			+5 defense
+			Getting hit strikes the attacker or the nearest enemy for (5 + 120% of your defense) damage
+			'''
+	}
+
+	CactusBrewBuff: {
+		DisplayName: Cactus Brew
+		Description: +25% Thorns
+	}
+
+	ShepherdsMilkBuff: {
+		DisplayName: Shepherd's Milk
+		Description:
+			'''
+			+20 max life
+			Heals back 12% of the damage you take from hits over 6s
+			'''
+	}
+
+	GravelGruelBuff: {
+		DisplayName: Gravel Gruel
+		Description: While standing still: +8 defense, +1 life regeneration per second
+	}
+
+	BravadoAleBuff: {
+		DisplayName: Bravado Ale
+		Description:
+			'''
+			+1 defense for each enemy within 25 tiles, up to 8 enemies
+			+2% Thorns for each enemy within 25 tiles, up to 8 enemies
+			'''
+	}
+
+	QuillbackTonicBuff: {
+		DisplayName: Quillback Tonic
+		Description: Getting hit fires 8 bone bolts in every direction, dealing (9 + 105% of your defense) damage each (CD: 1s)
+	}
+
+	MoltenSkinDraughtBuff: {
+		DisplayName: Molten Skin Draught
+		Description:
+			'''
+			+4 defense
+			Getting hit releases a fire blast around you, dealing (12 + 135% of your defense) damage within 7 tiles, inflicting 2 Burn (CD: 1.5s)
+			'''
+	}
+
+	MarrowBrothBuff: {
+		DisplayName: Marrow Broth
+		Description:
+			'''
+			+3 defense
+			+1.5 life regeneration per second
+			Afflicted enemies deal x0.95 contact damage to you
+			'''
+	}
+
+	BullsBloodBuff: {
+		DisplayName: Bull's Blood
+		Description:
+			'''
+			Immune to knockback
+			Getting hit gives you +20% movement speed and +8% damage for 4s
+			'''
+	}
+
+	ShieldwallMeadBuff: {
+		DisplayName: Shieldwall Mead
+		Description:
+			'''
+			+40 Barrier
+			Getting hit refills your Barrier (CD: 9s)
+			'''
+	}
+
+	PrismskinElixirBuff: {
+		DisplayName: Prismskin Elixir
+		Description:
+			'''
+			x0.88 projectile damage taken
+			Getting hit bursts into 6 light rays 14 tiles long, dealing (18 + 105% of your defense) damage each (CD: 1.5s)
+			'''
+	}
+
+	MartyrsWineBuff: {
+		DisplayName: Martyr's Wine
+		Description:
+			'''
+			+1.5 defense for every 10% of life you are missing
+			+1% damage for every 10% of life you are missing
+			'''
+	}
+
+	GrudgeJuiceBuff: {
+		DisplayName: Grudge Juice
+		Description:
+			'''
+			+40% Thorns
+			+3 defense
+			'''
+	}
+
+	RimeguardElixirBuff: {
+		DisplayName: Rimeguard Elixir
+		Description:
+			'''
+			+5 defense
+			Getting hit releases an ice blast around you, dealing (20 + 120% of your defense) damage within 10 tiles, inflicting 3 Frost (CD: 2s)
+			'''
+	}
+
+	SecondBreathTonicBuff: {
+		DisplayName: Second Breath Tonic
+		Description:
+			'''
+			Heals back 25% of the damage you take from hits over 5s
+			Healing potions heal 12% more
+			'''
+	}
+
+	HoplitesRationFlaskBuff: {
+		DisplayName: Hoplite's Ration Flask
+		Description:
+			'''
+			+0.8% damage for every 10 defense you have
+			Every 5th weapon hit gives you +8 defense for 4s
+			'''
+	}
+
+	TitansSweatBuff: {
+		DisplayName: Titan's Sweat
+		Description:
+			'''
+			+8 defense
+			A single hit can't take more than 45% of your max life
+			[-] -5% movement speed
+			'''
+	}
+
+	GhostplateElixirBuff: {
+		DisplayName: Ghostplate Elixir
+		Description:
+			'''
+			+80 Barrier
+			x0.94 contact damage taken
+			'''
+	}
+
+	RosethornCordialBuff: {
+		DisplayName: Rosethorn Cordial
+		Description: Getting hit strikes the attacker or the nearest enemy for (67 + 225% of your defense) damage, inflicting 3 Bleed and heals 4 life (CD: 1s)
+	}
+
+	JuggernautFuelBuff: {
+		DisplayName: Juggernaut Fuel
+		Description:
+			'''
+			While moving fast: +8 defense
+			Every 20 tiles you move, releases a steel blast around you, dealing (40 + 135% of your defense) damage within 9 tiles
+			'''
+	}
+
+	TidewallElixirBuff: {
+		DisplayName: Tidewall Elixir
+		Description: For every 20% of your max life lost to hits, releases a water blast around you, dealing (81 + 270% of your defense) damage within 16 tiles and throwing enemies back and heals 4% of your max life
+	}
+
+	SunguardAmbrosiaBuff: {
+		DisplayName: Sunguard Ambrosia
+		Description:
+			'''
+			+12 defense
+			Getting hit bursts into 8 fire rays 20 tiles long, dealing (85 + 150% of your defense) damage each, inflicting 3 Burn (CD: 1.5s)
+			'''
+	}
+
+	MilkOfTheWorldTurtleBuff: {
+		DisplayName: Milk of the World Turtle
+		Description:
+			'''
+			+60 max life
+			+2 life regeneration per second
+			+4% Thorns for every 100 max life you have
+			'''
+	}
+
+	GravityWellTonicBuff: {
+		DisplayName: Gravity Well Tonic
+		Description:
+			'''
+			+6 defense
+			While 5 or more enemies are within 25 tiles, every 4s, drags non-boss enemies within 28 tiles to you and releases a void blast around you, dealing (102 + 180% of your defense) damage within 8 tiles
+			'''
+	}
+
+	ImmortalsHangoverBuff: {
+		DisplayName: Immortal's Hangover
+		Description:
+			'''
+			+1.2% damage reduction for every 10% of life you are missing
+			Survives a killing blow with 35% life (CD: 180s, shared by everything that does this)
+			'''
+	}
+
+	FireflySyrupBuff: {
+		DisplayName: Firefly Syrup
+		Description: +12% Might
+	}
+
+	JitterbeanTeaBuff: {
+		DisplayName: Jitterbean Tea
+		Description: +12% Tempo
+	}
+
+	WideningWaterBuff: {
+		DisplayName: Widening Water
+		Description: +18% Reach
+	}
+
+	PebbleSodaBuff: {
+		DisplayName: Pebble Soda
+		Description: Every 1.6s, fires 1 bouncing sand bolt at the nearest enemies, dealing 12 damage
+	}
+
+	SparklingCiderOfSparksBuff: {
+		DisplayName: Sparkling Cider of Sparks
+		Description: Every 2.4s, sends a lightning beam through up to 3 enemies, dealing 9 damage each
+	}
+
+	SwarmHoneyBuff: {
+		DisplayName: Swarm Honey
+		Description: Every 4s, summons 2 brass spirits that hunt for 4s, dealing 14 damage
+	}
+
+	KindlingLiqueurBuff: {
+		DisplayName: Kindling Liqueur
+		Description: Every 1.5s, releases a fire blast around you, dealing 14 damage within 6 tiles, inflicting 1 Burn
+	}
+
+	OrbitJuiceBuff: {
+		DisplayName: Orbit Juice
+		Description: 3 star orbs circle you at 6 tiles, dealing 15 damage
+	}
+
+	LoafersLagerBuff: {
+		DisplayName: Loafer's Lager
+		Description: While you haven't attacked for 1s: +30% Might
+	}
+
+	RunnersNitroBuff: {
+		DisplayName: Runner's Nitro
+		Description:
+			'''
+			+8% movement speed
+			Every 12 tiles you move, fires 2 piercing steel bolts at the nearest enemies, dealing 19 damage each
+			'''
+	}
+
+	DoubleVisionAbsintheBuff: {
+		DisplayName: Double Vision Absinthe
+		Description: +1 Amount
+	}
+
+	PrismaticPunchBuff: {
+		DisplayName: Prismatic Punch
+		Description: Every 2s, bursts into 6 light rays 14 tiles long, dealing 31 damage each
+	}
+
+	BottledTempestBuff: {
+		DisplayName: Bottled Tempest
+		Description:
+			'''
+			+8% Tempo
+			Every 4s, sends a water tornado at the nearest enemy that drags enemies along, dealing 28 damage 4 times per second for 3s
+			'''
+	}
+
+	KnifeThrowersSchnappsBuff: {
+		DisplayName: Knife Thrower's Schnapps
+		Description: Every 1s, fires 2 piercing steel bolts at the nearest enemies, dealing 28 damage each
+	}
+
+	MoonshineOfTheDeadBuff: {
+		DisplayName: Moonshine of the Dead
+		Description:
+			'''
+			Killing an enemy summons 1 moon spirit that hunts for 4s, dealing 31 damage
+			At night: +15% Might
+			'''
+	}
+
+	BlossomCordialBuff: {
+		DisplayName: Blossom Cordial
+		Description:
+			'''
+			+6% Might
+			Every 2.2s, fires 8 petal bolts in every direction, dealing 28 damage each
+			'''
+	}
+
+	PerpetualMotionOilBuff: {
+		DisplayName: Perpetual Motion Oil
+		Description:
+			'''
+			+25% Tempo
+			While moving fast: +10% Tempo
+			'''
+	}
+
+	GiantsMeasureBuff: {
+		DisplayName: Giant's Measure
+		Description:
+			'''
+			+25% Reach
+			+12% Might
+			'''
+	}
+
+	ThunderheadTonicBuff: {
+		DisplayName: Thunderhead Tonic
+		Description: Every 1.5s, drops 3 lightning beams from the sky on random enemies, dealing 54 damage each, inflicting 1 Shock
+	}
+
+	DynamoFluidBuff: {
+		DisplayName: Dynamo Fluid
+		Description: While moving fast: +15% Might, +15% Tempo
+	}
+
+	PhantomOrchestraWineBuff: {
+		DisplayName: Phantom Orchestra Wine
+		Description:
+			'''
+			Every 3s, releases a sound blast around you, dealing 81 damage within 15 tiles
+			Every 10th weapon hit fires 12 sound bolts in every direction, dealing 62 damage each
+			'''
+	}
+
+	NectarOfManyHandsBuff: {
+		DisplayName: Nectar of Many Hands
+		Description:
+			'''
+			+2 Amount
+			+10% Reach
+			'''
+	}
+
+	LiquidStarlightBuff: {
+		DisplayName: Liquid Starlight
+		Description:
+			'''
+			+15% Might
+			Every 1s, drops 2 star beams from the sky on random enemies, dealing 118 damage each
+			'''
+	}
+
+	EssenceOfAutumnBladesBuff: {
+		DisplayName: Essence of Autumn Blades
+		Description:
+			'''
+			+15% Reach
+			5 steel orbs circle you at 9 tiles, dealing 102 damage, inflicting 1 Bleed
+			'''
+	}
+
+	QuasarEspressoBuff: {
+		DisplayName: Quasar Espresso
+		Description:
+			'''
+			+30% Tempo
+			+10% Might
+			'''
+	}
+
+	BarbersRinseBuff: {
+		DisplayName: Barber's Rinse
+		Description: Your weapon hits have a 25% chance to inflict 2 Bleed
+	}
+
+	ToadstoolTeaBuff: {
+		DisplayName: Toadstool Tea
+		Description: Your weapon hits have a 25% chance to inflict 2 Toxin
+	}
+
+	ChiliVinegarBuff: {
+		DisplayName: Chili Vinegar
+		Description: Your weapon hits have a 25% chance to inflict 2 Burn
+	}
+
+	SlushBuff: {
+		DisplayName: Slush
+		Description: Your weapon hits have a 25% chance to inflict 2 Frost
+	}
+
+	BittersOfSpiteBuff: {
+		DisplayName: Bitters of Spite
+		Description: +15% Potency
+	}
+
+	JinxJuiceBuff: {
+		DisplayName: Jinx Juice
+		Description: Your weapon hits have a 30% chance to inflict 2 Hex
+	}
+
+	EelBrothBuff: {
+		DisplayName: Eel Broth
+		Description: Your weapon hits have a 30% chance to inflict 2 Shock
+	}
+
+	CorpseReviverBuff: {
+		DisplayName: Corpse Reviver
+		Description:
+			'''
+			Your weapon hits have a 25% chance to inflict 2 Rot
+			Killing an enemy heals 2 life
+			'''
+	}
+
+	SlowFermentBuff: {
+		DisplayName: Slow Ferment
+		Description: +40% Lasting
+	}
+
+	SmogInABottleBuff: {
+		DisplayName: Smog in a Bottle
+		Description: Every 2s, inflicts 2 Toxin on every enemy within 9 tiles
+	}
+
+	ContagionCultureBuff: {
+		DisplayName: Contagion Culture
+		Description: Killing an enemy spreads 60% of its afflictions to enemies within 14 tiles
+	}
+
+	VolatileSolventBuff: {
+		DisplayName: Volatile Solvent
+		Description: Every 7s, detonates all afflictions within 30 tiles, dealing 90% of their remaining damage at once
+	}
+
+	OverflowingHumoursBuff: {
+		DisplayName: Overflowing Humours
+		Description: +4 to the maximum stacks of every affliction
+	}
+
+	LeechTinctureBuff: {
+		DisplayName: Leech Tincture
+		Description: Every 2s, heals 1 life for each afflicted enemy within 26 tiles, up to 6
+	}
+
+	QuicksilverPoisonBuff: {
+		DisplayName: Quicksilver Poison
+		Description:
+			'''
+			+0.6% weapon damage for each affliction stack on the enemy, up to +15%
+			+6% attack speed
+			'''
+	}
+
+	FrostburnToddyBuff: {
+		DisplayName: Frostburn Toddy
+		Description:
+			'''
+			Your weapon hits have a 25% chance to inflict 2 Frost and 2 Burn
+			Every 3s, bursts up to 5 enemies that have both Frost and Burn, dealing 52 damage within 6 tiles of each
+			'''
+	}
+
+	VenomConcentrateBuff: {
+		DisplayName: Venom Concentrate
+		Description:
+			'''
+			Your weapon hits have a 40% chance to inflict 4 Toxin
+			Killing an enemy inflicts 3 Toxin on every enemy within 10 tiles
+			'''
+	}
+
+	CurseExtractBuff: {
+		DisplayName: Curse Extract
+		Description:
+			'''
+			Your weapon hits have a 30% chance to inflict 4 Hex
+			Afflicted enemies deal x0.93 contact damage to you
+			'''
+	}
+
+	PandemicDraughtBuff: {
+		DisplayName: Pandemic Draught
+		Description:
+			'''
+			+10% Lasting
+			Killing an enemy spreads 100% of its afflictions to enemies within 20 tiles
+			'''
+	}
+
+	HemophiliaSerumBuff: {
+		DisplayName: Hemophilia Serum
+		Description:
+			'''
+			Your weapon hits have a 35% chance to inflict 3 Bleed
+			Critical hits inflict 3 Bleed (CD: 0.5s)
+			'''
+	}
+
+	GalvanicFluidBuff: {
+		DisplayName: Galvanic Fluid
+		Description:
+			'''
+			+8% Potency
+			Every 1.5s, inflicts 2 Shock on every enemy within 13 tiles
+			'''
+	}
+
+	CocktailOfSevenIllsBuff: {
+		DisplayName: Cocktail of Seven Ills
+		Description:
+			'''
+			+3% weapon damage for each different affliction on the enemy
+			Every 4th weapon hit inflicts 2 Bleed, 2 Burn, 2 Toxin and 2 Frost
+			'''
+	}
+
+	PlasmaFeverShotBuff: {
+		DisplayName: Plasma Fever Shot
+		Description:
+			'''
+			+15% Potency
+			Your weapon hits have a 40% chance to inflict 4 Burn
+			'''
+	}
+
+	LunarEmbalmingFluidBuff: {
+		DisplayName: Lunar Embalming Fluid
+		Description:
+			'''
+			+25% Potency
+			+25% Lasting
+			'''
+	}
+
+	ChainReactionFlaskBuff: {
+		DisplayName: Chain Reaction Flask
+		Description: Hitting an enemy with 20 or more affliction stacks spreads 40% of its afflictions to enemies within 14 tiles and detonates its afflictions, dealing 80% of their remaining damage at once (CD: 4s)
+	}
+
+	ToolCooldown: {
+		DisplayName: Spent Relic
+		Description: You can't use another held item yet; holding them still works
+	}
+
+	GuardBroken: {
+		DisplayName: Guard Broken
+		Description: Nothing can block another hit for you yet
+	}
+
+	LastStandCooldown: {
+		DisplayName: Borrowed Time
+		Description: Nothing can save you from a killing blow yet
+	}
+
+	Boosted: {
+		DisplayName: Boosted
+		Description: Temporary boosts from your equipment
+	}
 }
 
 Tiles: {
@@ -17656,4 +23180,50 @@ Edge: {
 
 Gear: {
 	UpgradesInto: Upgrades into {0} [i:{1}]
+}
+
+Style: {
+	Tank: Tank
+	LivingWeapon: Living Weapon
+	Debuffer: Debuffer
+	Hint: Hold Left Shift to read what the keywords mean
+	Linger: Keeps working for {0}s after you switch to another item
+	Blocked: Blocked
+	Boost: "{0} {1} ({2}s)"
+	Word.Thorns: Thorns: raises the damage of every Tank effect, and of vanilla thorns
+	Word.Barrier: Barrier: a second bar that takes damage before your life; refills when you haven't been hit for a while
+	Word.Might: Might: raises the damage of every Living Weapon and Debuffer attack
+	Word.Tempo: Tempo: everything that happens "every Xs" happens faster, at most +150%
+	Word.Reach: Reach: raises the size of blasts, rays, orbits and clouds
+	Word.Amount: Amount: more bolts, orbs, beams, jumps, rays and spirits in every attack that has them, at most +6
+	Word.Potency: Potency: raises the damage of afflictions
+	Word.Lasting: Lasting: afflictions last longer
+	Word.Bleed: Bleed: damage per second for each stack (10 at most, 5s), +50% while the enemy moves
+	Word.Burn: Burn: damage per second for each stack (10 at most, 5s); on death, half the stacks jump to enemies within 12 tiles
+	Word.Toxin: Toxin: damage per second for each stack (20 at most, 8s)
+	Word.Frost: Frost: 60% of the usual damage (10 stacks at most, 5s), but each stack slows non-boss enemies by 4%
+	Word.Shock: Shock: damage per second for each stack (10 at most, 5s); half of it also hits another enemy within 14 tiles
+	Word.Rot: Rot: 60% of the usual damage (10 stacks at most, 5s), but each stack takes 2 defense and 1% contact damage
+	Word.Hex: Hex: deals nothing until it runs out (10 stacks at most, 5s), then x1.5 of all its damage at once
+	Stat.Defense: defense
+	Stat.Resist: damage reduction
+	Stat.Thorns: Thorns
+	Stat.Barrier: Barrier
+	Stat.Life: max life
+	Stat.Regen: life regeneration
+	Stat.Might: Might
+	Stat.Tempo: Tempo
+	Stat.Reach: Reach
+	Stat.Amount: Amount
+	Stat.Potency: Potency
+	Stat.Lasting: Lasting
+	Stat.Stacks: maximum stacks
+	Stat.Damage: damage
+	Stat.Crit: critical strike chance
+	Stat.Speed: movement speed
+	Stat.AttackSpeed: attack speed
+	Dose: Each affliction stack deals {0} damage per second to an enemy right now (raised by your damage bonuses and Potency)
+	ThornGrows: Damage is raised by Thorns
+	PowerGrows: Damage is raised by your damage bonuses and Might
+	ResistCap: At most +40% damage reduction from items like this together
 }

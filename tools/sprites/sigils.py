@@ -160,3 +160,31 @@ def sigil(tier, icon, tint):
         d.ellipse([5, 5, 20, 20], fill=shade(f, 1.0)); d.ellipse([7, 7, 18, 18], fill=(34, 30, 48, 255))
     glyph(d, icon, c + (255,), 13, 13)
     return outline(img)
+
+
+def card_image(types, rarity, icon, tint):
+    W, H = 22, 30
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    cols = [TYPE[t] for t in types]
+    # border: split vertically between the card's types
+    for y in range(H):
+        col = cols[min(len(cols) - 1, y * len(cols) // H)]
+        for x in range(W):
+            if (x in (0, W - 1) and 1 <= y <= H - 2) or (y in (0, H - 1) and 1 <= x <= W - 2) or (x in (1, W - 2) and y in (1, H - 2)):
+                img.putpixel((x, y), shade(col, 0.6))
+            elif 1 <= x <= W - 2 and 1 <= y <= H - 2 and (x in (1, W - 2) or y in (1, H - 2)):
+                img.putpixel((x, y), col + (255,))
+    d.rectangle([2, 2, W - 3, H - 3], fill=(38, 32, 48, 255))
+    d.rectangle([3, 3, W - 4, H - 4], fill=(52, 44, 64, 255))
+    # rarity gem
+    g = GEM[rarity]
+    d.rectangle([3, 3, 5, 5], fill=g + (255,))
+    d.point((3, 3), fill=shade(g, 1.3))
+    # corner pips for each type
+    for i, t in enumerate(types):
+        d.rectangle([W - 6 - i * 3, 3, W - 5 - i * 3, 4], fill=TYPE[t] + (255,))
+    glyph(d, icon, TINT[tint] + (255,), W // 2, H // 2 + 1)
+    # bottom flourish
+    d.line([(6, H - 6), (W - 7, H - 6)], fill=shade(cols[-1], 0.9))
+    return img

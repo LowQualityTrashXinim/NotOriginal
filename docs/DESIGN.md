@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.24.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.25.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
@@ -23,11 +23,12 @@ Everything in this world is a copy of something older. The True God made this la
 | Bosses | 21 (Tick & Tock count as one) |
 | Weapons | 292, 73 per class, plus 8 Relic weapons (2 per class) |
 | Armor sets | 12 |
-| Accessories | 375: 139 standalone, 100 in upgrade lines, 50 ore and gem, 37 template combos, 18 build line, 17 glyphs and splitters, 9 alchemy, 5 Aegis |
-| Spell cards | 220, plus 140 accessories that only change spell cards |
-| Empowerments | 110 (50 cost 1 power, 37 cost 2, 23 cost 3) |
+| Accessories | 675: 139 standalone, 200 for the three playstyles, 200 in upgrade lines, 50 ore and gem, 37 template combos, 18 build line, 17 glyphs and splitters, 9 alchemy, 5 Aegis |
+| Spell cards | 295, plus 140 accessories that only change spell cards |
+| Empowerments | 185 (74 cost 1 power, 64 cost 2, 47 cost 3) |
+| Held items | 75 |
 | Runes | 250 (tier 1 to 5: 50 / 50 / 53 / 55 / 42) |
-| Potions | 40 effect potions and 40 combat potions |
+| Potions | 40 effect potions and 115 combat potions |
 | Enemies | 390, 30 of them minibosses |
 | Roguelike Run | 38 depths, one boss each |
 | Living On Edge | harder world option: 1 extra attack for each of 41 bosses, 5 hazards, 7 debuffs |
@@ -72,7 +73,9 @@ Seven of them are needed for a full run (Rootwarden, Burrowmother, Lanternkeeper
 | **Runes** | Etch up to 3 different ones into a weapon by right-clicking; they work while it's held | Crafted only, at the Rune Etcher |
 | **Relic weapons** | Install up to 40 boss trophies into each | Eight shrines in the caverns |
 | **Spell cards** | Reusable, no mana, one shared cooldown | Packets (every boss, 1% from enemies), 30% of world chests, the Copyist |
-| **Upgrade lines** | 25 ore and gem accessories, each with 4 upgrades that keep every earlier effect. The tooltip names the next one. One item per line can be worn | Anvil, then Tinkerer's Workshop, then Ancient Manipulator |
+| **Upgrade lines** | 45 accessories (25 ore and gem, 20 for the playstyles), each with 4 upgrades that keep every earlier effect. The tooltip names the next one. One item per line can be worn | Anvil, then Tinkerer's Workshop or a Hardmode anvil, then Ancient Manipulator |
+| **Playstyles** | Tank, Living Weapon and Debuffer: 600 accessories, held items, potions, Empowerments and cards that raise each other. Hold Left Shift on a tooltip to read its keywords | Crafted, except Empowerments and cards |
+| **Held items** | Hold one for its effect (it lasts 5s after you switch away), use it for its power | Crafted |
 | **Combos** | One accessory with both parts' effects plus its own | Tinkerer's Workshop |
 | **Build lines** | Six lines of three tiers, one item per line: Precision, Steady Hand, Opener, Executioner, Bramble, Phantom | Anvil, then Tinkerer's Workshop |
 | **Glyphs and splitters** | Change how a weapon's shots fly or how many there are; one of each works at a time | Crafted |
@@ -1595,3 +1598,51 @@ A harder world option, picked at world creation next to Roguelike Run (`Common/E
 | Iron Kite Shield | Rampart Kite → Citadel Shield → Bastille Shield → Worldwall | standing still |
 | Tungsten Bulwark | Hardlight Bulwark → Prismatic Bulwark → Sanctum Bulwark → Eternal Bulwark | barrier |
 | Platinum Rondache | Argent Rondache → Mirrored Rondache → Champion's Rondache → Infinite Rondache | counterattacks |
+
+## v0.25.0: three playstyles, 600 items
+
+200 accessories, 20 upgrade lines of 5 (100 accessories), 75 held items, 75 combat potions, 75 Empowerments and 75 spell cards, split evenly between three playstyles. Any of them can be mixed.
+
+- **Tank:** defense, and hits that come back. Tank attacks deal half their tier's base damage plus 150% of your defense for each x1, raised by **Thorns** (which also raises vanilla thorns). Blocks stop a hit completely and share one cooldown (Guard Broken); last stands share another (Borrowed Time).
+- **Living Weapon:** attacks that fire on their own. **Might** raises their damage, **Tempo** how often they happen, **Reach** their size and **Amount** how many bolts, orbs, beams or spirits come out. They don't need a weapon in hand, and some are better if you don't attack.
+- **Debuffer:** seven stacking afflictions that deal damage per second, raised by **Potency** and **Lasting**. The numbers above an enemy are its stacks.
+
+| Affliction | Stacks | Lasts | What it does |
+|---|---|---|---|
+| Bleed | 10 | 5s | +50% damage while the enemy moves |
+| Burn | 10 | 5s | on death, half the stacks jump to enemies within 12 tiles |
+| Toxin | 20 | 8s | the most stacks |
+| Frost | 10 | 5s | 60% damage; each stack slows non-boss enemies by 4% |
+| Shock | 10 | 5s | each second, half its damage also hits another enemy within 14 tiles |
+| Rot | 10 | 5s | 60% damage; each stack takes 2 defense and 1% contact damage |
+| Hex | 10 | 5s | nothing until it runs out, then x1.5 of all its damage at once |
+
+- **Numbers:** base damage by tier is 14 / 28 / 52 / 90 / 170 (Green, Orange, Pink, Lime and Red rarity). One affliction stack deals 15% of the base per second. Empowerments and cards follow the world's progress instead of a tier.
+- **Caps:** +40% damage reduction, +6 Amount and +150% Tempo from all playstyle items together.
+- **Held items** (new type): they work while you hold them and for 5 seconds after you switch away, and using one sets off its power. All of them share one cooldown (Spent Relic).
+- **Kills** made by passive attacks and afflictions count for "Killing an enemy" on playstyle items (not on the v0.24 accessories).
+- **Where from:** accessories, held items and potions are crafted; Empowerments come from Empowerment Orbs and cards from packets, like the others. All of them can also turn up in the Roguelike Run.
+- **Code:** `Common/Utilities/Kit.cs` (triggers, attacks and afflictions every item is built from), `Common/Players/StylePlayer.cs` (stats, timers, boosts), `Common/GlobalNPCs/AfflictionNPC.cs`, `Common/Templates/StyleItems.cs` (base classes), `Common/Templates/IGear.cs` (the hooks, called by `GearPlayer`). Sprites: `tools/sprites/gen22_style.py`.
+
+| Playstyle | Starts with | Upgrades |
+|---|---|---|
+| Tank | Briar Bracer | Briarsteel Bracer → Bramblelord Bracer → Thornheart Bracer → Bracer of the World Bramble |
+| Tank | Oaken Ward | Bonebound Ward → Paladin Ward → Ghostplate Ward → Ward Eternal |
+| Tank | Troll Blood Flask | Hydra Blood Flask → Unicorn Blood Flask → Phoenix Blood Flask → Titan Blood Flask |
+| Tank | Gong of Tin | Gong of Brimstone → Gong of Crystal → Gong of the Jungle Lord → Gong of the Heavens |
+| Tank | Penitent's Cord | Flagellant's Cord → Martyr's Cord → Saint's Cord → Cord of the Last Martyr |
+| Tank | Rampart Boots | Hellforged Rampart Boots → Adamant Rampart Boots → Beetle Rampart Boots → Rampart Boots of the Immovable |
+| Tank | Duelist's Knuckle | Gladiator's Knuckle → Champion's Knuckle → Warlord's Knuckle → Godbreaker Knuckle |
+| Living Weapon | Paper Star | Tin Star → Pixie Star → Hallowed Star → Star of the First Night |
+| Living Weapon | Loose Blade Ring | Orbiting Blade Ring → Dancing Blade Ring → Storming Blade Ring → Ring of the Blade Halo |
+| Living Weapon | Rain Stick | Squall Stick → Monsoon Stick → Typhoon Stick → Stick of the Endless Storm |
+| Living Weapon | Matchstick Doll | Candlewax Doll → Emberheart Doll → Pyre Doll → Doll of the Burning Sun |
+| Living Weapon | Clay Drone Core | Bronze Drone Core → Crystal Drone Core → Prime Drone Core → Martian Mothership Core |
+| Living Weapon | Wisp in a Cage | Wisps in a Cage → Will-o'-Wisp Cage → Poltergeist Cage → Cage of the Wild Hunt |
+| Living Weapon | Beggar's Hourglass | Merchant's Hourglass → Sorcerer's Hourglass → Pharaoh's Hourglass → Hourglass of Eons |
+| Debuffer | Snake Tooth | Viper Tooth → Basilisk Tooth → Wyvern Tooth → Tooth of Jormungandr |
+| Debuffer | Barber's Razor | Butcher's Razor → Surgeon's Razor → Headsman's Razor → Razor of the Red Moon |
+| Debuffer | Pipe of Embers | Pipe of Brimstone → Pipe of Cursed Smoke → Pipe of the Pumpkin Moon → Pipe of Solar Ash |
+| Debuffer | Mourning Locket | Widow's Locket → Banshee's Locket → Locket of the Drowned Bride → Locket of the Unwept |
+| Debuffer | Icicle Pin | Hoarfrost Pin → Glacier Pin → Frost Queen's Pin → Pin of the Long Winter |
+| Debuffer | Quack's Satchel | Herbalist's Satchel → Toxicologist's Satchel → Plaguebearer's Satchel → Satchel of the Final Cure |

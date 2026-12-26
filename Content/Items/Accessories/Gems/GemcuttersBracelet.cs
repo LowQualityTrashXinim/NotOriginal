@@ -20,7 +20,7 @@ namespace NotOriginal.Content.Items.Accessories.Gems
 		protected override int Rarity => ItemRarityID.Blue;
 		protected override int Silver => 40;
 
-		public override void Late(Player p) => p.GetDamage(DamageClass.Generic) += 0.02f * (p.GetModPlayer<GearPlayer>().active.Count - 1);
+		public override void Late(Player p) => p.GetDamage(DamageClass.Generic) += 0.02f * (p.GetModPlayer<GearPlayer>().active.FindAll(g => g is GearAccessory and not StyleAccessory).Count - 1);
 
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient(ItemID.SilverBar, 6).AddIngredient(ItemID.Topaz, 2).AddIngredient(ItemID.Emerald, 2).AddIngredient(ItemID.Ruby, 2).AddTile(TileID.Anvils).Register();

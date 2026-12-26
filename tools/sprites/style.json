@@ -1,0 +1,5502 @@
+[
+{
+"cls": "ThistleBelt",
+"name": "Thistle Belt",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "leaf",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "PebblehideBoots",
+"name": "Pebblehide Boots",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "BoarTuskCollar",
+"name": "Boar Tusk Collar",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "bone",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "MillersStone",
+"name": "Miller's Stone",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "sand",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "CopperBellOfWarning",
+"name": "Copper Bell of Warning",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "BrambleKnot",
+"name": "Bramble Knot",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "leaf",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "SandstoneIdol",
+"name": "Sandstone Idol",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "sand",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "WhettedBuckleBelt",
+"name": "Whetted Buckle Belt",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "TortoiseDoll",
+"name": "Tortoise Doll",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "WatchmansLantern",
+"name": "Watchman's Lantern",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "light",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "RibcagePendant",
+"name": "Ribcage Pendant",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "bone",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "DentedMedallion",
+"name": "Dented Medallion",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "HearthstoneHeart",
+"name": "Hearthstone Heart",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "blood",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "HedgehogMantle",
+"name": "Hedgehog Mantle",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "leaf",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "ObsidianSkullOfSpite",
+"name": "Obsidian Skull of Spite",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "fire",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "BeekeepersMask",
+"name": "Beekeeper's Mask",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "brass",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "BoneGorget",
+"name": "Bone Gorget",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "MeteorCoreBelt",
+"name": "Meteor Core Belt",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "fire",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "DrownedAnchor",
+"name": "Drowned Anchor",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "VengefulEffigy",
+"name": "Vengeful Effigy",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "WardensKey",
+"name": "Warden's Key",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "TendonChain",
+"name": "Tendon Chain",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "TurtleDrum",
+"name": "Turtle Drum",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "music",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "ScarabShell",
+"name": "Scarab Shell",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "sand",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "GrudgeLedger",
+"name": "Grudge Ledger",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "ink",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "HoneyedHeart",
+"name": "Honeyed Heart",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "blood",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "PincushionGlove",
+"name": "Pincushion Glove",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "PorcupinePlate",
+"name": "Porcupine Plate",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "CrystalCarapace",
+"name": "Crystal Carapace",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "light",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "PaladinsOathPendant",
+"name": "Paladin's Oath Pendant",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "MountainKingsBelt",
+"name": "Mountain King's Belt",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "StormwardBell",
+"name": "Stormward Bell",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "elec",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "FrozenRibs",
+"name": "Frozen Ribs",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "ice",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "BloodOathCollar",
+"name": "Blood Oath Collar",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "blood",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "BastionBoots",
+"name": "Bastion Boots",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "MirrorOfReprisal",
+"name": "Mirror of Reprisal",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "light",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "BerserkersSkull",
+"name": "Berserker's Skull",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "HungerIdol",
+"name": "Hunger Idol",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "GravekeepersLantern",
+"name": "Gravekeeper's Lantern",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "lunar",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "IronrootSeed",
+"name": "Ironroot Seed",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "VanguardsHorn",
+"name": "Vanguard's Horn",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "SpikedTortoiseShell",
+"name": "Spiked Tortoise Shell",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "leaf",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "ReliquaryOfSaints",
+"name": "Reliquary of Saints",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "light",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "TempleGuardianMask",
+"name": "Temple Guardian Mask",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "fire",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "ChlorophyteHeartvineKnot",
+"name": "Chlorophyte Heartvine Knot",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "leaf",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "SpectralBulwarkPin",
+"name": "Spectral Bulwark Pin",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "lunar",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "DreadnoughtGear",
+"name": "Dreadnought Gear",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "WarlordsStandardBadge",
+"name": "Warlord's Standard Badge",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "PumpkingsGrinMask",
+"name": "Pumpking's Grin Mask",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "fire",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "LeviathanScute",
+"name": "Leviathan Scute",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "water",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "CogOfTheUndefeated",
+"name": "Cog of the Undefeated",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "GolemsFist",
+"name": "Golem's Fist",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "fire",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "WeepingAngelDoll",
+"name": "Weeping Angel Doll",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "BloodiedBannerSash",
+"name": "Bloodied Banner Sash",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "blood",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "HeartOfTheWorldTurtle",
+"name": "Heart of the World Turtle",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "blood",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "SolarReprisalPendant",
+"name": "Solar Reprisal Pendant",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "fire",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "EventHorizonBelt",
+"name": "Event Horizon Belt",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "void",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "MantleOfAThousandScars",
+"name": "Mantle of a Thousand Scars",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "steel",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "StardustBastionKey",
+"name": "Stardust Bastion Key",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "star",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "LunaticsMirror",
+"name": "Lunatic's Mirror",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "elec",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "AegisOfFinalDawn",
+"name": "Aegis of Final Dawn",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "light",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "NebulaPenanceSkull",
+"name": "Nebula Penance Skull",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "petal",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "VortexRetortBell",
+"name": "Vortex Retort Bell",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "elec",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "ColossusTreads",
+"name": "Colossus Treads",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "sand",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "UndyingColossusHeart",
+"name": "Undying Colossus Heart",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "petal",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "ThroneOfThornsCrown",
+"name": "Throne of Thorns Crown",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "leaf",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "MoonlordsGrudgeEye",
+"name": "Moonlord's Grudge Eye",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "lunar",
+"folder": "Accessories/Tank"
+},
+{
+"cls": "SparrowFeather",
+"name": "Sparrow Feather",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "steel",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "FlintBox",
+"name": "Flint Box",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "fire",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "HoppingCoin",
+"name": "Hopping Coin",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "brass",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "AntFarmBottle",
+"name": "Ant Farm Bottle",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "sand",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "WhirligigSeed",
+"name": "Whirligig Seed",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "leaf",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "LittleThundercloudBottle",
+"name": "Little Thundercloud Bottle",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "elec",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "SkippingStone",
+"name": "Skipping Stone",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "water",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "JugglersKnivesBelt",
+"name": "Juggler's Knives Belt",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "steel",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "PocketSlingshotPin",
+"name": "Pocket Slingshot Pin",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "bone",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "WindUpMouseKey",
+"name": "Wind-up Mouse Key",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "brass",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "GlowwormLantern",
+"name": "Glowworm Lantern",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "SnappingFlytrapSeed",
+"name": "Snapping Flytrap Seed",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "leaf",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "ApprenticesDiary",
+"name": "Apprentice's Diary",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "CarouselBell",
+"name": "Carousel Bell",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "music",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "FallingStarPin",
+"name": "Falling Star Pin",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "RestlessBoneBracelet",
+"name": "Restless Bone Bracelet",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "bone",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "HornetHive",
+"name": "Hornet Hive",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "brass",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "ImpsMatchbox",
+"name": "Imp's Matchbox",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "fire",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "MinefieldBoots",
+"name": "Minefield Boots",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "fire",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "TwinBowBrooch",
+"name": "Twin Bow Brooch",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "leaf",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "PhantomWhipBelt",
+"name": "Phantom Whip Belt",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "void",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "RestlessCompass",
+"name": "Restless Compass",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "TickingMetronome",
+"name": "Ticking Metronome",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "MagnifyingEye",
+"name": "Magnifying Eye",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "EmberCog",
+"name": "Ember Cog",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "fire",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "BlizzardGlobe",
+"name": "Blizzard Globe",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "ice",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "LazySwordsmansGlove",
+"name": "Lazy Swordsman's Glove",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "steel",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "SecondShadowCloak",
+"name": "Second Shadow Cloak",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "ink",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "OrreryOrb",
+"name": "Orrery Orb",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "ClockworkHummingbirdFeather",
+"name": "Clockwork Hummingbird Feather",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "brass",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "PrismSeed",
+"name": "Prism Seed",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "light",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "StormJar",
+"name": "Storm Jar",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "elec",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "DjinnLamp",
+"name": "Djinn Lamp",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "sand",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "FractalSnowflake",
+"name": "Fractal Snowflake",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "ice",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "EverburningCandle",
+"name": "Everburning Candle",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "fire",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "DancingSkull",
+"name": "Dancing Skull",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "bone",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "CherryBlossomFan",
+"name": "Cherry Blossom Fan",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "petal",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "MarksmansGhostEye",
+"name": "Marksman's Ghost Eye",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "lunar",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "ConductorsBatonPin",
+"name": "Conductor's Baton Pin",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "music",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "HarvestMoonHorn",
+"name": "Harvest Moon Horn",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "lunar",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "TrapmastersCoffer",
+"name": "Trapmaster's Coffer",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "brass",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "ArmoryOfTheAbsentKing",
+"name": "Armory of the Absent King",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "steel",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "CathedralCarillonBell",
+"name": "Cathedral Carillon Bell",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "music",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "PlanterasCradleSeed",
+"name": "Plantera's Cradle Seed",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "leaf",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "SolarSailCape",
+"name": "Solar Sail Cape",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "fire",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "GhostlightProcessionLantern",
+"name": "Ghostlight Procession Lantern",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "lunar",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "TeslaHeart",
+"name": "Tesla Heart",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "elec",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "PerpetualGear",
+"name": "Perpetual Gear",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "KaleidoscopeEye",
+"name": "Kaleidoscope Eye",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "light",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "FrostfireTwinOrbs",
+"name": "Frostfire Twin Orbs",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "fire",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "SiegeEngineCog",
+"name": "Siege Engine Cog",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "elec",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "HurricanePlume",
+"name": "Hurricane Plume",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "water",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "PuppeteersGloves",
+"name": "Puppeteer's Gloves",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "ink",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "SwarmMothersEgg",
+"name": "Swarm Mother's Egg",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "spore",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "GalaxyMobile",
+"name": "Galaxy Mobile",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "BookOfLivingBlades",
+"name": "Book of Living Blades",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "steel",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "SupernovaSeed",
+"name": "Supernova Seed",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "fire",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "CometShowerBottle",
+"name": "Comet Shower Bottle",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "InfiniteHourglass",
+"name": "Infinite Hourglass",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "ConquerorsConstellationCrown",
+"name": "Conqueror's Constellation Crown",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "SingularityMarble",
+"name": "Singularity Marble",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "void",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "StormcallersDrum",
+"name": "Stormcaller's Drum",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "elec",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "ChoirOfTheVoidBell",
+"name": "Choir of the Void Bell",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "void",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "WanderingArmoryBelt",
+"name": "Wandering Armory Belt",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "steel",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "EyeOfTheLivingStorm",
+"name": "Eye of the Living Storm",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "IdleKingsScepterCharm",
+"name": "Idle King's Scepter Charm",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "light",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "VampireHuntersMedallion",
+"name": "Vampire Hunter's Medallion",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "Accessories/LivingWeapon"
+},
+{
+"cls": "RustyNeedle",
+"name": "Rusty Needle",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "blood",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "NettlePouch",
+"name": "Nettle Pouch",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "leaf",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "SmolderingCoal",
+"name": "Smoldering Coal",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "fire",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "ChilblainMitts",
+"name": "Chilblain Mitts",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "ice",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "StaticSockDoll",
+"name": "Static Sock Doll",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "elec",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "MoldyTooth",
+"name": "Moldy Tooth",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "brass",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "HexDoll",
+"name": "Hex Doll",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "RatTailKnot",
+"name": "Rat Tail Knot",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "leaf",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "LeakyVial",
+"name": "Leaky Vial",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "leaf",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "ApothecarysRing",
+"name": "Apothecary's Ring",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "StoppedPocketWatch",
+"name": "Stopped Pocket Watch",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "LeechJar",
+"name": "Leech Jar",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "blood",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "PoxMask",
+"name": "Pox Mask",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "brass",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "SerratedRing",
+"name": "Serrated Ring",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "steel",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "WidowsFang",
+"name": "Widow's Fang",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "leaf",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "CinderLantern",
+"name": "Cinder Lantern",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "fire",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "DeepWinterVial",
+"name": "Deep Winter Vial",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "ice",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "LivewireBracelet",
+"name": "Livewire Bracelet",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "elec",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "GraverotCandle",
+"name": "Graverot Candle",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "spore",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "CurseKnot",
+"name": "Curse-knot",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "CarrionFeather",
+"name": "Carrion Feather",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "PlagueDoctorsMask",
+"name": "Plague Doctor's Mask",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "BloodlettersQuill",
+"name": "Bloodletter's Quill",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "blood",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "FeverBell",
+"name": "Fever Bell",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "fire",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "AlchemistsLedger",
+"name": "Alchemist's Ledger",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "WaspComb",
+"name": "Wasp Comb",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "brass",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "TwoHeadedSnakeRing",
+"name": "Two-Headed Snake Ring",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "leaf",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "HemorrhageClaw",
+"name": "Hemorrhage Claw",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "blood",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "CursedFlameCenser",
+"name": "Cursed Flame Censer",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "fire",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "IchorPhial",
+"name": "Ichor Phial",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "brass",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "ConductiveCollar",
+"name": "Conductive Collar",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "elec",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "BrittleCrystalHeart",
+"name": "Brittle Crystal Heart",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "ice",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "WitchsBlackBook",
+"name": "Witch's Black Book",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "DetonatorKey",
+"name": "Detonator Key",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "FesteringSkull",
+"name": "Festering Skull",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "MiasmaCloak",
+"name": "Miasma Cloak",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "leaf",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "SevenPlaguesMedallion",
+"name": "Seven Plagues Medallion",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "SanguineLeechRing",
+"name": "Sanguine Leech Ring",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "blood",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "PermafrostBrooch",
+"name": "Permafrost Brooch",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "ice",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "WildfireSeed",
+"name": "Wildfire Seed",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "fire",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "VenomousHeartroot",
+"name": "Venomous Heartroot",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "leaf",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "ExsanguinatorsGlove",
+"name": "Exsanguinator's Glove",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "blood",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "ArchlichsPhylacteryBox",
+"name": "Archlich's Phylactery Box",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "ChernobogsCandle",
+"name": "Chernobog's Candle",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "fire",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "AbsoluteZeroOrb",
+"name": "Absolute Zero Orb",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "ice",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "IonStormPendant",
+"name": "Ion Storm Pendant",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "elec",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "NecroticLedger",
+"name": "Necrotic Ledger",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "PatientZerosMask",
+"name": "Patient Zero's Mask",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "UnstableIsotopeVial",
+"name": "Unstable Isotope Vial",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "leaf",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "CorrodedCrown",
+"name": "Corroded Crown",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "brass",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "AlchemicalReactorGear",
+"name": "Alchemical Reactor Gear",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "water",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "MarrowDrinkersFang",
+"name": "Marrow Drinker's Fang",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "blood",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "PrismOfMaladies",
+"name": "Prism of Maladies",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "blood",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "EntropyHourglass",
+"name": "Entropy Hourglass",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "BlackDeathLantern",
+"name": "Black Death Lantern",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "leaf",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "StarEatersTooth",
+"name": "Star Eater's Tooth",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "CodexOfEveryCurse",
+"name": "Codex of Every Curse",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "SolarFeverHeart",
+"name": "Solar Fever Heart",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "fire",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "VortexStaticCrown",
+"name": "Vortex Static Crown",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "elec",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "NebulaContagionFlower",
+"name": "Nebula Contagion Flower",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "StardustFrostbiteFang",
+"name": "Stardust Frostbite Fang",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "ice",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "ApocalypseBell",
+"name": "Apocalypse Bell",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "fire",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "HeartFullOfKnives",
+"name": "Heart Full of Knives",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "blood",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "PhilosophersPoisonVial",
+"name": "Philosopher's Poison Vial",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "leaf",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "ReapersTallyRing",
+"name": "Reaper's Tally Ring",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "MoonblightEye",
+"name": "Moonblight Eye",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "void",
+"folder": "Accessories/Debuffer"
+},
+{
+"cls": "BriarBracer",
+"name": "Briar Bracer",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "leaf",
+"folder": "Accessories/Lines",
+"root": "Briar Bracer"
+},
+{
+"cls": "BriarsteelBracer",
+"name": "Briarsteel Bracer",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "leaf",
+"folder": "Accessories/Lines",
+"root": "Briar Bracer"
+},
+{
+"cls": "BramblelordBracer",
+"name": "Bramblelord Bracer",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "leaf",
+"folder": "Accessories/Lines",
+"root": "Briar Bracer"
+},
+{
+"cls": "ThornheartBracer",
+"name": "Thornheart Bracer",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "leaf",
+"folder": "Accessories/Lines",
+"root": "Briar Bracer"
+},
+{
+"cls": "BracerOfTheWorldBramble",
+"name": "Bracer of the World Bramble",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "leaf",
+"folder": "Accessories/Lines",
+"root": "Briar Bracer"
+},
+{
+"cls": "OakenWard",
+"name": "Oaken Ward",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Oaken Ward"
+},
+{
+"cls": "BoneboundWard",
+"name": "Bonebound Ward",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Oaken Ward"
+},
+{
+"cls": "PaladinWard",
+"name": "Paladin Ward",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "light",
+"folder": "Accessories/Lines",
+"root": "Oaken Ward"
+},
+{
+"cls": "GhostplateWard",
+"name": "Ghostplate Ward",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "light",
+"folder": "Accessories/Lines",
+"root": "Oaken Ward"
+},
+{
+"cls": "WardEternal",
+"name": "Ward Eternal",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "light",
+"folder": "Accessories/Lines",
+"root": "Oaken Ward"
+},
+{
+"cls": "TrollBloodFlask",
+"name": "Troll Blood Flask",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "blood",
+"folder": "Accessories/Lines",
+"root": "Troll Blood Flask"
+},
+{
+"cls": "HydraBloodFlask",
+"name": "Hydra Blood Flask",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "blood",
+"folder": "Accessories/Lines",
+"root": "Troll Blood Flask"
+},
+{
+"cls": "UnicornBloodFlask",
+"name": "Unicorn Blood Flask",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "blood",
+"folder": "Accessories/Lines",
+"root": "Troll Blood Flask"
+},
+{
+"cls": "PhoenixBloodFlask",
+"name": "Phoenix Blood Flask",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "blood",
+"folder": "Accessories/Lines",
+"root": "Troll Blood Flask"
+},
+{
+"cls": "TitanBloodFlask",
+"name": "Titan Blood Flask",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "blood",
+"folder": "Accessories/Lines",
+"root": "Troll Blood Flask"
+},
+{
+"cls": "GongOfTin",
+"name": "Gong of Tin",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "music",
+"folder": "Accessories/Lines",
+"root": "Gong of Tin"
+},
+{
+"cls": "GongOfBrimstone",
+"name": "Gong of Brimstone",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "fire",
+"folder": "Accessories/Lines",
+"root": "Gong of Tin"
+},
+{
+"cls": "GongOfCrystal",
+"name": "Gong of Crystal",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "light",
+"folder": "Accessories/Lines",
+"root": "Gong of Tin"
+},
+{
+"cls": "GongOfTheJungleLord",
+"name": "Gong of the Jungle Lord",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "spore",
+"folder": "Accessories/Lines",
+"root": "Gong of Tin"
+},
+{
+"cls": "GongOfTheHeavens",
+"name": "Gong of the Heavens",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "star",
+"folder": "Accessories/Lines",
+"root": "Gong of Tin"
+},
+{
+"cls": "PenitentsCord",
+"name": "Penitent's Cord",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Penitent's Cord"
+},
+{
+"cls": "FlagellantsCord",
+"name": "Flagellant's Cord",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "light",
+"folder": "Accessories/Lines",
+"root": "Penitent's Cord"
+},
+{
+"cls": "MartyrsCord",
+"name": "Martyr's Cord",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "light",
+"folder": "Accessories/Lines",
+"root": "Penitent's Cord"
+},
+{
+"cls": "SaintsCord",
+"name": "Saint's Cord",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "light",
+"folder": "Accessories/Lines",
+"root": "Penitent's Cord"
+},
+{
+"cls": "CordOfTheLastMartyr",
+"name": "Cord of the Last Martyr",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "light",
+"folder": "Accessories/Lines",
+"root": "Penitent's Cord"
+},
+{
+"cls": "RampartBoots",
+"name": "Rampart Boots",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Rampart Boots"
+},
+{
+"cls": "HellforgedRampartBoots",
+"name": "Hellforged Rampart Boots",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Rampart Boots"
+},
+{
+"cls": "AdamantRampartBoots",
+"name": "Adamant Rampart Boots",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Rampart Boots"
+},
+{
+"cls": "BeetleRampartBoots",
+"name": "Beetle Rampart Boots",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Rampart Boots"
+},
+{
+"cls": "RampartBootsOfTheImmovable",
+"name": "Rampart Boots of the Immovable",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Rampart Boots"
+},
+{
+"cls": "DuelistsKnuckle",
+"name": "Duelist's Knuckle",
+"kind": "acc",
+"style": "T",
+"tier": 1,
+"theme": "brass",
+"folder": "Accessories/Lines",
+"root": "Duelist's Knuckle"
+},
+{
+"cls": "GladiatorsKnuckle",
+"name": "Gladiator's Knuckle",
+"kind": "acc",
+"style": "T",
+"tier": 2,
+"theme": "brass",
+"folder": "Accessories/Lines",
+"root": "Duelist's Knuckle"
+},
+{
+"cls": "ChampionsKnuckle",
+"name": "Champion's Knuckle",
+"kind": "acc",
+"style": "T",
+"tier": 3,
+"theme": "brass",
+"folder": "Accessories/Lines",
+"root": "Duelist's Knuckle"
+},
+{
+"cls": "WarlordsKnuckle",
+"name": "Warlord's Knuckle",
+"kind": "acc",
+"style": "T",
+"tier": 4,
+"theme": "brass",
+"folder": "Accessories/Lines",
+"root": "Duelist's Knuckle"
+},
+{
+"cls": "GodbreakerKnuckle",
+"name": "Godbreaker Knuckle",
+"kind": "acc",
+"style": "T",
+"tier": 5,
+"theme": "brass",
+"folder": "Accessories/Lines",
+"root": "Duelist's Knuckle"
+},
+{
+"cls": "PaperStar",
+"name": "Paper Star",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "Accessories/Lines",
+"root": "Paper Star"
+},
+{
+"cls": "TinStar",
+"name": "Tin Star",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"folder": "Accessories/Lines",
+"root": "Paper Star"
+},
+{
+"cls": "PixieStar",
+"name": "Pixie Star",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "star",
+"folder": "Accessories/Lines",
+"root": "Paper Star"
+},
+{
+"cls": "HallowedStar",
+"name": "Hallowed Star",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "star",
+"folder": "Accessories/Lines",
+"root": "Paper Star"
+},
+{
+"cls": "StarOfTheFirstNight",
+"name": "Star of the First Night",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "Accessories/Lines",
+"root": "Paper Star"
+},
+{
+"cls": "LooseBladeRing",
+"name": "Loose Blade Ring",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Loose Blade Ring"
+},
+{
+"cls": "OrbitingBladeRing",
+"name": "Orbiting Blade Ring",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Loose Blade Ring"
+},
+{
+"cls": "DancingBladeRing",
+"name": "Dancing Blade Ring",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Loose Blade Ring"
+},
+{
+"cls": "StormingBladeRing",
+"name": "Storming Blade Ring",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Loose Blade Ring"
+},
+{
+"cls": "RingOfTheBladeHalo",
+"name": "Ring of the Blade Halo",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Loose Blade Ring"
+},
+{
+"cls": "RainStick",
+"name": "Rain Stick",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "elec",
+"folder": "Accessories/Lines",
+"root": "Rain Stick"
+},
+{
+"cls": "SquallStick",
+"name": "Squall Stick",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "elec",
+"folder": "Accessories/Lines",
+"root": "Rain Stick"
+},
+{
+"cls": "MonsoonStick",
+"name": "Monsoon Stick",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "elec",
+"folder": "Accessories/Lines",
+"root": "Rain Stick"
+},
+{
+"cls": "TyphoonStick",
+"name": "Typhoon Stick",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "elec",
+"folder": "Accessories/Lines",
+"root": "Rain Stick"
+},
+{
+"cls": "StickOfTheEndlessStorm",
+"name": "Stick of the Endless Storm",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "elec",
+"folder": "Accessories/Lines",
+"root": "Rain Stick"
+},
+{
+"cls": "MatchstickDoll",
+"name": "Matchstick Doll",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "fire",
+"folder": "Accessories/Lines",
+"root": "Matchstick Doll"
+},
+{
+"cls": "CandlewaxDoll",
+"name": "Candlewax Doll",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "fire",
+"folder": "Accessories/Lines",
+"root": "Matchstick Doll"
+},
+{
+"cls": "EmberheartDoll",
+"name": "Emberheart Doll",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "fire",
+"folder": "Accessories/Lines",
+"root": "Matchstick Doll"
+},
+{
+"cls": "PyreDoll",
+"name": "Pyre Doll",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "fire",
+"folder": "Accessories/Lines",
+"root": "Matchstick Doll"
+},
+{
+"cls": "DollOfTheBurningSun",
+"name": "Doll of the Burning Sun",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "fire",
+"folder": "Accessories/Lines",
+"root": "Matchstick Doll"
+},
+{
+"cls": "ClayDroneCore",
+"name": "Clay Drone Core",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "sand",
+"folder": "Accessories/Lines",
+"root": "Clay Drone Core"
+},
+{
+"cls": "BronzeDroneCore",
+"name": "Bronze Drone Core",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "brass",
+"folder": "Accessories/Lines",
+"root": "Clay Drone Core"
+},
+{
+"cls": "CrystalDroneCore",
+"name": "Crystal Drone Core",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "light",
+"folder": "Accessories/Lines",
+"root": "Clay Drone Core"
+},
+{
+"cls": "PrimeDroneCore",
+"name": "Prime Drone Core",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "steel",
+"folder": "Accessories/Lines",
+"root": "Clay Drone Core"
+},
+{
+"cls": "MartianMothershipCore",
+"name": "Martian Mothership Core",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "elec",
+"folder": "Accessories/Lines",
+"root": "Clay Drone Core"
+},
+{
+"cls": "WispInACage",
+"name": "Wisp in a Cage",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "lunar",
+"folder": "Accessories/Lines",
+"root": "Wisp in a Cage"
+},
+{
+"cls": "WispsInACage",
+"name": "Wisps in a Cage",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "lunar",
+"folder": "Accessories/Lines",
+"root": "Wisp in a Cage"
+},
+{
+"cls": "WillOWispCage",
+"name": "Will-o'-Wisp Cage",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "lunar",
+"folder": "Accessories/Lines",
+"root": "Wisp in a Cage"
+},
+{
+"cls": "PoltergeistCage",
+"name": "Poltergeist Cage",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "lunar",
+"folder": "Accessories/Lines",
+"root": "Wisp in a Cage"
+},
+{
+"cls": "CageOfTheWildHunt",
+"name": "Cage of the Wild Hunt",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "lunar",
+"folder": "Accessories/Lines",
+"root": "Wisp in a Cage"
+},
+{
+"cls": "BeggarsHourglass",
+"name": "Beggar's Hourglass",
+"kind": "acc",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "Accessories/Lines",
+"root": "Beggar's Hourglass"
+},
+{
+"cls": "MerchantsHourglass",
+"name": "Merchant's Hourglass",
+"kind": "acc",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"folder": "Accessories/Lines",
+"root": "Beggar's Hourglass"
+},
+{
+"cls": "SorcerersHourglass",
+"name": "Sorcerer's Hourglass",
+"kind": "acc",
+"style": "L",
+"tier": 3,
+"theme": "star",
+"folder": "Accessories/Lines",
+"root": "Beggar's Hourglass"
+},
+{
+"cls": "PharaohsHourglass",
+"name": "Pharaoh's Hourglass",
+"kind": "acc",
+"style": "L",
+"tier": 4,
+"theme": "star",
+"folder": "Accessories/Lines",
+"root": "Beggar's Hourglass"
+},
+{
+"cls": "HourglassOfEons",
+"name": "Hourglass of Eons",
+"kind": "acc",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "Accessories/Lines",
+"root": "Beggar's Hourglass"
+},
+{
+"cls": "SnakeTooth",
+"name": "Snake Tooth",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "leaf",
+"folder": "Accessories/Lines",
+"root": "Snake Tooth"
+},
+{
+"cls": "ViperTooth",
+"name": "Viper Tooth",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "leaf",
+"folder": "Accessories/Lines",
+"root": "Snake Tooth"
+},
+{
+"cls": "BasiliskTooth",
+"name": "Basilisk Tooth",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "leaf",
+"folder": "Accessories/Lines",
+"root": "Snake Tooth"
+},
+{
+"cls": "WyvernTooth",
+"name": "Wyvern Tooth",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "leaf",
+"folder": "Accessories/Lines",
+"root": "Snake Tooth"
+},
+{
+"cls": "ToothOfJormungandr",
+"name": "Tooth of Jormungandr",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "leaf",
+"folder": "Accessories/Lines",
+"root": "Snake Tooth"
+},
+{
+"cls": "BarbersRazor",
+"name": "Barber's Razor",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "blood",
+"folder": "Accessories/Lines",
+"root": "Barber's Razor"
+},
+{
+"cls": "ButchersRazor",
+"name": "Butcher's Razor",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "blood",
+"folder": "Accessories/Lines",
+"root": "Barber's Razor"
+},
+{
+"cls": "SurgeonsRazor",
+"name": "Surgeon's Razor",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "blood",
+"folder": "Accessories/Lines",
+"root": "Barber's Razor"
+},
+{
+"cls": "HeadsmansRazor",
+"name": "Headsman's Razor",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "blood",
+"folder": "Accessories/Lines",
+"root": "Barber's Razor"
+},
+{
+"cls": "RazorOfTheRedMoon",
+"name": "Razor of the Red Moon",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "blood",
+"folder": "Accessories/Lines",
+"root": "Barber's Razor"
+},
+{
+"cls": "PipeOfEmbers",
+"name": "Pipe of Embers",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "fire",
+"folder": "Accessories/Lines",
+"root": "Pipe of Embers"
+},
+{
+"cls": "PipeOfBrimstone",
+"name": "Pipe of Brimstone",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "fire",
+"folder": "Accessories/Lines",
+"root": "Pipe of Embers"
+},
+{
+"cls": "PipeOfCursedSmoke",
+"name": "Pipe of Cursed Smoke",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "fire",
+"folder": "Accessories/Lines",
+"root": "Pipe of Embers"
+},
+{
+"cls": "PipeOfThePumpkinMoon",
+"name": "Pipe of the Pumpkin Moon",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "fire",
+"folder": "Accessories/Lines",
+"root": "Pipe of Embers"
+},
+{
+"cls": "PipeOfSolarAsh",
+"name": "Pipe of Solar Ash",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "fire",
+"folder": "Accessories/Lines",
+"root": "Pipe of Embers"
+},
+{
+"cls": "MourningLocket",
+"name": "Mourning Locket",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"folder": "Accessories/Lines",
+"root": "Mourning Locket"
+},
+{
+"cls": "WidowsLocket",
+"name": "Widow's Locket",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Accessories/Lines",
+"root": "Mourning Locket"
+},
+{
+"cls": "BansheesLocket",
+"name": "Banshee's Locket",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Accessories/Lines",
+"root": "Mourning Locket"
+},
+{
+"cls": "LocketOfTheDrownedBride",
+"name": "Locket of the Drowned Bride",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "void",
+"folder": "Accessories/Lines",
+"root": "Mourning Locket"
+},
+{
+"cls": "LocketOfTheUnwept",
+"name": "Locket of the Unwept",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "void",
+"folder": "Accessories/Lines",
+"root": "Mourning Locket"
+},
+{
+"cls": "IciclePin",
+"name": "Icicle Pin",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "ice",
+"folder": "Accessories/Lines",
+"root": "Icicle Pin"
+},
+{
+"cls": "HoarfrostPin",
+"name": "Hoarfrost Pin",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "ice",
+"folder": "Accessories/Lines",
+"root": "Icicle Pin"
+},
+{
+"cls": "GlacierPin",
+"name": "Glacier Pin",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "ice",
+"folder": "Accessories/Lines",
+"root": "Icicle Pin"
+},
+{
+"cls": "FrostQueensPin",
+"name": "Frost Queen's Pin",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "ice",
+"folder": "Accessories/Lines",
+"root": "Icicle Pin"
+},
+{
+"cls": "PinOfTheLongWinter",
+"name": "Pin of the Long Winter",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "ice",
+"folder": "Accessories/Lines",
+"root": "Icicle Pin"
+},
+{
+"cls": "QuacksSatchel",
+"name": "Quack's Satchel",
+"kind": "acc",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"folder": "Accessories/Lines",
+"root": "Quack's Satchel"
+},
+{
+"cls": "HerbalistsSatchel",
+"name": "Herbalist's Satchel",
+"kind": "acc",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Accessories/Lines",
+"root": "Quack's Satchel"
+},
+{
+"cls": "ToxicologistsSatchel",
+"name": "Toxicologist's Satchel",
+"kind": "acc",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Accessories/Lines",
+"root": "Quack's Satchel"
+},
+{
+"cls": "PlaguebearersSatchel",
+"name": "Plaguebearer's Satchel",
+"kind": "acc",
+"style": "D",
+"tier": 4,
+"theme": "void",
+"folder": "Accessories/Lines",
+"root": "Quack's Satchel"
+},
+{
+"cls": "SatchelOfTheFinalCure",
+"name": "Satchel of the Final Cure",
+"kind": "acc",
+"style": "D",
+"tier": 5,
+"theme": "void",
+"folder": "Accessories/Lines",
+"root": "Quack's Satchel"
+},
+{
+"cls": "StoneTotem",
+"name": "Stone Totem",
+"kind": "tool",
+"style": "T",
+"tier": 1,
+"theme": "sand",
+"folder": "HeldItems"
+},
+{
+"cls": "SparringDummyPost",
+"name": "Sparring Dummy Post",
+"kind": "tool",
+"style": "T",
+"tier": 1,
+"theme": "sand",
+"folder": "HeldItems"
+},
+{
+"cls": "VillageWatchBanner",
+"name": "Village Watch Banner",
+"kind": "tool",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "HedgeLantern",
+"name": "Hedge Lantern",
+"kind": "tool",
+"style": "T",
+"tier": 1,
+"theme": "leaf",
+"folder": "HeldItems"
+},
+{
+"cls": "OldSeaAnchor",
+"name": "Old Sea Anchor",
+"kind": "tool",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "BoneTotem",
+"name": "Bone Totem",
+"kind": "tool",
+"style": "T",
+"tier": 2,
+"theme": "bone",
+"folder": "HeldItems"
+},
+{
+"cls": "HellguardBanner",
+"name": "Hellguard Banner",
+"kind": "tool",
+"style": "T",
+"tier": 2,
+"theme": "fire",
+"folder": "HeldItems"
+},
+{
+"cls": "HoneyCenser",
+"name": "Honey Censer",
+"kind": "tool",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "WarDrumOfTheHorde",
+"name": "War Drum of the Horde",
+"kind": "tool",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "IronMaidenEffigy",
+"name": "Iron Maiden Effigy",
+"kind": "tool",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "CrystalAegisOrb",
+"name": "Crystal Aegis Orb",
+"kind": "tool",
+"style": "T",
+"tier": 3,
+"theme": "light",
+"folder": "HeldItems"
+},
+{
+"cls": "CavalierStandard",
+"name": "Cavalier Standard",
+"kind": "tool",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "FrozenReliquary",
+"name": "Frozen Reliquary",
+"kind": "tool",
+"style": "T",
+"tier": 3,
+"theme": "ice",
+"folder": "HeldItems"
+},
+{
+"cls": "SacrificialChalice",
+"name": "Sacrificial Chalice",
+"kind": "tool",
+"style": "T",
+"tier": 3,
+"theme": "blood",
+"folder": "HeldItems"
+},
+{
+"cls": "MirrorOfTheVainQueen",
+"name": "Mirror of the Vain Queen",
+"kind": "tool",
+"style": "T",
+"tier": 3,
+"theme": "light",
+"folder": "HeldItems"
+},
+{
+"cls": "RootBoundScepter",
+"name": "Root-bound Scepter",
+"kind": "tool",
+"style": "T",
+"tier": 3,
+"theme": "leaf",
+"folder": "HeldItems"
+},
+{
+"cls": "BeetleKingTotem",
+"name": "Beetle King Totem",
+"kind": "tool",
+"style": "T",
+"tier": 4,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "HolyGrail",
+"name": "Holy Grail",
+"kind": "tool",
+"style": "T",
+"tier": 4,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "LihzahrdIdol",
+"name": "Lihzahrd Idol",
+"kind": "tool",
+"style": "T",
+"tier": 4,
+"theme": "fire",
+"folder": "HeldItems"
+},
+{
+"cls": "DungeonPortcullisKey",
+"name": "Dungeon Portcullis Key",
+"kind": "tool",
+"style": "T",
+"tier": 4,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "PumpkinMoonScarecrow",
+"name": "Pumpkin Moon Scarecrow",
+"kind": "tool",
+"style": "T",
+"tier": 4,
+"theme": "fire",
+"folder": "HeldItems"
+},
+{
+"cls": "SolarBastionBanner",
+"name": "Solar Bastion Banner",
+"kind": "tool",
+"style": "T",
+"tier": 5,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "WorldTurtleTotem",
+"name": "World Turtle Totem",
+"kind": "tool",
+"style": "T",
+"tier": 5,
+"theme": "leaf",
+"folder": "HeldItems"
+},
+{
+"cls": "BlackHoleCenser",
+"name": "Black Hole Censer",
+"kind": "tool",
+"style": "T",
+"tier": 5,
+"theme": "void",
+"folder": "HeldItems"
+},
+{
+"cls": "StandardOfTheLastLegion",
+"name": "Standard of the Last Legion",
+"kind": "tool",
+"style": "T",
+"tier": 5,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "ConjurersWand",
+"name": "Conjurer's Wand",
+"kind": "tool",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "HeldItems"
+},
+{
+"cls": "BirdWhistleFlute",
+"name": "Bird Whistle Flute",
+"kind": "tool",
+"style": "L",
+"tier": 1,
+"theme": "petal",
+"folder": "HeldItems"
+},
+{
+"cls": "CampfireTome",
+"name": "Campfire Tome",
+"kind": "tool",
+"style": "L",
+"tier": 1,
+"theme": "fire",
+"folder": "HeldItems"
+},
+{
+"cls": "StormWeathervane",
+"name": "Storm Weathervane",
+"kind": "tool",
+"style": "L",
+"tier": 1,
+"theme": "elec",
+"folder": "HeldItems"
+},
+{
+"cls": "TinSoldierBox",
+"name": "Tin Soldier Box",
+"kind": "tool",
+"style": "L",
+"tier": 1,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "BoneConductorsBaton",
+"name": "Bone Conductor's Baton",
+"kind": "tool",
+"style": "L",
+"tier": 2,
+"theme": "bone",
+"folder": "HeldItems"
+},
+{
+"cls": "ImpLantern",
+"name": "Imp Lantern",
+"kind": "tool",
+"style": "L",
+"tier": 2,
+"theme": "fire",
+"folder": "HeldItems"
+},
+{
+"cls": "MeteoriteOrb",
+"name": "Meteorite Orb",
+"kind": "tool",
+"style": "L",
+"tier": 2,
+"theme": "fire",
+"folder": "HeldItems"
+},
+{
+"cls": "MusicBoxOfTheDeep",
+"name": "Music Box of the Deep",
+"kind": "tool",
+"style": "L",
+"tier": 2,
+"theme": "water",
+"folder": "HeldItems"
+},
+{
+"cls": "TomeOfPaperCranes",
+"name": "Tome of Paper Cranes",
+"kind": "tool",
+"style": "L",
+"tier": 2,
+"theme": "light",
+"folder": "HeldItems"
+},
+{
+"cls": "ClockworkCommandRod",
+"name": "Clockwork Command Rod",
+"kind": "tool",
+"style": "L",
+"tier": 3,
+"theme": "brass",
+"folder": "HeldItems"
+},
+{
+"cls": "CrystalBall",
+"name": "Crystal Ball",
+"kind": "tool",
+"style": "L",
+"tier": 3,
+"theme": "light",
+"folder": "HeldItems"
+},
+{
+"cls": "SandstormBottle",
+"name": "Sandstorm Bottle",
+"kind": "tool",
+"style": "L",
+"tier": 3,
+"theme": "sand",
+"folder": "HeldItems"
+},
+{
+"cls": "BladeDancersFan",
+"name": "Blade Dancer's Fan",
+"kind": "tool",
+"style": "L",
+"tier": 3,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "LunarAstrolabe",
+"name": "Lunar Astrolabe",
+"kind": "tool",
+"style": "L",
+"tier": 3,
+"theme": "star",
+"folder": "HeldItems"
+},
+{
+"cls": "PixieScepter",
+"name": "Pixie Scepter",
+"kind": "tool",
+"style": "L",
+"tier": 3,
+"theme": "petal",
+"folder": "HeldItems"
+},
+{
+"cls": "HallowedArmoryScroll",
+"name": "Hallowed Armory Scroll",
+"kind": "tool",
+"style": "L",
+"tier": 4,
+"theme": "light",
+"folder": "HeldItems"
+},
+{
+"cls": "TeslaRod",
+"name": "Tesla Rod",
+"kind": "tool",
+"style": "L",
+"tier": 4,
+"theme": "elec",
+"folder": "HeldItems"
+},
+{
+"cls": "GhostShepherdsCrook",
+"name": "Ghost Shepherd's Crook",
+"kind": "tool",
+"style": "L",
+"tier": 4,
+"theme": "lunar",
+"folder": "HeldItems"
+},
+{
+"cls": "SeedCannonHorn",
+"name": "Seed Cannon Horn",
+"kind": "tool",
+"style": "L",
+"tier": 4,
+"theme": "leaf",
+"folder": "HeldItems"
+},
+{
+"cls": "MetronomeOfRuin",
+"name": "Metronome of Ruin",
+"kind": "tool",
+"style": "L",
+"tier": 4,
+"theme": "star",
+"folder": "HeldItems"
+},
+{
+"cls": "OrreryOfDeadStars",
+"name": "Orrery of Dead Stars",
+"kind": "tool",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "HeldItems"
+},
+{
+"cls": "GrimoireOfEndlessBlades",
+"name": "Grimoire of Endless Blades",
+"kind": "tool",
+"style": "L",
+"tier": 5,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "HeartOfTheStormJar",
+"name": "Heart of the Storm Jar",
+"kind": "tool",
+"style": "L",
+"tier": 5,
+"theme": "elec",
+"folder": "HeldItems"
+},
+{
+"cls": "ScepterOfTheIdleGod",
+"name": "Scepter of the Idle God",
+"kind": "tool",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "HeldItems"
+},
+{
+"cls": "SmokingCenser",
+"name": "Smoking Censer",
+"kind": "tool",
+"style": "D",
+"tier": 1,
+"theme": "fire",
+"folder": "HeldItems"
+},
+{
+"cls": "WitchsLadle",
+"name": "Witch's Ladle",
+"kind": "tool",
+"style": "D",
+"tier": 1,
+"theme": "leaf",
+"folder": "HeldItems"
+},
+{
+"cls": "VoodooNeedleDoll",
+"name": "Voodoo Needle Doll",
+"kind": "tool",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"folder": "HeldItems"
+},
+{
+"cls": "BarbersBasin",
+"name": "Barber's Basin",
+"kind": "tool",
+"style": "D",
+"tier": 1,
+"theme": "blood",
+"folder": "HeldItems"
+},
+{
+"cls": "FrostedMirror",
+"name": "Frosted Mirror",
+"kind": "tool",
+"style": "D",
+"tier": 1,
+"theme": "ice",
+"folder": "HeldItems"
+},
+{
+"cls": "PlagueRatWhistle",
+"name": "Plague Rat Whistle",
+"kind": "tool",
+"style": "D",
+"tier": 2,
+"theme": "spore",
+"folder": "HeldItems"
+},
+{
+"cls": "BookOfBoils",
+"name": "Book of Boils",
+"kind": "tool",
+"style": "D",
+"tier": 2,
+"theme": "brass",
+"folder": "HeldItems"
+},
+{
+"cls": "HellfireBrazier",
+"name": "Hellfire Brazier",
+"kind": "tool",
+"style": "D",
+"tier": 2,
+"theme": "fire",
+"folder": "HeldItems"
+},
+{
+"cls": "FuseBox",
+"name": "Fuse Box",
+"kind": "tool",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "HeldItems"
+},
+{
+"cls": "GraveBell",
+"name": "Grave Bell",
+"kind": "tool",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "HeldItems"
+},
+{
+"cls": "CursedInkwell",
+"name": "Cursed Inkwell",
+"kind": "tool",
+"style": "D",
+"tier": 3,
+"theme": "ink",
+"folder": "HeldItems"
+},
+{
+"cls": "AlembicOfContagion",
+"name": "Alembic of Contagion",
+"kind": "tool",
+"style": "D",
+"tier": 3,
+"theme": "fire",
+"folder": "HeldItems"
+},
+{
+"cls": "IchorThurible",
+"name": "Ichor Thurible",
+"kind": "tool",
+"style": "D",
+"tier": 3,
+"theme": "brass",
+"folder": "HeldItems"
+},
+{
+"cls": "ScalpelCase",
+"name": "Scalpel Case",
+"kind": "tool",
+"style": "D",
+"tier": 3,
+"theme": "steel",
+"folder": "HeldItems"
+},
+{
+"cls": "FrozenMetronome",
+"name": "Frozen Metronome",
+"kind": "tool",
+"style": "D",
+"tier": 3,
+"theme": "ice",
+"folder": "HeldItems"
+},
+{
+"cls": "LeechKingsGoblet",
+"name": "Leech King's Goblet",
+"kind": "tool",
+"style": "D",
+"tier": 3,
+"theme": "blood",
+"folder": "HeldItems"
+},
+{
+"cls": "SeanceTableLantern",
+"name": "Seance Table Lantern",
+"kind": "tool",
+"style": "D",
+"tier": 4,
+"theme": "lunar",
+"folder": "HeldItems"
+},
+{
+"cls": "ReactorCoreOrb",
+"name": "Reactor Core Orb",
+"kind": "tool",
+"style": "D",
+"tier": 4,
+"theme": "void",
+"folder": "HeldItems"
+},
+{
+"cls": "VenomGlandFlute",
+"name": "Venom Gland Flute",
+"kind": "tool",
+"style": "D",
+"tier": 4,
+"theme": "spore",
+"folder": "HeldItems"
+},
+{
+"cls": "NecronomiconPage",
+"name": "Necronomicon Page",
+"kind": "tool",
+"style": "D",
+"tier": 4,
+"theme": "void",
+"folder": "HeldItems"
+},
+{
+"cls": "StormCoilRod",
+"name": "Storm Coil Rod",
+"kind": "tool",
+"style": "D",
+"tier": 4,
+"theme": "elec",
+"folder": "HeldItems"
+},
+{
+"cls": "CenserOfTheFourHorsemen",
+"name": "Censer of the Four Horsemen",
+"kind": "tool",
+"style": "D",
+"tier": 5,
+"theme": "blood",
+"folder": "HeldItems"
+},
+{
+"cls": "BigCrunchHourglass",
+"name": "Big Crunch Hourglass",
+"kind": "tool",
+"style": "D",
+"tier": 5,
+"theme": "void",
+"folder": "HeldItems"
+},
+{
+"cls": "SupernovaBrazier",
+"name": "Supernova Brazier",
+"kind": "tool",
+"style": "D",
+"tier": 5,
+"theme": "fire",
+"folder": "HeldItems"
+},
+{
+"cls": "SkullOfTheFirstPlague",
+"name": "Skull of the First Plague",
+"kind": "tool",
+"style": "D",
+"tier": 5,
+"theme": "leaf",
+"folder": "HeldItems"
+},
+{
+"cls": "BarkmailTonic",
+"name": "Barkmail Tonic",
+"kind": "potion",
+"style": "T",
+"tier": 1,
+"theme": "leaf",
+"folder": "Potions/Styles"
+},
+{
+"cls": "CactusBrew",
+"name": "Cactus Brew",
+"kind": "potion",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "ShepherdsMilk",
+"name": "Shepherd's Milk",
+"kind": "potion",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "GravelGruel",
+"name": "Gravel Gruel",
+"kind": "potion",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "BravadoAle",
+"name": "Bravado Ale",
+"kind": "potion",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "QuillbackTonic",
+"name": "Quillback Tonic",
+"kind": "potion",
+"style": "T",
+"tier": 2,
+"theme": "bone",
+"folder": "Potions/Styles"
+},
+{
+"cls": "MoltenSkinDraught",
+"name": "Molten Skin Draught",
+"kind": "potion",
+"style": "T",
+"tier": 2,
+"theme": "fire",
+"folder": "Potions/Styles"
+},
+{
+"cls": "MarrowBroth",
+"name": "Marrow Broth",
+"kind": "potion",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "BullsBlood",
+"name": "Bull's Blood",
+"kind": "potion",
+"style": "T",
+"tier": 2,
+"theme": "blood",
+"folder": "Potions/Styles"
+},
+{
+"cls": "ShieldwallMead",
+"name": "Shieldwall Mead",
+"kind": "potion",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "PrismskinElixir",
+"name": "Prismskin Elixir",
+"kind": "potion",
+"style": "T",
+"tier": 3,
+"theme": "light",
+"folder": "Potions/Styles"
+},
+{
+"cls": "MartyrsWine",
+"name": "Martyr's Wine",
+"kind": "potion",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "GrudgeJuice",
+"name": "Grudge Juice",
+"kind": "potion",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "RimeguardElixir",
+"name": "Rimeguard Elixir",
+"kind": "potion",
+"style": "T",
+"tier": 3,
+"theme": "ice",
+"folder": "Potions/Styles"
+},
+{
+"cls": "SecondBreathTonic",
+"name": "Second Breath Tonic",
+"kind": "potion",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "HoplitesRationFlask",
+"name": "Hoplite's Ration Flask",
+"kind": "potion",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "TitansSweat",
+"name": "Titan's Sweat",
+"kind": "potion",
+"style": "T",
+"tier": 4,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "GhostplateElixir",
+"name": "Ghostplate Elixir",
+"kind": "potion",
+"style": "T",
+"tier": 4,
+"theme": "lunar",
+"folder": "Potions/Styles"
+},
+{
+"cls": "RosethornCordial",
+"name": "Rosethorn Cordial",
+"kind": "potion",
+"style": "T",
+"tier": 4,
+"theme": "petal",
+"folder": "Potions/Styles"
+},
+{
+"cls": "JuggernautFuel",
+"name": "Juggernaut Fuel",
+"kind": "potion",
+"style": "T",
+"tier": 4,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "TidewallElixir",
+"name": "Tidewall Elixir",
+"kind": "potion",
+"style": "T",
+"tier": 4,
+"theme": "water",
+"folder": "Potions/Styles"
+},
+{
+"cls": "SunguardAmbrosia",
+"name": "Sunguard Ambrosia",
+"kind": "potion",
+"style": "T",
+"tier": 5,
+"theme": "fire",
+"folder": "Potions/Styles"
+},
+{
+"cls": "MilkOfTheWorldTurtle",
+"name": "Milk of the World Turtle",
+"kind": "potion",
+"style": "T",
+"tier": 5,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "GravityWellTonic",
+"name": "Gravity Well Tonic",
+"kind": "potion",
+"style": "T",
+"tier": 5,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "ImmortalsHangover",
+"name": "Immortal's Hangover",
+"kind": "potion",
+"style": "T",
+"tier": 5,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "FireflySyrup",
+"name": "Firefly Syrup",
+"kind": "potion",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "JitterbeanTea",
+"name": "Jitterbean Tea",
+"kind": "potion",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "WideningWater",
+"name": "Widening Water",
+"kind": "potion",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "PebbleSoda",
+"name": "Pebble Soda",
+"kind": "potion",
+"style": "L",
+"tier": 1,
+"theme": "sand",
+"folder": "Potions/Styles"
+},
+{
+"cls": "SparklingCiderOfSparks",
+"name": "Sparkling Cider of Sparks",
+"kind": "potion",
+"style": "L",
+"tier": 1,
+"theme": "elec",
+"folder": "Potions/Styles"
+},
+{
+"cls": "SwarmHoney",
+"name": "Swarm Honey",
+"kind": "potion",
+"style": "L",
+"tier": 2,
+"theme": "brass",
+"folder": "Potions/Styles"
+},
+{
+"cls": "KindlingLiqueur",
+"name": "Kindling Liqueur",
+"kind": "potion",
+"style": "L",
+"tier": 2,
+"theme": "fire",
+"folder": "Potions/Styles"
+},
+{
+"cls": "OrbitJuice",
+"name": "Orbit Juice",
+"kind": "potion",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "LoafersLager",
+"name": "Loafer's Lager",
+"kind": "potion",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "RunnersNitro",
+"name": "Runner's Nitro",
+"kind": "potion",
+"style": "L",
+"tier": 2,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "DoubleVisionAbsinthe",
+"name": "Double Vision Absinthe",
+"kind": "potion",
+"style": "L",
+"tier": 3,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "PrismaticPunch",
+"name": "Prismatic Punch",
+"kind": "potion",
+"style": "L",
+"tier": 3,
+"theme": "light",
+"folder": "Potions/Styles"
+},
+{
+"cls": "BottledTempest",
+"name": "Bottled Tempest",
+"kind": "potion",
+"style": "L",
+"tier": 3,
+"theme": "water",
+"folder": "Potions/Styles"
+},
+{
+"cls": "KnifeThrowersSchnapps",
+"name": "Knife Thrower's Schnapps",
+"kind": "potion",
+"style": "L",
+"tier": 3,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "MoonshineOfTheDead",
+"name": "Moonshine of the Dead",
+"kind": "potion",
+"style": "L",
+"tier": 3,
+"theme": "lunar",
+"folder": "Potions/Styles"
+},
+{
+"cls": "BlossomCordial",
+"name": "Blossom Cordial",
+"kind": "potion",
+"style": "L",
+"tier": 3,
+"theme": "petal",
+"folder": "Potions/Styles"
+},
+{
+"cls": "PerpetualMotionOil",
+"name": "Perpetual Motion Oil",
+"kind": "potion",
+"style": "L",
+"tier": 4,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "GiantsMeasure",
+"name": "Giant's Measure",
+"kind": "potion",
+"style": "L",
+"tier": 4,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "ThunderheadTonic",
+"name": "Thunderhead Tonic",
+"kind": "potion",
+"style": "L",
+"tier": 4,
+"theme": "elec",
+"folder": "Potions/Styles"
+},
+{
+"cls": "DynamoFluid",
+"name": "Dynamo Fluid",
+"kind": "potion",
+"style": "L",
+"tier": 4,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "PhantomOrchestraWine",
+"name": "Phantom Orchestra Wine",
+"kind": "potion",
+"style": "L",
+"tier": 4,
+"theme": "music",
+"folder": "Potions/Styles"
+},
+{
+"cls": "NectarOfManyHands",
+"name": "Nectar of Many Hands",
+"kind": "potion",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "LiquidStarlight",
+"name": "Liquid Starlight",
+"kind": "potion",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "EssenceOfAutumnBlades",
+"name": "Essence of Autumn Blades",
+"kind": "potion",
+"style": "L",
+"tier": 5,
+"theme": "steel",
+"folder": "Potions/Styles"
+},
+{
+"cls": "QuasarEspresso",
+"name": "Quasar Espresso",
+"kind": "potion",
+"style": "L",
+"tier": 5,
+"theme": "star",
+"folder": "Potions/Styles"
+},
+{
+"cls": "BarbersRinse",
+"name": "Barber's Rinse",
+"kind": "potion",
+"style": "D",
+"tier": 1,
+"theme": "blood",
+"folder": "Potions/Styles"
+},
+{
+"cls": "ToadstoolTea",
+"name": "Toadstool Tea",
+"kind": "potion",
+"style": "D",
+"tier": 1,
+"theme": "leaf",
+"folder": "Potions/Styles"
+},
+{
+"cls": "ChiliVinegar",
+"name": "Chili Vinegar",
+"kind": "potion",
+"style": "D",
+"tier": 1,
+"theme": "fire",
+"folder": "Potions/Styles"
+},
+{
+"cls": "Slush",
+"name": "Slush",
+"kind": "potion",
+"style": "D",
+"tier": 1,
+"theme": "ice",
+"folder": "Potions/Styles"
+},
+{
+"cls": "BittersOfSpite",
+"name": "Bitters of Spite",
+"kind": "potion",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "JinxJuice",
+"name": "Jinx Juice",
+"kind": "potion",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "EelBroth",
+"name": "Eel Broth",
+"kind": "potion",
+"style": "D",
+"tier": 2,
+"theme": "elec",
+"folder": "Potions/Styles"
+},
+{
+"cls": "CorpseReviver",
+"name": "Corpse Reviver",
+"kind": "potion",
+"style": "D",
+"tier": 2,
+"theme": "brass",
+"folder": "Potions/Styles"
+},
+{
+"cls": "SlowFerment",
+"name": "Slow Ferment",
+"kind": "potion",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "SmogInABottle",
+"name": "Smog in a Bottle",
+"kind": "potion",
+"style": "D",
+"tier": 2,
+"theme": "leaf",
+"folder": "Potions/Styles"
+},
+{
+"cls": "ContagionCulture",
+"name": "Contagion Culture",
+"kind": "potion",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "VolatileSolvent",
+"name": "Volatile Solvent",
+"kind": "potion",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "OverflowingHumours",
+"name": "Overflowing Humours",
+"kind": "potion",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "LeechTincture",
+"name": "Leech Tincture",
+"kind": "potion",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "QuicksilverPoison",
+"name": "Quicksilver Poison",
+"kind": "potion",
+"style": "D",
+"tier": 3,
+"theme": "spore",
+"folder": "Potions/Styles"
+},
+{
+"cls": "FrostburnToddy",
+"name": "Frostburn Toddy",
+"kind": "potion",
+"style": "D",
+"tier": 3,
+"theme": "water",
+"folder": "Potions/Styles"
+},
+{
+"cls": "VenomConcentrate",
+"name": "Venom Concentrate",
+"kind": "potion",
+"style": "D",
+"tier": 4,
+"theme": "leaf",
+"folder": "Potions/Styles"
+},
+{
+"cls": "CurseExtract",
+"name": "Curse Extract",
+"kind": "potion",
+"style": "D",
+"tier": 4,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "PandemicDraught",
+"name": "Pandemic Draught",
+"kind": "potion",
+"style": "D",
+"tier": 4,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "HemophiliaSerum",
+"name": "Hemophilia Serum",
+"kind": "potion",
+"style": "D",
+"tier": 4,
+"theme": "blood",
+"folder": "Potions/Styles"
+},
+{
+"cls": "GalvanicFluid",
+"name": "Galvanic Fluid",
+"kind": "potion",
+"style": "D",
+"tier": 4,
+"theme": "elec",
+"folder": "Potions/Styles"
+},
+{
+"cls": "CocktailOfSevenIlls",
+"name": "Cocktail of Seven Ills",
+"kind": "potion",
+"style": "D",
+"tier": 5,
+"theme": "blood",
+"folder": "Potions/Styles"
+},
+{
+"cls": "PlasmaFeverShot",
+"name": "Plasma Fever Shot",
+"kind": "potion",
+"style": "D",
+"tier": 5,
+"theme": "fire",
+"folder": "Potions/Styles"
+},
+{
+"cls": "LunarEmbalmingFluid",
+"name": "Lunar Embalming Fluid",
+"kind": "potion",
+"style": "D",
+"tier": 5,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "ChainReactionFlask",
+"name": "Chain Reaction Flask",
+"kind": "potion",
+"style": "D",
+"tier": 5,
+"theme": "void",
+"folder": "Potions/Styles"
+},
+{
+"cls": "StubbornRoots",
+"name": "Stubborn Roots",
+"kind": "emp",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ToothForATooth",
+"name": "Tooth for a Tooth",
+"kind": "emp",
+"style": "T",
+"tier": 1,
+"theme": "bone",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "BarbedSkin",
+"name": "Barbed Skin",
+"kind": "emp",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "PainTolerance",
+"name": "Pain Tolerance",
+"kind": "emp",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "Packbreaker",
+"name": "Packbreaker",
+"kind": "emp",
+"style": "T",
+"tier": 1,
+"theme": "bone",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ShieldBash",
+"name": "Shield Bash",
+"kind": "emp",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ScarTissue",
+"name": "Scar Tissue",
+"kind": "emp",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "SecondSkin",
+"name": "Second Skin",
+"kind": "emp",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "KineticPlating",
+"name": "Kinetic Plating",
+"kind": "emp",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "PorcupineStance",
+"name": "Porcupine Stance",
+"kind": "emp",
+"style": "T",
+"tier": 2,
+"theme": "bone",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ReflexGuard",
+"name": "Reflex Guard",
+"kind": "emp",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "BloodlettingArmor",
+"name": "Bloodletting Armor",
+"kind": "emp",
+"style": "T",
+"tier": 2,
+"theme": "blood",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "VengeanceEngine",
+"name": "Vengeance Engine",
+"kind": "emp",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "LivingFortress",
+"name": "Living Fortress",
+"kind": "emp",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "MagnetizedPlate",
+"name": "Magnetized Plate",
+"kind": "emp",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "Arrowproof",
+"name": "Arrowproof",
+"kind": "emp",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "BloodPrice",
+"name": "Blood Price",
+"kind": "emp",
+"style": "T",
+"tier": 2,
+"theme": "blood",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "AvatarOfSpite",
+"name": "Avatar of Spite",
+"kind": "emp",
+"style": "T",
+"tier": 3,
+"theme": "fire",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ImmovableObject",
+"name": "Immovable Object",
+"kind": "emp",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "LastOneStanding",
+"name": "Last One Standing",
+"kind": "emp",
+"style": "T",
+"tier": 3,
+"theme": "light",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ColossalVitality",
+"name": "Colossal Vitality",
+"kind": "emp",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "WrathOfTheAnvil",
+"name": "Wrath of the Anvil",
+"kind": "emp",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "HaloOfNails",
+"name": "Halo of Nails",
+"kind": "emp",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "UnbrokenVow",
+"name": "Unbroken Vow",
+"kind": "emp",
+"style": "T",
+"tier": 3,
+"theme": "light",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "WorldShell",
+"name": "World Shell",
+"kind": "emp",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "RestlessArsenal",
+"name": "Restless Arsenal",
+"kind": "emp",
+"style": "L",
+"tier": 1,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "QuickClockwork",
+"name": "Quick Clockwork",
+"kind": "emp",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "HeavyOrbit",
+"name": "Heavy Orbit",
+"kind": "emp",
+"style": "L",
+"tier": 1,
+"theme": "sand",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "Overcharge",
+"name": "Overcharge",
+"kind": "emp",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "WideAwake",
+"name": "Wide Awake",
+"kind": "emp",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "TrailOfSparks",
+"name": "Trail of Sparks",
+"kind": "emp",
+"style": "L",
+"tier": 1,
+"theme": "elec",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "PocketVolcano",
+"name": "Pocket Volcano",
+"kind": "emp",
+"style": "L",
+"tier": 1,
+"theme": "fire",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "LazyGenius",
+"name": "Lazy Genius",
+"kind": "emp",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ConstellationWeaver",
+"name": "Constellation Weaver",
+"kind": "emp",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "FamiliarSpirits",
+"name": "Familiar Spirits",
+"kind": "emp",
+"style": "L",
+"tier": 2,
+"theme": "lunar",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "OneMoreBolt",
+"name": "One More Bolt",
+"kind": "emp",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ThunderClock",
+"name": "Thunder Clock",
+"kind": "emp",
+"style": "L",
+"tier": 2,
+"theme": "elec",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "SentryProtocol",
+"name": "Sentry Protocol",
+"kind": "emp",
+"style": "L",
+"tier": 2,
+"theme": "brass",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "RollingSaws",
+"name": "Rolling Saws",
+"kind": "emp",
+"style": "L",
+"tier": 2,
+"theme": "steel",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "KillingRhythm",
+"name": "Killing Rhythm",
+"kind": "emp",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "RainOfPetals",
+"name": "Rain of Petals",
+"kind": "emp",
+"style": "L",
+"tier": 2,
+"theme": "petal",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "WanderingMines",
+"name": "Wandering Mines",
+"kind": "emp",
+"style": "L",
+"tier": 2,
+"theme": "fire",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "PerpetualBarrage",
+"name": "Perpetual Barrage",
+"kind": "emp",
+"style": "L",
+"tier": 3,
+"theme": "light",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ManyHanded",
+"name": "Many-Handed",
+"kind": "emp",
+"style": "L",
+"tier": 3,
+"theme": "star",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "EyeOfTheHurricane",
+"name": "Eye of the Hurricane",
+"kind": "emp",
+"style": "L",
+"tier": 3,
+"theme": "water",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "CelestialMechanism",
+"name": "Celestial Mechanism",
+"kind": "emp",
+"style": "L",
+"tier": 3,
+"theme": "star",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "FuryWithoutHands",
+"name": "Fury Without Hands",
+"kind": "emp",
+"style": "L",
+"tier": 3,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "StarfallProtocol",
+"name": "Starfall Protocol",
+"kind": "emp",
+"style": "L",
+"tier": 3,
+"theme": "star",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "DominoEffect",
+"name": "Domino Effect",
+"kind": "emp",
+"style": "L",
+"tier": 3,
+"theme": "fire",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "MasterOfPuppets",
+"name": "Master of Puppets",
+"kind": "emp",
+"style": "L",
+"tier": 3,
+"theme": "ink",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "OpenWounds",
+"name": "Open Wounds",
+"kind": "emp",
+"style": "D",
+"tier": 1,
+"theme": "blood",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ToxicTouch",
+"name": "Toxic Touch",
+"kind": "emp",
+"style": "D",
+"tier": 1,
+"theme": "leaf",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "Pyromaniac",
+"name": "Pyromaniac",
+"kind": "emp",
+"style": "D",
+"tier": 1,
+"theme": "fire",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ColdHands",
+"name": "Cold Hands",
+"kind": "emp",
+"style": "D",
+"tier": 1,
+"theme": "ice",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "EvilEye",
+"name": "Evil Eye",
+"kind": "emp",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "SlowBurn",
+"name": "Slow Burn",
+"kind": "emp",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "StrongDose",
+"name": "Strong Dose",
+"kind": "emp",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "Opportunist",
+"name": "Opportunist",
+"kind": "emp",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "Contagious",
+"name": "Contagious",
+"kind": "emp",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "PressureCooker",
+"name": "Pressure Cooker",
+"kind": "emp",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "MiasmicPresence",
+"name": "Miasmic Presence",
+"kind": "emp",
+"style": "D",
+"tier": 2,
+"theme": "leaf",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "ChemicalRomance",
+"name": "Chemical Romance",
+"kind": "emp",
+"style": "D",
+"tier": 2,
+"theme": "fire",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "Shatterpoint",
+"name": "Shatterpoint",
+"kind": "emp",
+"style": "D",
+"tier": 2,
+"theme": "ice",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "LiveWire",
+"name": "Live Wire",
+"kind": "emp",
+"style": "D",
+"tier": 2,
+"theme": "elec",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "WeakeningGrip",
+"name": "Weakening Grip",
+"kind": "emp",
+"style": "D",
+"tier": 2,
+"theme": "brass",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "FeastOnMisery",
+"name": "Feast on Misery",
+"kind": "emp",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "Diagnosis",
+"name": "Diagnosis",
+"kind": "emp",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "CriticalCondition",
+"name": "Critical Condition",
+"kind": "emp",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "PatientZero",
+"name": "Patient Zero",
+"kind": "emp",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "BottomlessMalice",
+"name": "Bottomless Malice",
+"kind": "emp",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "FourHumours",
+"name": "Four Humours",
+"kind": "emp",
+"style": "D",
+"tier": 3,
+"theme": "blood",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "DoomsdayClock",
+"name": "Doomsday Clock",
+"kind": "emp",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "AuraOfRuin",
+"name": "Aura of Ruin",
+"kind": "emp",
+"style": "D",
+"tier": 3,
+"theme": "blood",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "EpidemicScholar",
+"name": "Epidemic Scholar",
+"kind": "emp",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "Unmaker",
+"name": "Unmaker",
+"kind": "emp",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"folder": "Empowerments/Styles"
+},
+{
+"cls": "BristlingGuard",
+"name": "Bristling Guard",
+"kind": "card",
+"style": "T",
+"tier": 0,
+"theme": "leaf",
+"types": "OD"
+},
+{
+"cls": "Stonewall",
+"name": "Stonewall",
+"kind": "card",
+"style": "T",
+"tier": 0,
+"theme": "sand",
+"types": "D"
+},
+{
+"cls": "Goad",
+"name": "Goad",
+"kind": "card",
+"style": "T",
+"tier": 0,
+"theme": "steel",
+"types": "OD"
+},
+{
+"cls": "ShieldSlam",
+"name": "Shield Slam",
+"kind": "card",
+"style": "T",
+"tier": 0,
+"theme": "steel",
+"types": "O"
+},
+{
+"cls": "MendingMoss",
+"name": "Mending Moss",
+"kind": "card",
+"style": "T",
+"tier": 0,
+"theme": "steel",
+"types": "D"
+},
+{
+"cls": "NettleRug",
+"name": "Nettle Rug",
+"kind": "card",
+"style": "T",
+"tier": 0,
+"theme": "leaf",
+"types": "O"
+},
+{
+"cls": "HoldTheLine",
+"name": "Hold the Line",
+"kind": "card",
+"style": "T",
+"tier": 0,
+"theme": "steel",
+"types": "OD"
+},
+{
+"cls": "BloodForIron",
+"name": "Blood for Iron",
+"kind": "card",
+"style": "T",
+"tier": 1,
+"theme": "blood",
+"types": "D"
+},
+{
+"cls": "SwiftRetribution",
+"name": "Swift Retribution",
+"kind": "card",
+"style": "T",
+"tier": 1,
+"theme": "light",
+"types": "O"
+},
+{
+"cls": "BarrierScript",
+"name": "Barrier Script",
+"kind": "card",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"types": "D"
+},
+{
+"cls": "SeismicStomp",
+"name": "Seismic Stomp",
+"kind": "card",
+"style": "T",
+"tier": 1,
+"theme": "sand",
+"types": "O"
+},
+{
+"cls": "Oathkeeper",
+"name": "Oathkeeper",
+"kind": "card",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"types": "D"
+},
+{
+"cls": "IronWill",
+"name": "Iron Will",
+"kind": "card",
+"style": "T",
+"tier": 1,
+"theme": "steel",
+"types": "DU"
+},
+{
+"cls": "HedgeMaze",
+"name": "Hedge Maze",
+"kind": "card",
+"style": "T",
+"tier": 1,
+"theme": "leaf",
+"types": "OD"
+},
+{
+"cls": "TauntingRoar",
+"name": "Taunting Roar",
+"kind": "card",
+"style": "T",
+"tier": 1,
+"theme": "music",
+"types": "OD"
+},
+{
+"cls": "CrimsonBulwark",
+"name": "Crimson Bulwark",
+"kind": "card",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"types": "D"
+},
+{
+"cls": "FrozenPhalanx",
+"name": "Frozen Phalanx",
+"kind": "card",
+"style": "T",
+"tier": 2,
+"theme": "ice",
+"types": "OD"
+},
+{
+"cls": "AvengingHalo",
+"name": "Avenging Halo",
+"kind": "card",
+"style": "T",
+"tier": 2,
+"theme": "light",
+"types": "O"
+},
+{
+"cls": "JuggernautMarch",
+"name": "Juggernaut March",
+"kind": "card",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"types": "OD"
+},
+{
+"cls": "MoltenCarapace",
+"name": "Molten Carapace",
+"kind": "card",
+"style": "T",
+"tier": 2,
+"theme": "fire",
+"types": "OD"
+},
+{
+"cls": "GrandReprisal",
+"name": "Grand Reprisal",
+"kind": "card",
+"style": "T",
+"tier": 2,
+"theme": "steel",
+"types": "O"
+},
+{
+"cls": "EarthenColossus",
+"name": "Earthen Colossus",
+"kind": "card",
+"style": "T",
+"tier": 3,
+"theme": "sand",
+"types": "OD"
+},
+{
+"cls": "Unyielding",
+"name": "Unyielding",
+"kind": "card",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"types": "D"
+},
+{
+"cls": "CrownOfBrambles",
+"name": "Crown of Brambles",
+"kind": "card",
+"style": "T",
+"tier": 3,
+"theme": "leaf",
+"types": "O"
+},
+{
+"cls": "AegisOfTheAncients",
+"name": "Aegis of the Ancients",
+"kind": "card",
+"style": "T",
+"tier": 3,
+"theme": "steel",
+"types": "D"
+},
+{
+"cls": "LooseArrows",
+"name": "Loose Arrows",
+"kind": "card",
+"style": "L",
+"tier": 0,
+"theme": "leaf",
+"types": "O"
+},
+{
+"cls": "PaperSwarm",
+"name": "Paper Swarm",
+"kind": "card",
+"style": "L",
+"tier": 0,
+"theme": "light",
+"types": "O"
+},
+{
+"cls": "SpinningTop",
+"name": "Spinning Top",
+"kind": "card",
+"style": "L",
+"tier": 0,
+"theme": "steel",
+"types": "O"
+},
+{
+"cls": "PocketDrone",
+"name": "Pocket Drone",
+"kind": "card",
+"style": "L",
+"tier": 0,
+"theme": "brass",
+"types": "O"
+},
+{
+"cls": "FirecrackerString",
+"name": "Firecracker String",
+"kind": "card",
+"style": "L",
+"tier": 0,
+"theme": "fire",
+"types": "O"
+},
+{
+"cls": "PickUpThePace",
+"name": "Pick Up the Pace",
+"kind": "card",
+"style": "L",
+"tier": 0,
+"theme": "star",
+"types": "U"
+},
+{
+"cls": "Drizzle",
+"name": "Drizzle",
+"kind": "card",
+"style": "L",
+"tier": 0,
+"theme": "water",
+"types": "O"
+},
+{
+"cls": "ExtraHelping",
+"name": "Extra Helping",
+"kind": "card",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"types": "U"
+},
+{
+"cls": "BladeCarousel",
+"name": "Blade Carousel",
+"kind": "card",
+"style": "L",
+"tier": 1,
+"theme": "steel",
+"types": "O"
+},
+{
+"cls": "WildHunt",
+"name": "Wild Hunt",
+"kind": "card",
+"style": "L",
+"tier": 1,
+"theme": "lunar",
+"types": "O"
+},
+{
+"cls": "LightningLoom",
+"name": "Lightning Loom",
+"kind": "card",
+"style": "L",
+"tier": 1,
+"theme": "elec",
+"types": "O"
+},
+{
+"cls": "Magnify",
+"name": "Magnify",
+"kind": "card",
+"style": "L",
+"tier": 1,
+"theme": "star",
+"types": "U"
+},
+{
+"cls": "MinefieldWaltz",
+"name": "Minefield Waltz",
+"kind": "card",
+"style": "L",
+"tier": 1,
+"theme": "fire",
+"types": "O"
+},
+{
+"cls": "Pinwheel",
+"name": "Pinwheel",
+"kind": "card",
+"style": "L",
+"tier": 1,
+"theme": "petal",
+"types": "O"
+},
+{
+"cls": "TwinCyclones",
+"name": "Twin Cyclones",
+"kind": "card",
+"style": "L",
+"tier": 1,
+"theme": "water",
+"types": "O"
+},
+{
+"cls": "Autopilot",
+"name": "Autopilot",
+"kind": "card",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"types": "U"
+},
+{
+"cls": "MeteorMetronome",
+"name": "Meteor Metronome",
+"kind": "card",
+"style": "L",
+"tier": 2,
+"theme": "fire",
+"types": "O"
+},
+{
+"cls": "PhantomBattery",
+"name": "Phantom Battery",
+"kind": "card",
+"style": "L",
+"tier": 2,
+"theme": "lunar",
+"types": "O"
+},
+{
+"cls": "HundredSwords",
+"name": "Hundred Swords",
+"kind": "card",
+"style": "L",
+"tier": 2,
+"theme": "steel",
+"types": "O"
+},
+{
+"cls": "NovaPulse",
+"name": "Nova Pulse",
+"kind": "card",
+"style": "L",
+"tier": 2,
+"theme": "star",
+"types": "O"
+},
+{
+"cls": "HauntedParade",
+"name": "Haunted Parade",
+"kind": "card",
+"style": "L",
+"tier": 2,
+"theme": "ink",
+"types": "O"
+},
+{
+"cls": "HandsOfAHundred",
+"name": "Hands of a Hundred",
+"kind": "card",
+"style": "L",
+"tier": 3,
+"theme": "star",
+"types": "U"
+},
+{
+"cls": "FallingHeavens",
+"name": "Falling Heavens",
+"kind": "card",
+"style": "L",
+"tier": 3,
+"theme": "star",
+"types": "O"
+},
+{
+"cls": "WorldEngine",
+"name": "World Engine",
+"kind": "card",
+"style": "L",
+"tier": 3,
+"theme": "light",
+"types": "O"
+},
+{
+"cls": "LivingArsenal",
+"name": "Living Arsenal",
+"kind": "card",
+"style": "L",
+"tier": 3,
+"theme": "steel",
+"types": "O"
+},
+{
+"cls": "Papercuts",
+"name": "Papercuts",
+"kind": "card",
+"style": "D",
+"tier": 0,
+"theme": "light",
+"types": "O"
+},
+{
+"cls": "BadMushrooms",
+"name": "Bad Mushrooms",
+"kind": "card",
+"style": "D",
+"tier": 0,
+"theme": "leaf",
+"types": "O"
+},
+{
+"cls": "HotPotato",
+"name": "Hot Potato",
+"kind": "card",
+"style": "D",
+"tier": 0,
+"theme": "fire",
+"types": "O"
+},
+{
+"cls": "ColdSnapDraft",
+"name": "Cold Snap Draft",
+"kind": "card",
+"style": "D",
+"tier": 0,
+"theme": "ice",
+"types": "O"
+},
+{
+"cls": "JinxedInk",
+"name": "Jinxed Ink",
+"kind": "card",
+"style": "D",
+"tier": 0,
+"theme": "void",
+"types": "O"
+},
+{
+"cls": "LightTheFuse",
+"name": "Light the Fuse",
+"kind": "card",
+"style": "D",
+"tier": 0,
+"theme": "void",
+"types": "O"
+},
+{
+"cls": "RustRain",
+"name": "Rust Rain",
+"kind": "card",
+"style": "D",
+"tier": 0,
+"theme": "brass",
+"types": "O"
+},
+{
+"cls": "Steeping",
+"name": "Steeping",
+"kind": "card",
+"style": "D",
+"tier": 0,
+"theme": "void",
+"types": "U"
+},
+{
+"cls": "BleedTheBeast",
+"name": "Bleed the Beast",
+"kind": "card",
+"style": "D",
+"tier": 1,
+"theme": "petal",
+"types": "O"
+},
+{
+"cls": "CreepingFog",
+"name": "Creeping Fog",
+"kind": "card",
+"style": "D",
+"tier": 1,
+"theme": "leaf",
+"types": "O"
+},
+{
+"cls": "Hexagram",
+"name": "Hexagram",
+"kind": "card",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"types": "O"
+},
+{
+"cls": "Overdose",
+"name": "Overdose",
+"kind": "card",
+"style": "D",
+"tier": 1,
+"theme": "void",
+"types": "U"
+},
+{
+"cls": "StaticField",
+"name": "Static Field",
+"kind": "card",
+"style": "D",
+"tier": 1,
+"theme": "elec",
+"types": "O"
+},
+{
+"cls": "BrittleBones",
+"name": "Brittle Bones",
+"kind": "card",
+"style": "D",
+"tier": 1,
+"theme": "bone",
+"types": "O"
+},
+{
+"cls": "SteamExplosion",
+"name": "Steam Explosion",
+"kind": "card",
+"style": "D",
+"tier": 1,
+"theme": "water",
+"types": "O"
+},
+{
+"cls": "Outbreak",
+"name": "Outbreak",
+"kind": "card",
+"style": "D",
+"tier": 2,
+"theme": "leaf",
+"types": "O"
+},
+{
+"cls": "Hemorrhage",
+"name": "Hemorrhage",
+"kind": "card",
+"style": "D",
+"tier": 2,
+"theme": "blood",
+"types": "O"
+},
+{
+"cls": "SevenCurses",
+"name": "Seven Curses",
+"kind": "card",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"types": "O"
+},
+{
+"cls": "WildfireSeason",
+"name": "Wildfire Season",
+"kind": "card",
+"style": "D",
+"tier": 2,
+"theme": "fire",
+"types": "O"
+},
+{
+"cls": "LeechPact",
+"name": "Leech Pact",
+"kind": "card",
+"style": "D",
+"tier": 2,
+"theme": "blood",
+"types": "OD"
+},
+{
+"cls": "CriticalMass",
+"name": "Critical Mass",
+"kind": "card",
+"style": "D",
+"tier": 2,
+"theme": "void",
+"types": "O"
+},
+{
+"cls": "BlackPlague",
+"name": "Black Plague",
+"kind": "card",
+"style": "D",
+"tier": 3,
+"theme": "leaf",
+"types": "O"
+},
+{
+"cls": "ChainExtinction",
+"name": "Chain Extinction",
+"kind": "card",
+"style": "D",
+"tier": 3,
+"theme": "fire",
+"types": "O"
+},
+{
+"cls": "TheFourRiders",
+"name": "The Four Riders",
+"kind": "card",
+"style": "D",
+"tier": 3,
+"theme": "bone",
+"types": "O"
+},
+{
+"cls": "TerminalDiagnosis",
+"name": "Terminal Diagnosis",
+"kind": "card",
+"style": "D",
+"tier": 3,
+"theme": "void",
+"types": "OU"
+}
+]
