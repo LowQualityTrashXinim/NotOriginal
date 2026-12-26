@@ -5,12 +5,18 @@ Long ago, the True God grew tired of tending the Everlasting universe and made a
 Then you arrive. The most powerful of them believe the True God has come back at last. They were made to be tested, and now someone has to give them the judgement they were promised.
 
 Content:
-- 20 bosses from early pre-Hardmode to past the Moon Lord, each with an abandoned shrine marked on the world map, a summon item that tells you where and when to fight, and its own Expert and Master Mode changes
+- 21 bosses from early pre-Hardmode to past the Moon Lord, each with a summon item that tells you where and when to fight, and its own Expert and Master Mode changes
+- Biomes that turn you away until the right boss is beaten, with abandoned structures on the world map to point you to 10 of the bosses (the biome locks can be turned off in the config)
 - Three progression lines (Resonant, Recorded and Wild): each boss drops the key to the next, and finishing a line unlocks a weapon for every class and a new Resonance perk
-- 292 weapons, 73 for each class
-- 176 accessories, including 47 combos made at the Tinkerer's Workshop
+- 292 weapons, 73 for each class, each with two partner items that give it an extra effect
+- 8 Relic weapons hidden in shrines underground, which grow with the boss trophies you install: 40 different effects each
+- 250 Runes to etch into any weapon, up to three at a time
+- 220 reusable spell cards, and 110 Empowerments to switch on with the power you earn from bosses
+- 225 accessories, including 47 combos made at the Tinkerer's Workshop, plus 140 more just for spell cards
 - 12 armor sets, including class sets for every class
-- Around 40 potions with unusual effects, from echolocation and blinking to bounties and rocket-jumping
+- 80 potions, from echolocation, blinking and rocket-jumping to brews for a fight
+- 390 enemies, 30 of them rare minibosses, that join in as you progress, and optional elite enemies if you want it harder
+- Roguelike Run, a single-player world option: a new dungeon for each of 38 bosses, and death sends you back to the start
 - Boss Checklist support
 
 How to start: craft an Ancient Acorn (5 Acorns, 20 Wood and 2 Rootknots from the forest's creatures, at a Work Bench) and use it in the forest during the day.
