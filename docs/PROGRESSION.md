@@ -1,4 +1,4 @@
-# Progression (v0.23.0)
+# Progression (v0.24.0)
 
 This is the progression map for Land of Original. Several of the mod's bosses hold the key to a biome, and every boss's gear is strongest in its own territory. Vanilla bosses are tougher to match, and the vanilla bosses that had no material of their own drop one. For life, defense and summon of every boss, see the table in `DESIGN.md`.
 
@@ -225,6 +225,7 @@ None of these is needed to progress. They unlock alongside the bosses.
 | Empowerments | First boss | Power goes up to 1 + different bosses beaten, 12 at most |
 | Spell cards | First packet; the Copyist moves in once you carry a card or packet or have beaten an early boss | Fixed damage grows with the world, from x1 to x10 after the Moon Lord |
 | Combat potions | Rootwarden (a few need only vanilla materials) | Mostly one or two per boss material |
+| Ore and gem accessories, upgrade lines | First ore bars and gems, at an anvil | 4 upgrades: late pre-Hardmode, early Hardmode, mechanical bosses to Golem, after the Lunatic Cultist and Moon Lord (Luminite) |
 | Build lines, glyphs, alchemy, Aegis | Pre-Hardmode at an anvil | Upgrades with Hardmode souls and post-Plantera materials |
 
 **Enemies.** Most of this mod's enemies appear once their boss is beaten or their stage is reached, so each area keeps gaining new ones. Together they take at most 40% of spawns (v0.22.3), and only Dungeon enemies spawn in the Dungeon. Thirty minibosses are very rare and come one at a time.

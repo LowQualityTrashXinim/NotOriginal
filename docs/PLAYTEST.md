@@ -1,4 +1,4 @@
-# Playtest guide (v0.23.0, single player)
+# Playtest guide (v0.24.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,16 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.24: ore, gem and upgrade-line accessories
+- [ ] Early on, the ore shields are worth a slot next to vanilla accessories but don't crowd them all out. **Check:** wearing 3 or 4 ore shields at once.
+- [ ] Shields show on your character in their own color.
+- [ ] An upgrade does everything the item before it did. Its tooltip lists it all, and the gold line names the next one.
+- [ ] Two items of the same line can't be worn together; two of different lines can.
+- [ ] Effects fire at a readable rate with very fast weapons. **Check:** Conductor's Cuff, Amethyst Ring and Topaz Ring lines on an 8 use time gun.
+- [ ] Midas Signet counts coins right, and Dragon's Signet only charges when it softens a hit.
+- [ ] Cooldown debuffs show: Dented Scutum, Spent Stillness, Spent Ember.
+- [ ] Last upgrades (Heavenwire, Worldwall, Pendant of the Undying, Crown of All Colors) compare well with other post-Moon Lord accessories.
 
 ### v0.23: Living On Edge (new world, switch at world creation)
 - [ ] The switch sits next to Roguelike Run without overlapping it, also in a small window.

@@ -1,6 +1,6 @@
 # Class progression guide
 
-*Checked against v0.23.0. The benchmarks are for normal worlds, not Living On Edge.*
+*Checked against v0.24.0. The benchmarks are for normal worlds, not Living On Edge.*
 
 What a well-geared player of each class carries at each stage, so we can compare the run you actually play against what the mod
 was built for. Benchmarks are for **Expert mode**, with vanilla armour and accessories filling the gaps the mod leaves (as in
@@ -140,6 +140,19 @@ The loadouts above are the baseline. These sit on top of them and suit every cla
 
 - **Three runes per weapon**, no duplicates. They only work while that weapon is held, so summoners get the most from them on a whip.
 - Runes that fire on a timer give the same damage per second to fast and slow weapons with equal damage, so slow, heavy weapons get a little more out of them.
+
+### Upgrade lines
+
+Start one early and it stays useful all game. Every line has 4 upgrades; the item's tooltip names the next. The full list is in `DESIGN.md`, v0.24.0.
+
+| Class | Good lines (first item) |
+|---|---|
+| Any | Diamond Ring, Tungsten Filament, Ruby Ring, Ruby Pendant, Emerald Pendant, Jeweler's Crown |
+| Any, defensive | Copper Targe, Iron Kite Shield, Tungsten Bulwark, Platinum Rondache |
+| Melee | Iron Knuckle, Conductor's Cuff |
+| Ranged | Topaz Ring, Amethyst Ring, Verdigris Band |
+| Magic | Platinum Tiara, Sapphire Ring, Sapphire Pendant |
+| Summon | Tin Whistle, Amber Brooch |
 
 ### Relic weapons
 

@@ -12,7 +12,7 @@ Content:
 - 8 Relic weapons hidden in shrines underground, which grow with the boss trophies you install: 40 different effects each
 - 250 Runes to etch into any weapon, up to three at a time
 - 220 reusable spell cards, and 110 Empowerments to switch on with the power you earn from bosses
-- 225 accessories, including 47 combos made at the Tinkerer's Workshop, plus 140 more just for spell cards
+- 375 accessories, including 47 combos and 25 upgrade lines that grow from simple ore and gem jewelry to the endgame, plus 140 more just for spell cards
 - 12 armor sets, including class sets for every class
 - 80 potions, from echolocation, blinking and rocket-jumping to brews for a fight
 - 390 enemies, 30 of them rare minibosses, that join in as you progress, and optional elite enemies if you want it harder

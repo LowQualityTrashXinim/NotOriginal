@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.23.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.24.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
@@ -23,7 +23,7 @@ Everything in this world is a copy of something older. The True God made this la
 | Bosses | 21 (Tick & Tock count as one) |
 | Weapons | 292, 73 per class, plus 8 Relic weapons (2 per class) |
 | Armor sets | 12 |
-| Accessories | 225: 139 standalone, 37 template combos, 18 build line, 17 glyphs and splitters, 9 alchemy, 5 Aegis |
+| Accessories | 375: 139 standalone, 100 in upgrade lines, 50 ore and gem, 37 template combos, 18 build line, 17 glyphs and splitters, 9 alchemy, 5 Aegis |
 | Spell cards | 220, plus 140 accessories that only change spell cards |
 | Empowerments | 110 (50 cost 1 power, 37 cost 2, 23 cost 3) |
 | Runes | 250 (tier 1 to 5: 50 / 50 / 53 / 55 / 42) |
@@ -72,6 +72,7 @@ Seven of them are needed for a full run (Rootwarden, Burrowmother, Lanternkeeper
 | **Runes** | Etch up to 3 different ones into a weapon by right-clicking; they work while it's held | Crafted only, at the Rune Etcher |
 | **Relic weapons** | Install up to 40 boss trophies into each | Eight shrines in the caverns |
 | **Spell cards** | Reusable, no mana, one shared cooldown | Packets (every boss, 1% from enemies), 30% of world chests, the Copyist |
+| **Upgrade lines** | 25 ore and gem accessories, each with 4 upgrades that keep every earlier effect. The tooltip names the next one. One item per line can be worn | Anvil, then Tinkerer's Workshop, then Ancient Manipulator |
 | **Combos** | One accessory with both parts' effects plus its own | Tinkerer's Workshop |
 | **Build lines** | Six lines of three tiers, one item per line: Precision, Steady Hand, Opener, Executioner, Bramble, Phantom | Anvil, then Tinkerer's Workshop |
 | **Glyphs and splitters** | Change how a weapon's shots fly or how many there are; one of each works at a time | Crafted |
@@ -102,7 +103,7 @@ The source follows ExampleMod's layout: the folder is the namespace, and each fi
 - `Content/Items/Weapons/{Melee,Ranged,Magic,Summon}`: one file per weapon. A projectile or buff that only that weapon uses lives in the weapon's file, after the weapon (for example `Riposte.cs` holds `Riposte` and `RiposteSlash`). Sprites sit next to the file.
 - `Content/Items/{Accessories,Consumables,Materials,Placeable,Armor}`: one file per item. A potion's buff lives in the potion's file; boss bags and summon items are consumables; trophies are placeable. Armor is flat, like ExampleMod.
 - `Content/NPCs/<Boss>/`: one folder per boss, with the projectiles only that boss fires in the boss's file. Clockwork (Tick and Tock), Heartbloom (with Pollen Pod) and the Unwritten (with its Shade) share a folder. `Content/NPCs/Enemies`: one file per enemy.
-- `Content/Items/Accessories/{Combos,Builds,Glyphs,Alchemy,Aegis}`, `Empowerments/Tier1-3`, `Lines`, `Potions` (combat potions), `Relics`, `Runes`, `Runes/Echoes`, `SpellCards`: one folder per system.
+- `Content/Items/Accessories/{Combos,Builds,Glyphs,Alchemy,Aegis,Ores,Gems,Upgrades}`, `Empowerments/Tier1-3`, `Lines`, `Potions` (combat potions), `Relics`, `Runes`, `Runes/Echoes`, `SpellCards`: one folder per system.
 - `Common/Roguelike`: the Roguelike Run mode. `Common/Global`: the author's own stat system. `Common/UI`: the relic panel.
 - `Content/Projectiles` and `Content/Buffs`: projectiles and buffs used by more than one item or NPC (or only by hooks), each in its own file with its sprite.
 - `Content/Tiles`: trophies, relics and other tiles.
@@ -1555,3 +1556,42 @@ A harder world option, picked at world creation next to Roguelike Run (`Common/E
 - **Strikes**, every 20 to 45s and always warned: cave-ins underground (digging can cause them too), lightning in the rain (twice as often), falling stars at night. None in town, indoors or during boss fights.
 - **Also:** the ocean pulls you out to sea, air runs out faster, nights are more crowded, Blood Moons come on 1 night in 5 on top of the vanilla chance, and closed biomes give 1s of grace instead of 3.
 - Icons: `tools/sprites/gen20_edge.py`.
+
+## v0.24.0: ore and gem accessories, and 25 upgrade lines
+50 pre-Hardmode accessories from ore bars (copper to platinum) and gems, half of which start an upgrade line; and 100 upgrades, 4 per line, that work like Mana Flower into Arcane Flower.
+
+- **Ores (26):** a shield for each of the 8 ores (2 to 5 defense and an effect each, worn visibly) and 18 trinkets. **Gems (24):** a ring, pendant and brooch for each of the 7 gems (rings work on hits, pendants on you, brooches mostly on kills), plus Prospector's Loupe, Gemcutter's Bracelet and Jeweler's Crown.
+- **Upgrades (100):** each is made from the item before it. Steps: late pre-Hardmode, early Hardmode, mechanical bosses to Golem, and Luminite with lunar fragments. Sixteen of the steps also absorb a vanilla accessory and take over what it does (Feral Claws, Pygmy Necklace, Mana Flower, Magic Cuffs, Cobalt Shield, Obsidian Shield, Cross Necklace and others).
+- **Code:** `Common/Templates/GearAccessory.cs` is the base for all 150. An upgrade is a subclass of the item it is made from (`StormcopperTarge : CopperTarge`): it overrides properties to raise numbers and calls `base` to add to a hook. `Common/Players/GearPlayer.cs` forwards hooks to worn items, `GearNPC` holds rust, dents, charge and weight on enemies, and `GearShot` marks projectiles made by effects so they never set off more.
+- **To add a step to a line:** copy the last item's file, extend it, add its text and sprite. The "Upgrades into" line appears by itself.
+- **Balance:** damage bonuses add up with your other bonuses instead of multiplying. Attacks scale with the hit or the weapon, with a small minimum early on. Long cooldowns are debuffs (`Content/Buffs/Gear`).
+- Not part of a line: Tin Buckler, Lead Pavise, Silver Heater Shield, Gilded Scutum, Copper Headlamp, Tin Soldier, Iron Spurs, Lead Slug Pouch, Silver Suture Ring, Tungsten Ballast, Gold Pocket Dial, Platinum Cufflinks, Amethyst Pendant, Amethyst Brooch, Topaz Pendant, Topaz Brooch, Sapphire Brooch, Emerald Brooch, Ruby Brooch, Diamond Pendant, Diamond Brooch, Amber Ring, Prospector's Loupe, Gemcutter's Bracelet, Miner's Keystone.
+- Sprites: `tools/sprites/gen21_gear.py` (reads `gear.json`); worn shields are recoloured from ExampleMod's layout.
+
+| Starts with | Upgrades | About |
+|---|---|---|
+| Verdigris Band | Patina Coil → Toxin Vambrace → Blightcopper Torc → Rust of Ages | poison, venom, armor-eating rust |
+| Conductor's Cuff | Lodestar Cuff → Arcwire Gauntlet → Tesla Regalia → Heavenwire | every Nth hit arcs to other enemies |
+| Tin Whistle | Drover's Whistle → Packmaster's Horn → Marshal's Clarion → Call of the Hosts | minions, focused on your target |
+| Iron Knuckle | Brawler's Cestus → Gladiator's Cestus → Colossus Cestus → Worldbreaker | melee shockwaves |
+| Lead Sinker | Plumb Weight → Gravity Anchor → Singularity Weight → Dead Star | slowing, pulling and crushing |
+| Moonsilver Earring | Crescent Earring → Nightsilver Choker → Lunar Diadem → Moon Unending | critical hits at night |
+| Tungsten Filament | Glowing Filament → Incandescent Coil → Arclight Filament → Unburning Star | damage that builds while you keep hitting |
+| Midas Signet | Banker's Signet → Tycoon's Signet → Dragon's Signet → Signet of Endless Gold | damage from carried gold |
+| Platinum Tiara | Runed Tiara → Archmage's Tiara → Astral Diadem → Crown of the Magus | cheaper, stronger magic |
+| Amethyst Ring | Duskgem Ring → Voidgem Ring → Nightmare Ring → Ring of the Hollow Star | bolts every Nth hit |
+| Topaz Ring | Sparkgem Ring → Ring of Sudden Weather → Stormgem Ring → Ring of the First Storm | sparks and lightning |
+| Sapphire Ring | Tidegem Ring → Deepgem Ring → Ring of the Undertow → Ring of Endless Tides | mana from magic hits |
+| Sapphire Pendant | Seer's Pendant → Oracle's Pendant → Astrologer's Pendant → Eye of the Deep Sky | maximum mana |
+| Emerald Ring | Sprigstone Ring → Wildgem Ring → Ring of the Old Forest → Ring of Evergreen | homing leaves |
+| Emerald Pendant | Galegem Pendant → Skygem Pendant → Pendant of Open Skies → Pendant of the Four Winds | speed and air |
+| Ruby Ring | Bloodgem Ring → Heartgem Ring → Bloodsworn Ring → Ring of Living Blood | life from hits |
+| Ruby Pendant | Hearthgem Pendant → Lifewarden's Pendant → Phoenixgem Pendant → Pendant of the Undying | maximum life |
+| Diamond Ring | Clearcut Ring → Brilliant Ring → Flawless Ring → Ring of Perfect Light | critical strikes |
+| Amber Pendant | Resin Pendant → Fossil Pendant → Eonstone Pendant → Pendant of Stilled Time | debuffs and stopped time |
+| Amber Brooch | Mosquito Brooch → Hive Brooch → Queen's Brooch → Brooch of a Thousand Wings | insects |
+| Jeweler's Crown | Regal Crown → Imperial Crown → Radiant Crown → Crown of All Colors | a bit of everything, gem bolts |
+| Copper Targe | Stormcopper Targe → Galvanic Shield → Thunderhead Scutum → Stormwarden's Wall | zaps attackers |
+| Iron Kite Shield | Rampart Kite → Citadel Shield → Bastille Shield → Worldwall | standing still |
+| Tungsten Bulwark | Hardlight Bulwark → Prismatic Bulwark → Sanctum Bulwark → Eternal Bulwark | barrier |
+| Platinum Rondache | Argent Rondache → Mirrored Rondache → Champion's Rondache → Infinite Rondache | counterattacks |
