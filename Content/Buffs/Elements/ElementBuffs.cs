@@ -48,4 +48,18 @@ namespace NotOriginal.Content.Buffs.Elements
 			tip = string.Format(tip, e.shield, e.shieldMax);
 		}
 	}
+
+	/// <summary>Bond of Life: healing from elemental weapons is taken by it first.</summary>
+	public class LifeBond : ElementCounter
+	{
+		protected override bool Bad => true;
+
+		public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare) => tip = string.Format(tip, Main.LocalPlayer.GetModPlayer<ElementPlayer>().bond);
+	}
+
+	/// <summary>The stage of Encore of Tears: every change of your life adds damage.</summary>
+	public class Fanfare : ElementCounter
+	{
+		public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare) => tip = string.Format(tip, (int)(Main.LocalPlayer.GetModPlayer<ElementPlayer>().fanfare * 100f));
+	}
 }

@@ -22,7 +22,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		protected override float SkillCooldown => 7f;
 		protected override float BurstCooldown => 16f;
 
-		protected override Element Infusion(Player p, ArmState s) => E(p).plunging && s.stance > 0 ? Element : Element.None;
+		protected override Element Infusion(Player p, ArmState s) => E(p).plunging && s.stance > 0 || s.clock[6] > 0 ? Element : Element.None;
 
 		protected override void Charged(Player p, ArmState s, Vector2 aim) {
 			Swing(p, aim, SwingMode.Up, 0.9f, Attack.Charged, 12);
@@ -30,7 +30,9 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		protected override void Skill(Player p, ArmState s, Vector2 aim, bool down) {
-			s.skill = Cool(p, down ? SkillCooldown + 3f : SkillCooldown);
+			s.skill = Cool(p, (down ? SkillCooldown + 3f : SkillCooldown) * (C(p, 1) ? 0.9f : 1f));
+			if (C(p, 4)) Mana(p, 40);
+			if (C(p, 6)) s.clock[6] = 360;
 			s.stance = 360;
 			Pull(p.Center, down ? 18f : 13f, 16f);
 			Launch(p.Center, down ? 18f : 13f, 6f);
@@ -55,11 +57,21 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 
 		protected override void Burst(Player p, ArmState s, Vector2 aim) {
 			Blast(p, p.Center + aim * 40f, 11f, 2.8f, Attack.Burst, Element, 3f);
+			if (C(p, 1)) s.skill = 0;
+			if (C(p, 6)) s.clock[6] = 360;
 			Summon<MapleGale>(p, p.Center + aim * 40f, Vector2.Zero, 0f, Attack.Burst);
 		}
 
 		public override void OnReaction(Player p, Reaction r, Element with, NPC target, ElementShot shot) {
 			if (r == Reaction.Swirl) E(p).Favor(with, Math.Max(0.1f, 0.0004f * E(p).mastery), 480);
+		}
+
+		public override void HoldArm(Player p, ArmState s) {
+			if (C(p, 2) && Find<MapleGale>(p) != null) E(p).mastery += 100f;
+		}
+
+		public override void ModifyArmHit(Player p, NPC target, ElementShot shot, ref NPC.HitModifiers m) {
+			if (S(p).clock[6] > 0 && shot.kind is Attack.Normal or Attack.Charged or Attack.Plunge) m.SourceDamage += 0.0015f * E(p).mastery;
 		}
 
 		public override void AddRecipes() {

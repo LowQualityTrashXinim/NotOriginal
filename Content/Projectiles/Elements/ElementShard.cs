@@ -37,6 +37,7 @@ namespace NotOriginal.Content.Projectiles.Elements
 			if (far > 20f || Projectile.owner != Main.myPlayer) return;
 			ElementPlayer e = p.GetModPlayer<ElementPlayer>();
 			e.Shield((int)Projectile.ai[1], 900);
+			e.ShardTaken();
 			e.Artifacts.OnShard((Element)(int)Projectile.ai[0]);
 			SoundEngine.PlaySound(SoundID.Item29 with { Volume = 0.5f }, p.Center);
 			Projectile.Kill();

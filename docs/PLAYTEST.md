@@ -1,4 +1,4 @@
-# Playtest guide (v0.26.0, single player)
+# Playtest guide (v0.27.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -7,13 +7,30 @@ Everything is built and compiles. Little of what came after v0.9 has a confirmed
 
 ## Newest first
 
+### v0.27: Grass, 29 more elemental weapons, constellations
+Grass starts with Thicket Warden (Jungle materials). Water, Lightning and Fire weapons from v0.26 react with it.
+- [ ] Constellations: the row of six items shows in the tooltip, Left Shift lists the effects, active ones are gold. Carrying, wearing and an open Void Bag all count. **Check:** the tooltip still fits the screen with Shift held.
+- [ ] The gauge under you is readable and matches what the weapon does. **Check:** Rosethorn Parasol (charges and Shells), Thunder's Repose, Crimson Debt.
+- [ ] Seeds drop from Water + Grass, never more than 5. A Lightning hit near one sends a dart, a Fire hit sets it off.
+- [ ] Quicken shows its own icon, and Lightning and Grass hits on it are clearly stronger.
+- [ ] Burning ticks and stops after 4s.
+- [ ] Drifter's Halo: floating feels controllable, landing never hurts, and gravity is back when you switch weapons in the air.
+- [ ] Vinehook Cleaver's hook doesn't pull you into walls or get stuck. Cloudcrane Fan's leaps and plunge chain properly.
+- [ ] Sovereign Tidecall and Bubbling Dosage: the stream follows the cursor and stops at walls the way you'd expect.
+- [ ] Bond: Nightwatch Rapier and Crimson Debt don't get healed by elemental weapons until it's paid, and the debuff says how much is left.
+- [ ] Cold Iron Knuckles, Encore of Tears and Sovereign Tidecall cost life but never kill you.
+- [ ] Rosethorn Parasol fires Shells only after picking up crystal shards (any of the four elements + Stone).
+- [ ] Scent Lamp, seeds, dolls, masks and shrines keep working after switching weapons. **Check:** frame rate with several out at once.
+- [ ] Crimson Debt at stage 11, and Thunder's Repose with 60 Resolve: big, but not a boss kill in one burst. The balance I'm least sure of.
+- [ ] New artifact sets: Tidal Nacre's burst, Ballad of Yore's extra damage, and Grand Tribunal counting life going up and down.
+
 ### v0.26: elemental weapons and artifacts
 Reactions can be tested early with Mendfrost (Ice) and Popcracker Primer (Fire). Set the Elemental Burst key in the controls menu if C is taken.
 - [ ] Melee swings look right in both directions: the hand holds the grip, the slash follows the blade, small enemies aren't skipped. **Check:** greatswords and spears.
 - [ ] Down + attack: charged attack on the ground, plunge in the air. It lands once, without fall damage. **Check:** on platforms, where Down also drops you through.
 - [ ] Skill and burst cooldowns show as debuffs for the weapon in hand, and keep running while another is out.
 - [ ] Element icons over enemies are readable, and the reaction's name shows when one happens.
-- [ ] Only the 17 elemental weapons cause reactions; other weapons never do.
+- [ ] Only elemental weapons cause reactions; other weapons never do.
 - [ ] Frozen enemies stop, bosses only slow down. Shards fly to you and the shield takes hits.
 - [ ] Violet Decree never blinks you into a wall. Two-Faced Tide turns back into a bow with its normal look.
 - [ ] Nightbane Vigil's mask and The Last Usher's skill cost life but never kill you.

@@ -20,6 +20,9 @@ namespace NotOriginal.Common.Elements
 	///   Freeze: stops non-boss enemies for 3s, slows bosses. A Stone hit or a heavy blow shatters it
 	///   Swirl: the element bursts out and spreads
 	///   Crystallize: drops a shard that shields you
+	///   Burning: fire damage over 4s that keeps Fire on the enemy
+	///   Bloom: drops a seed that bursts after 6s, or sooner: Lightning makes it a homing shot, Fire a bigger blast
+	///   Quicken: for 8s, Lightning and Grass hits deal extra damage (Aggravate and Spread)
 	/// Mastery raises all of them.
 	/// </summary>
 	public class ElementNPC : GlobalNPC
@@ -28,11 +31,13 @@ namespace NotOriginal.Common.Elements
 
 		public Element aura;
 		public int auraTime;
-		public int frozen, charged, brittle;
+		public int frozen, charged, brittle, burning, quick;
 		/// <summary>Takes 25% more damage of this element (Evergreen Hunter).</summary>
 		public Element weak;
 		public int weakTime;
-		int chargedPower, chargedOwner, chargedArm, rest;
+		int chargedPower, chargedOwner, chargedArm, burnPower, burnArm, rest;
+		/// <summary>Until Aggravate or Spread can happen again.</summary>
+		int sharp;
 		// How soon the next weak hit of each element applies it again (made on first use).
 		int[] gap, hits;
 
@@ -42,7 +47,7 @@ namespace NotOriginal.Common.Elements
 		public static ElementNPC Of(NPC n) => GlobalNPCs.AfflictionNPC.Body(n).GetGlobalNPC<ElementNPC>();
 		static bool Boss(NPC n) => n.boss || NPCID.Sets.ShouldBeCountedAsBoss[n.type];
 
-		public bool Has(Element e) => aura == e || e == Element.Ice && frozen > 0 || e == Element.Lightning && charged > 0;
+		public bool Has(Element e) => aura == e || e == Element.Ice && frozen > 0 || e == Element.Lightning && (charged > 0 || quick > 0) || e == Element.Grass && quick > 0 || e == Element.Fire && burning > 0;
 
 		bool Applies(ElementShot s) {
 			if (!s.applies || s.element == Element.None) return false;
@@ -65,10 +70,16 @@ namespace NotOriginal.Common.Elements
 			if (frozen > 0 && (heavy || s.element == Element.Stone)) pending = Reaction.Shatter;
 			else if (Applies(s)) {
 				pending = ElementInfo.React(aura, s.element);
-				if (pending == Reaction.None && s.element is Element.Fire or Element.Water or Element.Ice or Element.Lightning) {
+				if (pending == Reaction.None && s.element is Element.Fire or Element.Water or Element.Ice or Element.Lightning or Element.Grass) {
 					aura = s.element;
 					auraTime = s.strong ? 720 : 480;
 				}
+			}
+			// A quickened enemy: these two add to the hit instead of using anything up.
+			if (quick > 0 && sharp <= 0 && pending == Reaction.None && s.kind != Attack.Reaction && (s.element is Element.Lightning or Element.Grass)) {
+				pending = s.element == Element.Lightning ? Reaction.Aggravate : Reaction.Spread;
+				sharp = 20;
+				return 1f + (s.element == Element.Lightning ? 0.5f : 0.55f) * (1f + ElementInfo.Sharpen(p.mastery) + p.reaction[(int)pending]);
 			}
 			if (pending is not (Reaction.Vaporize or Reaction.Melt)) return 1f;
 			float strong = ElementInfo.Strong(s.element, pending) ? 2f : 1.5f;
@@ -129,13 +140,29 @@ namespace NotOriginal.Common.Elements
 					Use(240);
 					Arms.Blast(p.Player, npc.Center, 7f, s, 0.7f * grow, was, Attack.Reaction, 3f);
 					break;
+				case Reaction.Burning:
+					aura = Element.Fire;
+					auraTime = 300;
+					burning = 240;
+					burnPower = Math.Max(1, (int)(s.power * 0.35f * grow));
+					burnArm = s.arm;
+					chargedOwner = p.Player.whoAmI;
+					break;
+				case Reaction.Bloom:
+					Use(300);
+					SeedCore.Drop(p.Player, npc.Center, s, grow);
+					break;
+				case Reaction.Quicken:
+					Clear();
+					quick = 480;
+					break;
 				case Reaction.Crystallize:
 					Use(240);
 					int shield = (int)((12f + s.power * 0.25f) * (1f + ElementInfo.Harden(p.mastery) + p.reaction[(int)r]));
 					Projectile.NewProjectile(p.Player.GetSource_Misc("Element"), npc.Center, new Vector2(Main.rand.NextFloat(-2f, 2f), -5f), ModContent.ProjectileType<ElementShard>(), 0, 0f, p.Player.whoAmI, (int)was, shield);
 					break;
 			}
-			CombatText.NewText(new Rectangle((int)npc.position.X, (int)npc.position.Y - 20, npc.width, 20), ElementInfo.ColorOf(r), ElementInfo.Name(r));
+			if (r is not (Reaction.Aggravate or Reaction.Spread) || Main.rand.NextBool(3)) CombatText.NewText(new Rectangle((int)npc.position.X, (int)npc.position.Y - 20, npc.width, 20), ElementInfo.ColorOf(r), ElementInfo.Name(r));
 			p.Reacted(r, was, npc, s);
 		}
 
@@ -151,6 +178,13 @@ namespace NotOriginal.Common.Elements
 
 		public override void PostAI(NPC npc) {
 			if (rest > 0) rest--;
+			if (sharp > 0) sharp--;
+			if (quick > 0) quick--;
+			if (burning > 0) {
+				if (burning % 30 == 0 && chargedOwner == Main.myPlayer) Arms.Blast(Main.player[chargedOwner], npc.Center, 2.5f, burnPower, burnArm, 1f, Element.Fire, Attack.Reaction, 0f, applies: false);
+				burning--;
+				if (Main.rand.NextBool(3)) Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Torch, Scale: 1.4f).noGravity = true;
+			}
 			if (brittle > 0) brittle--;
 			if (weakTime > 0) weakTime--;
 			if (gap != null) for (int i = 0; i < gap.Length; i++) if (gap[i] > 0) gap[i]--;
@@ -187,7 +221,7 @@ namespace NotOriginal.Common.Elements
 		}
 
 		public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
-			int count = (aura != Element.None ? 1 : 0) + (charged > 0 && aura != Element.Lightning ? 1 : 0);
+			int count = (aura != Element.None ? 1 : 0) + (quick > 0 ? 1 : 0) + (charged > 0 && aura != Element.Lightning ? 1 : 0);
 			if (count == 0) return;
 			Texture2D icons = ModContent.Request<Texture2D>("NotOriginal/Common/Elements/ElementIcons").Value;
 			Vector2 at = new Vector2(npc.Center.X - screenPos.X - (count - 1) * 9f, npc.position.Y - screenPos.Y - 30f);
@@ -198,6 +232,8 @@ namespace NotOriginal.Common.Elements
 			// The icon blinks when the element is about to wear off.
 			if (aura != Element.None) Icon(aura, auraTime > 90 || Main.GameUpdateCount % 20 < 10 ? 1f : 0.35f);
 			if (charged > 0 && aura != Element.Lightning) Icon(Element.Lightning, 1f);
+			// Quicken looks like Grass with a violet edge: the 8th icon.
+			if (quick > 0) spriteBatch.Draw(icons, at, new Rectangle(112, 0, 16, 16), Color.White * (quick > 90 || Main.GameUpdateCount % 20 < 10 ? 1f : 0.35f), 0f, new Vector2(8f), 1f, SpriteEffects.None, 0f);
 		}
 	}
 }

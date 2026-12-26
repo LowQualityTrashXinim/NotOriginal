@@ -54,6 +54,15 @@ namespace NotOriginal.Content.Projectiles.Elements
 			Step(p, (int)++Projectile.localAI[0]);
 		}
 
+		/// <summary>You hit an enemy with any elemental weapon (reactions don't count).</summary>
+		public virtual void Struck(NPC n, ElementShot s) { }
+		/// <summary>Your bonuses while it's out, every tick with the rest of your equipment.</summary>
+		public virtual void Support(Player p, ElementPlayer e) { }
+		/// <summary>You landed from a plunge.</summary>
+		public virtual void Landed(Player p) { }
+		protected bool Inside(Player p, float tiles) => p.Distance(Projectile.Center) < tiles * 16f;
+		protected bool Star(int n) => Owner.GetModPlayer<ElementPlayer>().Star(Tag.arm, n);
+
 		protected bool Mine => Projectile.owner == Main.myPlayer;
 		protected void Blast(float tiles, float mult, float knockback = 3f, bool strong = true) => BlastAt(Projectile.Center, tiles, mult, knockback, strong);
 		protected void BlastAt(Vector2 at, float tiles, float mult, float knockback = 3f, bool strong = true) {

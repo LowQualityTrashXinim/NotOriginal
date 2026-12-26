@@ -47,8 +47,15 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			bool marked = target.HasBuff(ModContent.BuffType<FrostTalisman>()), sprite = Find<FrostSprite>(p) != null;
 			if (!marked && !sprite) return;
 			s.time = 30;
+			if (marked && C(p, 1)) Cut(ref s.skill, 1f);
 			E(p).Heal((sprite ? 1f + p.statLifeMax2 * 0.005f : 0f) + (marked ? p.statLifeMax2 * 0.01f : 0f));
 		}
+
+		public override void ModifyArmHit(Player p, NPC target, ElementShot shot, ref NPC.HitModifiers m) {
+			if (C(p, 2) && shot.kind is Attack.Normal or Attack.Charged && ElementNPC.Of(target).Has(Element.Ice)) m.SourceDamage += 0.2f;
+		}
+
+		public override bool LastChance(Player p, ArmState s) => C(p, 6) && Common.Utilities.Kit.LastStand(p, 0.5f, 180f);
 
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<Heartwood>(10).AddIngredient(ItemID.IceBlock, 40).AddIngredient(ItemID.Shiverthorn, 3).AddTile(TileID.Anvils).Register();

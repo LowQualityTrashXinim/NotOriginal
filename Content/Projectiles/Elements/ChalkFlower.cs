@@ -22,8 +22,8 @@ namespace NotOriginal.Content.Projectiles.Elements
 			Edge(Radius, 2);
 		}
 
-		/// <summary>Called for every hit of an elemental weapon. defense adds to the damage.</summary>
-		public void Bloom(NPC n) {
+		/// <summary>Defense adds to the damage.</summary>
+		public override void Struck(NPC n, ElementShot s) {
 			if (rest > 0 || n.Distance(Projectile.Center) > Radius * 16f) return;
 			rest = 90;
 			float extra = 1.5f * Owner.statDefense / Math.Max(1f, Tag.power);

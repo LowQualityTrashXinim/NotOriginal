@@ -26,9 +26,10 @@ namespace NotOriginal.Content.Projectiles.Elements
 		}
 
 		public override void OnKill(int timeLeft) {
-			Blast(14f, 6f, 6f);
-			foreach (NPC n in Near(Projectile.Center, 14f)) {
-				if (!n.boss) n.GetGlobalNPC<Common.Systems.CardNPC>().root = 240;
+			float reach = Star(4) ? 17f : 14f;
+			Blast(reach, 6f, 6f);
+			foreach (NPC n in Near(Projectile.Center, reach)) {
+				if (!n.boss) n.GetGlobalNPC<Common.Systems.CardNPC>().root = Star(4) ? 360 : 240;
 			}
 			SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
 			Main.instance.CameraModifiers.Add(new Terraria.Graphics.CameraModifiers.PunchCameraModifier(Projectile.Center, Vector2.UnitY, 14f, 8f, 26, 1400f, "FallingStone"));

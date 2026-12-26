@@ -28,7 +28,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		protected override Element Infusion(Player p, ArmState s) => s.stance > 0 ? Element : Element.None;
 
 		protected override void Normal(Player p, ArmState s, Vector2 aim, int step) {
-			float strong = s.charges > 0 ? 1.3f : 1f;
+			float strong = s.charges > 0 ? C(p, 6) ? 1.7f : 1.3f : 1f;
 			if (s.charges > 0) s.charges--;
 			Swing(p, aim, step % 2 == 0 ? SwingMode.Down : SwingMode.Up, (step == Combo - 1 ? 1.4f : 1f) * strong, Attack.Normal);
 		}
@@ -43,6 +43,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 
 		public override void HoldArm(Player p, ArmState s) {
 			if (s.stacks > 0 && s.time == 0) End(p, s);
+			if (s.count[2] > 0) p.GetDamage(DamageClass.Generic) += 0.1f * s.count[2];
 			if (s.stance > 0) E(p).element[(int)Element.Fire] += 0.2f;
 		}
 
@@ -53,6 +54,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 
 		protected override void Skill(Player p, ArmState s, Vector2 aim, bool down) {
 			float mult = s.stacks switch { 0 => 1.3f, 1 => 1.4f, _ => 1.9f };
+			if (C(p, 4) && s.stacks > 0 && s.time > 120) mult *= 1.4f;
 			p.velocity = aim * 9f;
 			Swing(p, aim, s.stacks % 2 == 0 ? SwingMode.Up : SwingMode.Down, mult, Attack.Skill, 22, 1.15f, Element, true);
 			Sound(SoundID.Item74, p.Center);
@@ -69,8 +71,18 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		public override void ModifyArmHit(Player p, NPC target, ElementShot shot, ref NPC.HitModifiers m) {
-			if (target.life > target.lifeMax / 2) m.SourceDamage += 0.15f;
+			if (target.life > target.lifeMax / 2) m.SourceDamage += C(p, 1) ? 0.3f : 0.15f;
 		}
+
+		protected override float Pace(Player p, ArmState s) => 1f + 0.05f * s.count[2] + (s.charges > 0 && C(p, 6) ? 0.3f : 0f);
+
+		public override void OnHurt(Player p, ArmState s, Player.HurtInfo info) {
+			if (!C(p, 2)) return;
+			s.count[2] = Math.Min(3, s.count[2] + 1);
+			s.clock[2] = 600;
+		}
+
+		public override (int, int) Gauge(Player p, ArmState s) => (s.charges, 2);
 
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient(ItemID.HellstoneBar, 15).AddIngredient<EmberBronze>(8).AddIngredient(ItemID.Fireblossom, 4).AddTile(TileID.Anvils).Register();

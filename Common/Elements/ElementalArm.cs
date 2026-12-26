@@ -14,7 +14,8 @@ using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Common.Elements
 {
-	public enum Grip { Sword, Greatsword, Spear, Bow, Tome }
+	/// <summary>Fists strike like a melee weapon but deal magic damage.</summary>
+	public enum Grip { Sword, Greatsword, Spear, Bow, Tome, Fists }
 
 	/// <summary>
 	/// A weapon with an element and a whole kit: a combo (attack), a charged attack (Down + attack), a plunge (Down + attack in
@@ -37,14 +38,17 @@ namespace NotOriginal.Common.Elements
 		protected virtual int ChargedMana => 8;
 		/// <summary>Charged attacks take this many times as long.</summary>
 		protected virtual float ChargedTime => 1.3f;
+		/// <summary>For weapons whose charged attacks are quicker at times.</summary>
+		protected virtual float ChargedPace(Player p, ArmState s) => ChargedTime;
+		protected virtual bool CanPlunge => Melee;
 
-		public bool Melee => Grip <= Grip.Spear;
+		public bool Melee => Grip <= Grip.Spear || Grip == Grip.Fists;
 		public bool Heavy => Grip == Grip.Greatsword;
 
 		public sealed override void SetDefaults() {
 			Item.width = Item.height = 40;
 			Item.damage = Damage;
-			Item.DamageType = Grip switch { Grip.Bow => DamageClass.Ranged, Grip.Tome => DamageClass.Magic, _ => DamageClass.Melee };
+			Item.DamageType = Grip switch { Grip.Bow => DamageClass.Ranged, Grip.Tome or Grip.Fists => DamageClass.Magic, _ => DamageClass.Melee };
 			Item.knockBack = Heavy ? 7f : 4f;
 			Item.useTime = Item.useAnimation = Speed;
 			Item.useStyle = ItemUseStyleID.Shoot;
@@ -89,7 +93,10 @@ namespace NotOriginal.Common.Elements
 
 		static bool Charging(Player p) => p.altFunctionUse != 2 && p.controlDown;
 
-		public override float UseSpeedMultiplier(Player player) => Charging(player) ? 1f / ChargedTime : 1f;
+		public override float UseSpeedMultiplier(Player player) => (Charging(player) ? 1f / ChargedPace(player, S(player)) : 1f) * (player.altFunctionUse == 2 ? 1f : Pace(player, S(player)));
+
+		/// <summary>Attack speed multiplier.</summary>
+		protected virtual float Pace(Player p, ArmState s) => 1f;
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			ElementPlayer e = E(player);
@@ -100,7 +107,7 @@ namespace NotOriginal.Common.Elements
 				e.Artifacts.OnSkill();
 				return false;
 			}
-			if (Charging(player) && Melee && player.velocity.Y != 0f && !player.mount.Active) {
+			if (Charging(player) && CanPlunge && player.velocity.Y != 0f && !player.mount.Active) {
 				e.Plunge();
 				Swing(player, Vector2.UnitY, SwingMode.Plunge, 1f, Attack.Plunge, 240);
 				return false;
@@ -132,7 +139,7 @@ namespace NotOriginal.Common.Elements
 		// ------------------------------------------------------------------ the kit
 
 		/// <summary>The element of ordinary attacks: none for melee and bows unless something infuses them.</summary>
-		protected virtual Element Infusion(Player p, ArmState s) => Grip == Grip.Tome ? Element : Element.None;
+		protected virtual Element Infusion(Player p, ArmState s) => Grip is Grip.Tome or Grip.Fists ? Element : Element.None;
 
 		protected virtual void Normal(Player p, ArmState s, Vector2 aim, int step) {
 			bool last = step == Combo - 1;
@@ -142,6 +149,9 @@ namespace NotOriginal.Common.Elements
 					break;
 				case Grip.Spear:
 					Swing(p, aim, step % 3 == 2 ? SwingMode.Down : last ? SwingMode.Spin : SwingMode.Thrust, last ? 1.3f : 1f, Attack.Normal);
+					break;
+				case Grip.Fists:
+					Swing(p, aim, last ? SwingMode.Up : SwingMode.Thrust, last ? 1.5f : 1f, Attack.Normal);
 					break;
 				default:
 					Swing(p, aim, last && !Heavy ? SwingMode.Thrust : step % 2 == 0 ? SwingMode.Down : SwingMode.Up, last ? 1.4f : 1f, Attack.Normal);
@@ -168,13 +178,26 @@ namespace NotOriginal.Common.Elements
 			Main.instance.CameraModifiers.Add(new Terraria.Graphics.CameraModifiers.PunchCameraModifier(p.Bottom, Vector2.UnitY, 5f, 8f, 14, 800f, "Plunge"));
 		}
 
+		/// <summary>What it saves up, shown under you while held: pips up to 7, a bar with a number above that. A max of 0 hides it.</summary>
+		public virtual (int now, int max) Gauge(Player p, ArmState s) => (0, 0);
+
 		/// <summary>Every tick while held, after equipment.</summary>
 		public virtual void HoldArm(Player p, ArmState s) { }
 		public virtual void StanceEnd(Player p, ArmState s) { }
+		/// <summary>Hit while holding it.</summary>
+		public virtual void OnHurt(Player p, ArmState s, Player.HurtInfo info) { }
+		/// <summary>A shield from an elemental weapon took a hit while holding it.</summary>
+		public virtual void OnAbsorb(Player p, ArmState s, int damage) { }
+		/// <summary>About to die while holding it: true if it saves you.</summary>
+		public virtual bool LastChance(Player p, ArmState s) => false;
 		// These three also run for attacks still out after you switch weapons. p's held item may be another one, so use the shot's own power.
 		public virtual void ModifyArmHit(Player p, NPC target, ElementShot shot, ref NPC.HitModifiers m) { }
 		public virtual void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) { }
 		public virtual void OnReaction(Player p, Reaction r, Element with, NPC target, ElementShot shot) { }
+		/// <summary>Any reaction you cause, with whichever weapon.</summary>
+		public virtual void AnyReaction(Player p, ArmState s, Reaction r, Element with, NPC target) { }
+		/// <summary>You picked up a crystal shard.</summary>
+		public virtual void OnShard(Player p, ArmState s) { }
 
 		// ------------------------------------------------------------------ helpers
 
@@ -232,6 +255,22 @@ namespace NotOriginal.Common.Elements
 			return null;
 		}
 
+		/// <summary>Whether constellation n (1 to 6) is on. 3 and 5 only raise skill and burst damage, which happens by itself.</summary>
+		protected bool C(Player p, int n) => E(p).Star(Type, n);
+
+		/// <summary>Makes an enemy take 25% more damage of one element.</summary>
+		protected static void Weaken(NPC n, Element e, int ticks) {
+			ElementNPC k = ElementNPC.Of(n);
+			k.weak = e;
+			k.weakTime = ticks;
+		}
+
+		protected static void Mana(Player p, int amount) => p.statMana = Math.Min(p.statManaMax2, p.statMana + amount);
+		protected static void Cut(ref int cooldown, float seconds) {
+			// Never quite to 0 here: the last tick is what gives a charge back.
+			if (cooldown > 1) cooldown = Math.Max(1, cooldown - (int)(seconds * 60f));
+		}
+
 		/// <summary>Drags ordinary enemies toward a point.</summary>
 		public static void Pull(Vector2 to, float tiles, float speed) {
 			foreach (NPC n in Near(to, tiles)) {
@@ -249,10 +288,30 @@ namespace NotOriginal.Common.Elements
 
 		// ------------------------------------------------------------------ tooltip
 
+		/// <summary>One line with the six partner items, or what each one does while Shift is held.</summary>
+		void AddStars(List<TooltipLine> tooltips) {
+			if (!Constellations.Table.TryGetValue(Type, out int[] partners)) return;
+			ElementPlayer e = E(Main.LocalPlayer);
+			Color on = new(255, 210, 120), off = new(130, 130, 140);
+			bool shift = Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.LeftShift);
+			string row = "";
+			int count = 0;
+			for (int n = 1; n <= 6; n++) {
+				bool active = e.Star(Type, n);
+				if (active) count++;
+				row += $"[i:{partners[n - 1]}] ";
+				if (!shift) continue;
+				string text = Language.GetTextValue(n switch { 3 => "Mods.NotOriginal.Elements.StarSkill", 5 => "Mods.NotOriginal.Elements.StarBurst", _ => $"Mods.NotOriginal.Items.{Name}.C{n}" });
+				tooltips.Add(new TooltipLine(Mod, "Star" + n, Language.GetTextValue("Mods.NotOriginal.Elements.Star", n, partners[n - 1], Lang.GetItemNameValue(partners[n - 1]), text)) { OverrideColor = active ? on : off });
+			}
+			if (!shift) tooltips.Add(new TooltipLine(Mod, "Stars", Language.GetTextValue("Mods.NotOriginal.Elements.Stars", count, row)) { OverrideColor = count > 0 ? on : off });
+		}
+
 		public override void ModifyTooltips(List<TooltipLine> tooltips) {
 			var keys = ElementPlayer.BurstKey?.GetAssignedKeys();
 			string key = keys is { Count: > 0 } ? keys[0] : Language.GetTextValue("Mods.NotOriginal.Elements.Unbound");
 			foreach (TooltipLine line in tooltips) if (line.Mod == "Terraria" && line.Name.StartsWith("Tooltip")) line.Text = line.Text.Replace("<burst>", key);
+			AddStars(tooltips);
 			tooltips.Insert(1, new TooltipLine(Mod, "Element", Language.GetTextValue("Mods.NotOriginal.Elements.Arm", ElementInfo.Name(Element), Language.GetTextValue("Mods.NotOriginal.Elements.Grip." + Grip))) { OverrideColor = ElementInfo.ColorOf(Element) });
 		}
 	}

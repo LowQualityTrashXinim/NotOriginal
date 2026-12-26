@@ -37,13 +37,22 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			if (!down) {
 				s.skill = Cool(p, SkillCooldown);
 				Vector2 at = Cursor(p, 30f);
-				Summon<StonePillar>(p, at, Vector2.Zero, 0f, Attack.Skill);
+				if (C(p, 1)) {
+					Projectile first = null;
+					int count = 0;
+					foreach (Projectile o in Main.ActiveProjectiles) {
+						if (o.owner != p.whoAmI || o.ModProjectile is not StonePillar) continue;
+						count++;
+						if (first == null || o.timeLeft < first.timeLeft) first = o;
+					}
+					if (count >= 2) first.Kill();
+				}
+				Summon<StonePillar>(p, at, Vector2.Zero, 0f, Attack.Skill, one: !C(p, 1));
 				Blast(p, at, 5f, 0.8f, Attack.Skill, Element, 3f);
 				return;
 			}
 			s.skill = Cool(p, 12f);
-			E(p).Shield(p.statLifeMax2 / 4, 1200);
-			s.time = 1200;
+			Guard(p, s);
 			Blast(p, p.Center, 7f, 1.2f, Attack.Skill, Element, 5f);
 			Sound(SoundID.Item70, p.Center);
 		}
@@ -52,6 +61,16 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			Vector2 at = Cursor(p, 45f);
 			Summon<FallingStone>(p, at + new Vector2(-260f, -760f), new Vector2(260f, 760f) / 45f, 0f, Attack.Burst).ground = at.Y;
 			Sound(SoundID.Item88 with { Pitch = -0.6f }, at);
+			if (C(p, 2)) Guard(p, s);
+		}
+
+		void Guard(Player p, ArmState s) {
+			E(p).Shield(p.statLifeMax2 / 4, 1200);
+			s.time = 1200;
+		}
+
+		public override void OnAbsorb(Player p, ArmState s, int damage) {
+			if (C(p, 6)) p.Heal(Math.Max(1, Math.Min(p.statLifeMax2 * 8 / 100, damage * 2 / 5)));
 		}
 
 		public override void HoldArm(Player p, ArmState s) {

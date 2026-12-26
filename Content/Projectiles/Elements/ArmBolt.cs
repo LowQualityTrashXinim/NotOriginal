@@ -22,6 +22,8 @@ namespace NotOriginal.Content.Projectiles.Elements
 		/// <summary>The blast's damage, as a share of the weapon's.</summary>
 		public float burstMult = 1f;
 		public int bounces = 2;
+		/// <summary>Runs where it ends.</summary>
+		public Action<Vector2> onEnd;
 		public NPC prey;
 
 		public override void SetStaticDefaults() {
@@ -71,6 +73,7 @@ namespace NotOriginal.Content.Projectiles.Elements
 
 		public override void OnKill(int timeLeft) {
 			if (Projectile.ai[2] > 0f && Projectile.owner == Main.myPlayer) Arms.Blast(Projectile, Projectile.Center, Projectile.ai[2], burstMult);
+			if (Projectile.owner == Main.myPlayer) onEnd?.Invoke(Projectile.Center);
 			for (int i = 0; i < 6; i++) Dust.NewDustPerfect(Projectile.Center, W5.DustOf(ElementInfo.StyleOf(Element)), Main.rand.NextVector2Circular(2.5f, 2.5f), 100).noGravity = true;
 		}
 

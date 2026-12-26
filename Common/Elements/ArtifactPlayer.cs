@@ -15,6 +15,7 @@ namespace NotOriginal.Common.Elements
 
 		readonly Dictionary<ArtifactSet, Track> sets = new();
 		float defenseShare;
+		int life, lastBond;
 
 		Track Of(ArtifactSet s) {
 			if (!sets.TryGetValue(s, out Track t)) sets[s] = t = new Track();
@@ -39,6 +40,13 @@ namespace NotOriginal.Common.Elements
 			t.stacks = value;
 		}
 
+		/// <summary>Adds an amount up to max. Unlike Start, adding more doesn't refresh the time.</summary>
+		public void Fill(ArtifactSet s, float seconds, int amount, int max) {
+			Track t = Of(s);
+			if (t.time <= 0) t.time = (int)(seconds * 60f);
+			t.stacks = System.Math.Min(max, t.stacks + amount);
+		}
+
 		/// <summary>True at most once every so many seconds.</summary>
 		public bool Rested(ArtifactSet s, float seconds) {
 			Track t = Of(s);
@@ -61,9 +69,20 @@ namespace NotOriginal.Common.Elements
 		// After every accessory has been counted.
 		public override void UpdateEquips() {
 			ElementPlayer e = Player.GetModPlayer<ElementPlayer>();
+			int change = Player.statLife - life, limit = System.Math.Max(2, Player.statLifeMax2 / 100);
+			bool bond = e.bond != lastBond;
+			life = Player.statLife;
+			lastBond = e.bond;
 			foreach (var (set, t) in sets) {
+				if (t.worn >= 4) {
+					if (System.Math.Abs(change) >= limit) set.OnLife(this, change);
+					if (bond) set.OnBond(this);
+				}
 				if (t.rest > 0) t.rest--;
-				if (t.time > 0 && --t.time == 0) t.stacks = 0;
+				if (t.time > 0 && --t.time == 0) {
+					if (t.worn >= 4) set.OnEnd(this, t.stacks);
+					t.stacks = 0;
+				}
 				if (t.worn >= 2) set.Two(this, e, Player);
 				if (t.worn >= 4) set.Four(this, e, Player);
 				else t.time = t.stacks = 0;
@@ -112,6 +131,14 @@ namespace NotOriginal.Common.Elements
 
 		public void OnBurst() {
 			foreach (var (set, t) in sets) if (t.worn >= 4) set.OnBurst(this);
+		}
+
+		public void OnHeal(int life) {
+			foreach (var (set, t) in sets) if (t.worn >= 4) set.OnHeal(this, life);
+		}
+
+		public override void OnHurt(Player.HurtInfo info) {
+			foreach (var (set, t) in sets) if (t.worn >= 4) set.OnHurt(this);
 		}
 
 		public void OnShard(Element e) {

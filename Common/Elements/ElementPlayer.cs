@@ -21,6 +21,8 @@ namespace NotOriginal.Common.Elements
 		public int stance;
 		/// <summary>Free to use by the weapon.</summary>
 		public int time, time2, stacks, charges;
+		/// <summary>Timers and counters of the constellations, by their number (1 to 6). A counter goes back to 0 when its timer runs out.</summary>
+		public readonly int[] clock = new int[7], count = new int[7];
 	}
 
 	/// <summary>Elemental stats, shields, plunges and the state of every elemental weapon.</summary>
@@ -57,6 +59,20 @@ namespace NotOriginal.Common.Elements
 			return s;
 		}
 
+		readonly Dictionary<int, (uint until, int mask)> stars = new();
+
+		/// <summary>Whether a weapon's constellation is on: its partner item is carried or worn. Checked three times a second.</summary>
+		public bool Star(int item, int n) {
+			if (!stars.TryGetValue(item, out var known) || Main.GameUpdateCount >= known.until) {
+				int mask = 0;
+				if (Constellations.Table.TryGetValue(item, out int[] partners)) {
+					for (int i = 0; i < 6; i++) if (Constellations.Owns(Player, partners[i])) mask |= 1 << i + 1;
+				}
+				stars[item] = known = (Main.GameUpdateCount + 20, mask);
+			}
+			return (known.mask & 1 << n) != 0;
+		}
+
 		public ElementalArm Held => Player.HeldItem.ModItem as ElementalArm;
 
 		public override void Load() => BurstKey = KeybindLoader.RegisterKeybind(Mod, "ElementalBurst", "C");
@@ -75,7 +91,7 @@ namespace NotOriginal.Common.Elements
 		}
 
 		public override void UpdateDead() {
-			shield = shieldTime = 0;
+			shield = shieldTime = bond = fanfareTime = 0;
 			plunging = false;
 			foreach (ArmState s in states.Values) s.stance = s.time = s.time2 = 0;
 		}
@@ -88,15 +104,24 @@ namespace NotOriginal.Common.Elements
 			foreach (var (type, s) in states) {
 				ElementalArm arm = (ElementalArm)ItemLoader.GetItem(type);
 				// With charges, one comes back each time the cooldown ends.
-				if (s.skill > 0 && --s.skill == 0 && arm.Charges > 1 && --s.charges > 0) s.skill = arm.Recharge(Player);
+				if (s.skill > 0 && --s.skill == 0 && arm.Charges > 1) {
+					s.charges = Math.Max(0, s.charges - 1);
+					if (s.charges > 0) s.skill = arm.Recharge(Player);
+				}
 				if (s.burst > 0) s.burst--;
 				if (s.time > 0) s.time--;
 				if (s.time2 > 0) s.time2--;
+				for (int i = 1; i < 7; i++) if (s.clock[i] > 0 && --s.clock[i] == 0) s.count[i] = 0;
 				if (s.stance > 0) {
 					s.stance--;
 					if (s.stance == 0) arm.StanceEnd(Player, s);
 				}
 			}
+			if (rallyTime > 0 && --rallyTime >= 0) Player.GetDamage(DamageClass.Generic) += rally;
+			if (inspireTime > 0 && --inspireTime >= 0) mastery += inspire;
+			if (quillTime > 0 && --quillTime == 0) quills = 0;
+			if (bounty > 0) bounty--;
+			foreach (Projectile o in Main.ActiveProjectiles) if (o.owner == Player.whoAmI && o.ModProjectile is Content.Projectiles.Elements.ArmEntity e) e.Support(Player, this);
 			if (budget < 5 && Main.GameUpdateCount % 8 == 0) budget++;
 			if (comboTime > 0 && --comboTime == 0) combo = 0;
 			ElementalArm held = Held;
@@ -104,6 +129,15 @@ namespace NotOriginal.Common.Elements
 			Show<SkillRest>(held == null ? 0 : State(held.Type).skill);
 			Show<BurstRest>(held == null ? 0 : State(held.Type).burst);
 			Show<ArmStance>(held == null ? 0 : State(held.Type).stance);
+			if (bondTime > 0 && --bondTime == 0) bond = 0;
+			Show<LifeBond>(bond > 0 ? bondTime : 0);
+			if (fanfareTime > 0 && --fanfareTime == 0) fanfare = 0f;
+			if (fanfareTime > 0) {
+				fanfare = Math.Min(Star(ModContent.ItemType<Content.Items.Weapons.Elemental.EncoreOfTears>(), 1) ? 0.6f : 0.45f, fanfare + Math.Abs(Player.statLife - lifeBefore) / (float)Player.statLifeMax2 * (Star(ModContent.ItemType<Content.Items.Weapons.Elemental.EncoreOfTears>(), 2) ? 0.6f : 0.25f));
+				Player.GetDamage(DamageClass.Generic) += fanfare;
+			}
+			lifeBefore = Player.statLife;
+			Show<Fanfare>(fanfareTime);
 			if (shieldTime > 0 && --shieldTime == 0) shield = 0;
 			Show<ElementShield>(shield > 0 ? shieldTime : 0);
 		}
@@ -116,6 +150,39 @@ namespace NotOriginal.Common.Elements
 			}
 			else if (at >= 0) Player.buffTime[at] = ticks + 1;
 			else Player.AddBuff(type, ticks + 1);
+		}
+
+		// ------------------------------------------------------------------ bonuses that stay after you switch weapons
+
+		float rally, inspire;
+		int rallyTime, inspireTime;
+
+		/// <summary>More damage for a while. A stronger or fresh one replaces the last.</summary>
+		public void Rally(float damage, float seconds) {
+			if (rallyTime > 0 && damage < rally) return;
+			rally = damage;
+			rallyTime = (int)(seconds * 60f);
+		}
+
+		/// <summary>More Mastery for a while.</summary>
+		public void Inspire(float amount, float seconds) {
+			if (inspireTime > 0 && amount < inspire) return;
+			inspire = amount;
+			inspireTime = (int)(seconds * 60f);
+		}
+
+		/// <summary>Severed Crane's quills: Ice hits of any elemental weapon use them up for extra damage.</summary>
+		public int quills, quillTime, quillPower;
+		/// <summary>Lotus Dancer: seeds ripen at once, and bigger.</summary>
+		public int bounty;
+
+		/// <summary>Takes seconds off the bursts of every other weapon.</summary>
+		public void CutBursts(int except, float seconds) {
+			foreach (var (type, s) in states) if (type != except) s.burst = Math.Max(0, s.burst - (int)(seconds * 60f));
+		}
+
+		public void ShardTaken() {
+			foreach (var (type, s) in states) ((ElementalArm)ItemLoader.GetItem(type)).OnShard(Player, s);
 		}
 
 		// ------------------------------------------------------------------ plunge
@@ -139,6 +206,7 @@ namespace NotOriginal.Common.Elements
 			if (Held == null || Player.mount.Active || Player.grappling[0] >= 0 || plungeTime > 240) plunging = false;
 			else if (Player.velocity.Y == 0f) {
 				Held.Land(Player);
+				foreach (Projectile o in Main.ActiveProjectiles) if (o.owner == Player.whoAmI && o.ModProjectile is Content.Projectiles.Elements.ArmEntity e) e.Landed(Player);
 				plunging = false;
 			}
 		}
@@ -149,6 +217,7 @@ namespace NotOriginal.Common.Elements
 			if (!proj.TryGetGlobalProjectile(out ElementShot s) || s.kind == Attack.None) return;
 			ElementalArm arm = ItemLoader.GetItem(s.arm) as ElementalArm;
 			if (s.kind != Attack.Reaction) modifiers.SourceDamage += element[(int)s.element] + attack[(int)s.kind];
+			if (s.kind == Attack.Skill && Star(s.arm, 3) || s.kind == Attack.Burst && Star(s.arm, 5)) modifiers.SourceDamage += 0.25f;
 			bool heavy = arm is { Heavy: true } && s.kind is Attack.Normal or Attack.Plunge;
 			modifiers.FinalDamage *= ElementNPC.Of(target).Prepare(this, s, heavy);
 			if (s.kind == Attack.Reaction) {
@@ -156,6 +225,12 @@ namespace NotOriginal.Common.Elements
 				return;
 			}
 			if (target.GetGlobalNPC<ArmMarks>().Omen) modifiers.FinalDamage *= 1.4f;
+			if (quills > 0 && s.element == Element.Ice) {
+				modifiers.SourceDamage.Flat += quillPower * 0.45f;
+				ArmState crane = State(ModContent.ItemType<Content.Items.Weapons.Elemental.SeveredCrane>());
+				if (Star(ModContent.ItemType<Content.Items.Weapons.Elemental.SeveredCrane>(), 4)) crane.count[4] = Math.Min(20, crane.count[4] + 1);
+				if (s.kind is Attack.Skill or Attack.Burst || !Star(ModContent.ItemType<Content.Items.Weapons.Elemental.SeveredCrane>(), 6)) quills--;
+			}
 			arm?.ModifyArmHit(Player, target, s, ref modifiers);
 			Artifacts.ModifyHit(target, s, ref modifiers);
 		}
@@ -164,19 +239,21 @@ namespace NotOriginal.Common.Elements
 			if (Player.whoAmI != Main.myPlayer || !proj.TryGetGlobalProjectile(out ElementShot s) || s.kind == Attack.None) return;
 			NPC body = GlobalNPCs.AfflictionNPC.Body(target);
 			body.GetGlobalNPC<ElementNPC>().Resolve(body, this, s);
+			if (s.element is Element.Fire or Element.Lightning) Content.Projectiles.Elements.SeedCore.Trigger(Player, target.Center, s);
 			if (s.kind == Attack.Reaction) return;
 			target.GetGlobalNPC<ArmMarks>().Struck(Player, target, s);
 			(ItemLoader.GetItem(s.arm) as ElementalArm)?.OnArmHit(Player, target, s, hit, damageDone);
 			foreach (Projectile o in Main.ActiveProjectiles) {
-				if (o.owner == Player.whoAmI && o.ModProjectile is Content.Projectiles.Elements.ChalkFlower flower) flower.Bloom(target);
+				if (o.owner == Player.whoAmI && o.ModProjectile is Content.Projectiles.Elements.ArmEntity e) e.Struck(target, s);
 			}
 			Artifacts.OnHit(target, s);
 		}
 
 		public void Reacted(Reaction r, Element with, NPC n, ElementShot s) {
-			foreach (ElementalArm arm in ModContent.GetContent<ElementalArm>()) {
-				if (arm.Type == s.arm) arm.OnReaction(Player, r, with, n, s);
-			}
+			(ItemLoader.GetItem(s.arm) as ElementalArm)?.OnReaction(Player, r, with, n, s);
+			// Weapons that care about any reaction, whoever caused it.
+			foreach (var (type, state) in states) ((ElementalArm)ItemLoader.GetItem(type)).AnyReaction(Player, state, r, with, n);
+			n.GetGlobalNPC<ArmMarks>().Reacted(Player, n);
 			Artifacts.OnReaction(r, with, n);
 		}
 
@@ -187,6 +264,27 @@ namespace NotOriginal.Common.Elements
 		}
 
 		// ------------------------------------------------------------------ shield and healing
+
+		/// <summary>Bond of Life: healing from elemental weapons goes into it first. Some weapons grow with it. Fades after 30 seconds.</summary>
+		public int bond;
+		int bondTime;
+		public float BondShare => bond / (float)Math.Max(1, Player.statLifeMax2);
+
+		/// <summary>Adds a share of max life, up to twice max life.</summary>
+		public void AddBond(float share) {
+			bond = Math.Min(Player.statLifeMax2 * 2, bond + (int)(Player.statLifeMax2 * share));
+			bondTime = 1800;
+		}
+
+		/// <summary>Damage bonus gathered on a stage (Encore of Tears).</summary>
+		public float fanfare;
+		public int fanfareTime;
+		int lifeBefore;
+
+		public override void OnHurt(Player.HurtInfo info) => Held?.OnHurt(Player, State(Held.Type), info);
+
+		public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genDust, ref Terraria.DataStructures.PlayerDeathReason damageSource) =>
+			Held == null || !Held.LastChance(Player, State(Held.Type));
 
 		/// <summary>A new shield replaces a weaker one.</summary>
 		public void Shield(int amount, int ticks) {
@@ -209,6 +307,7 @@ namespace NotOriginal.Common.Elements
 		public override bool ConsumableDodge(Player.HurtInfo info) {
 			if (shield < info.Damage || info.Damage <= 0) return false;
 			shield -= info.Damage;
+			Held?.OnAbsorb(Player, State(Held.Type), info.Damage);
 			CombatText.NewText(Player.Hitbox, new Color(255, 220, 140), Language.GetTextValue("Mods.NotOriginal.Elements.Absorbed", info.Damage));
 			SoundEngine.PlaySound(SoundID.NPCHit4, Player.Center);
 			Player.SetImmuneTimeForAllTypes(Player.longInvince ? 80 : 40);
@@ -217,6 +316,14 @@ namespace NotOriginal.Common.Elements
 
 		public void Heal(float amount) {
 			int life = Math.Max(1, (int)(amount * (1f + healing)));
+			Artifacts.OnHeal(life);
+			// A bond is paid back before anything heals.
+			if (bond > 0) {
+				int paid = Math.Min(bond, life);
+				bond -= paid;
+				life -= paid;
+				if (life <= 0) return;
+			}
 			if (Player.whoAmI != Main.myPlayer || Player.statLife >= Player.statLifeMax2) return;
 			Player.Heal(life);
 		}

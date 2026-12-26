@@ -30,6 +30,9 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			bool blades = s.stance > 0;
 			p.HeldItem.noUseGraphic = blades;
 			p.HeldItem.UseSound = blades ? SoundID.Item1 : SoundID.Item5;
+			if (!C(p, 4) || s.time2 > 0) return;
+			s.time2 = 240;
+			foreach (NPC n in Near(p.Center, 40f)) if (n.HasBuff(ModContent.BuffType<Riptide>())) Blast(p, n.Center, 5f, 0.6f, Attack.Skill, Element, 1f);
 		}
 
 		protected override void Normal(Player p, ArmState s, Vector2 aim, int step) {
@@ -57,7 +60,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			if (s.stance > 0) {
 				int spent = 900 - s.stance;
 				s.stance = 0;
-				s.skill = Cool(p, SkillCooldown) + spent;
+				s.skill = Rest(p, s, spent);
 				return;
 			}
 			s.stance = 900;
@@ -65,7 +68,13 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			Sound(SoundID.Item88, p.Center);
 		}
 
-		public override void StanceEnd(Player p, ArmState s) => s.skill = Cool(p, SkillCooldown) + 900;
+		public override void StanceEnd(Player p, ArmState s) => s.skill = Rest(p, s, 900);
+
+		int Rest(Player p, ArmState s, int spent) {
+			bool free = s.count[6] > 0;
+			s.count[6] = 0;
+			return free ? 0 : Cool(p, SkillCooldown) + (C(p, 1) ? spent * 6 / 10 : spent);
+		}
 
 		protected override void Burst(Player p, ArmState s, Vector2 aim) {
 			if (s.stance <= 0) {
@@ -73,6 +82,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 				return;
 			}
 			Blast(p, p.Center, 10f, 4.6f, Attack.Burst, Element, 8f);
+			if (C(p, 6)) s.count[6] = 1;
 			int riptide = ModContent.BuffType<Riptide>();
 			foreach (NPC n in Near(p.Center, 14f)) {
 				if (!n.HasBuff(riptide)) continue;
@@ -86,6 +96,10 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			ArmState s = S(p);
 			int riptide = ModContent.BuffType<Riptide>();
 			bool marked = target.HasBuff(riptide), blades = s.stance > 0;
+			if (marked && target.life <= 0 && C(p, 2)) {
+				Mana(p, 20);
+				Cut(ref s.burst, 1f);
+			}
 			if (marked && blades && shot.kind is Attack.Normal or Attack.Charged && s.time <= 0 && marked) {
 				s.time = 30;
 				Arms.Blast(p, target.Center, 5f, shot, 0.6f, Element, Attack.Skill, 1f);

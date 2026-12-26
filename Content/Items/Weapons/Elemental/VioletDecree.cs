@@ -30,6 +30,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 				for (int i = 0; i < 4; i++) Later(p, i * 5, () => Blast(p, at, 6f, 0.65f, Attack.Skill, Element, 1f));
 				mark.Projectile.Kill();
 			}
+			Six(p, s);
 			Swing(p, aim, SwingMode.Down, 1f, Attack.Charged, 10);
 			Later(p, 10, () => { if (p.HeldItem.type == Type) Swing(p, aim, SwingMode.Up, 1f, Attack.Charged, 10); });
 		}
@@ -37,6 +38,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		protected override bool SkillReady(Player p, ArmState s) => s.skill <= 0 || Find<StarMark>(p) != null;
 
 		protected override void Skill(Player p, ArmState s, Vector2 aim, bool down) {
+			Six(p, s);
 			if (Find<StarMark>(p) is not { } mark) {
 				s.skill = Cool(p, SkillCooldown);
 				// The last open spot on the way to the cursor, so a blink never ends inside a wall.
@@ -58,10 +60,12 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			for (int i = 0; i < 24; i++) Dust.NewDustPerfect(Vector2.Lerp(from, to, i / 24f), DustID.WitherLightning, Vector2.Zero).noGravity = true;
 			Sound(SoundID.Item94, to);
 			Blast(p, to, 6f, 2.2f, Attack.Skill, Element, 6f);
+			if (C(p, 1)) Blast(p, from, 5f, 0.7f, Attack.Skill, Element, 4f);
 			s.stance = 300;
 		}
 
 		protected override void Burst(Player p, ArmState s, Vector2 aim) {
+			Six(p, s);
 			p.SetImmuneTimeForAllTypes(60);
 			s.time2 = 480;
 			for (int i = 0; i < 8; i++) Later(p, 6 + i * 6, () => {
@@ -73,6 +77,22 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 
 		public override void HoldArm(Player p, ArmState s) {
 			if (s.time2 > 0) p.GetCritChance(DamageClass.Generic) += 15f;
+			if (s.clock[4] > 0) p.GetDamage(DamageClass.Generic) += 0.2f;
+			E(p).element[(int)Element] += 0.08f * s.count[6];
+		}
+
+		void Six(Player p, ArmState s) {
+			if (!C(p, 6)) return;
+			s.count[6] = Math.Min(4, s.count[6] + 1);
+			s.clock[6] = 480;
+		}
+
+		public override void AnyReaction(Player p, ArmState s, Reaction r, Element with, NPC target) {
+			if (C(p, 4) && r is Reaction.Overload or Reaction.Superconduct or Reaction.Electrocharge or Reaction.Quicken) s.clock[4] = 600;
+		}
+
+		public override void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) {
+			if (C(p, 2) && ElementNPC.Of(target).Has(Element) && Main.rand.NextFloat() < 0.3f) Mana(p, 6);
 		}
 
 		public override void AddRecipes() {

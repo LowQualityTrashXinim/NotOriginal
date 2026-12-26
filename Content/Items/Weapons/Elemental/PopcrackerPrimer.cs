@@ -40,6 +40,10 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		public override int Charges => 2;
 
 		public override void HoldArm(Player p, ArmState s) {
+			if (C(p, 6) && Find<PopStorm>(p) != null) {
+				E(p).element[(int)Element] += 0.15f;
+				p.manaRegenBonus += 40;
+			}
 			if (s.stacks > 0 && Main.rand.NextBool(6)) Dust.NewDustPerfect(p.Center + Main.rand.NextVector2Circular(16f, 24f), DustID.GoldFlame, -Vector2.UnitY).noGravity = true;
 		}
 
@@ -48,11 +52,18 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			Summon<BounceCracker>(p, p.MountedCenter, aim * 8f - Vector2.UnitY * 3f, 0f, Attack.Skill, one: false);
 		}
 
-		protected override void Burst(Player p, ArmState s, Vector2 aim) => Summon<PopStorm>(p, p.Center, Vector2.Zero, 0f, Attack.Burst);
+		protected override void Burst(Player p, ArmState s, Vector2 aim) {
+			Summon<PopStorm>(p, p.Center, Vector2.Zero, 0f, Attack.Burst);
+			if (C(p, 4)) Later(p, 480, () => Blast(p, p.Center, 11f, 3.5f, Attack.Burst, Element, 8f));
+		}
 
 		public override void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) {
 			if (shot.kind is Attack.Normal or Attack.Skill && Main.rand.NextBool()) S(p).stacks = 1;
+			if (C(p, 1) && shot.kind is Attack.Normal or Attack.Charged && C(p, 1) && Main.rand.NextBool(4)) Arms.Blast(p, target.Center + Main.rand.NextVector2Circular(20f, 20f), 2.5f, shot, 0.6f, Element, Attack.Skill, 2f, strong: false);
+			if (C(p, 2) && shot.kind == Attack.Skill) ElementNPC.Of(target).brittle = Math.Max(ElementNPC.Of(target).brittle, 240);
 		}
+
+		public override (int, int) Gauge(Player p, ArmState s) => (s.stacks, 1);
 
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<WatchersIris>(8).AddIngredient(ItemID.Grenade, 30).AddIngredient(ItemID.Fireblossom, 4).AddIngredient(ItemID.Book).AddTile(TileID.Bookcases).Register();

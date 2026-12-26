@@ -25,14 +25,16 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		protected override Element Infusion(Player p, ArmState s) => s.stance > 0 ? Element : Element.None;
 
 		protected override void Charged(Player p, ArmState s, Vector2 aim) {
-			Swing(p, aim, SwingMode.Up, 0.6f, Attack.Charged);
+			float more = C(p, 6) && s.clock[6] <= 0 ? 4f : 1f;
+			if (more > 1f) s.clock[6] = 600;
+			Swing(p, aim, SwingMode.Up, 0.6f * more, Attack.Charged);
 			for (int i = 0; i < 3; i++) {
 				int k = i;
 				Later(p, 4 + k * 5, () => {
 					var near = Near(p.Center, 18f);
 					if (near.Count == 0) return;
 					Vector2 at = near[k % near.Count].Center, dir = Main.rand.NextVector2Unit() * 60f;
-					Bolt(p, at - dir, dir / 5f, 0.75f, Attack.Charged, Infusion(p, s), Look.Crescent, Fly.Straight, pierce: -1).Projectile.timeLeft = 12;
+					Bolt(p, at - dir, dir / 5f, 0.75f * more, Attack.Charged, Infusion(p, s), Look.Crescent, Fly.Straight, pierce: -1).Projectile.timeLeft = 12;
 				});
 			}
 		}
@@ -45,19 +47,28 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			Sound(SoundID.Item28, p.Center);
 		}
 
-		protected override void Burst(Player p, ArmState s, Vector2 aim) => Summon<SnowSquall>(p, p.Center + aim * 60f, aim * 2.4f, 0f, Attack.Burst);
+		protected override void Burst(Player p, ArmState s, Vector2 aim) {
+			Summon<SnowSquall>(p, p.Center + aim * 60f, aim * 2.4f, 0f, Attack.Burst);
+			if (!C(p, 2)) return;
+			for (int i = -1; i <= 1; i += 2) {
+				SnowSquall small = Summon<SnowSquall>(p, p.Center + aim * 60f, aim.RotatedBy(i * 0.35f) * 2.4f, 0f, Attack.Burst, one: false);
+				small.Projectile.scale = 0.5f;
+				small.Projectile.GetGlobalProjectile<ElementShot>().power /= 4;
+			}
+		}
 
 		public override void HoldArm(Player p, ArmState s) {
 			if (s.stance > 0) E(p).element[(int)Element.Ice] += 0.18f;
 		}
 
 		public override void ModifyArmHit(Player p, NPC target, ElementShot shot, ref NPC.HitModifiers m) {
-			if (S(p).stance > 0 && shot.kind is Attack.Normal or Attack.Charged && S(p).stance > 0) m.SourceDamage += 0.3f;
+			if (S(p).stance > 0 && shot.kind is Attack.Normal or Attack.Charged) m.SourceDamage += 0.3f;
 			if (ElementNPC.Of(target).Has(Element.Ice)) m.CritDamage += 0.2f;
 		}
 
 		public override void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) {
-			if (shot.kind == Attack.Burst) ElementNPC.Of(target).brittle = Math.Max(ElementNPC.Of(target).brittle, 120);
+			if (shot.kind == Attack.Burst) ElementNPC.Of(target).brittle = Math.Max(ElementNPC.Of(target).brittle, C(p, 4) ? 360 : 120);
+			if (C(p, 1) && shot.element == Element && shot.kind is Attack.Normal or Attack.Charged && C(p, 1) && Main.rand.NextBool()) Cut(ref S(p).skill, 0.3f);
 		}
 
 		public override void AddRecipes() {

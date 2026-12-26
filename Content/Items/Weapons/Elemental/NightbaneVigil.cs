@@ -31,9 +31,14 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			Launch(p.Center, 5f, 9f);
 		}
 
-		public override void Land(Player p) => Slam(p, S(p).stance > 0 ? 10f : 6f, 2.2f);
+		public override void Land(Player p) {
+			ArmState s = S(p);
+			bool mask = s.stance > 0;
+			Slam(p, mask ? 10f : 6f, 2.2f);
+			if (mask && C(p, 6) && s.charges > 0 && Near(p.Bottom, 10f).Count >= 2) s.charges--;
+		}
 
-		public override int Charges => 3;
+		public override int Charges => C(Main.LocalPlayer, 1) ? 4 : 3;
 		protected override bool SkillReady(Player p, ArmState s) => s.charges < Charges && s.time <= 0;
 
 		protected override void Skill(Player p, ArmState s, Vector2 aim, bool down) {
@@ -59,6 +64,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		public override void HoldArm(Player p, ArmState s) {
+			if (C(p, 4) && p.statLife < p.statLifeMax2 / 2) p.statDefense += p.statDefense / 2;
 			if (s.stance <= 0) return;
 			p.jumpSpeedBoost += 5f;
 			p.noFallDmg = true;
@@ -69,6 +75,13 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		public override void ModifyArmHit(Player p, NPC target, ElementShot shot, ref NPC.HitModifiers m) {
 			ArmState s = S(p);
 			if (s.stance > 0) m.SourceDamage += 0.4f + 0.05f * ((900 - s.stance) / 180);
+		}
+
+		public override void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) {
+			ArmState s = S(p);
+			if (!C(p, 2) || shot.kind != Attack.Skill || s.stance > 0 || s.clock[2] > 0) return;
+			s.clock[2] = 30;
+			Cut(ref s.burst, 1f);
 		}
 
 		public override void AddRecipes() {

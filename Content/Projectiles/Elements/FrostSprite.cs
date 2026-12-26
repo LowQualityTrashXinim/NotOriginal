@@ -20,7 +20,7 @@ namespace NotOriginal.Content.Projectiles.Elements
 			Projectile.localNPCHitCooldown = 60;
 			Projectile.Center = p.Center + (t * 0.05f).ToRotationVector2() * new Vector2(80f, 46f);
 			Projectile.spriteDirection = Math.Cos(t * 0.05f + MathHelper.PiOver2) >= 0 ? 1 : -1;
-			if (t % 150 == 0) p.GetModPlayer<ElementPlayer>().Heal(3 + p.statLifeMax2 * 0.01f);
+			if (t % (Star(4) ? 75 : 150) == 0) p.GetModPlayer<ElementPlayer>().Heal(3 + p.statLifeMax2 * 0.01f);
 		}
 	}
 }

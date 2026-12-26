@@ -37,7 +37,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		protected override void Skill(Player p, ArmState s, Vector2 aim, bool down) {
 			s.skill = Cool(p, SkillCooldown);
 			s.stance = 540;
-			p.statLife = Math.Max(1, p.statLife - (int)(p.statLife * 0.3f));
+			p.statLife = Math.Max(1, p.statLife - (int)(p.statLife * (C(p, 1) ? 0.15f : 0.3f)));
 			Blast(p, p.Center, 5f, 0.8f, Attack.Skill, Element, 9f);
 			Sound(SoundID.Item103, p.Center);
 			for (int i = 0; i < 24; i++) Dust.NewDustPerfect(p.Center, DustID.Torch, Main.rand.NextVector2CircularEdge(6f, 6f), 0, default, 1.8f).noGravity = true;
@@ -47,11 +47,14 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			bool low = Low(p);
 			int hits = Math.Min(5, Near(p.Center, 10f).Count);
 			Blast(p, p.Center, 10f, low ? 4.8f : 3.8f, Attack.Burst, Element, 8f);
+			if (C(p, 2)) foreach (NPC n in Near(p.Center, 10f)) n.GetGlobalNPC<ArmMarks>().Plant(p, 480, (int)(Power(p) * 1.6f), Type);
 			if (hits > 0) E(p).Heal(p.statLifeMax2 * (low ? 0.09f : 0.06f) * hits);
 			Sound(SoundID.Item74, p.Center);
 		}
 
 		public override void HoldArm(Player p, ArmState s) {
+			if (s.clock[4] > 0) p.GetCritChance(DamageClass.Generic) += 15f;
+			if (s.clock[6] > 0) p.GetCritChance(DamageClass.Generic) += 50f;
 			if (Low(p)) E(p).element[(int)Element.Fire] += 0.33f;
 			if (s.stance > 0 && Main.rand.NextBool(3)) Dust.NewDustPerfect(p.Center + Main.rand.NextVector2Circular(18f, 26f), DustID.Torch, -Vector2.UnitY, 0, default, 1.3f).noGravity = true;
 		}
@@ -61,7 +64,14 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		public override void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) {
-			if (shot.kind == Attack.Charged && S(p).stance > 0) target.GetGlobalNPC<ArmMarks>().Plant(p, 480, shot.power, Type);
+			if (target.life <= 0 && C(p, 4) && target.GetGlobalNPC<ArmMarks>().Blossomed) S(p).clock[4] = 900;
+			if (shot.kind == Attack.Charged && S(p).stance > 0) target.GetGlobalNPC<ArmMarks>().Plant(p, 480, C(p, 2) ? (int)(shot.power * 1.6f) : shot.power, Type);
+		}
+
+		public override bool LastChance(Player p, ArmState s) {
+			if (!C(p, 6) || !Common.Utilities.Kit.LastStand(p, 0.25f, 120f)) return false;
+			s.clock[6] = 600;
+			return true;
 		}
 
 		public override void AddRecipes() {

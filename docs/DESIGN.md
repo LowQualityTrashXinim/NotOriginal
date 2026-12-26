@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.26.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.27.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
@@ -21,13 +21,13 @@ Everything in this world is a copy of something older. The True God made this la
 | Content | Count |
 |---|---|
 | Bosses | 21 (Tick & Tock count as one) |
-| Weapons | 292, 73 per class, plus 8 Relic weapons (2 per class) and 17 elemental weapons |
+| Weapons | 292, 73 per class, plus 8 Relic weapons (2 per class) and 46 elemental weapons |
 | Armor sets | 12 |
 | Accessories | 675: 139 standalone, 200 for the three playstyles, 200 in upgrade lines, 50 ore and gem, 37 template combos, 18 build line, 17 glyphs and splitters, 9 alchemy, 5 Aegis |
 | Spell cards | 295, plus 140 accessories that only change spell cards |
 | Empowerments | 185 (74 cost 1 power, 64 cost 2, 47 cost 3) |
 | Held items | 75 |
-| Artifacts | 90 (18 sets of 5) |
+| Artifacts | 180 (36 sets of 5) |
 | Runes | 250 (tier 1 to 5: 50 / 50 / 53 / 55 / 42) |
 | Potions | 40 effect potions and 115 combat potions |
 | Enemies | 390, 30 of them minibosses |
@@ -68,11 +68,12 @@ Seven of them are needed for a full run (Rootwarden, Burrowmother, Lanternkeeper
 
 | System | How you use it | Where it comes from |
 |---|---|---|
-| **Resonance** | Carry or equip a weapon's partner item. Every one of the 292 weapons and 17 elemental weapons has 2 links | The partners themselves: trophies, materials, sister weapons |
+| **Resonance** | Carry or equip a weapon's partner item. Every one of the 292 weapons and 46 elemental weapons has 2 links | The partners themselves: trophies, materials, sister weapons |
 | **Attunements** | Use once to unlock a perk for all of this mod's weapons, again to switch it | Cores of the three progression lines |
 | **Empowerments** | Favorite them in the inventory; each takes 1 to 3 power (12 at most, and at most 1 + different bosses beaten) | Empowerment Orbs from every boss, rarely elites and minibosses |
 | **Runes** | Etch up to 3 different ones into a weapon by right-clicking; they work while it's held | Crafted only, at the Rune Etcher |
-| **Elemental weapons** | A combo, charged attack, skill and burst each. Six elements react on enemies; switch weapons to mix them | Crafted, one at a time from stage 1 to 11 |
+| **Elemental weapons** | A combo, charged attack, skill and burst each. Seven elements react on enemies; switch weapons to mix them | Crafted, one at a time from stage 1 to 11 |
+| **Constellations** | Six partner items for every elemental weapon, each switching on one effect. See `CONSTELLATIONS.md` | Carrying or wearing the partner |
 | **Artifacts** | Accessories with random stats and set bonuses, leveled with Gilded Dust | Artifact Caches from every boss, or crafted |
 | **Relic weapons** | Install up to 40 boss trophies into each | Eight shrines in the caverns |
 | **Spell cards** | Reusable, no mana, one shared cooldown | Packets (every boss, 1% from enemies), 30% of world chests, the Copyist |
@@ -1720,3 +1721,79 @@ A harder world option, picked at world creation next to Roguelike Run (`Common/E
 
 - **Not included:** anything that needs Dendro (it came after 2.0), and extra copies of a character (constellations) as upgrades; a few of their effects are part of the kits.
 - **Code:** `Common/Elements/` (`ElementNPC` holds auras and reactions, `ElementPlayer` stats and cooldowns, `ElementalArm` the weapon base, `Artifact` and `ArtifactSet`), `Content/Projectiles/Elements/`, sprites `tools/sprites/gen23_elements.py`.
+
+## v0.27.0: more elemental weapons, Grass, constellations
+
+29 more elemental weapons (46 in all), the element Grass with 7 reactions, 90 more artifacts (18 sets, 36 in all), and constellations for every elemental weapon. Kits and bonuses are adapted from Genshin Impact's 5-star characters after 2.0 up to 5.0 and that time's artifacts; names, art and numbers are this mod's own.
+
+- **Constellations** work like Resonance: six partner items per weapon, vanilla or from this mod, each switching on one effect while you carry or wear it (an open Void Bag counts). C3 and C5 are always +25% skill and burst damage. The full list is in `CONSTELLATIONS.md`.
+- **Gauge:** pips or a small bar under you show what the weapon in your hand saves up (Shells, Resolve, Bond and so on) and its skill charges.
+- **Bond:** some weapons put a Bond on you. Healing from elemental weapons goes into it before you get any, and those weapons grow with it. It fades after 30s.
+
+| Reaction | Elements | Effect |
+|---|---|---|
+| Burning | Fire + Grass | 35% weapon damage every 0.5s for 4s, and the enemy counts as having Fire on it |
+| Bloom | Water + Grass | drops a seed that bursts after 6s for 120% within 5 tiles. Up to 5 seeds |
+| Hyperbloom | Lightning near a seed | the seed becomes a homing dart for 180% |
+| Burgeon | Fire near a seed | the seed bursts at once for 180% within 6 tiles |
+| Quicken | Lightning + Grass | for 8s, enables the next two |
+| Aggravate | Lightning on a quickened enemy | the hit deals +50%, 3 times a second at most |
+| Spread | Grass on a quickened enemy | the hit deals +55%, 3 times a second at most |
+
+| Weapon | Type | Stage | Damage/use time | Kit | Kit based on |
+|---|---|---|---|---|---|
+| Scraphunter's Bow | Ice bow | 2 | 15/20 | throws frost bombs, then shoots with frozen hands. | Aloy |
+| Moonjelly Grimoire | Water tome | 3 | 21/26 | a moon jelly keeps watch, and a gown of tides turns attacks into care. | Kokomi |
+| Thicket Warden | Grass bow | 3 | 22/20 | every careful shot opens into seeking buds. | Tighnari |
+| White Viper Pharmacopeia | Grass tome | 4 | 26/24 | shields, small cures, and a bite for whatever interrupts. | Baizhu |
+| Bubbling Dosage | Water bow | 4 | 27/19 | bubbles that bounce, burst and cure. | Sigewinne |
+| Ember Lioness | Fire greatsword | 4 | 42/32 | stands in the coals, then throws the weapon aside and uses her fists. | Dehya |
+| Oni's Cudgel | Stone greatsword | 5 | 60/32 | saves up strength and spends it all in one go. | Itto |
+| Severed Crane | Ice spear | 5 | 46/21 | lends its cold to every Ice weapon you carry. | Shenhe |
+| Foxfire Folio | Lightning tome | 5 | 45/24 | shrines that strike on their own, and a sky that takes them back. | Yae Miko |
+| Lotus Dancer | Water sword | 5 | 47/18 | three steps, and the water around you starts to bloom. | Nilou |
+| Cold Iron Knuckles | Ice gauntlets | 6 | 50/12 | punches faster than he can afford to, and gets it back with one blow. | Wriothesley |
+| Jackal's Verdict | Lightning spear | 6 | 57/18 | takes on the jackal, and passes sentence when the eye opens. | Cyno |
+| Sleight of Flame | Fire bow | 6 | 54/20 | pays with life, and pulls the finale out of a hat. | Lyney |
+| Raincourt Blade | Water sword | 6 | 58/15 | a likeness takes the blow while the blade falls like rain. | Ayato |
+| Dreamseed Codex | Grass tome | 7 | 63/22 | hurt one dreamer with a reaction, and all of them feel it. | Nahida |
+| Drifter's Halo | Wind tome | 7 | 60/16 | Wind tome for someone who would rather not touch the ground. | Wanderer |
+| Mirrored Syllogism | Grass sword | 7 | 75/17 | mirrors of light repeat every argument. | Alhaitham |
+| Vinehook Cleaver | Grass greatsword | 7 | 108/30 | swings around its prey, then ends the hunt with one great shot. | Kinich |
+| Loaded Dice | Water bow | 7 | 67/18 | threads, dice, and one shot that was never fair. | Yelan |
+| Rosethorn Parasol | Stone greatsword | 8 | 125/32 | Stone greatsword that is also a parasol, and also a shotgun. | Navia |
+| Cloudcrane Fan | Wind tome | 8 | 88/22 | leaps from cloud to cloud, and comes down hard. | Xianyun |
+| Perfumer's Lamp | Grass spear | 8 | 92/20 | a lamp that drinks smoke and breathes it out as something sharper. | Emilie |
+| Sharkwake Almanac | Water tome | 8 | 92/20 | rides a wave with a shark in it, and the shark is hungry. | Mualani |
+| Silken Shears | Stone sword | 9 | 133/16 | folded dolls cut to measure, and defense is part of the pattern. | Chiori |
+| Nightwatch Rapier | Lightning sword | 9 | 138/15 | borrows against its own life, and collects with interest. | Clorinde |
+| Thunder's Repose | Lightning spear | 10 | 228/19 | gathers everyone's resolve, and lets it go in one cut. | Raiden |
+| Encore of Tears | Water sword | 10 | 205/16 | the masks play for her, and every tear makes the house louder. | Furina |
+| Sovereign Tidecall | Water tome | 10 | 255/26 | weighs, and then passes a sentence of pure water. | Neuvillette |
+| Crimson Debt | Fire spear | 11 | 340/17 | marks what is owed, collects it in blood, and burns brighter the deeper the debt. | Arlecchino |
+
+- Cold Iron Knuckles swing like a melee weapon but deal magic damage.
+- Scraphunter's Bow has constellations of this mod's own, because its character has none.
+
+| Set | Drops from | 2 pieces | 4 pieces | Based on |
+|---|---|---|---|---|
+| Heartwood Elegy | evil boss | +12% Grass damage | Skill and burst hits make enemies take x1.25 Grass damage for 8s | Deepwood Memories |
+| Ballad of Yore | evil boss | +15% healing from elemental weapons | Healing from elemental weapons fills a song, up to 100 life; Hits with elemental weapons sing it: each uses up to 20 and deals 3 damage more for each | Song of Days Past |
+| Hollowed Splendor | Hardmode | +8 defense | Stone hits give +4 defense and +6% Stone damage for 6s, up to 4 times (CD: 0.3s) | Husk of Opulent Dreams |
+| Tidal Nacre | Hardmode | +15% healing from elemental weapons | Healing from elemental weapons gathers as foam, which bursts around you after 3s for 8 damage per life healed, up to 800 | Ocean-Hued Clam |
+| Dreamer's Gilt | Hardmode | +80 Mastery | A reaction gives +100 Mastery and +7% damage for 8s | Gilded Dreams |
+| Caravan of Ruins | Hardmode | +12% Wind damage | Charged hits give +10% attack speed and +35% normal, charged and plunge damage for 15s | Desert Pavilion Chronicle |
+| Cinnabar Ascent | Plantera | +8% damage | Using a burst gives +8% damage for 16s, and +10% more each time you lose life during it, up to 4 times | Vermillion Hereafter |
+| Incense for the Absent | Plantera | +8% damage | Normal hits with elemental weapons have a 36% chance to deal +70% damage. Each one that doesn't raises the chance by 20% | Echoes of an Offering |
+| Lost Eden's Garland | Plantera | +80 Mastery | +40% Bloom, Hyperbloom and Burgeon damage, and +10% more for 10s each time one happens, up to 4 times | Flower of Paradise Lost |
+| Naiad's Reverie | Plantera | +12% Water damage | Hits of 1, 2 or 3 different kinds (normal, charged, plunge, skill, burst) within 8s of each other give +7%, +15% or +25% damage | Nymph's Dream |
+| Simurgh Nectar | Plantera | +10% max life | +10% skill and burst damage, and +8% more for 5s each time you get hit, up to 5 times | Vourukasha's Glow |
+| Grand Tribunal | Plantera | +15% normal and charged attack damage | Every time your life goes up or down by 1% or more at once: +8% critical strike chance for 5s, up to 3 times | Marechaussee Hunter |
+| Gilded Ensemble | Plantera | +20% skill damage | +25% skill damage, and +25% more while no normal, charged or plunge hit of yours has landed for 2s | Golden Troupe |
+| Midnight Echo | Lunatic Cultist | +8% damage | Using a skill gives +20% Stone damage for 10s, +50% instead while you have a shield from an elemental weapon | Nighttime Whispers in the Echoing Woods |
+| Whimsical Refrain | Lunatic Cultist | +8% damage | Every time your Bond changes: +12% damage for 6s, up to 3 times | Fragment of Harmonic Whimsy |
+| Unspoken Smoulder | Lunatic Cultist | +8% damage | +35% damage to Burning enemies with elemental weapons | Unfinished Reverie |
+| Hero's Chronicle | Lunatic Cultist | +50 max mana and faster mana regeneration | A reaction gives +22% damage for 12s, to the element that was on the enemy and to the one of the weapon you hold | Scroll of the Hero of Cinder City |
+| Obsidian Vow | Lunatic Cultist | +15% damage while your elemental weapon is in its stance | Using a skill or burst gives +20% critical strike chance for 6s | Obsidian Codex |
+
+- **Code:** `Common/Elements/Constellations.cs` and `ConstellationLinks.cs`, `ArmGauge.cs`, `Content/Projectiles/Elements/SeedCore.cs`, sprites `tools/sprites/gen24_elements2.py` (run after gen23).

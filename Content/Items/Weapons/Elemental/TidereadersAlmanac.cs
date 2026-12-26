@@ -34,6 +34,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 
 		protected override void Skill(Player p, ArmState s, Vector2 aim, bool down) {
 			s.skill = Cool(p, SkillCooldown);
+			if (C(p, 6)) s.clock[6] = 480;
 			Summon<TideTwin>(p, p.Center + (down ? Vector2.Zero : aim * 60f), Vector2.Zero, 0f, Attack.Skill);
 			if (down) p.velocity = new Vector2(-Math.Sign(aim.X) * 13f, -4f);
 			Sound(SoundID.Item86, p.Center);
@@ -47,6 +48,15 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		public override void HoldArm(Player p, ArmState s) {
 			p.waterWalk = true;
 			E(p).element[(int)Element.Water] += p.statManaMax2 / 20 * 0.01f;
+		}
+
+		public override void ModifyArmHit(Player p, NPC target, ElementShot shot, ref NPC.HitModifiers m) {
+			if (C(p, 4) && target.GetGlobalNPC<ArmMarks>().Omen && Main.rand.NextBool(5)) m.SetCrit();
+			if (shot.kind == Attack.Charged && S(p).clock[6] > 0) m.SourceDamage += 1.2f;
+		}
+
+		public override void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) {
+			if (shot.kind == Attack.Normal && C(p, 2) && Main.rand.NextBool(5)) Arms.Blast(p, target.Center, 4f, shot, 1.5f, Element, Attack.Charged, 3f);
 		}
 
 		public override void AddRecipes() {

@@ -16,8 +16,8 @@ namespace NotOriginal.Common.Elements
 {
 	public enum Piece { Bloom, Plume, Hourglass, Chalice, Crown }
 
-	/// <summary>Stats an artifact can have. The last seven are damage of one element, in the order of <see cref="Element"/>. Saved by number: add new ones at the end.</summary>
-	public enum ArtStat { None, Life, LifeShare, Defense, DefenseShare, Damage, Mastery, Mana, Crit, CritDamage, Healing, Plain, Fire, Water, Ice, Lightning, Wind, Stone }
+	/// <summary>Stats an artifact can have. The last eight are damage of one element, in the order of <see cref="Element"/>. Saved by number: add new ones at the end.</summary>
+	public enum ArtStat { None, Life, LifeShare, Defense, DefenseShare, Damage, Mastery, Mana, Crit, CritDamage, Healing, Plain, Fire, Water, Ice, Lightning, Wind, Stone, Grass }
 
 	public readonly record struct SubStat(ArtStat Stat, float Value);
 
@@ -93,7 +93,7 @@ namespace NotOriginal.Common.Elements
 			new[] { ArtStat.Life },
 			new[] { ArtStat.Damage },
 			new[] { ArtStat.Damage, ArtStat.LifeShare, ArtStat.DefenseShare, ArtStat.Mana, ArtStat.Mastery },
-			new[] { ArtStat.Fire, ArtStat.Water, ArtStat.Ice, ArtStat.Lightning, ArtStat.Wind, ArtStat.Stone, ArtStat.Plain, ArtStat.Damage, ArtStat.Mastery, ArtStat.LifeShare },
+			new[] { ArtStat.Fire, ArtStat.Water, ArtStat.Ice, ArtStat.Lightning, ArtStat.Wind, ArtStat.Stone, ArtStat.Grass, ArtStat.Plain, ArtStat.Damage, ArtStat.Mastery, ArtStat.LifeShare },
 			new[] { ArtStat.Crit, ArtStat.CritDamage, ArtStat.Healing, ArtStat.Damage, ArtStat.Mastery },
 		};
 

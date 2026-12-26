@@ -1,5 +1,5 @@
 """Elemental weapons, what they summon, and artifacts (v0.26). All designs are original: each weapon is drawn from its kit's theme.
-Reads tools/sprites/artifacts.json. Run from the mod root."""
+Reads tools/sprites/artifacts.json. Run from the mod root, then run gen24_elements2.py, which adds to the element icons."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from PIL import Image, ImageDraw
@@ -240,6 +240,7 @@ def main():
     for n, b in dict(SkillRest=buff(sw, 1), BurstRest=buff(st, 1), ArmStance=buff(sw, 0, '6a5a2a'), ElementShield=buff(sh, 0, '6a5a2a'), FrostTalisman=buff(ic[2], 0), Riptide=buff(ic[1], 0), OmenBubble=buff(ic[1], 0, '2a4a8a')).items(): b.save(B + n + '.png')
     A = 'Content/Items/Artifacts/'; sets = json.load(open('tools/sprites/artifacts.json')); arts = []
     for k, x in enumerate(sets):
+        if x['theme'] not in TH: continue  # those are in gen24
         m, g = M[TH[x['theme']][0]], G[TH[x['theme']][1]]
         for p in ('Bloom', 'Plume', 'Hourglass', 'Chalice', 'Crown'): i = art(p, m, g, k); i.save(f"{A}{x['cls']}{p}.png"); arts.append(i)
     i = lit(24, 20, lambda t: poly(t, [(1, 18), (6, 9), (12, 4), (17, 10), (22, 18)], W), M['gold']); [put(i, x, y, W) for x, y in ((9, 10), (14, 13), (6, 15), (18, 15), (12, 1), (4, 5), (20, 6))]; outline(i, OUT).save(A + 'GildedDust.png')

@@ -37,7 +37,7 @@ namespace NotOriginal.Content.Projectiles.Elements
 		Grip Grip => (ItemLoader.GetItem(Arm) as ElementalArm)?.Grip ?? Grip.Sword;
 		Texture2D Sprite => (ItemLoader.GetItem(Arm) as ElementalArm)?.SwingSprite ?? TextureAssets.Item[ItemID.IronShortsword].Value;
 		/// <summary>From the butt of the sprite to the hand.</summary>
-		float Hold => Grip switch { Grip.Spear => 30f, Grip.Greatsword => 14f, _ => 9f };
+		float Hold => Grip switch { Grip.Spear => 30f, Grip.Greatsword => 14f, Grip.Fists => 4f, _ => 9f };
 		float Reach => (Sprite.Size().Length() - Hold - 4f) * Projectile.ai[2];
 
 		float AngleAt(float t) {

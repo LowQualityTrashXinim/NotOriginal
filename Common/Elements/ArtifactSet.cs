@@ -24,6 +24,16 @@ namespace NotOriginal.Common.Elements
 		public virtual void OnBurst(ArtifactPlayer a) { }
 		public virtual void OnShard(ArtifactPlayer a, Element e) { }
 
+		/// <summary>You were healed by an elemental weapon, whether or not you needed it.</summary>
+		public virtual void OnHeal(ArtifactPlayer a, int life) { }
+		public virtual void OnHurt(ArtifactPlayer a) { }
+		/// <summary>Your life changed by 1% or more at once.</summary>
+		public virtual void OnLife(ArtifactPlayer a, int change) { }
+		/// <summary>Your Bond grew or shrank.</summary>
+		public virtual void OnBond(ArtifactPlayer a) { }
+		/// <summary>Its time ran out, with this many stacks.</summary>
+		public virtual void OnEnd(ArtifactPlayer a, int stacks) { }
+
 		public void Load(Mod mod) { }
 		public void Unload() { }
 	}

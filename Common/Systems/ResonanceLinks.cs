@@ -344,6 +344,35 @@ namespace NotOriginal.Common.Systems
 			L<El.FirstSnow>(T<Mat.MirrorEssence>(), Echo); L<El.FirstSnow>(T<El.NightbaneVigil>(), Duet);
 			L<El.LastUsher>(T<Mat.OriginFragment>(), Vamp); L<El.LastUsher>(T<El.FirstSnow>(), Duet);
 			L<El.Frostlotus>(T<Mat.Godspark>(), Radiance); L<El.Frostlotus>(T<El.LastUsher>(), Duet);
+			L<El.ScraphuntersBow>(ItemID.IceBlock, Frost); L<El.ScraphuntersBow>(T<El.PopcrackerPrimer>(), Duet);
+			L<El.MoonjellyGrimoire>(T<Mat.GlowcapFiber>(), Sporeburst); L<El.MoonjellyGrimoire>(T<El.VioletDecree>(), Duet);
+			L<El.ThicketWarden>(T<Mat.Heartwood>(), Bloom); L<El.ThicketWarden>(T<El.MoonjellyGrimoire>(), Duet);
+			L<El.WhiteViperPharmacopeia>(T<Mat.Thornhide>(), Thornbind); L<El.WhiteViperPharmacopeia>(T<El.MoonjellyGrimoire>(), Duet);
+			L<El.BubblingDosage>(T<Mat.SirenScale>(), Tidal); L<El.BubblingDosage>(T<El.ThicketWarden>(), Duet);
+			L<El.EmberLioness>(ItemID.HellstoneBar, Ignite); L<El.EmberLioness>(T<El.ThicketWarden>(), Duet);
+			L<El.OnisCudgel>(T<Mat.ValorShard>(), Quake); L<El.OnisCudgel>(T<El.EmberLioness>(), Duet);
+			L<El.SeveredCrane>(ItemID.FrostCore, Frost); L<El.SeveredCrane>(T<El.BubblingDosage>(), Duet);
+			L<El.FoxfireFolio>(T<Mat.CursedMarrow>(), Arc); L<El.FoxfireFolio>(T<El.WhiteViperPharmacopeia>(), Duet);
+			L<El.LotusDancer>(T<Mat.SirenScale>(), Undertow); L<El.LotusDancer>(T<El.ThicketWarden>(), Duet);
+			L<El.ColdIronKnuckles>(T<Mat.CogAlloy>(), Tick); L<El.ColdIronKnuckles>(T<El.EmberLioness>(), Duet);
+			L<El.JackalsVerdict>(T<Mat.MirageSilk>(), Sandblast); L<El.JackalsVerdict>(T<El.LotusDancer>(), Duet);
+			L<El.SleightOfFlame>(T<Mat.EmberBronze>(), Flashpoint); L<El.SleightOfFlame>(T<El.DreamseedCodex>(), Duet);
+			L<El.RaincourtBlade>(ItemID.HallowedBar, Tidal); L<El.RaincourtBlade>(T<El.DreamseedCodex>(), Duet);
+			L<El.DreamseedCodex>(T<Mat.ArchiveFragment>(), Inkmark); L<El.DreamseedCodex>(T<El.RaincourtBlade>(), Duet);
+			L<El.DriftersHalo>(ItemID.SoulofFlight, Haste); L<El.DriftersHalo>(T<El.SleightOfFlame>(), Duet);
+			L<El.MirroredSyllogism>(T<Mat.ArchiveFragment>(), Mirror); L<El.MirroredSyllogism>(T<El.JackalsVerdict>(), Duet);
+			L<El.VinehookCleaver>(T<Mat.BulbPetal>(), Thornbind); L<El.VinehookCleaver>(T<El.SleightOfFlame>(), Duet);
+			L<El.LoadedDice>(T<Mat.TempestFin>(), Undertow); L<El.LoadedDice>(T<El.SleightOfFlame>(), Duet);
+			L<El.RosethornParasol>(T<Mat.PharaohsGilt>(), Gilded); L<El.RosethornParasol>(T<El.LoadedDice>(), Duet);
+			L<El.CloudcraneFan>(T<Mat.StarlitPlume>(), Starfall); L<El.CloudcraneFan>(T<El.LoadedDice>(), Duet);
+			L<El.PerfumersLamp>(T<Mat.BloomCore>(), Bloom); L<El.PerfumersLamp>(T<El.SleightOfFlame>(), Duet);
+			L<El.SharkwakeAlmanac>(T<Mat.TempestFin>(), Tidal); L<El.SharkwakeAlmanac>(T<El.PerfumersLamp>(), Duet);
+			L<El.SilkenShears>(T<Mat.PenumbralSilk>(), Rift); L<El.SilkenShears>(T<El.RosethornParasol>(), Duet);
+			L<El.NightwatchRapier>(T<Mat.EldritchSigil>(), Umbral); L<El.NightwatchRapier>(T<El.MirroredSyllogism>(), Duet);
+			L<El.ThundersRepose>(T<Mat.EldritchSigil>(), Arc); L<El.ThundersRepose>(T<El.SharkwakeAlmanac>(), Duet);
+			L<El.EncoreOfTears>(T<Mat.MirrorEssence>(), Echo); L<El.EncoreOfTears>(T<El.ThundersRepose>(), Duet);
+			L<El.SovereignTidecall>(T<Mat.OriginFragment>(), Ascend); L<El.SovereignTidecall>(T<El.ThundersRepose>(), Duet);
+			L<El.CrimsonDebt>(T<Mat.Godspark>(), Vamp); L<El.CrimsonDebt>(T<El.SovereignTidecall>(), Duet);
 		}
 
 		public override void Unload() => Resonance.Table.Clear();

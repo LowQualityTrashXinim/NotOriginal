@@ -28,6 +28,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		protected override void Normal(Player p, ArmState s, Vector2 aim, int step) {
 			bool lit = s.stance > 0;
 			Bolt(p, p.MountedCenter + aim * 20f, aim.RotatedByRandom(0.03f) * 15f, (step == 4 ? 1.3f : 1f) * (lit ? 1.4f : 1f), Attack.Normal, Infusion(p, s), Look.Arrow, Fly.Arrow, lit && step == 4 ? 2.5f : 0f, 0.4f);
+			if (lit && C(p, 6) && Main.rand.NextBool()) Bolt(p, p.MountedCenter, aim.RotatedByRandom(0.8f) * 10f, 0.6f, Attack.Normal, Element, Look.Cracker, Fly.Homing);
 		}
 
 		protected override void Charged(Player p, ArmState s, Vector2 aim) {
@@ -45,6 +46,7 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 
 		public override void HoldArm(Player p, ArmState s) {
 			if (s.stance > 0) E(p).element[(int)Element.Fire] += 0.02f * s.stacks;
+			if (s.clock[2] > 0) E(p).element[(int)Element.Fire] += 0.25f;
 		}
 
 		protected override void Burst(Player p, ArmState s, Vector2 aim) {
@@ -52,14 +54,21 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			Sound(SoundID.Item92, p.Center);
 			Later(p, 12, () => {
 				Blast(p, at, 7f, 2.8f, Attack.Burst, Element, 7f);
-				if (Near(at, 10f) is { Count: > 0 } near) near[0].GetGlobalNPC<ArmMarks>().Light(p, 600, Power(p), Type);
+				if (Near(at, 10f) is { Count: > 0 } near) near[0].GetGlobalNPC<ArmMarks>().Light(p, C(p, 1) ? 900 : 600, Power(p), Type);
 			});
 		}
 
 		public override void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) {
 			ArmState s = S(p);
 			if (s.stance > 0 && shot.kind == Attack.Normal) s.stacks = Math.Min(10, s.stacks + 1);
+			if (hit.Crit && shot.element == Element && C(p, 2)) s.clock[2] = 360;
+			if (target.life <= 0 && target.GetGlobalNPC<ArmMarks>().Flared && C(p, 1)) E(p).Rally(0.2f, 20f);
+			if (shot.kind != Attack.Burst || s.time > 0) return;
+			s.time = 60;
+			if (C(p, 4)) Cut(ref s.skill, 1.2f);
 		}
+
+		public override (int, int) Gauge(Player p, ArmState s) => (s.stacks, s.stance > 0 ? 10 : 0);
 
 		public override void AddRecipes() {
 			CreateRecipe().AddIngredient<CogAlloy>(10).AddIngredient(ItemID.SoulofFright, 10).AddIngredient(ItemID.ExplosivePowder, 20).AddTile(TileID.MythrilAnvil).Register();
