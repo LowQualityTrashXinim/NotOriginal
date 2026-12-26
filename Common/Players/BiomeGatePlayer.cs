@@ -16,7 +16,8 @@ namespace NotOriginal.Common.Players
 	/// </summary>
 	public class BiomeGatePlayer : ModPlayer
 	{
-		public const int Grace = 180;
+		/// <summary>Ticks before a closed biome hurts: 3 seconds, or 1 in Living On Edge.</summary>
+		public static int Grace => Edge.EdgeSystem.Active ? 60 : 180;
 		const float StartDrain = 0.03f;
 		const float DrainPerSecond = 0.015f;
 		const float MaxDrain = 0.25f;

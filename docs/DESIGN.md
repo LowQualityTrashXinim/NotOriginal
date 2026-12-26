@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.22.3.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.23.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
@@ -30,6 +30,7 @@ Everything in this world is a copy of something older. The True God made this la
 | Potions | 40 effect potions and 40 combat potions |
 | Enemies | 390, 30 of them minibosses |
 | Roguelike Run | 38 depths, one boss each |
+| Living On Edge | harder world option: 1 extra attack for each of 41 bosses, 5 hazards, 7 debuffs |
 
 ## Bosses, in order
 
@@ -84,6 +85,7 @@ Seven of them are needed for a full run (Rootwarden, Burrowmother, Lanternkeeper
 - **Effects don't chain.** Attacks made by runes, relics, empowerments and Resonance use their own source, so they never set off more of the same.
 - **Enemy spawns:** this mod's enemies take at most 40% of spawns (`Common/GlobalNPCs/SpawnShare.cs`). An enemy's own weight (0.08 for the first 40, usually 0.025 or 0.018 for later ones, 0.004 for minibosses) sets how common it is next to the others. In the Dungeon, only enemies made for the Dungeon spawn.
 - **Losing everything on death in a Roguelike Run is intended.**
+- **Living On Edge** makes the game harder with rules, attacks and places, not with more enemy life. New content should work under its healing rule: anything that heals does nothing above half life there.
 
 ## Materials made by crafting
 **Echo Crystal:** 2 Hallowed Bar + Crystal Shard + Soul of Light + Soul of Night make 3, at a Mythril/Orichalcum Anvil. Every other material of the mod is dropped by a boss, or by the creatures around it (summon materials).
@@ -1491,3 +1493,65 @@ Four more Relic weapons, one per class, each with 40 trophy effects, found in a 
 - **Dungeon:** `W6Enemy.StrayInDungeon` keeps out enemies that only look at depth or time. In the late game 43 of the 60 that could spawn there were cavern enemies.
 - **Runes:** four timed runes were far above their tier: Downpour 18% to 11%, Patter 15% to 10%, Clearbolt 50% to 38%, Crimsonbolt 48% to 39% (weapon damage per shot).
 - **Documents:** this file split into the current build and history; `PROGRESSION.md`, `CLASS_GUIDE.md` and `PLAYTEST.md` brought up to this version.
+
+## v0.23.0: Living On Edge
+A harder world option, picked at world creation next to Roguelike Run (`Common/Edge/`). Saved with the world and can't be switched off. Nothing here runs in other worlds: everything checks `EdgeSystem.Active`, and the hazards check `EdgeSystem.Hazards`, which is off in roguelike dungeons.
+
+- **The Edge** (`EdgePlayer`): half of max life. Above it, potions are blocked and anything else that raises life is taken back; instead, landing a hit gives 2% max life per second for 1.5s, whatever the weapon's speed. Below it: up to +30% damage as life drops, +15% damage taken, normal healing up to the Edge. A hit taken above the Edge can't kill (leaves 1 life, every 10s). No overheal; the barrier works. The Nurse can still fill you up, but not while a boss is alive. The Berserk rune gives half.
+- **Debuffs:** running feeds fire (2% max life per second) and bleeding (1.5%), standing still smothers both. Chilled for 4s freezes you for under a second (every 15s at most). Poison and venom make potions heal 40% less. Every harmful debuff adds 4% damage taken, up to 20%. Touching a burning, poisoned or frozen enemy gives it to you. New: Open Wound (1 in 4 enemy touches; moving drains, standing still closes it) and Shaken (boss touches; no life from hits for 4s).
+- **Enemy AI** (`EdgeNPC`): with half a second of red flashing as warning, walkers and slimes pounce at where you're heading, fliers dive, casters and rooted enemies fire 3 orbs. Below 30% life they turn desperate: 30% faster, 20% more contact damage, attacks twice as often, and their cry sets off everything within 30 tiles. They don't pounce during boss fights. Elites are always on, at 1.5x the usual chance.
+- **Boss AI** (`EdgeBosses`): one extra attack each, every 4.5 to 6.5s, 30% faster below 35% life:
+  - King Slime: waves run along the ground both ways and gel rains between them
+  - Eye of Cthulhu: a fan of 5 shards from behind you
+  - Eater of Worlds: three pits open along your path
+  - Brain of Cthulhu: a ring closes in on you from outside
+  - Queen Bee: four stingers drop in a row over you
+  - Skeletron: skull orbs hang in the air, then rush you
+  - Deerclops: the ground erupts ahead and behind you
+  - Wall of Flesh: a beam sweeps up through your path
+  - Queen Slime: crystals burst out and fall back down
+  - Retinazer: a beam cuts off your escape
+  - Spazmatism: cursed fire bursts along your path
+  - The Destroyer: two beams fall either side of you
+  - Skeletron Prime: bombs hang in the air, then rush you
+  - Plantera: thorns burst in a ring around you
+  - Golem: the temple shakes: a shock ring and falling stones
+  - Duke Fishron: two waterspouts trap you
+  - Empress of Light: three lines of light cross on you
+  - Lunatic Cultist: lightning strikes you and the spot you run to
+  - Moon Lord: a ring closes in while a beam crosses you
+  - Rootwarden: the ground remembers: roots erupt three times on the same spots
+  - Burrowmother: the burrow caves in ahead of you while waves run through the dirt
+  - Gloomcap Sovereign: a ring of spore caps closes you in
+  - Mirage Matriarch: two mirage lines cross on you
+  - The Lanternkeeper: wisps hang in the air, then rush you
+  - Cinderbell: the toll answers from your other side
+  - Verdant Colossus: every step brings branches down
+  - Cantor of the Deep: an echo of the song rises behind you
+  - Ser Mirrin: blades from both sides at once
+  - Refractor: three beams split from its heart around you
+  - Tick: a row of gears drops from one side to the other
+  - Tock: gears hang in the air, then rush you
+  - Rimeheart: ice bursts along your path
+  - The Archivist: three ruled lines cross the page
+  - Heartbloom: petals burst in a ring around you
+  - The Dune Sovereign: a wall of sand blades drops from one side to the other
+  - Starfall Herald: stars fall on your path
+  - Penumbra: moths close in on you from the dark
+  - The Cartographer: a square of survey lines is ruled around you
+  - Mimesis: you are attacked from both sides by the same fan
+  - The Original: a closing ring, then the ground under you
+  - The Unwritten: your place on the page is crossed out
+- **World hazards** (`EdgeHazardPlayer`): a meter fills while you're unprotected, and its debuff stays until the meter is back under 60%. They stop filling during boss fights and never fill in town or in a biome whose gate is closed.
+
+| Hazard | Where | Fills in | When full | Remedy |
+|---|---|---|---|---|
+| Cold | Snow biome at night, in rain or underground | 50s | slower, drains 1.5% per second | campfire, Warmth Potion |
+| Heat | Desert surface by day, Underworld | 60s | -15% damage, drains 1.5% | water, shade; Obsidian Skin in the Underworld |
+| Dark | Underground without light | 12s | a bite for 1/8 of max life every 2s | light |
+| Spores | Underground Jungle, Glowing Mushroom | 90s | potions heal 40% less, drains 1% | immunity to Poisoned, Gills Potion |
+| Blight | Corruption, Crimson | 90s | -25% max life | sunflower, immunity to Weak |
+
+- **Strikes**, every 20 to 45s and always warned: cave-ins underground (digging can cause them too), lightning in the rain (twice as often), falling stars at night. None in town, indoors or during boss fights.
+- **Also:** the ocean pulls you out to sea, air runs out faster, nights are more crowded, Blood Moons come on 1 night in 5 on top of the vanilla chance, and closed biomes give 1s of grace instead of 3.
+- Icons: `tools/sprites/gen20_edge.py`.

@@ -1,4 +1,4 @@
-# Playtest guide (v0.22.3, single player)
+# Playtest guide (v0.23.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,18 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.23: Living On Edge (new world, switch at world creation)
+- [ ] The switch sits next to Roguelike Run without overlapping it, also in a small window.
+- [ ] Above half life: potions are refused and not used up, regeneration stops, landing hits refills you. Below half: potions heal, but only up to half.
+- [ ] A big hit from above half life leaves you at 1 life. The next one within 10 seconds can kill.
+- [ ] Pounces, dives and volleys can be dodged after the red flash. **Check:** the first night with starting gear, and enemies in tight caves.
+- [ ] Desperate enemies are scary but killable; a whole group crying at once isn't an instant death.
+- [ ] Every boss's extra attack is readable on top of its own attacks. **Check:** Destroyer and Wall of Flesh (beams), Golem's room, Empress, Moon Lord.
+- [ ] Each hazard: warning in chat, bar at the top, debuff when full, and the remedy works. **Check:** the dark isn't annoying while mining normally with torches.
+- [ ] Cave-ins, lightning and falling stars always give time to move.
+- [ ] Combined with Roguelike Run: no hazards there, the mode stays on after a death, and it's still possible.
+- [ ] A normal world shows none of this.
 
 ### v0.22.3: spawns and runes
 - [ ] Late game (caverns, night surface, underground jungle): vanilla enemies are the majority again, and this mod's still show up often enough.

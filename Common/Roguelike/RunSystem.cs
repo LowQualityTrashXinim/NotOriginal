@@ -183,7 +183,7 @@ namespace NotOriginal.Common.Roguelike
 			NPC.downedPlantBoss = NPC.downedGolemBoss = NPC.downedFishron = NPC.downedEmpressOfLight = NPC.downedAncientCultist = NPC.downedMoonlord = false;
 			Main.hardMode = false;
 			foreach (ModSystem system in ModContent.GetContent<ModSystem>()) {
-				if (system.Mod == ModContent.GetInstance<RunSystem>().Mod && system is not RunSystem) system.ClearWorld();
+				if (system.Mod == ModContent.GetInstance<RunSystem>().Mod && system is not RunSystem && system is not Edge.EdgeSystem) system.ClearWorld();
 			}
 		}
 

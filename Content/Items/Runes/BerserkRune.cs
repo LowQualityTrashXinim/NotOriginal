@@ -19,7 +19,8 @@ namespace NotOriginal.Content.Items.Runes
 
 		public override void ModifyDamage(Player p, Item weapon, ref StatModifier damage, RuneState st) {
 			float missing = 1f - (float)p.statLife / p.statLifeMax2;
-			damage += System.Math.Min(0.4f, missing * 0.5f);
+			// Living On Edge already rewards low life, so the rune gives half as much there.
+			damage += System.Math.Min(0.4f, missing * 0.5f) * (Common.Edge.EdgeSystem.Active ? 0.5f : 1f);
 		}
 
 		public override void AddRecipes() {

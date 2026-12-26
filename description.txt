@@ -17,6 +17,7 @@ Content:
 - 80 potions, from echolocation, blinking and rocket-jumping to brews for a fight
 - 390 enemies, 30 of them rare minibosses, that join in as you progress, and optional elite enemies if you want it harder
 - Roguelike Run, a single-player world option: a new dungeon for each of 38 bosses, and death sends you back to the start
+- Living On Edge, a harder world option: a split life bar, new attacks for enemies and every boss, harsher debuffs and a dangerous world
 - Boss Checklist support
 
 How to start: craft an Ancient Acorn (5 Acorns, 20 Wood and 2 Rootknots from the forest's creatures, at a Work Bench) and use it in the forest during the day.

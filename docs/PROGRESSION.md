@@ -1,4 +1,4 @@
-# Progression (v0.22.3)
+# Progression (v0.23.0)
 
 This is the progression map for Land of Original. Several of the mod's bosses hold the key to a biome, and every boss's gear is strongest in its own territory. Vanilla bosses are tougher to match, and the vanilla bosses that had no material of their own drop one. For life, defense and summon of every boss, see the table in `DESIGN.md`.
 
@@ -230,6 +230,8 @@ None of these is needed to progress. They unlock alongside the bosses.
 **Enemies.** Most of this mod's enemies appear once their boss is beaten or their stage is reached, so each area keeps gaining new ones. Together they take at most 40% of spawns (v0.22.3), and only Dungeon enemies spawn in the Dungeon. Thirty minibosses are very rare and come one at a time.
 
 **Roguelike Run** is a separate world option with its own order: 38 depths, one boss each. Biome gates, shrines and structures are off there. See `roguelike/README.md`.
+
+**Living On Edge** is a harder world option with the same boss order. Closed biomes give 1 second of grace instead of 3, and most biomes have a hazard to prepare for: a campfire or Warmth Potion for the snow, water and Obsidian Skin for the heat, light underground, a Gills Potion or a Bezoar for the jungle, sunflowers for the evil biomes. Details in `DESIGN.md`, v0.23.0.
 
 ## Decided
 - **Trophies stay at the vanilla rate of 1 in 10**, also for Relic weapons (v0.22.3).

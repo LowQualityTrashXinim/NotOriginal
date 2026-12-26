@@ -1,6 +1,6 @@
 # Class progression guide
 
-*Checked against v0.22.3.*
+*Checked against v0.23.0. The benchmarks are for normal worlds, not Living On Edge.*
 
 What a well-geared player of each class carries at each stage, so we can compare the run you actually play against what the mod
 was built for. Benchmarks are for **Expert mode**, with vanilla armour and accessories filling the gaps the mod leaves (as in

@@ -77,10 +77,11 @@ namespace NotOriginal.Common.GlobalNPCs
 		}
 
 		public override void OnSpawn(NPC npc, IEntitySource source) {
-			if (Main.netMode == NetmodeID.MultiplayerClient || !TrialsPlayer.AnyoneOn || source?.Context == "EliteGhost" || !CanBeElite(npc)) {
+			if (Main.netMode == NetmodeID.MultiplayerClient || !TrialsPlayer.AnyoneOn && !Edge.EdgeSystem.Active || source?.Context == "EliteGhost" || !CanBeElite(npc)) {
 				return;
 			}
 			float chance = Main.hardMode ? 0.12f : 0.08f;
+			if (Edge.EdgeSystem.Active) chance *= 1.5f; // always on there, and more of them
 			if (Main.rand.NextFloat() >= chance) return;
 
 			affixes = All[Main.rand.Next(All.Length)];

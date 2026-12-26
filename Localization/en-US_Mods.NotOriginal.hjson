@@ -14907,6 +14907,65 @@ Buffs: {
 			+8% damage
 			'''
 	}
+
+	Frostbitten: {
+		DisplayName: Frostbitten
+		Description:
+			'''
+			35% slower, 15% less attack speed, and losing life
+			Find a campfire, drink a Warmth Potion or leave the cold
+			'''
+	}
+
+	Heatstroke: {
+		DisplayName: Heatstroke
+		Description:
+			'''
+			15% less damage, slow mana regeneration, and losing life
+			Get wet or find shade; in the Underworld, use an Obsidian Skin Potion
+			'''
+	}
+
+	HuntedByTheDark: {
+		DisplayName: Hunted by the Dark
+		Description:
+			'''
+			Something bites every 2 seconds
+			Get to a light
+			'''
+	}
+
+	Choking: {
+		DisplayName: Choking
+		Description:
+			'''
+			Potions heal 40% less, lower jumps, and losing life
+			Immunity to Poisoned or a Gills Potion keeps the spores out
+			'''
+	}
+
+	Blighted: {
+		DisplayName: Blighted
+		Description:
+			'''
+			25% less maximum life
+			Plant a sunflower nearby, or be immune to Weak
+			'''
+	}
+
+	OpenWound: {
+		DisplayName: Open Wound
+		Description:
+			'''
+			Moving drains your life
+			Stand still for 1.5 seconds to close it
+			'''
+	}
+
+	Shaken: {
+		DisplayName: Shaken
+		Description: Landing hits gives no life back
+	}
 }
 
 Tiles: {
@@ -16182,4 +16241,35 @@ Rune: {
 	Already: Your {0} already has this rune
 	Full: Your {0} has no free rune slot (the Runebreaker Chisel takes runes out)
 	Etch: Right-click to etch into your {0} ({1}/{2} slots used)
+}
+
+Edge: {
+	ToggleOn: Living On Edge: ON
+	ToggleOff: Living On Edge: off
+	ToggleTooltip:
+		'''
+		Land of Original: a harder world.
+		Above half life only landing hits heals you. Below it you hit harder, but take more damage.
+		Enemies and bosses get new attacks, debuffs bite harder, and the world itself is dangerous.
+		Can be combined with Roguelike Run. It can't be switched off later.
+		'''
+	Enter: Living On Edge: above half life, only landing hits heals you.
+	NoPotion: Above the Edge
+	Guard: Not yet
+	NurseBoss: Not while that thing is out there! Come back when it is dead.
+	BloodMoon: The Blood Moon is rising...
+	Hazard.Cold: Cold
+	Hazard.Heat: Heat
+	Hazard.Dark: Dark
+	Hazard.Spores: Spores
+	Hazard.Blight: Blight
+	Warn.Cold: The cold is getting to you. Stay near a campfire or drink a Warmth Potion.
+	Warn.Heat: The heat is getting to you. Get wet or find shade; in the Underworld, use an Obsidian Skin Potion.
+	Warn.Dark: Something moves in the dark. Get to a light!
+	Warn.Spores: The spores are filling your lungs. Leave, become immune to Poisoned, or drink a Gills Potion.
+	Warn.Blight: The blight is eating at you. Leave, plant a sunflower, or become immune to Weak.
+	Death.Cold: "{0} froze to death."
+	Death.Heat: "{0} collapsed in the heat."
+	Death.Dark: "{0} was taken by the dark."
+	Death.Spores: "{0} breathed in too many spores."
 }
