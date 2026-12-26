@@ -64,6 +64,9 @@ namespace NotOriginal.Common.Utilities
 			W5Style.Petal => new Color(255, 140, 200),
 			W5Style.Brass => new Color(255, 190, 80),
 			W5Style.Leaf => new Color(130, 230, 90),
+			W5Style.Wind => new Color(110, 240, 190),
+			W5Style.Stone => new Color(240, 190, 70),
+			W5Style.Volt => new Color(190, 120, 255),
 			_ => new Color(230, 200, 130),
 		};
 
@@ -84,6 +87,9 @@ namespace NotOriginal.Common.Utilities
 			W5Style.Petal => DustID.PinkFairy,
 			W5Style.Brass => DustID.Copper,
 			W5Style.Leaf => DustID.JungleGrass,
+			W5Style.Wind => DustID.GreenFairy,
+			W5Style.Stone => DustID.GoldCoin,
+			W5Style.Volt => DustID.WitherLightning,
 			_ => DustID.Sand,
 		};
 

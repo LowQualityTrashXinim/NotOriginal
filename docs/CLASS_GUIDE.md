@@ -1,6 +1,6 @@
 # Class progression guide
 
-*Checked against v0.25.0 (the playstyle items below are new and not played yet). The benchmarks are for normal worlds, not Living On Edge.*
+*Checked against v0.26.0 (the playstyle items and elemental weapons below are new and not played yet). The benchmarks are for normal worlds, not Living On Edge.*
 
 What a well-geared player of each class carries at each stage, so we can compare the run you actually play against what the mod
 was built for. Benchmarks are for **Expert mode**, with vanilla armour and accessories filling the gaps the mod leaves (as in
@@ -168,6 +168,26 @@ Tank, Living Weapon and Debuffer items work with any class. Their rarity is thei
 - **Tank:** defense is your damage, so armor and shields count twice. Bring one block and one last stand; more of either share a cooldown.
 - **Living Weapon:** first something that attacks, then Might and Tempo, then Amount. Amount does nothing for blasts.
 - **Debuffer:** pick two or three afflictions and stack Potency; several weak ones only pay off with items that count different afflictions. Fast weapons apply more.
+
+### Elemental weapons and artifacts
+Swords, greatswords and spears are melee, bows are ranged, tomes are magic. Their base damage is a little under other weapons of the stage, because skills, bursts and reactions add to it. Carry two of different elements.
+
+| Stage | Elemental weapons |
+|---|---|
+| 1 | Mendfrost (Ice) |
+| 2 | Popcracker Primer (Fire) |
+| 3 | Westwind Oath (Wind) |
+| 4 | Violet Decree (Lightning), Dawnwing (Fire) |
+| 5 | Chalkbloom (Stone), Hymn of Breezes (Wind), Tidereader's Almanac (Water) |
+| 6 | Midsummer Flare (Fire), Wandering Maple (Wind) |
+| 7 | Two-Faced Tide (Water) |
+| 8 | Bedrock Contract (Stone), Winter's Grudge (Ice) |
+| 9 | Nightbane Vigil (Wind) |
+| 10 | First Snow (Ice), The Last Usher (Fire) |
+| 11 | Frostlotus (Ice) |
+
+- **Good pairs:** Water and Fire (Vaporize), Fire on Ice (Melt), Water and Ice (freezes crowds), Wind after any other (spreads it), Stone after any other (shields).
+- **Artifacts** compete with your other accessories. 4 pieces of a set and 1 or 2 others is a build of its own; 2 pieces are enough for a small bonus. Chalices with your weapon's element are the ones to look for.
 
 ### Relic weapons
 

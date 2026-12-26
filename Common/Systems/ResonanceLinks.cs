@@ -9,6 +9,7 @@ using M = NotOriginal.Content.Items.Weapons.Melee;
 using R = NotOriginal.Content.Items.Weapons.Ranged;
 using G = NotOriginal.Content.Items.Weapons.Magic;
 using S = NotOriginal.Content.Items.Weapons.Summon;
+using El = NotOriginal.Content.Items.Weapons.Elemental;
 
 namespace NotOriginal.Common.Systems
 {
@@ -325,6 +326,24 @@ namespace NotOriginal.Common.Systems
 			L<S.TwinMirrorStaff>(T<Mat.MirrorEssence>(), Echo); L<S.TwinMirrorStaff>(T<G.ShardStorm>(), Swarm);
 			L<S.UnicornFoalStaff>(T<Mat.RoyalGelatin>(), Sticky); L<S.UnicornFoalStaff>(T<M.GlimmerSaber>(), Swarm);
 			L<S.Wraithbell>(T<Mat.EchoCrystal>(), Shards); L<S.Wraithbell>(T<M.ReturningRefrain>(), Duet);
+			// ---------------------------------------------------------------- Elemental (Duet suits them: switching weapons is how elements meet)
+			L<El.Mendfrost>(ItemID.IceBlock, Frost); L<El.Mendfrost>(T<El.WestwindOath>(), Duet);
+			L<El.PopcrackerPrimer>(T<Mat.WatchersIris>(), Flashpoint); L<El.PopcrackerPrimer>(T<El.Mendfrost>(), Duet);
+			L<El.WestwindOath>(T<Mat.MirageSilk>(), Haste); L<El.WestwindOath>(T<El.PopcrackerPrimer>(), Duet);
+			L<El.VioletDecree>(T<Mat.CursedMarrow>(), Reaper); L<El.VioletDecree>(T<El.Mendfrost>(), Duet);
+			L<El.Dawnwing>(T<Mat.EmberBronze>(), Ignite); L<El.Dawnwing>(T<El.VioletDecree>(), Duet);
+			L<El.Chalkbloom>(T<Mat.ValorShard>(), Sunder); L<El.Chalkbloom>(T<El.Dawnwing>(), Duet);
+			L<El.HymnOfBreezes>(T<Mat.PrismShard>(), Refract); L<El.HymnOfBreezes>(T<El.PopcrackerPrimer>(), Duet);
+			L<El.TidereadersAlmanac>(T<Mat.SirenScale>(), Undertow); L<El.TidereadersAlmanac>(T<El.VioletDecree>(), Duet);
+			L<El.MidsummerFlare>(T<Mat.CogAlloy>(), Tick); L<El.MidsummerFlare>(T<El.TidereadersAlmanac>(), Duet);
+			L<El.WanderingMaple>(ItemID.HallowedBar, Haste); L<El.WanderingMaple>(T<El.MidsummerFlare>(), Duet);
+			L<El.TwoFacedTide>(T<Mat.TempestFin>(), Tidal); L<El.TwoFacedTide>(T<El.WanderingMaple>(), Duet);
+			L<El.BedrockContract>(T<Mat.PharaohsGilt>(), Gilded); L<El.BedrockContract>(T<El.TwoFacedTide>(), Duet);
+			L<El.WintersGrudge>(T<Mat.RimeShard>(), Shatter); L<El.WintersGrudge>(T<El.TwoFacedTide>(), Duet);
+			L<El.NightbaneVigil>(T<Mat.PenumbralSilk>(), Umbral); L<El.NightbaneVigil>(T<El.WintersGrudge>(), Duet);
+			L<El.FirstSnow>(T<Mat.MirrorEssence>(), Echo); L<El.FirstSnow>(T<El.NightbaneVigil>(), Duet);
+			L<El.LastUsher>(T<Mat.OriginFragment>(), Vamp); L<El.LastUsher>(T<El.FirstSnow>(), Duet);
+			L<El.Frostlotus>(T<Mat.Godspark>(), Radiance); L<El.Frostlotus>(T<El.LastUsher>(), Duet);
 		}
 
 		public override void Unload() => Resonance.Table.Clear();

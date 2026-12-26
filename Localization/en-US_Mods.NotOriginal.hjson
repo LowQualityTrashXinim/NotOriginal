@@ -18209,6 +18209,732 @@ Items: {
 		DisplayName: Terminal Diagnosis
 		Tooltip: Gives you +80% Potency and +50% Lasting and +5 to the maximum stacks of every affliction for 10s
 	}
+
+	Mendfrost: {
+		DisplayName: Mendfrost
+		Tooltip:
+			'''
+			A quick combo of 5 cuts
+			Down + attack: 2 cuts dealing 90% weapon damage each
+			Right-click: an ice blast dealing 150% weapon damage, and a frost sprite circles you for 15s (CD: 14s)
+			[+] It deals 40% weapon damage and heals 3 + 1% max life every 2.5s
+			[+] Your hits heal 1 + 0.5% max life, once every 0.5s
+			<burst>: a blast dealing 260% weapon damage that marks enemies within 16 tiles for 12s (CD: 20s)
+			[+] Hitting a marked enemy heals 1% max life, once every 0.5s
+			[+] Marked enemies deal 20% less damage
+			'''
+	}
+
+	PopcrackerPrimer: {
+		DisplayName: Popcracker Primer
+		Tooltip:
+			'''
+			Throws crackers that deal 60% weapon damage and burst for 80% within 2.5 tiles
+			Down + attack: a blast at the cursor dealing 200% weapon damage within 5 tiles
+			[+] Cracker hits have a 50% chance to give a spark: the next one is free and deals 50% more
+			Right-click: a big cracker that bounces 3 times, each a blast dealing 120% weapon damage (2 charges, CD: 12s each)
+			[+] Then scatters 6 mines dealing 45% weapon damage
+			<burst>: for 8s, crackers go off on up to 3 enemies near you every 0.4s, dealing 60% weapon damage (CD: 16s)
+			'''
+	}
+
+	WestwindOath: {
+		DisplayName: Westwind Oath
+		Tooltip:
+			'''
+			A combo of 5 cuts
+			[+] Hits have a 25% chance to heal 1% max life
+			Down + attack: a rising cut dealing 170% weapon damage that throws enemies up
+			Right-click: a gust dealing 240% weapon damage that hurls enemies away (CD: 7s)
+			[+] Down + right-click: drags enemies in first, then deals 300%
+			<burst>: a blast dealing 300% weapon damage, heals 15% max life and leaves a field for 10s (CD: 20s)
+			[+] Inside it you heal 1.5% max life per second and take x0.8 damage
+			[+] Enemies crossing its edge take 80% weapon damage
+			'''
+	}
+
+	VioletDecree: {
+		DisplayName: Violet Decree
+		Tooltip:
+			'''
+			A fast combo of 5 cuts
+			Down + attack: 2 cuts dealing 100% weapon damage each
+			Right-click: throws a mark to the cursor for 5s, dealing 80% weapon damage around it (CD: 8s)
+			[+] Right-click again: blinks to it, dealing 220% weapon damage
+			[+] Down + attack with a mark out: thunder cuts at the mark for 260% and uses it up
+			[+] After a blink, attacks are Lightning for 5s
+			<burst>: 8 cuts within 9 tiles dealing 55% weapon damage and a last one dealing 280% (CD: 14s)
+			[+] +15% critical strike chance for 8s
+			'''
+		Stance: Attacks deal Lightning damage
+	}
+
+	Dawnwing: {
+		DisplayName: Dawnwing
+		Tooltip:
+			'''
+			A heavy combo of 4 cuts
+			[+] +15% damage to enemies above half life
+			Down + attack: spins, hitting everything around you up to 3 times for 80% weapon damage
+			Right-click: up to 3 burning slashes in a row, 4s to use the next, dealing 130%, 140% and 190% weapon damage (CD: 10s)
+			[+] Each one makes the next 2 attacks 30% stronger
+			<burst>: a blast for 120% weapon damage, and a firebird that flies ahead for 200% and bursts for 220% (CD: 14s)
+			[+] For 10s, attacks are Fire and you deal +20% Fire damage
+			'''
+		Stance: Attacks deal Fire damage, +20% Fire damage
+	}
+
+	Chalkbloom: {
+		DisplayName: Chalkbloom
+		Tooltip:
+			'''
+			A combo of 5 cuts
+			Down + attack: 2 cuts dealing 90% weapon damage each
+			Right-click: a stone flower at the cursor for 30s, dealing 130% weapon damage as it opens (CD: 5s)
+			[+] Hits on enemies within 11 tiles of it make them bloom: 110% weapon damage + 150% of your defense, once every 1.5s
+			[+] Blooms deal 25% more to enemies below half life
+			[+] Any elemental weapon can set them off
+			<burst>: a blast ahead dealing 360% weapon damage, and 7 blooms for 70% if the flower is out (CD: 14s)
+			[+] +125 Mastery for 10s
+			'''
+	}
+
+	HymnOfBreezes: {
+		DisplayName: Hymn of Breezes
+		Tooltip:
+			'''
+			A combo of 6 arrows; the 1st and 4th fire 2
+			Needs no ammo
+			Down + attack: a piercing Wind arrow dealing 220% weapon damage
+			Right-click: a wind domain at the cursor dealing 240% weapon damage that throws enemies up (CD: 8s)
+			[+] Down + right-click: around you instead, dealing 320%, and lifts you high
+			<burst>: an arrow that becomes a great wind for 8s, dragging enemies in and dealing 50% weapon damage every 0.4s (CD: 16s)
+			[+] It takes on an element it finds, dealing 30% more of it
+			[+] Enemies you throw up take 15% more damage from you for 5s
+			'''
+	}
+
+	TidereadersAlmanac: {
+		DisplayName: Tidereader's Almanac
+		Tooltip:
+			'''
+			A combo of 4 homing splashes
+			You walk on water while holding it
+			Down + attack: a wave at the cursor dealing 190% weapon damage within 5 tiles
+			Right-click: a reflection that deals 45% weapon damage every 0.75s for 5s, then bursts for 160% (CD: 12s)
+			[+] Down + right-click: leaps back as you leave it behind
+			<burst>: bubbles every enemy within 24 tiles for 8s, holding ordinary ones (CD: 16s)
+			[+] The next hit pops a bubble for 400% weapon damage
+			[+] And reads an omen: that enemy takes 40% more damage from elemental weapons for 6s
+			+1% Water damage for every 20 max mana
+			'''
+	}
+
+	MidsummerFlare: {
+		DisplayName: Midsummer Flare
+		Tooltip:
+			'''
+			A fast combo of 5 arrows
+			Needs no ammo
+			Down + attack: a Fire arrow dealing 160% weapon damage and 3 homing sparks for 50% each
+			Right-click: for 10s, arrows are Fire and deal 40% more (CD: 14s)
+			[+] Each hit then adds +2% Fire damage, up to +20%
+			<burst>: a rocket at the cursor dealing 280% weapon damage that marks an enemy for 10s (CD: 16s)
+			[+] Hits on it from any elemental weapon burst for 130% weapon damage within 5 tiles, once every 1.5s
+			[+] If it dies, the mark jumps to another enemy
+			'''
+		Stance: Arrows are Fire and deal 40% more damage
+	}
+
+	WanderingMaple: {
+		DisplayName: Wandering Maple
+		Tooltip:
+			'''
+			A combo of 5 cuts
+			Down + attack: 2 cuts dealing 90% weapon damage each
+			Right-click: draws enemies in, dealing 190% weapon damage, and leaps up (CD: 7s)
+			[+] Down + right-click: wider, dealing 260%, and leaps higher (CD: 10s)
+			[+] Plunging within 6s deals 300% weapon damage as Wind, and 150% of an element it finds
+			<burst>: a wide cut dealing 280% weapon damage that leaves an autumn wind for 8s (CD: 16s)
+			[+] It cuts for 130% every 2s, and 45% of an element it finds
+			[+] Swirling an element gives +4% damage of it for every 100 Mastery, +10% at least, for 8s
+			'''
+		Stance: Your next plunge is a Wind attack
+	}
+
+	TwoFacedTide: {
+		DisplayName: Two-Faced Tide
+		Tooltip:
+			'''
+			A combo of 6 arrows
+			Needs no ammo
+			Down + attack: a piercing Water arrow dealing 220% weapon damage that leaves a Riptide for 18s
+			Right-click: a blast dealing 150% weapon damage, and the bow becomes twin blades for up to 15s
+			[+] Both blades swing at once for 57% weapon damage each, as Water. Critical hits leave a Riptide
+			[+] Blade hits on a Riptide burst for 60% weapon damage within 5 tiles, once every 0.5s
+			[+] Right-click again to go back (CD: 6s, plus the time you spent)
+			<burst>: with the bow, a shot dealing 380% weapon damage that leaves a Riptide (CD: 16s)
+			[+] With the blades, a slash dealing 460% that bursts every Riptide for 150%
+			'''
+		Stance: The bow is a pair of blades
+	}
+
+	BedrockContract: {
+		DisplayName: Bedrock Contract
+		Tooltip:
+			'''
+			A combo of 6 thrusts and sweeps
+			+1% damage for every 25 max life
+			Down + attack: a lunge dealing 140% weapon damage with 4 stone spears for 50%
+			Right-click: a pillar drops at the cursor for 80% weapon damage, stands for 30s and rings for 60% every 2s (CD: 5s)
+			[+] Down + right-click: a blast for 120% weapon damage and a shield of 25% max life for 20s (CD: 12s)
+			[+] While it holds, enemies within 15 tiles lose 20 defense and your shield strength is +20%
+			<burst>: a mountain falls on the cursor, dealing 600% weapon damage within 14 tiles (CD: 16s)
+			[+] Turns ordinary enemies to stone for 4s
+			'''
+	}
+
+	WintersGrudge: {
+		DisplayName: Winter's Grudge
+		Tooltip:
+			'''
+			A heavy combo of 5 cuts that deal +25% plain damage
+			Down + attack: spins, dealing 130% weapon damage
+			Right-click: a cut dealing 150% weapon damage that adds 1 Grudge, up to 2 (CD: 5s)
+			[+] +12 defense per Grudge while you hold it
+			[+] Down + right-click: spends them, dealing 260% and halving defense around you for 8s (CD: 10s)
+			[+] With 2 Grudges, a sword of ice also falls for 200%
+			<burst>: a blast dealing 250% weapon damage and a blade of light over you for 7s (CD: 20s)
+			[+] It stores every hit you land, up to 30, then deals 300% + 35% for each as plain damage
+			[+] Your skill is ready again
+			'''
+	}
+
+	NightbaneVigil: {
+		DisplayName: Nightbane Vigil
+		Tooltip:
+			'''
+			A combo of 6 thrusts and sweeps
+			Down + attack: a rising thrust dealing 150% weapon damage
+			Plunging deals 220% weapon damage
+			Right-click: dashes through enemies, dealing 230% weapon damage, also in the air (3 charges, CD: 8s each)
+			[+] Each dash makes the next 10% stronger for 7s, up to 30%
+			<burst>: a blast for 100% weapon damage, and puts on the mask for 15s (CD: 18s)
+			[+] All attacks are Wind and deal 40% more, rising by 5% every 3s
+			[+] You jump far higher, and plunges reach 10 tiles
+			[-] You lose 1.5% max life per second (never the last 10%)
+			'''
+		Stance: Attacks are Wind and stronger, plunges reach further, and you lose life
+	}
+
+	FirstSnow: {
+		DisplayName: First Snow
+		Tooltip:
+			'''
+			A fast combo of 5 cuts
+			Down + attack: a cut for 60% weapon damage, and 3 more that appear on the nearest enemies, dealing 75% each
+			Right-click: ice bursts around you, dealing 260% weapon damage and throwing enemies up (CD: 10s)
+			[+] For 6s, attacks are Ice and deal 30% more, with +18% Ice damage
+			<burst>: a storm drifts ahead for 5s, dealing 80% weapon damage every 0.25s, then bursts for 180% (CD: 20s)
+			[+] Enemies in it lose half their defense
+			+20% critical damage against frozen or iced enemies
+			'''
+		Stance: Attacks are Ice and deal 30% more damage, +18% Ice damage
+	}
+
+	LastUsher: {
+		DisplayName: The Last Usher
+		Tooltip:
+			'''
+			A combo of 6 thrusts and sweeps
+			Below half life: +33% Fire damage
+			Down + attack: a long lunge dealing 170% weapon damage
+			Right-click: pays 30% of your life for a blast dealing 80% weapon damage and 9s of afterlife (CD: 14s)
+			[+] Attacks are Fire and deal +1% damage for every 10 max life, up to +60%
+			[+] Lunges are free and plant a Blood Blossom: 60% weapon damage every 2s for 8s
+			<burst>: a spirit of flame dealing 380% weapon damage within 10 tiles, 480% below half life (CD: 16s)
+			[+] Heals 6% max life per enemy hit, 9% below half life, for up to 5
+			'''
+		Stance: Attacks are Fire and grow with your max life. Lunges are free and plant Blood Blossoms
+	}
+
+	Frostlotus: {
+		DisplayName: Frostlotus
+		Tooltip:
+			'''
+			A combo of 6 arrows
+			Needs no ammo
+			Down + attack: a slow, careful shot dealing 180% weapon damage that blooms for 250% within 7 tiles
+			[+] After one, the next within 5s have +20% critical strike chance
+			Right-click: a blast for 100% weapon damage, and leaps back, leaving an ice flower that deals 30% weapon damage per second for 6s, then blooms for 150% (2 charges, CD: 10s each)
+			<burst>: a pearl of frost hangs above for 15s, raining icicles for 70% weapon damage on enemies within 22 tiles (CD: 18s)
+			[+] Under it, you deal +20% Ice damage
+			'''
+	}
+
+	ArenaLaurelsBloom: {
+		DisplayName: Arena Laurels: Bloom
+		Tooltip: ""
+	}
+
+	ArenaLaurelsPlume: {
+		DisplayName: Arena Laurels: Plume
+		Tooltip: ""
+	}
+
+	ArenaLaurelsHourglass: {
+		DisplayName: Arena Laurels: Hourglass
+		Tooltip: ""
+	}
+
+	ArenaLaurelsChalice: {
+		DisplayName: Arena Laurels: Chalice
+		Tooltip: ""
+	}
+
+	ArenaLaurelsCrown: {
+		DisplayName: Arena Laurels: Crown
+		Tooltip: ""
+	}
+
+	VagabondMinstrelBloom: {
+		DisplayName: Vagabond Minstrel: Bloom
+		Tooltip: ""
+	}
+
+	VagabondMinstrelPlume: {
+		DisplayName: Vagabond Minstrel: Plume
+		Tooltip: ""
+	}
+
+	VagabondMinstrelHourglass: {
+		DisplayName: Vagabond Minstrel: Hourglass
+		Tooltip: ""
+	}
+
+	VagabondMinstrelChalice: {
+		DisplayName: Vagabond Minstrel: Chalice
+		Tooltip: ""
+	}
+
+	VagabondMinstrelCrown: {
+		DisplayName: Vagabond Minstrel: Crown
+		Tooltip: ""
+	}
+
+	GentleRosaryBloom: {
+		DisplayName: Gentle Rosary: Bloom
+		Tooltip: ""
+	}
+
+	GentleRosaryPlume: {
+		DisplayName: Gentle Rosary: Plume
+		Tooltip: ""
+	}
+
+	GentleRosaryHourglass: {
+		DisplayName: Gentle Rosary: Hourglass
+		Tooltip: ""
+	}
+
+	GentleRosaryChalice: {
+		DisplayName: Gentle Rosary: Chalice
+		Tooltip: ""
+	}
+
+	GentleRosaryCrown: {
+		DisplayName: Gentle Rosary: Crown
+		Tooltip: ""
+	}
+
+	StormsHushBloom: {
+		DisplayName: Storm's Hush: Bloom
+		Tooltip: ""
+	}
+
+	StormsHushPlume: {
+		DisplayName: Storm's Hush: Plume
+		Tooltip: ""
+	}
+
+	StormsHushHourglass: {
+		DisplayName: Storm's Hush: Hourglass
+		Tooltip: ""
+	}
+
+	StormsHushChalice: {
+		DisplayName: Storm's Hush: Chalice
+		Tooltip: ""
+	}
+
+	StormsHushCrown: {
+		DisplayName: Storm's Hush: Crown
+		Tooltip: ""
+	}
+
+	AshenPilgrimBloom: {
+		DisplayName: Ashen Pilgrim: Bloom
+		Tooltip: ""
+	}
+
+	AshenPilgrimPlume: {
+		DisplayName: Ashen Pilgrim: Plume
+		Tooltip: ""
+	}
+
+	AshenPilgrimHourglass: {
+		DisplayName: Ashen Pilgrim: Hourglass
+		Tooltip: ""
+	}
+
+	AshenPilgrimChalice: {
+		DisplayName: Ashen Pilgrim: Chalice
+		Tooltip: ""
+	}
+
+	AshenPilgrimCrown: {
+		DisplayName: Ashen Pilgrim: Crown
+		Tooltip: ""
+	}
+
+	CourtlyEtiquetteBloom: {
+		DisplayName: Courtly Etiquette: Bloom
+		Tooltip: ""
+	}
+
+	CourtlyEtiquettePlume: {
+		DisplayName: Courtly Etiquette: Plume
+		Tooltip: ""
+	}
+
+	CourtlyEtiquetteHourglass: {
+		DisplayName: Courtly Etiquette: Hourglass
+		Tooltip: ""
+	}
+
+	CourtlyEtiquetteChalice: {
+		DisplayName: Courtly Etiquette: Chalice
+		Tooltip: ""
+	}
+
+	CourtlyEtiquetteCrown: {
+		DisplayName: Courtly Etiquette: Crown
+		Tooltip: ""
+	}
+
+	EvergreenHunterBloom: {
+		DisplayName: Evergreen Hunter: Bloom
+		Tooltip: ""
+	}
+
+	EvergreenHunterPlume: {
+		DisplayName: Evergreen Hunter: Plume
+		Tooltip: ""
+	}
+
+	EvergreenHunterHourglass: {
+		DisplayName: Evergreen Hunter: Hourglass
+		Tooltip: ""
+	}
+
+	EvergreenHunterChalice: {
+		DisplayName: Evergreen Hunter: Chalice
+		Tooltip: ""
+	}
+
+	EvergreenHunterCrown: {
+		DisplayName: Evergreen Hunter: Crown
+		Tooltip: ""
+	}
+
+	TempestsIreBloom: {
+		DisplayName: Tempest's Ire: Bloom
+		Tooltip: ""
+	}
+
+	TempestsIrePlume: {
+		DisplayName: Tempest's Ire: Plume
+		Tooltip: ""
+	}
+
+	TempestsIreHourglass: {
+		DisplayName: Tempest's Ire: Hourglass
+		Tooltip: ""
+	}
+
+	TempestsIreChalice: {
+		DisplayName: Tempest's Ire: Chalice
+		Tooltip: ""
+	}
+
+	TempestsIreCrown: {
+		DisplayName: Tempest's Ire: Crown
+		Tooltip: ""
+	}
+
+	KindledCovenBloom: {
+		DisplayName: Kindled Coven: Bloom
+		Tooltip: ""
+	}
+
+	KindledCovenPlume: {
+		DisplayName: Kindled Coven: Plume
+		Tooltip: ""
+	}
+
+	KindledCovenHourglass: {
+		DisplayName: Kindled Coven: Hourglass
+		Tooltip: ""
+	}
+
+	KindledCovenChalice: {
+		DisplayName: Kindled Coven: Chalice
+		Tooltip: ""
+	}
+
+	KindledCovenCrown: {
+		DisplayName: Kindled Coven: Crown
+		Tooltip: ""
+	}
+
+	LostInSnowBloom: {
+		DisplayName: Lost in Snow: Bloom
+		Tooltip: ""
+	}
+
+	LostInSnowPlume: {
+		DisplayName: Lost in Snow: Plume
+		Tooltip: ""
+	}
+
+	LostInSnowHourglass: {
+		DisplayName: Lost in Snow: Hourglass
+		Tooltip: ""
+	}
+
+	LostInSnowChalice: {
+		DisplayName: Lost in Snow: Chalice
+		Tooltip: ""
+	}
+
+	LostInSnowCrown: {
+		DisplayName: Lost in Snow: Crown
+		Tooltip: ""
+	}
+
+	CrimsonErrantryBloom: {
+		DisplayName: Crimson Errantry: Bloom
+		Tooltip: ""
+	}
+
+	CrimsonErrantryPlume: {
+		DisplayName: Crimson Errantry: Plume
+		Tooltip: ""
+	}
+
+	CrimsonErrantryHourglass: {
+		DisplayName: Crimson Errantry: Hourglass
+		Tooltip: ""
+	}
+
+	CrimsonErrantryChalice: {
+		DisplayName: Crimson Errantry: Chalice
+		Tooltip: ""
+	}
+
+	CrimsonErrantryCrown: {
+		DisplayName: Crimson Errantry: Crown
+		Tooltip: ""
+	}
+
+	WeatheredStrataBloom: {
+		DisplayName: Weathered Strata: Bloom
+		Tooltip: ""
+	}
+
+	WeatheredStrataPlume: {
+		DisplayName: Weathered Strata: Plume
+		Tooltip: ""
+	}
+
+	WeatheredStrataHourglass: {
+		DisplayName: Weathered Strata: Hourglass
+		Tooltip: ""
+	}
+
+	WeatheredStrataChalice: {
+		DisplayName: Weathered Strata: Chalice
+		Tooltip: ""
+	}
+
+	WeatheredStrataCrown: {
+		DisplayName: Weathered Strata: Crown
+		Tooltip: ""
+	}
+
+	HomewardMeteorBloom: {
+		DisplayName: Homeward Meteor: Bloom
+		Tooltip: ""
+	}
+
+	HomewardMeteorPlume: {
+		DisplayName: Homeward Meteor: Plume
+		Tooltip: ""
+	}
+
+	HomewardMeteorHourglass: {
+		DisplayName: Homeward Meteor: Hourglass
+		Tooltip: ""
+	}
+
+	HomewardMeteorChalice: {
+		DisplayName: Homeward Meteor: Chalice
+		Tooltip: ""
+	}
+
+	HomewardMeteorCrown: {
+		DisplayName: Homeward Meteor: Crown
+		Tooltip: ""
+	}
+
+	AbyssalMarinerBloom: {
+		DisplayName: Abyssal Mariner: Bloom
+		Tooltip: ""
+	}
+
+	AbyssalMarinerPlume: {
+		DisplayName: Abyssal Mariner: Plume
+		Tooltip: ""
+	}
+
+	AbyssalMarinerHourglass: {
+		DisplayName: Abyssal Mariner: Hourglass
+		Tooltip: ""
+	}
+
+	AbyssalMarinerChalice: {
+		DisplayName: Abyssal Mariner: Chalice
+		Tooltip: ""
+	}
+
+	AbyssalMarinerCrown: {
+		DisplayName: Abyssal Mariner: Crown
+		Tooltip: ""
+	}
+
+	ThousandfoldGarrisonBloom: {
+		DisplayName: Thousandfold Garrison: Bloom
+		Tooltip: ""
+	}
+
+	ThousandfoldGarrisonPlume: {
+		DisplayName: Thousandfold Garrison: Plume
+		Tooltip: ""
+	}
+
+	ThousandfoldGarrisonHourglass: {
+		DisplayName: Thousandfold Garrison: Hourglass
+		Tooltip: ""
+	}
+
+	ThousandfoldGarrisonChalice: {
+		DisplayName: Thousandfold Garrison: Chalice
+		Tooltip: ""
+	}
+
+	ThousandfoldGarrisonCrown: {
+		DisplayName: Thousandfold Garrison: Crown
+		Tooltip: ""
+	}
+
+	WanCandleBloom: {
+		DisplayName: Wan Candle: Bloom
+		Tooltip: ""
+	}
+
+	WanCandlePlume: {
+		DisplayName: Wan Candle: Plume
+		Tooltip: ""
+	}
+
+	WanCandleHourglass: {
+		DisplayName: Wan Candle: Hourglass
+		Tooltip: ""
+	}
+
+	WanCandleChalice: {
+		DisplayName: Wan Candle: Chalice
+		Tooltip: ""
+	}
+
+	WanCandleCrown: {
+		DisplayName: Wan Candle: Crown
+		Tooltip: ""
+	}
+
+	ShrineCordBloom: {
+		DisplayName: Shrine Cord: Bloom
+		Tooltip: ""
+	}
+
+	ShrineCordPlume: {
+		DisplayName: Shrine Cord: Plume
+		Tooltip: ""
+	}
+
+	ShrineCordHourglass: {
+		DisplayName: Shrine Cord: Hourglass
+		Tooltip: ""
+	}
+
+	ShrineCordChalice: {
+		DisplayName: Shrine Cord: Chalice
+		Tooltip: ""
+	}
+
+	ShrineCordCrown: {
+		DisplayName: Shrine Cord: Crown
+		Tooltip: ""
+	}
+
+	PartedThreadsBloom: {
+		DisplayName: Parted Threads: Bloom
+		Tooltip: ""
+	}
+
+	PartedThreadsPlume: {
+		DisplayName: Parted Threads: Plume
+		Tooltip: ""
+	}
+
+	PartedThreadsHourglass: {
+		DisplayName: Parted Threads: Hourglass
+		Tooltip: ""
+	}
+
+	PartedThreadsChalice: {
+		DisplayName: Parted Threads: Chalice
+		Tooltip: ""
+	}
+
+	PartedThreadsCrown: {
+		DisplayName: Parted Threads: Crown
+		Tooltip: ""
+	}
+
+	GildedDust: {
+		DisplayName: Gilded Dust
+		Tooltip: Levels artifacts: Shift + right-click one in your inventory
+	}
+
+	ArtifactCache: {
+		DisplayName: Artifact Cache
+		Tooltip:
+			'''
+			Right-click to open: 2 artifacts and some Gilded Dust
+			Holds sets from as far as this world has come
+			'''
+	}
 }
 
 NPCs: {
@@ -21870,6 +22596,41 @@ Buffs: {
 		DisplayName: Boosted
 		Description: Temporary boosts from your equipment
 	}
+
+	SkillRest: {
+		DisplayName: Skill Resting
+		Description: The skill of the weapon in your hand is on cooldown
+	}
+
+	BurstRest: {
+		DisplayName: Burst Resting
+		Description: The burst of the weapon in your hand is on cooldown
+	}
+
+	ArmStance: {
+		DisplayName: Stance
+		Description: Your weapon is in its stance
+	}
+
+	ElementShield: {
+		DisplayName: Elemental Shield
+		Description: "{0} of {1} damage left before it breaks"
+	}
+
+	FrostTalisman: {
+		DisplayName: Frost Talisman
+		Description: Hitting it gives life back
+	}
+
+	Riptide: {
+		DisplayName: Riptide
+		Description: Blades rip it open
+	}
+
+	OmenBubble: {
+		DisplayName: Omen Bubble
+		Description: The next hit pops it
+	}
 }
 
 Tiles: {
@@ -23226,4 +23987,137 @@ Style: {
 	ThornGrows: Damage is raised by Thorns
 	PowerGrows: Damage is raised by your damage bonuses and Might
 	ResistCap: At most +40% damage reduction from items like this together
+}
+
+Elements: {
+	Fire: Fire
+	Water: Water
+	Ice: Ice
+	Lightning: Lightning
+	Wind: Wind
+	Stone: Stone
+	None: Plain
+	Vaporize: Vaporize
+	Melt: Melt
+	Overload: Overload
+	Superconduct: Superconduct
+	Electrocharge: Electrocharge
+	Freeze: Frozen
+	Shatter: Shatter
+	Swirl: Swirl
+	Crystallize: Crystallize
+	Arm: "{0} {1}"
+	Absorbed: "{0} absorbed"
+	Unbound: (set the Elemental Burst key)
+	Grip.Sword: sword
+	Grip.Greatsword: greatsword
+	Grip.Spear: spear
+	Grip.Bow: bow
+	Grip.Tome: tome
+}
+
+Artifacts: {
+	Stat.Life: +{0} max life
+	Stat.LifeShare: +{0}% max life
+	Stat.Defense: +{0} defense
+	Stat.DefenseShare: +{0}% defense
+	Stat.Damage: +{0}% damage
+	Stat.Mastery: +{0} Mastery (stronger elemental reactions)
+	Stat.Mana: +{0} max mana and faster mana regeneration
+	Stat.Crit: +{0}% critical strike chance
+	Stat.CritDamage: +{0}% critical damage
+	Stat.Healing: +{0}% healing from elemental weapons
+	Stat.Plain: +{0}% plain damage with elemental weapons
+	Stat.Fire: +{0}% Fire damage with elemental weapons
+	Stat.Water: +{0}% Water damage with elemental weapons
+	Stat.Ice: +{0}% Ice damage with elemental weapons
+	Stat.Lightning: +{0}% Lightning damage with elemental weapons
+	Stat.Wind: +{0}% Wind damage with elemental weapons
+	Stat.Stone: +{0}% Stone damage with elemental weapons
+	ArenaLaurels.Name: Arena Laurels
+	ArenaLaurels.Two: +8% damage
+	ArenaLaurels.Four: +25% normal attack damage with elemental swords, greatswords and spears
+	VagabondMinstrel.Name: Vagabond Minstrel
+	VagabondMinstrel.Two: +80 Mastery
+	VagabondMinstrel.Four: +30% charged attack damage with elemental bows and tomes
+	GentleRosary.Name: Gentle Rosary
+	GentleRosary.Two: +15% healing from elemental weapons
+	GentleRosary.Four: Using a skill or burst gives +25% more and +4 life regeneration per second for 10s
+	StormsHush.Name: Storm's Hush
+	StormsHush.Two: +6 defense and immunity to Electrified
+	StormsHush.Four: +25% damage to enemies with Lightning on them
+	AshenPilgrim.Name: Ashen Pilgrim
+	AshenPilgrim.Two: +6 defense and immunity to On Fire!
+	AshenPilgrim.Four: +25% damage to enemies with Fire on them
+	CourtlyEtiquette.Name: Courtly Etiquette
+	CourtlyEtiquette.Two: +20% burst damage
+	CourtlyEtiquette.Four: Using a burst gives +12% damage for 12s
+	EvergreenHunter.Name: Evergreen Hunter
+	EvergreenHunter.Two: +12% Wind damage
+	EvergreenHunter.Four:
+		'''
+		+60% Swirl damage
+		Swirled enemies take x1.25 damage of the swirled element for 10s
+		'''
+	TempestsIre.Name: Tempest's Ire
+	TempestsIre.Two: +12% Lightning damage
+	TempestsIre.Four:
+		'''
+		+40% Overload, Electrocharge and Superconduct damage
+		These reactions also take 1s off your skill's cooldown (CD: 0.8s)
+		'''
+	KindledCoven.Name: Kindled Coven
+	KindledCoven.Two: +12% Fire damage
+	KindledCoven.Four:
+		'''
+		+40% Overload damage, +15% Vaporize and Melt
+		Using a skill gives +6% Fire damage for 10s, up to 3 times
+		'''
+	LostInSnow.Name: Lost in Snow
+	LostInSnow.Two: +12% Ice damage
+	LostInSnow.Four: Elemental weapons get +15% critical strike chance against enemies with Ice on them, +25% if they are frozen
+	CrimsonErrantry.Name: Crimson Errantry
+	CrimsonErrantry.Two: +20% plain damage with elemental weapons
+	CrimsonErrantry.Four: A kill with an elemental weapon makes charged attacks free and deal +40% damage for 10s
+	WeatheredStrata.Name: Weathered Strata
+	WeatheredStrata.Two: +12% Stone damage
+	WeatheredStrata.Four: Picking up a crystal shard gives +25% damage of its element for 10s
+	HomewardMeteor.Name: Homeward Meteor
+	HomewardMeteor.Two: +35% shield strength
+	HomewardMeteor.Four: +30% normal and charged attack damage while you have a shield from an elemental weapon
+	AbyssalMariner.Name: Abyssal Mariner
+	AbyssalMariner.Two: +12% Water damage
+	AbyssalMariner.Four: Using a skill gives +30% normal and charged attack damage for 15s
+	ThousandfoldGarrison.Name: Thousandfold Garrison
+	ThousandfoldGarrison.Two: +10% max life
+	ThousandfoldGarrison.Four: Skill hits give +10% damage and +30% shield strength for 3s
+	WanCandle.Name: Wan Candle
+	WanCandle.Two: +20% plain damage with elemental weapons
+	WanCandle.Four:
+		'''
+		Skill hits give +6% damage for 7s, up to 2 times (CD: 0.3s)
+		At 2, the plain damage bonus is doubled
+		'''
+	ShrineCord.Name: Shrine Cord
+	ShrineCord.Two: +8% damage
+	ShrineCord.Four: Using a skill also spends 20 mana, if you have it: +40% normal, charged and plunge damage for 10s
+	PartedThreads.Name: Parted Threads
+	PartedThreads.Two: +50 max mana and faster mana regeneration
+	PartedThreads.Four: +1% burst damage for every 8 max mana, up to +60%
+	Random: Its stats are rolled when you get it
+	Level: Level {0} of {1}
+	Worn: "{0} ({1} of 5 worn)"
+	TwoPieces: 2 pieces: {0}
+	FourPieces: 4 pieces: {0}
+	LevelHint: Shift + right-click: 4 more levels for {0} Gilded Dust
+	CapHint: Level {0} is the highest this world allows for now
+	BreakHint: Ctrl + right-click: breaks into {0} Gilded Dust. Shimmer turns it into the next piece of its set
+	Favorite: Favorited artifacts can't be broken
+	Capped: Level {0} is the highest for now
+	NoDust: Needs {0} Gilded Dust
+	Leveled: Level {0}!
+}
+
+Keybinds: {
+	ElementalBurst.DisplayName: Elemental Burst
 }

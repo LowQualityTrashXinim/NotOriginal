@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.25.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.26.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
@@ -21,12 +21,13 @@ Everything in this world is a copy of something older. The True God made this la
 | Content | Count |
 |---|---|
 | Bosses | 21 (Tick & Tock count as one) |
-| Weapons | 292, 73 per class, plus 8 Relic weapons (2 per class) |
+| Weapons | 292, 73 per class, plus 8 Relic weapons (2 per class) and 17 elemental weapons |
 | Armor sets | 12 |
 | Accessories | 675: 139 standalone, 200 for the three playstyles, 200 in upgrade lines, 50 ore and gem, 37 template combos, 18 build line, 17 glyphs and splitters, 9 alchemy, 5 Aegis |
 | Spell cards | 295, plus 140 accessories that only change spell cards |
 | Empowerments | 185 (74 cost 1 power, 64 cost 2, 47 cost 3) |
 | Held items | 75 |
+| Artifacts | 90 (18 sets of 5) |
 | Runes | 250 (tier 1 to 5: 50 / 50 / 53 / 55 / 42) |
 | Potions | 40 effect potions and 115 combat potions |
 | Enemies | 390, 30 of them minibosses |
@@ -67,10 +68,12 @@ Seven of them are needed for a full run (Rootwarden, Burrowmother, Lanternkeeper
 
 | System | How you use it | Where it comes from |
 |---|---|---|
-| **Resonance** | Carry or equip a weapon's partner item. Every one of the 292 weapons has 2 links | The partners themselves: trophies, materials, sister weapons |
+| **Resonance** | Carry or equip a weapon's partner item. Every one of the 292 weapons and 17 elemental weapons has 2 links | The partners themselves: trophies, materials, sister weapons |
 | **Attunements** | Use once to unlock a perk for all of this mod's weapons, again to switch it | Cores of the three progression lines |
 | **Empowerments** | Favorite them in the inventory; each takes 1 to 3 power (12 at most, and at most 1 + different bosses beaten) | Empowerment Orbs from every boss, rarely elites and minibosses |
 | **Runes** | Etch up to 3 different ones into a weapon by right-clicking; they work while it's held | Crafted only, at the Rune Etcher |
+| **Elemental weapons** | A combo, charged attack, skill and burst each. Six elements react on enemies; switch weapons to mix them | Crafted, one at a time from stage 1 to 11 |
+| **Artifacts** | Accessories with random stats and set bonuses, leveled with Gilded Dust | Artifact Caches from every boss, or crafted |
 | **Relic weapons** | Install up to 40 boss trophies into each | Eight shrines in the caverns |
 | **Spell cards** | Reusable, no mana, one shared cooldown | Packets (every boss, 1% from enemies), 30% of world chests, the Copyist |
 | **Upgrade lines** | 45 accessories (25 ore and gem, 20 for the playstyles), each with 4 upgrades that keep every earlier effect. The tooltip names the next one. One item per line can be worn | Anvil, then Tinkerer's Workshop or a Hardmode anvil, then Ancient Manipulator |
@@ -1646,3 +1649,74 @@ A harder world option, picked at world creation next to Roguelike Run (`Common/E
 | Debuffer | Mourning Locket | Widow's Locket → Banshee's Locket → Locket of the Drowned Bride → Locket of the Unwept |
 | Debuffer | Icicle Pin | Hoarfrost Pin → Glacier Pin → Frost Queen's Pin → Pin of the Long Winter |
 | Debuffer | Quack's Satchel | Herbalist's Satchel → Toxicologist's Satchel → Plaguebearer's Satchel → Satchel of the Final Cure |
+
+## v0.26.0: elemental weapons and artifacts
+
+17 weapons, each with a whole kit, 6 elements that react with each other, and 90 artifacts in 18 sets. The kits and set bonuses are adapted from Genshin Impact's version 1.0 to 2.0 characters and artifacts; names, art and numbers are this mod's own. Energy is gone (bursts only have a cooldown), and energy recharge became mana.
+
+- **Controls:** attack for the combo, Down + attack for the charged attack (or a plunge in the air, melee only), right-click for the skill, and the Elemental Burst key (C by default) for the burst. Some skills change with Down held.
+- **Switching:** every weapon keeps its own cooldowns, and what a skill leaves behind goes on working. Two weapons of different elements are the point.
+- **Elements:** only these 17 weapons put elements on enemies or set off reactions. Skills and bursts always apply their element, other hits every 3rd time or 2.5 seconds per enemy. The icon over an enemy shows what's on it.
+- **Resonance:** every elemental weapon has 2 links, one of them Duet with another elemental weapon. Runes work on them too.
+
+| Reaction | Elements | Effect |
+|---|---|---|
+| Vaporize | Fire + Water | the hit deals x2 (Water on Fire) or x1.5 |
+| Melt | Fire + Ice | the hit deals x2 (Fire on Ice) or x1.5 |
+| Overload | Fire + Lightning | a blast for 160% weapon damage that throws enemies back |
+| Superconduct | Ice + Lightning | a blast for 60%, and half defense for 8s |
+| Electrocharge | Water + Lightning | 70% every second for 4s, also to another soaked enemy |
+| Frozen | Water + Ice | stops ordinary enemies for 3s, slows bosses |
+| Shatter | Stone or a greatsword on a frozen enemy | 140% |
+| Swirl | Wind + any of the four | 70% of that element within 7 tiles, and spreads it |
+| Crystallize | Stone + any of the four | a shard that gives a shield for 15s |
+
+**Mastery** raises all of them, with diminishing returns: at 200, amplified hits deal x1.35 of what they would and blasts x2.5.
+
+| Weapon | Type | Stage | Damage/use time | Kit | Kit based on |
+|---|---|---|---|---|---|
+| Mendfrost | Ice sword | 1 | 13/18 | a sprite of frost keeps you going, and marked enemies give life back. | Qiqi |
+| Popcracker Primer | Fire tome | 2 | 20/28 | everything bounces, bursts and leaves more behind. | Klee |
+| Westwind Oath | Wind sword | 3 | 25/20 | throws enemies about and keeps its bearer standing. | Jean |
+| Violet Decree | Lightning sword | 4 | 28/16 | Lightning sword that marks a spot and blinks to it. | Keqing |
+| Dawnwing | Fire greatsword | 4 | 44/32 | three burning slashes, and a firebird for a finish. | Diluc |
+| Chalkbloom | Stone sword | 5 | 47/19 | every hit near it makes the ground bloom. | Albedo |
+| Hymn of Breezes | Wind bow | 5 | 40/17 | Wind bow that lifts, gathers and scatters. Its great wind takes on the elements of others. | Venti |
+| Tidereader's Almanac | Water tome | 5 | 47/22 | traps enemies in a bubble and makes them pay for the next hit. | Mona |
+| Midsummer Flare | Fire bow | 6 | 46/14 | Fire bow that shoots fireworks, and gets hotter the longer the show goes on. | Yoimiya |
+| Wandering Maple | Wind sword | 6 | 62/18 | gathers enemies, falls on them like a leaf, and carries their elements on. | Kazuha |
+| Two-Faced Tide | Water bow | 7 | 62/17 | Water bow that turns into a pair of blades. Marks enemies with a riptide and rips it open. | Childe |
+| Bedrock Contract | Stone spear | 8 | 94/22 | a pillar, a shield, and at last a falling mountain. | Zhongli |
+| Winter's Grudge | Ice greatsword | 8 | 145/32 | Ice greatsword of a dancer. Collects every slight against it, and settles them all at once. | Eula |
+| Nightbane Vigil | Wind spear | 9 | 122/18 | puts on a mask, pays in blood, and falls again and again. | Xiao |
+| First Snow | Ice sword | 10 | 185/16 | Ice sword of quiet, precise cuts, and a storm that follows them. | Ayaka |
+| The Last Usher | Fire spear | 10 | 265/19 | strongest when you are closest to it. | Hu Tao |
+| Frostlotus | Ice bow | 11 | 300/20 | Ice bow for one perfect shot at a time. Each arrow blooms where it lands. | Ganyu |
+
+- **Artifacts:** accessories in five pieces (Bloom, Plume, Hourglass, Chalice, Crown), one of each at a time, in normal accessory slots. Each has a random main stat and up to 4 random substats. 2 and 4 pieces of a set give its bonuses.
+- **Getting them:** every boss drops an Artifact Cache (2 artifacts and some Gilded Dust). Any set's Bloom can be crafted from Gilded Dust at a Tinkerer's Workshop, and Shimmer turns a piece into the next one of its set with new stats.
+- **Leveling:** Shift + right-click in the inventory, for Gilded Dust. Every 4 levels add or raise a substat. The highest level is 4, then 8 (evil boss), 12 (Hardmode), 16 (Plantera) and 20 (Moon Lord). Ctrl + right-click breaks one into dust and returns three quarters of what was spent.
+
+| Set | Drops from | 2 pieces | 4 pieces | Based on |
+|---|---|---|---|---|
+| Arena Laurels | from the start | +8% damage | +25% normal attack damage with elemental swords, greatswords and spears | Gladiator's Finale |
+| Vagabond Minstrel | from the start | +80 Mastery | +30% charged attack damage with elemental bows and tomes | Wanderer's Troupe |
+| Gentle Rosary | from the start | +15% healing from elemental weapons | Using a skill or burst gives +25% more and +4 life regeneration per second for 10s | Maiden Beloved |
+| Storm's Hush | from the start | +6 defense and immunity to Electrified | +25% damage to enemies with Lightning on them | Thundersoother |
+| Ashen Pilgrim | from the start | +6 defense and immunity to On Fire! | +25% damage to enemies with Fire on them | Lavawalker |
+| Courtly Etiquette | evil boss | +20% burst damage | Using a burst gives +12% damage for 12s | Noblesse Oblige |
+| Evergreen Hunter | evil boss | +12% Wind damage | +60% Swirl damage; Swirled enemies take x1.25 damage of the swirled element for 10s | Viridescent Venerer |
+| Tempest's Ire | evil boss | +12% Lightning damage | +40% Overload, Electrocharge and Superconduct damage; These reactions also take 1s off your skill's cooldown (CD: 0.8s) | Thundering Fury |
+| Kindled Coven | Hardmode | +12% Fire damage | +40% Overload damage, +15% Vaporize and Melt; Using a skill gives +6% Fire damage for 10s, up to 3 times | Crimson Witch of Flames |
+| Lost in Snow | Hardmode | +12% Ice damage | Elemental weapons get +15% critical strike chance against enemies with Ice on them, +25% if they are frozen | Blizzard Strayer |
+| Crimson Errantry | Hardmode | +20% plain damage with elemental weapons | A kill with an elemental weapon makes charged attacks free and deal +40% damage for 10s | Bloodstained Chivalry |
+| Weathered Strata | Hardmode | +12% Stone damage | Picking up a crystal shard gives +25% damage of its element for 10s | Archaic Petra |
+| Homeward Meteor | Hardmode | +35% shield strength | +30% normal and charged attack damage while you have a shield from an elemental weapon | Retracing Bolide |
+| Abyssal Mariner | Plantera | +12% Water damage | Using a skill gives +30% normal and charged attack damage for 15s | Heart of Depth |
+| Thousandfold Garrison | Plantera | +10% max life | Skill hits give +10% damage and +30% shield strength for 3s | Tenacity of the Millelith |
+| Wan Candle | Plantera | +20% plain damage with elemental weapons | Skill hits give +6% damage for 7s, up to 2 times (CD: 0.3s); At 2, the plain damage bonus is doubled | Pale Flame |
+| Shrine Cord | Lunatic Cultist | +8% damage | Using a skill also spends 20 mana, if you have it: +40% normal, charged and plunge damage for 10s | Shimenawa's Reminiscence |
+| Parted Threads | Lunatic Cultist | +50 max mana and faster mana regeneration | +1% burst damage for every 8 max mana, up to +60% | Emblem of Severed Fate |
+
+- **Not included:** anything that needs Dendro (it came after 2.0), and extra copies of a character (constellations) as upgrades; a few of their effects are part of the kits.
+- **Code:** `Common/Elements/` (`ElementNPC` holds auras and reactions, `ElementPlayer` stats and cooldowns, `ElementalArm` the weapon base, `Artifact` and `ArtifactSet`), `Content/Projectiles/Elements/`, sprites `tools/sprites/gen23_elements.py`.

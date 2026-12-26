@@ -9,6 +9,8 @@ Content:
 - Biomes that turn you away until the right boss is beaten, with abandoned structures on the world map to point you to 10 of the bosses (the biome locks can be turned off in the config)
 - Three progression lines (Resonant, Recorded and Wild): each boss drops the key to the next, and finishing a line unlocks a weapon for every class and a new Resonance perk
 - 292 weapons, 73 for each class, each with two partner items that give it an extra effect
+- 17 elemental weapons with a whole kit each: a combo, a charged attack, a skill and a burst. Their six elements react with each other on enemies
+- 90 artifacts in 18 sets, with random stats to roll and level up
 - 8 Relic weapons hidden in shrines underground, which grow with the boss trophies you install: 40 different effects each
 - 250 Runes to etch into any weapon, up to three at a time
 - 295 reusable spell cards, and 185 Empowerments to switch on with the power you earn from bosses

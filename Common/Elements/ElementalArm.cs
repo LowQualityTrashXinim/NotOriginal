@@ -1,0 +1,259 @@
+using System;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using NotOriginal.Common.Players;
+using NotOriginal.Common.Utilities;
+using NotOriginal.Content.Projectiles.Elements;
+
+namespace NotOriginal.Common.Elements
+{
+	public enum Grip { Sword, Greatsword, Spear, Bow, Tome }
+
+	/// <summary>
+	/// A weapon with an element and a whole kit: a combo (attack), a charged attack (Down + attack), a plunge (Down + attack in
+	/// the air, melee only), a skill (right-click) and a burst (its own key). Override what the weapon does differently.
+	/// <para>Items hold no state: everything that lasts lives in the player's <see cref="ArmState"/> for this weapon, and
+	/// cooldowns keep running while another weapon is out, so elements can be mixed by switching.</para>
+	/// </summary>
+	public abstract class ElementalArm : ModItem
+	{
+		public abstract Element Element { get; }
+		public abstract Grip Grip { get; }
+		protected abstract int Damage { get; }
+		protected abstract int Speed { get; }
+		protected abstract int Rarity { get; }
+		/// <summary>Seconds.</summary>
+		protected abstract float SkillCooldown { get; }
+		protected abstract float BurstCooldown { get; }
+		/// <summary>Attacks in the combo.</summary>
+		public virtual int Combo => 5;
+		protected virtual int ChargedMana => 8;
+		/// <summary>Charged attacks take this many times as long.</summary>
+		protected virtual float ChargedTime => 1.3f;
+
+		public bool Melee => Grip <= Grip.Spear;
+		public bool Heavy => Grip == Grip.Greatsword;
+
+		public sealed override void SetDefaults() {
+			Item.width = Item.height = 40;
+			Item.damage = Damage;
+			Item.DamageType = Grip switch { Grip.Bow => DamageClass.Ranged, Grip.Tome => DamageClass.Magic, _ => DamageClass.Melee };
+			Item.knockBack = Heavy ? 7f : 4f;
+			Item.useTime = Item.useAnimation = Speed;
+			Item.useStyle = ItemUseStyleID.Shoot;
+			Item.noMelee = true;
+			Item.noUseGraphic = Melee;
+			Item.autoReuse = true;
+			Item.shoot = Melee ? ModContent.ProjectileType<ArmSwing>() : ModContent.ProjectileType<ArmBolt>();
+			Item.shootSpeed = 12f;
+			Item.UseSound = Grip switch { Grip.Bow => SoundID.Item5, Grip.Tome => SoundID.Item20, _ => SoundID.Item1 };
+			Item.rare = Rarity;
+			Item.value = Item.sellPrice(gold: Math.Max(1, Rarity));
+		}
+
+		public override Vector2? HoldoutOffset() => Grip == Grip.Bow ? new Vector2(-4f, 0f) : null;
+
+		// ------------------------------------------------------------------ using it
+
+		protected static ElementPlayer E(Player p) => p.GetModPlayer<ElementPlayer>();
+		protected ArmState S(Player p) => E(p).State(Type);
+
+		public override bool AltFunctionUse(Player player) => true;
+
+		public override bool CanUseItem(Player player) {
+			if (E(player).plunging) return false;
+			if (player.altFunctionUse == 2) return SkillReady(player, S(player));
+			return player.ownedProjectileCounts[ModContent.ProjectileType<ArmSwing>()] == 0;
+		}
+
+		/// <summary>Whether right-click does something now (weapons with charges or a second step override it).</summary>
+		protected virtual bool SkillReady(Player p, ArmState s) => Charges > 1 ? s.charges < Charges : s.skill <= 0;
+
+		/// <summary>Uses of the skill that can be saved up. Above 1, s.charges counts the ones used.</summary>
+		public virtual int Charges => 1;
+		public int Recharge(Player p) => Cool(p, SkillCooldown);
+		/// <summary>For skills with charges: uses one up.</summary>
+		protected void Spend(Player p, ArmState s) {
+			if (s.charges++ == 0) s.skill = Recharge(p);
+		}
+
+		/// <summary>What its melee attacks look like (pointing up-right).</summary>
+		public virtual Texture2D SwingSprite => Terraria.GameContent.TextureAssets.Item[Type].Value;
+
+		static bool Charging(Player p) => p.altFunctionUse != 2 && p.controlDown;
+
+		public override float UseSpeedMultiplier(Player player) => Charging(player) ? 1f / ChargedTime : 1f;
+
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+			ElementPlayer e = E(player);
+			ArmState s = S(player);
+			Vector2 aim = Aim(player);
+			if (player.altFunctionUse == 2) {
+				Skill(player, s, aim, player.controlDown);
+				e.Artifacts.OnSkill();
+				return false;
+			}
+			if (Charging(player) && Melee && player.velocity.Y != 0f && !player.mount.Active) {
+				e.Plunge();
+				Swing(player, Vector2.UnitY, SwingMode.Plunge, 1f, Attack.Plunge, 240);
+				return false;
+			}
+			if (Charging(player) && (e.freeCharge || FreeCharge(player, s) || player.CheckMana(ChargedMana, true))) {
+				e.combo = 0;
+				player.manaRegenDelay = (int)player.maxRegenDelay;
+				Charged(player, s, aim);
+				return false;
+			}
+			int step = e.combo % Combo;
+			e.combo = (step + 1) % Combo;
+			e.comboTime = 75;
+			Normal(player, s, aim, step);
+			return false;
+		}
+
+		public void TryBurst(Player p) {
+			ArmState s = S(p);
+			if (s.burst > 0) return;
+			s.burst = Cool(p, BurstCooldown);
+			Burst(p, s, Aim(p));
+			E(p).Artifacts.OnBurst();
+		}
+
+		/// <summary>Seconds to ticks, shortened by cooldown reduction (at most 40%).</summary>
+		protected static int Cool(Player p, float seconds) => (int)(seconds * 60f * (1f - Math.Min(0.4f, E(p).cooldown)));
+
+		// ------------------------------------------------------------------ the kit
+
+		/// <summary>The element of ordinary attacks: none for melee and bows unless something infuses them.</summary>
+		protected virtual Element Infusion(Player p, ArmState s) => Grip == Grip.Tome ? Element : Element.None;
+
+		protected virtual void Normal(Player p, ArmState s, Vector2 aim, int step) {
+			bool last = step == Combo - 1;
+			switch (Grip) {
+				case Grip.Bow:
+					Bolt(p, p.MountedCenter + aim * 20f, aim * 14f, last ? 1.3f : 1f, Attack.Normal, Infusion(p, s), Look.Arrow, Fly.Arrow);
+					break;
+				case Grip.Spear:
+					Swing(p, aim, step % 3 == 2 ? SwingMode.Down : last ? SwingMode.Spin : SwingMode.Thrust, last ? 1.3f : 1f, Attack.Normal);
+					break;
+				default:
+					Swing(p, aim, last && !Heavy ? SwingMode.Thrust : step % 2 == 0 ? SwingMode.Down : SwingMode.Up, last ? 1.4f : 1f, Attack.Normal);
+					break;
+			}
+		}
+
+		protected virtual bool FreeCharge(Player p, ArmState s) => false;
+
+		protected virtual void Charged(Player p, ArmState s, Vector2 aim) {
+			if (Grip == Grip.Bow) Bolt(p, p.MountedCenter + aim * 20f, aim * 19f, 2.2f, Attack.Charged, Element, Look.Arrow, Fly.Straight, pierce: 2, strong: true);
+			else Swing(p, aim, Heavy ? SwingMode.Spin : SwingMode.Down, 1.6f, Attack.Charged);
+		}
+
+		/// <summary>Right-click. Set s.skill to start the cooldown.</summary>
+		protected abstract void Skill(Player p, ArmState s, Vector2 aim, bool down);
+		protected abstract void Burst(Player p, ArmState s, Vector2 aim);
+
+		/// <summary>A plunge hits the ground.</summary>
+		public virtual void Land(Player p) => Slam(p, 6f, 2f);
+
+		protected void Slam(Player p, float tiles, float mult) {
+			Blast(p, p.Bottom, tiles, mult, Attack.Plunge, Infusion(p, S(p)), 8f);
+			Main.instance.CameraModifiers.Add(new Terraria.Graphics.CameraModifiers.PunchCameraModifier(p.Bottom, Vector2.UnitY, 5f, 8f, 14, 800f, "Plunge"));
+		}
+
+		/// <summary>Every tick while held, after equipment.</summary>
+		public virtual void HoldArm(Player p, ArmState s) { }
+		public virtual void StanceEnd(Player p, ArmState s) { }
+		// These three also run for attacks still out after you switch weapons. p's held item may be another one, so use the shot's own power.
+		public virtual void ModifyArmHit(Player p, NPC target, ElementShot shot, ref NPC.HitModifiers m) { }
+		public virtual void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) { }
+		public virtual void OnReaction(Player p, Reaction r, Element with, NPC target, ElementShot shot) { }
+
+		// ------------------------------------------------------------------ helpers
+
+		protected static Vector2 Aim(Player p) => (Main.MouseWorld - p.MountedCenter).SafeNormalize(Vector2.UnitX * p.direction);
+		protected static bool Mine(Player p) => p.whoAmI == Main.myPlayer;
+		protected static bool Boss(NPC n) => n.boss || NPCID.Sets.ShouldBeCountedAsBoss[n.type];
+		protected static List<NPC> Near(Vector2 at, float tiles, int except = -1) => SpellGearPlayer.Near(at, tiles, except);
+		protected int Power(Player p) => p.GetWeaponDamage(p.HeldItem.type == Type ? p.HeldItem : Item);
+		IEntitySource Src(Player p) => p.HeldItem.type == Type ? p.GetSource_ItemUse(p.HeldItem, "Arm") : p.GetSource_Misc("Element");
+
+		/// <summary>The cursor, at most this many tiles away.</summary>
+		protected static Vector2 Cursor(Player p, float tiles) {
+			Vector2 off = Main.MouseWorld - p.Center;
+			return off.Length() <= tiles * 16f ? Main.MouseWorld : p.Center + off.SafeNormalize(Vector2.Zero) * tiles * 16f;
+		}
+
+		protected void Swing(Player p, Vector2 aim, SwingMode mode, float mult, Attack kind, int time = 0, float reach = 1f, Element? element = null, bool strong = false) {
+			int power = Power(p);
+			Projectile s = Projectile.NewProjectileDirect(Src(p), p.MountedCenter, aim, ModContent.ProjectileType<ArmSwing>(), Math.Max(1, (int)(power * mult)), Item.knockBack, p.whoAmI,
+				(int)mode, time > 0 ? time : Math.Max(8, p.itemAnimationMax), reach * p.GetAdjustedItemScale(p.HeldItem));
+			s.DamageType = Item.DamageType;
+			s.GetGlobalProjectile<ElementShot>().Set(element ?? Infusion(p, S(p)), kind, power, Type, strong);
+		}
+
+		protected ArmBolt Bolt(Player p, Vector2 from, Vector2 velocity, float mult, Attack kind, Element element, Look look, Fly fly = Fly.Straight, float burst = 0f, float burstMult = 1f, int pierce = 1, bool strong = false) {
+			int power = Power(p);
+			Projectile s = Projectile.NewProjectileDirect(Src(p), from, velocity, ModContent.ProjectileType<ArmBolt>(), Math.Max(1, (int)(power * mult)), Item.knockBack, p.whoAmI, (int)look, (int)fly, burst);
+			s.DamageType = Item.DamageType;
+			s.penetrate = pierce;
+			s.GetGlobalProjectile<ElementShot>().Set(element, kind, power, Type, strong);
+			ArmBolt b = (ArmBolt)s.ModProjectile;
+			b.burstMult = burstMult;
+			return b;
+		}
+
+		protected Projectile Blast(Player p, Vector2 at, float tiles, float mult, Attack kind, Element element, float knockback = 4f) {
+			int power = Power(p);
+			Projectile b = W5.Burst(Src(p), at, tiles * 16f, Math.Max(1, (int)(power * mult)), knockback, p.whoAmI, ElementInfo.StyleOf(element), Item.DamageType);
+			b.GetGlobalProjectile<ElementShot>().Set(element, kind, power, Type, true);
+			return b;
+		}
+
+		/// <summary>Puts one of the things in Content/Projectiles/Elements into the world. mult is its contact damage, if it has any.</summary>
+		protected T Summon<T>(Player p, Vector2 at, Vector2 velocity, float mult, Attack kind, Element? element = null, bool one = true) where T : ArmEntity {
+			int type = ModContent.ProjectileType<T>(), power = Power(p);
+			if (one) foreach (Projectile old in Main.ActiveProjectiles) if (old.type == type && old.owner == p.whoAmI) old.Kill();
+			Projectile s = Projectile.NewProjectileDirect(p.GetSource_Misc("Element"), at, velocity, type, Math.Max(1, (int)(power * mult)), 3f, p.whoAmI);
+			s.DamageType = Item.DamageType;
+			s.GetGlobalProjectile<ElementShot>().Set(element ?? Element, kind, power, Type, true);
+			return (T)s.ModProjectile;
+		}
+
+		protected static T Find<T>(Player p) where T : ModProjectile {
+			foreach (Projectile o in Main.ActiveProjectiles) if (o.owner == p.whoAmI && o.ModProjectile is T t) return t;
+			return null;
+		}
+
+		/// <summary>Drags ordinary enemies toward a point.</summary>
+		public static void Pull(Vector2 to, float tiles, float speed) {
+			foreach (NPC n in Near(to, tiles)) {
+				if (!Boss(n) && n.knockBackResist > 0f) n.velocity = Vector2.Lerp(n.velocity, (to - n.Center).SafeNormalize(Vector2.Zero) * speed, 0.35f);
+			}
+		}
+
+		/// <summary>Throws ordinary enemies up.</summary>
+		protected static void Launch(Vector2 at, float tiles, float speed) {
+			foreach (NPC n in Near(at, tiles)) if (!Boss(n) && n.knockBackResist > 0f) n.velocity.Y = -speed;
+		}
+
+		protected static void Later(Player p, int ticks, Action act) => Arms.Later(p, ticks, act);
+		protected static void Sound(SoundStyle s, Vector2 at) => SoundEngine.PlaySound(s, at);
+
+		// ------------------------------------------------------------------ tooltip
+
+		public override void ModifyTooltips(List<TooltipLine> tooltips) {
+			var keys = ElementPlayer.BurstKey?.GetAssignedKeys();
+			string key = keys is { Count: > 0 } ? keys[0] : Language.GetTextValue("Mods.NotOriginal.Elements.Unbound");
+			foreach (TooltipLine line in tooltips) if (line.Mod == "Terraria" && line.Name.StartsWith("Tooltip")) line.Text = line.Text.Replace("<burst>", key);
+			tooltips.Insert(1, new TooltipLine(Mod, "Element", Language.GetTextValue("Mods.NotOriginal.Elements.Arm", ElementInfo.Name(Element), Language.GetTextValue("Mods.NotOriginal.Elements.Grip." + Grip))) { OverrideColor = ElementInfo.ColorOf(Element) });
+		}
+	}
+}

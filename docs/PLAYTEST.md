@@ -1,4 +1,4 @@
-# Playtest guide (v0.25.0, single player)
+# Playtest guide (v0.26.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,21 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.26: elemental weapons and artifacts
+Reactions can be tested early with Mendfrost (Ice) and Popcracker Primer (Fire). Set the Elemental Burst key in the controls menu if C is taken.
+- [ ] Melee swings look right in both directions: the hand holds the grip, the slash follows the blade, small enemies aren't skipped. **Check:** greatswords and spears.
+- [ ] Down + attack: charged attack on the ground, plunge in the air. It lands once, without fall damage. **Check:** on platforms, where Down also drops you through.
+- [ ] Skill and burst cooldowns show as debuffs for the weapon in hand, and keep running while another is out.
+- [ ] Element icons over enemies are readable, and the reaction's name shows when one happens.
+- [ ] Only the 17 elemental weapons cause reactions; other weapons never do.
+- [ ] Frozen enemies stop, bosses only slow down. Shards fly to you and the shield takes hits.
+- [ ] Violet Decree never blinks you into a wall. Two-Faced Tide turns back into a bow with its normal look.
+- [ ] Nightbane Vigil's mask and The Last Usher's skill cost life but never kill you.
+- [ ] Winter's Grudge, Bedrock Contract and Frostlotus: big hits feel earned, not a boss kill in one burst. This is the balance I'm least sure of.
+- [ ] Artifacts: stats are rolled on pickup and stay after saving. Shift + right-click levels, Ctrl + right-click breaks (not favorited ones), plain right-click still equips. Two of the same piece can't be worn.
+- [ ] Shimmer gives the next piece of the set with new stats.
+- [ ] Set bonuses turn green in the tooltip at 2 and 4 pieces.
 
 ### v0.25: playstyles (Tank, Living Weapon, Debuffer)
 Passive attacks and afflictions ignore Target Dummies, so test on real enemies.
