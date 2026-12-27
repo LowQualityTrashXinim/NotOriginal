@@ -26663,6 +26663,47 @@ Projectiles: {
 	SwanDouble.DisplayName: Swan Double
 	TwinWyrm.DisplayName: Twin Wyrm
 	VoidRift.DisplayName: Void Rift
+	CoolingPump.DisplayName: Cooling Pump
+	CuriousBox.DisplayName: Curious Box
+	DozingGourd.DisplayName: Dozing Gourd
+	DrillTop.DisplayName: Drill Top
+	DrizzleKeg.DisplayName: Drizzle Keg
+	DuneBanner.DisplayName: Dune Banner
+	EarEcho.DisplayName: Ear Echo
+	EmberCircle.DisplayName: Ember Circle
+	FireWheel.DisplayName: Fire Wheel
+	FrostLance.DisplayName: Frost Lance
+	FrostStar.DisplayName: Frost Star
+	GuardianThunder.DisplayName: Guardian Thunder
+	GustJar.DisplayName: Gust Jar
+	HerbBasket.DisplayName: Herb Basket
+	HuntingHound.DisplayName: Hunting Hound
+	IcicleWaltz.DisplayName: Icicle Waltz
+	JadeScreen.DisplayName: Jade Screen
+	LeaLotus.DisplayName: Lea Lotus
+	LightningRose.DisplayName: Lightning Rose
+	MendingRing.DisplayName: Mending Ring
+	MeteorBoulder.DisplayName: Meteor Boulder
+	OperaFlag.DisplayName: Opera Flag
+	PressFlash.DisplayName: Press Flash
+	RainLeaves.DisplayName: Rain Leaves
+	ScorchHalo.DisplayName: Scorch Halo
+	ScrapMouse.DisplayName: Scrap Mouse
+	SlowBubble.DisplayName: Slow Bubble
+	SlumberStar.DisplayName: Slumber Star
+	SmokingWok.DisplayName: Smoking Wok
+	SongBird.DisplayName: Song Bird
+	SongRing.DisplayName: Song Ring
+	SproutPod.DisplayName: Sprout Pod
+	StoneRing.DisplayName: Stone Ring
+	StormMantle.DisplayName: Storm Mantle
+	StrawDecoy.DisplayName: Straw Decoy
+	ThunderMoth.DisplayName: Thunder Moth
+	TollingBell.DisplayName: Tolling Bell
+	WanderingTornado.DisplayName: Wandering Tornado
+	WarStandard.DisplayName: War Standard
+	WindPolygon.DisplayName: Wind Polygon
+	WishLamp.DisplayName: Wish Lamp
 }
 
 Buffs: {
@@ -29190,6 +29231,11 @@ Configs: {
 			Tooltip: Light behind projectiles, whips and swings.
 		}
 
+		Dust: {
+			Label: Dust
+			Tooltip: Stars, rings and blasts of dust on shots, hits, kills and skills.
+		}
+
 		Impacts: {
 			Label: Hits
 			Tooltip: Flashes where you hit something, and where a shot ends.
@@ -29957,9 +30003,9 @@ Elements: {
 	Crystallize: Crystallize
 	Arm: "{0} {1}"
 	Absorbed: "{0} absorbed"
-	Growth3: "Never grows with bosses: good until the mechanical bosses"
-	Growth4: "Growth: x{0} damage. It grows with bosses until Plantera, up to x{1}"
-	Growth5: "Growth: x{0} damage. It grows with bosses to the very end, up to x{1}"
+	Growth3: Never grows with bosses: good until the mechanical bosses
+	Growth4: Growth: x{0} damage. It grows with bosses until Plantera, up to x{1}
+	Growth5: Growth: x{0} damage. It grows with bosses to the very end, up to x{1}
 	Slash: Normal and charged cuts (not spins) send a slash {0} tiles far, for {1}% of their damage. It goes through enemies, not walls
 	Unbound: (set the Elemental Burst key)
 

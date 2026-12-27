@@ -54,12 +54,14 @@ namespace NotOriginal.Common.Effects
 			streak = Get("Streak");
 			line = Get("Line");
 			motifs = Get("Motifs");
+			DustArt.Load();
 		}
 
 		public override void Unload() {
 			glow = ring = wave = circle = flash = streak = line = motifs = null;
 			count = 0;
 			Palette.Clear();
+			DustArt.Unload();
 		}
 
 		public override void ClearWorld() => count = 0;
@@ -102,6 +104,7 @@ namespace NotOriginal.Common.Effects
 			Round(Kind.Ring, at, radius * 0.25f, radius / 0.93f, life, color, 0.85f * s);
 			Round(Kind.Glow, at, radius * 0.7f, radius * 1.15f, life - 4, color, 0.5f * s);
 			if (!full) return;
+			if (bursts <= 2) DustArt.Area(at, radius, color, motif);
 			Round(Kind.Wave, at, radius * 0.1f, radius * 0.8f, life + 4, Pale(color, 0.3f), 0.45f * s, 0.05f);
 			Add(new Particle { kind = Kind.Flash, at = at, from = 0.8f * size, to = 1.5f * size, life = 9, color = Pale(color, 0.7f), alpha = s, rot = Main.rand.NextFloat(MathHelper.TwoPi) });
 			int n = (int)(MathHelper.Clamp(radius / 14f, 5f, 18f) * Math.Min(1f, s));
@@ -113,10 +116,11 @@ namespace NotOriginal.Common.Effects
 		}
 
 		/// <summary>A hit. dir is where the blow was going.</summary>
-		public static void Impact(Vector2 at, Vector2 dir, Color color, Motif motif, bool crit) {
+		public static void Impact(Vector2 at, Vector2 dir, Color color, Motif motif, bool crit, NPC target = null, int item = 0) {
 			float s = Strength;
 			if (s <= 0f || !VisualConfig.Instance.Impacts || !Seen(at)) return;
 			if (++impacts > 8) return;
+			if (target != null) DustArt.Hit(at, dir, target, item, color, motif, crit);
 			float a = dir.ToRotation(), size = crit ? 1.5f : 1f;
 			Round(Kind.Glow, at, 14f * size, 34f * size, 10, color, 0.7f * s);
 			Add(new Particle { kind = Kind.Flash, at = at, from = 0.45f * size, to = 0.75f * size, life = crit ? 12 : 8, color = Pale(color, 0.6f), alpha = s, rot = a });
@@ -146,9 +150,10 @@ namespace NotOriginal.Common.Effects
 		}
 
 		/// <summary>A rune circle that opens around a player and moves along. big: bursts, spell cards and the like.</summary>
-		public static void Cast(Player p, Color color, Motif motif, bool big) {
+		public static void Cast(Player p, Color color, Motif motif, bool big, int item = 0) {
 			float s = Strength;
 			if (s <= 0f || !Seen(p.Center)) return;
+			DustArt.Cast(p, item, color, motif, big);
 			float r = big ? 110f : 62f;
 			Round(Kind.Circle, p.Center, r * 0.4f, r, big ? 44 : 28, color, 0.9f * s, big ? 0.03f : 0.05f, p.whoAmI);
 			Round(Kind.Ring, p.Center, r * 0.2f, r * (big ? 2f : 1.3f), big ? 26 : 18, Pale(color, 0.3f), 0.8f * s);
@@ -164,6 +169,7 @@ namespace NotOriginal.Common.Effects
 		public static void Arrive(Vector2 at, float radius, Color color, Motif motif) {
 			float s = Strength;
 			if (s <= 0f || !Seen(at)) return;
+			DustArt.Portal(at, radius, color, motif);
 			Round(Kind.Circle, at, radius * 0.3f, radius, 30, color, 0.9f * s, 0.05f);
 			Round(Kind.Ring, at, radius * 0.2f, radius * 1.4f, 18, Pale(color, 0.3f), 0.7f * s);
 			for (int i = 0; i < 6; i++) Shape(motif, at + Main.rand.NextVector2Circular(radius, radius) * 0.6f, -Vector2.UnitY * Main.rand.NextFloat(1f, 2.6f), 0.6f, 34, color, s);
@@ -188,6 +194,7 @@ namespace NotOriginal.Common.Effects
 		public static void Break(Player p, Color color, Motif motif) {
 			float s = Strength;
 			if (s <= 0f) return;
+			DustArt.Break(p, color);
 			Round(Kind.Ring, p.Center, 34f, 92f, 20, color, s);
 			for (int i = 0; i < 12; i++) {
 				Vector2 dir = (MathHelper.TwoPi * i / 12f).ToRotationVector2();
@@ -199,6 +206,7 @@ namespace NotOriginal.Common.Effects
 		public static void React(Vector2 at, Color color, Color was, Motif motif, Motif light) {
 			float s = Strength;
 			if (s <= 0f || !Seen(at) || ++bursts > 6) return;
+			DustArt.React(at, color, was, motif, light != Motif.Spark);
 			Round(Kind.Ring, at, 8f, 62f, 18, color, s);
 			Round(Kind.Ring, at, 4f, 40f, 24, was, 0.8f * s);
 			Round(Kind.Glow, at, 26f, 60f, 16, color, 0.6f * s);
@@ -256,6 +264,7 @@ namespace NotOriginal.Common.Effects
 			Color c = id > 0 ? Palette.OfItem(id) : new Color(200, 220, 255);
 			Vector2 at = new(side, -46f);
 			Add(new Particle { kind = id > 0 ? Kind.Icon : Kind.Buff, id = Math.Abs(id), at = p.Center + at, vel = new Vector2(0f, -1.1f), from = 0.6f, to = 1f, life = 40, color = Color.White, alpha = Math.Min(1f, s), with = p.whoAmI, drag = 0.95f });
+			DustArt.Trigger(p.Center + at, id, c, id > 0 ? Palette.ShapeOf(id) : Motif.Spark);
 			Round(Kind.Ring, p.Center + at, 6f, 26f, 16, c, 0.8f * s, 0f, p.whoAmI);
 			Round(Kind.Glow, p.Center + at, 12f, 26f, 30, c, 0.5f * s, 0f, p.whoAmI);
 			Round(Kind.Ring, p.Center, 14f, 54f, 18, c, 0.45f * s, 0f, p.whoAmI);
@@ -315,6 +324,7 @@ namespace NotOriginal.Common.Effects
 
 		public override void PostUpdateEverything() {
 			tick++;
+			DustArt.Tick();
 			bursts = impacts = 0;
 			if (iconRest > 0) iconRest--;
 			for (int i = 0; i < count; i++) {
@@ -341,6 +351,7 @@ namespace NotOriginal.Common.Effects
 			for (int i = 0; i < count; i++) if (all[i].kind == Kind.Motif) Halo(sb, all[i]);
 			for (Kind k = Kind.Glow; k <= Kind.Buff; k++) for (int i = 0; i < count; i++) if (all[i].kind == k) Draw(sb, all[i]);
 			sb.End();
+			DustArt.Draw(sb);
 		}
 
 		static void Halo(SpriteBatch sb, in Particle p) {

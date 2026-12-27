@@ -118,7 +118,7 @@ namespace NotOriginal.Common.Elements
 			ArmState s = S(player);
 			Vector2 aim = Aim(player);
 			if (player.altFunctionUse == 2) {
-				Fx.Cast(player, ElementInfo.ColorOf(Element), Palette.Of(Element), false);
+				Fx.Cast(player, ElementInfo.ColorOf(Element), Palette.Of(Element), false, Type);
 				Skill(player, s, aim, player.controlDown);
 				e.Artifacts.OnSkill();
 				return false;
@@ -145,7 +145,7 @@ namespace NotOriginal.Common.Elements
 			ArmState s = S(p);
 			if (s.burst > 0) return;
 			s.burst = Cool(p, BurstCooldown);
-			Fx.Cast(p, ElementInfo.ColorOf(Element), Palette.Of(Element), true);
+			Fx.Cast(p, ElementInfo.ColorOf(Element), Palette.Of(Element), true, Type);
 			Fx.Shake(p.Center, 5f);
 			Burst(p, s, Aim(p));
 			E(p).Artifacts.OnBurst();

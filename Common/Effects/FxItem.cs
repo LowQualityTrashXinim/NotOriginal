@@ -34,12 +34,15 @@ namespace NotOriginal.Common.Effects
 			if (item.ModItem is SpellCard) return null; // see SpellCard.Cast
 			if (item.ModItem is HeldTool) {
 				Look(item, out Color c, out Motif m);
-				Fx.Cast(player, c, m, false);
+				Fx.Cast(player, c, m, false, item.type);
 			}
 			else if (item.consumable && item.createTile < 0 && item.damage <= 0) {
 				Look(item, out Color c, out Motif m);
-				if (item.buffType > 0 || item.healLife > 0 || item.healMana > 0) Fx.Rise(player, c, m, 12);
-				else Fx.Cast(player, c, m, true);
+				if (item.buffType > 0 || item.healLife > 0 || item.healMana > 0) {
+					Fx.Rise(player, c, m, 12);
+					DustArt.Rise(player, c, m, 3);
+				}
+				else Fx.Cast(player, c, m, true, item.type);
 			}
 			return null;
 		}
@@ -53,7 +56,7 @@ namespace NotOriginal.Common.Effects
 		public override void OnHitNPC(Item item, Player player, NPC target, NPC.HitInfo hit, int damageDone) {
 			if (Main.dedServ) return;
 			Look(item, out Color c, out Motif m);
-			Fx.Impact(target.Hitbox.ClosestPointInRect(player.Center), (target.Center - player.Center).SafeNormalize(Vector2.UnitX), c, m, hit.Crit);
+			Fx.Impact(target.Hitbox.ClosestPointInRect(player.Center), (target.Center - player.Center).SafeNormalize(Vector2.UnitX), c, m, hit.Crit, target, item.type);
 		}
 
 		/// <summary>A soft light under dropped items, with a ring for the rare ones, so they are easy to find.</summary>

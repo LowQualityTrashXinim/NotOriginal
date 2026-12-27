@@ -92,7 +92,7 @@ namespace NotOriginal.Content.Items.SpellCards
 			using (Fx.As(player, card.ItemType)) {
 				Fx.Trigger(player, card.ItemType);
 				Color look = Palette.OfItem(card.ItemType);
-				Fx.Cast(player, look, Palette.MotifOf(card.Name, look), remember);
+				Fx.Cast(player, look, Palette.MotifOf(card.Name, look), remember, card.ItemType);
 				card.Effect(new CardCtx(player, card));
 			}
 			if (remember && card.Name != "CopyCard") {

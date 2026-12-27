@@ -24,7 +24,7 @@ namespace NotOriginal.Common.Effects
 		/// <summary>Items that leave a faint shape around you now and then.</summary>
 		readonly List<int> worn = new();
 		readonly HashSet<int> buffs = new();
-		int life, mana, shield, moteRest, healRest, manaRest, firedRest;
+		int life, mana, shield, moteRest, healRest, manaRest, firedRest, shots;
 		float barrier;
 		bool set, started;
 
@@ -59,7 +59,10 @@ namespace NotOriginal.Common.Effects
 			else if (p.Center.Distance(Player.Center) > 130f) Fx.Arrive(p.Center, 24f, c, m);
 			else if (p.velocity.LengthSquared() > 4f && held.useStyle == ItemUseStyleID.Shoot && !ProjectileID.Sets.IsAWhip[p.type] && p.aiStyle != ProjAIStyleID.Spear) {
 				Vector2 dir = p.velocity.SafeNormalize(Vector2.UnitX * Player.direction);
-				Fx.Muzzle(Player.MountedCenter + dir * MathHelper.Clamp(held.width * held.scale, 20f, 64f), dir, c, m, held.CountsAsClass(DamageClass.Magic));
+				Vector2 tip = Player.MountedCenter + dir * MathHelper.Clamp(held.width * held.scale, 20f, 64f);
+				Fx.Muzzle(tip, dir, c, m, held.CountsAsClass(DamageClass.Magic));
+				// Elemental skills have their own circle already.
+				DustArt.Shot(tip, dir, held, Player.altFunctionUse == 2 && held.ModItem is not ElementalArm, shots++, c, m);
 			}
 		}
 
@@ -85,7 +88,7 @@ namespace NotOriginal.Common.Effects
 				if (barrier > 1f && a.barrier <= 0f && a.barrierMax > 0f) Fx.Break(Player, Blue, Motif.Gem);
 				if (full && !set) {
 					Color c = Palette.OfItem(Player.armor[0].type);
-					Fx.Cast(Player, c, Palette.ShapeOf(Player.armor[0].type), true);
+					Fx.Cast(Player, c, Palette.ShapeOf(Player.armor[0].type), true, Player.armor[0].type);
 				}
 			}
 			NewBuffs();

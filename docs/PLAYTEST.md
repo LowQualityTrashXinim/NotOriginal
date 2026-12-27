@@ -1,4 +1,4 @@
-# Playtest guide (v0.32.0, single player)
+# Playtest guide (v0.33.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,17 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.33: dust stars, rings and blasts
+- [ ] Slow weapons (0.65s or more a shot): rings, streaks and a star at the muzzle, and up to 3 rings behind the shot in flight.
+- [ ] Two slow guns next to each other look different. The same gun always looks the same.
+- [ ] Fast weapons: one small ring every third shot. **Check:** not annoying after a minute of firing.
+- [ ] Right-clicks of normal weapons show the full picture.
+- [ ] Hits leave a small star, critical hits a larger one, kills a star in a ring.
+- [ ] Dark weapons (shadow, ink, blood) draw their rings with small crosses that hang in the air.
+- [ ] Skills, bursts, spell cards, drinks and summons have rings of their own.
+- [ ] **Check:** frame rate with several bursts on many enemies. The dust thins out above 900 and stops at 1800.
+- [ ] Config > Effects > Dust turns only this off.
 
 ### v0.32: effects
 Settings > Mod Configuration > Effects. Nothing in this wave changes a number.

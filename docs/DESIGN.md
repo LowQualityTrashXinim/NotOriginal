@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.32.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.33.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `ELEMENTAL_ITEMS.md` (every elemental weapon and set, and what it is based on), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
@@ -95,6 +95,7 @@ Every item of the mod shows something when it works, through one place: `Common/
 - `Palette.cs` gives each item a color (read from its sprite) and one of 24 shapes (from its name, or its color if the name says nothing). `Palette.Fixed` overrides a wrong guess.
 - `FxProjectile.cs` (trail, hit, end), `FxItem.cs` (wearing, using, swinging, dropping) and `FxPlayer.cs` (swing arcs, healing, shields, buffs, armor sets) cover items by themselves. A new item needs no code for it.
 - `Fx.As(player, item, true, target)` around a hook notices when that item did something: a projectile, healing, mana, barrier, a buff, or damage or a debuff on the target. Its picture then pops up above the player.
+- `DustArt.cs` draws pictures with dust: stars (2 to 8 arms, straight or curved, single or double), 7 ring layouts and 6 blasts. `LookOf` picks an item's combination from its shape and its name, so it needs no code and never changes. The dust is real dust (`LightDust`, `CrossDust`), but the mod draws it below projectiles like everything else here. At most 1800 at once, since Terraria drops dust from 3000.
 - `VisualConfig` is each player's own: strength from 0 to 150%, and a switch for each part.
 
 ## Balance rules
@@ -2254,3 +2255,18 @@ Only looks: no number, sprite or drop changed. The system is described in Part 1
 - **Reactions:** two rings, one for each element. Moonlit and starlit ones add a circle with moons or stars.
 - **Player:** healing, mana, elemental shield and barrier (also when they break), new buffs, a finished armor set. **Dropped items** have a light under them.
 - **Textures:** 8 white ones, `tools/sprites/gen28_effects.py`.
+
+## v0.33.0: dust stars, rings and blasts
+
+Built from four of LowQualityTrashXinim's own dust effects: `DustStar`, Annihiliation's purple rings, and the back blast and muzzle rings of the Sniper Rifle. Their fixed numbers became parameters. Only looks, like v0.32.
+
+| Piece | Variants | Used for |
+|---|---|---|
+| Star | arms, turn and curve from the item's shape: a snowflake for frost, a pinwheel for leaves, a slanted cross for bolts; a third have a second star between the arms | small on hits, larger on critical hits and heavy weapons, with a ring on kills; behind the picture of an accessory or rune; large in bursts and area blasts |
+| Rings | one, two, three getting smaller, three getting larger, opening, chasing, crossed | shots; flat ones around the feet for skills, climbing ones for drinks and summons; left in the air by heavy shots |
+| Blast | tail, V, trident, fan of six, sideways, forward fork | slow weapons, small ones for the rest; shield breaks use eight short ones |
+| Crosses | any of the rings, in small crosses with a trail | shadow, ink and blood weapons |
+
+- **By speed:** under 0.27s a shot, one small ring every third shot. Under 0.63s, a small layout, with a blast every other shot. Slower ones and right-clicks get everything.
+- **Limits:** one enemy shows at most about 8 stars a second. Dust thins out from 900 and stops at 1800.
+- **Code:** `Common/Effects/DustArt.cs`, `LightDust.cs`; textures `tools/sprites/gen29_dust.py`.

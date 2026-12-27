@@ -21,6 +21,10 @@ namespace NotOriginal.Common.Configs
 		[DefaultValue(true)]
 		public bool Trails;
 
+		/// <summary>Stars, rings and blasts of dust, see Common/Effects/DustArt.cs.</summary>
+		[DefaultValue(true)]
+		public bool Dust;
+
 		[DefaultValue(true)]
 		public bool Impacts;
 

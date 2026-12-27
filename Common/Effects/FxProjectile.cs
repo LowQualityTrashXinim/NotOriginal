@@ -25,7 +25,9 @@ namespace NotOriginal.Common.Effects
 
 		/// <summary>The item it came from, or 0.</summary>
 		int item;
-		bool ours, ready, still;
+		bool ours, ready, still, heavy;
+		/// <summary>How long it has flown, for the rings that heavy shots leave behind.</summary>
+		int flown;
 		Color color;
 		Motif motif;
 		/// <summary>Where it was, newest first. Only for those that need it.</summary>
@@ -46,7 +48,10 @@ namespace NotOriginal.Common.Effects
 			Player owner = Main.player[p.owner];
 			if (Fx.Source != 0) Fx.Trigger(owner, Fx.Source);
 			if (!ours || Fx.Strength <= 0f || p.owner != Main.myPlayer) return;
-			if (source is EntitySource_ItemUse && Fx.Source == 0 && item == owner.HeldItem.type && !Own(p)) owner.GetModPlayer<FxPlayer>().Fired(p);
+			if (source is EntitySource_ItemUse && Fx.Source == 0 && item == owner.HeldItem.type && !Own(p)) {
+				heavy = owner.HeldItem.useTime >= 38 && p.velocity.LengthSquared() > 25f && !p.minion && !p.sentry && !ProjectileID.Sets.IsAWhip[p.type] && p.aiStyle != ProjAIStyleID.Spear;
+				owner.GetModPlayer<FxPlayer>().Fired(p);
+			}
 		}
 
 		/// <summary>Works out its look the first time it is needed: some set their element or style right after they appear.</summary>
@@ -91,6 +96,8 @@ namespace NotOriginal.Common.Effects
 			still = moved < 1.5f;
 			Array.Copy(past, 0, past, 1, past.Length - 1);
 			past[0] = at;
+			int each = 7 * (p.extraUpdates + 1);
+			if (heavy && moved > 4f && ++flown <= each * 3 && flown % each == 0 && Main.player[p.owner].heldProj != p.whoAmI) DustArt.Wake(at, p.velocity.SafeNormalize(Vector2.UnitX), flown / each - 1, color, motif);
 			if (moved > 5f && Main.rand.NextBool(9 * (p.extraUpdates + 1)) && VisualConfig.Instance.Trails) Fx.Shed(at, p.velocity * 0.1f, color, motif);
 		}
 
@@ -114,13 +121,13 @@ namespace NotOriginal.Common.Effects
 		public override void OnHitNPC(Projectile p, NPC target, NPC.HitInfo hit, int damageDone) {
 			if (!Ready(p) || Fx.Strength <= 0f) return;
 			if (p.ModProjectile is W5Burst b) {
-				Fx.Impact(target.Center, (target.Center - p.Center).SafeNormalize(-Vector2.UnitY), W5.ColorOf(b.Look), Palette.Of(b.Look), hit.Crit);
+				Fx.Impact(target.Center, (target.Center - p.Center).SafeNormalize(-Vector2.UnitY), W5.ColorOf(b.Look), Palette.Of(b.Look), hit.Crit, target);
 				return;
 			}
 			Vector2 from = p.ModProjectile is ArmSwing or SwordSlash || ProjectileID.Sets.IsAWhip[p.type] ? Main.player[p.owner].Center : p.Center;
 			Vector2 dir = p.velocity.LengthSquared() > 4f && from == p.Center ? p.velocity.SafeNormalize(Vector2.UnitX) : (target.Center - from).SafeNormalize(Vector2.UnitX);
 			Color c = p.ModProjectile is ArmSwing or ArmWave && p.TryGetGlobalProjectile(out ElementShot s) ? ArmSwing.Tint(s) : color;
-			Fx.Impact(target.Hitbox.ClosestPointInRect(from), dir, c, motif, hit.Crit);
+			Fx.Impact(target.Hitbox.ClosestPointInRect(from), dir, c, motif, hit.Crit, target, item);
 		}
 
 		public override void OnKill(Projectile p, int timeLeft) {
