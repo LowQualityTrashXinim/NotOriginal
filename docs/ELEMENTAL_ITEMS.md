@@ -1,4 +1,4 @@
-# Elemental items (v0.30.0)
+# Elemental items (v0.31.0)
 
 Every elemental weapon and artifact set in the mod, and what each one is adapted from in Genshin Impact. Names and art are this mod's own; only the kits and bonuses are based on it. Effects are in `DESIGN.md`, partner items in `CONSTELLATIONS.md`.
 
@@ -9,8 +9,8 @@ Compared with the character, weapon and artifact lists of genshin.gg on 27 Decem
 | In Genshin Impact | On the site | In the mod | Missing |
 |---|---|---|---|
 | 5-star characters | 72 | 72 | 0 |
-| The main character (one kit per element) | 7 | 0 | 7 |
-| 4-star characters | 52 | 0 | 52 |
+| The main character (one kit per element) | 7 | 7 | 0 |
+| 4-star characters | 52 | 52 | 0 |
 | 5-star weapons | 78 | 0 | 78 |
 | 4-star weapons | 140 | 144 | 0 |
 | 3-star weapons | 24 | 24 | 0 |
@@ -97,6 +97,75 @@ The mod has 4 more 4-star weapons than the site lists: Dawning Frost, Ibis Pierc
 | Yoimiya | Midsummer Flare | Fire bow | Barrage |
 | Zhongli | Bedrock Contract | Stone spear | Guardian |
 | Zibai | White Steed Saber | Stone sword | Duelist |
+
+## 5-star weapons, by element of the main character (7)
+
+| Element | Weapon | Style |
+|---|---|---|
+| Wind | Outlander's Gale | Caller |
+| Stone | Outlander's Bedrock | Duelist |
+| Lightning | Outlander's Thunder | Flurry |
+| Grass | Outlander's Verdure | Reactor |
+| Water | Outlander's Current | Charger |
+| Fire | Outlander's Ember | Finisher |
+| Ice | Outlander's Frost | Finisher |
+
+## 4-star weapons with a kit, by character (52)
+
+| Character | Weapon | Type | Style |
+|---|---|---|---|
+| Aino | Tinkerer's Spanner | Water greatsword | Reactor |
+| Alyosha | Trapper's Pike | Lightning spear | Caller |
+| Amber | Redribbon Recurve | Fire bow | Sniper |
+| Barbara | Chorister's Score | Water tome | Mender |
+| Beidou | Stormkeel Cleaver | Lightning greatsword | Guardian |
+| Bennett | Thirteenth Venture | Fire sword | Finisher |
+| Candace | Dune Warden's Bulwark | Water spear | Guardian |
+| Charlotte | Front-Page Lens | Ice tome | Mender |
+| Chevreuse | Constable's Musket | Fire spear | Mender |
+| Chongyun | Exorcist's Icebrand | Ice greatsword | Crusher |
+| Collei | Trainee Ranger's Bow | Grass bow | Reactor |
+| Dahlia | Deacon's Psalm | Water sword | Guardian |
+| Diona | Sourwort Bow | Ice bow | Mender |
+| Dori | Haggler's Hammer | Lightning greatsword | Mender |
+| Faruzan | Thousand-Year Puzzle | Wind bow | Reactor |
+| Fischl | Nightfeather Bow | Lightning bow | Caller |
+| Freminet | Diver's Pressure Hook | Ice greatsword | Crusher |
+| Gaming | Lantern Dance Cleaver | Fire greatsword | Diver |
+| Gorou | Field Marshal's Bow | Stone bow | Guardian |
+| Heizou | Sleuth's Knuckles | Wind gauntlets | Flurry |
+| Iansan | Trainer's Barbell | Lightning spear | Charger |
+| Ifa | Beast Doctor's Notes | Wind tome | Mender |
+| Illuga | Nightingale Lance | Stone spear | Reactor |
+| Jahoda | Pickpocket's Bow | Wind bow | Caller |
+| Kachina | Turnstone Top | Stone spear | Caller |
+| Kaeya | Frostbitten Saber | Ice sword | Duelist |
+| Kaveh | Draftsman's Square | Grass greatsword | Reactor |
+| Kirara | Parcel Cutter | Grass sword | Guardian |
+| Kuki Shinobu | Hundred Trades | Lightning sword | Mender |
+| Lan Yan | Swallowtail Rings | Wind tome | Guardian |
+| Layla | Stargazer's Drowse | Ice sword | Guardian |
+| Lisa | Overdue Notice | Lightning tome | Charger |
+| Lynette | Vanishing Act | Wind sword | Duelist |
+| Mika | Surveyor's Crossbolt | Ice spear | Mender |
+| Ningguang | Tycoon's Abacus | Stone tome | Finisher |
+| Noelle | Rosecrest Oath | Stone greatsword | Guardian |
+| Ororon | Night Harvest | Lightning bow | Caller |
+| Prune | Witch-Hunter's Bell | Wind tome | Caller |
+| Razor | Pack Claw | Lightning greatsword | Flurry |
+| Rosaria | Nightshift Lance | Ice spear | Finisher |
+| Sara | Crowfeather Warbow | Lightning bow | Finisher |
+| Sayu | Drowsing Leaf | Wind greatsword | Mender |
+| Sethos | Acolyte's Silence | Lightning bow | Sniper |
+| Sucrose | Wind-Spirit Reagent | Wind tome | Reactor |
+| Thoma | Warden's Kindling | Fire spear | Guardian |
+| Valeriy | Grenadier's Bulwark | Lightning sword | Guardian |
+| Xiangling | Chili-Oil Halberd | Fire spear | Caller |
+| Xingqiu | Bookshop Rapier | Water sword | Caller |
+| Xinyan | Riot of Strings | Fire greatsword | Guardian |
+| Yanfei | Letter of the Law | Fire tome | Charger |
+| Yaoyao | Herb-Picker's Pike | Grass spear | Mender |
+| Yun Jin | Curtain-Call Banner | Stone spear | Guardian |
 
 ## 4-star weapons, by original (144)
 
@@ -338,24 +407,6 @@ The mod has 4 more 4-star weapons than the site lists: Dawning Frost, Ibis Pierc
 | Artifact Cache | Holds 2 artifacts and some Gilded Dust. Every boss drops one |
 
 # Not in the mod
-
-## 4-star characters (52)
-
-The 4-star tier of the Echo Well is made of 4-star weapons, so none of these have a kit.
-
-| Element | Characters |
-|---|---|
-| Fire | Amber, Bennett, Chevreuse, Gaming, Thoma, Xiangling, Xinyan, Yanfei (8) |
-| Water | Aino, Barbara, Candace, Dahlia, Xingqiu (5) |
-| Ice | Charlotte, Chongyun, Diona, Freminet, Kaeya, Layla, Mika, Rosaria (8) |
-| Lightning | Alyosha, Beidou, Dori, Fischl, Iansan, Kuki Shinobu, Lisa, Ororon, Razor, Sara, Sethos, Valeriy (12) |
-| Wind | Faruzan, Heizou, Ifa, Jahoda, Lan Yan, Lynette, Prune, Sayu, Sucrose (9) |
-| Stone | Gorou, Illuga, Kachina, Ningguang, Noelle, Yun Jin (6) |
-| Grass | Collei, Kaveh, Kirara, Yaoyao (4) |
-
-## The main character (7)
-
-One kit for each of the seven elements.
 
 ## 5-star weapons (78)
 

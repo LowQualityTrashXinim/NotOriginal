@@ -399,6 +399,13 @@ namespace NotOriginal.Common.Systems
 			L<El.GradientTheorem>(T<Mat.ArchiveFragment>(), Arc); L<El.GradientTheorem>(T<G.NovaTome>(), Duet);
 			L<El.EverwinterCrown>(T<Mat.Godspark>(), Frost); L<El.EverwinterCrown>(T<R.DuelistsLongbow>(), Duet);
 			L<El.PalaceAnchor>(T<Mat.TempestFin>(), Arc); L<El.PalaceAnchor>(T<M.TremorCleaver>(), Duet);
+			L<El.OutlandersGale>(ItemID.SoulofFlight, Haste); L<El.OutlandersGale>(T<R.VortexCascade>(), Duet);
+			L<El.OutlandersBedrock>(T<Mat.PharaohsGilt>(), Quake); L<El.OutlandersBedrock>(T<G.GeomancersPrism>(), Duet);
+			L<El.OutlandersThunder>(T<Mat.CursedMarrow>(), Arc); L<El.OutlandersThunder>(T<R.ThunderheadLauncher>(), Duet);
+			L<El.OutlandersVerdure>(T<Mat.BulbPetal>(), Bloom); L<El.OutlandersVerdure>(T<G.PhotosynthesisTome>(), Duet);
+			L<El.OutlandersCurrent>(T<Mat.SirenScale>(), Tidal); L<El.OutlandersCurrent>(T<M.Tidebreaker>(), Duet);
+			L<El.OutlandersEmber>(T<Mat.EmberBronze>(), Ignite); L<El.OutlandersEmber>(T<M.Wickblade>(), Duet);
+			L<El.OutlandersFrost>(ItemID.FrostCore, Frost); L<El.OutlandersFrost>(T<M.Hoarfrost>(), Duet);
 		}
 
 		public override void Unload() => Resonance.Table.Clear();

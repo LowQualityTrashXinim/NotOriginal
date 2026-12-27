@@ -1,4 +1,4 @@
-# Constellations (v0.30.0)
+# Constellations (v0.31.0)
 
 Every 5-star elemental weapon has six constellations. Each one is on while its partner item is in your inventory, worn, or in an open Void Bag. They work on their own, in any order, and the partner can be any weapon or accessory: it doesn't have to be used.
 
@@ -797,3 +797,80 @@ The list lives in `Common/Elements/ConstellationLinks.cs`, one line per weapon, 
 | C4 | Stormwarden's Wall | The strike also gives the shield |
 | C5 | Galvanic Shield | burst +25% |
 | C6 | Eye of the Living Storm | Starlit reactions deal 30% more while the anchor is out. Skill hits have +10% critical strike chance and +50% critical damage |
+
+## Outlander's Gale (Wind sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Sparrow Feather | The vortex draws ordinary enemies in |
+| C2 | Cloud In A Bottle | The burst restores 60 mana |
+| C3 | Squall Stick | skill +25% |
+| C4 | Shiny Red Balloon | 25% less damage taken while the vortex turns |
+| C5 | Gyroscope | burst +25% |
+| C6 | Stormglass Globe | Enemies in the tornado take 25% more damage of Wind and of the element it found, in turns |
+
+## Outlander's Bedrock (Stone sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Granite Core | In the ring: another +6% critical strike chance, and nothing knocks you back |
+| C2 | Obsidian Shield | The boulder falls apart with a blast for 240% within 6 tiles |
+| C3 | Amber Brooch | skill +25% |
+| C4 | Sandstone Idol | Burst hits restore 15 mana, once a second |
+| C5 | Paladin's Shield | burst +25% |
+| C6 | Atlas Prism | The ring lasts 5s longer and the boulder 10s |
+
+## Outlander's Thunder (Lightning sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Static Sock Doll | 3 amulets instead of 2 |
+| C2 | Mana Regeneration Band | Thunder makes enemies take 25% more Lightning damage for 8s |
+| C3 | Static Coil | skill +25% |
+| C4 | Conductive Collar | Thunder restores 12 mana instead of 4 while you have less than 35% |
+| C5 | Tesla Heart | burst +25% |
+| C6 | Retribution Coil | Every 3rd thunder deals twice as much |
+
+## Outlander's Verdure (Grass sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Nature's Gift | The skill restores 25 mana |
+| C2 | Acorn Locket | The lamp lasts 4s longer |
+| C3 | Flower Boots | skill +25% |
+| C4 | Bloom Seed | The skill gives +35% damage to all Grass reactions for 8s, while you hold the sword |
+| C5 | Pollinator's Wreath | burst +25% |
+| C6 | Living Ecosystem | Near the lamp: +12% Grass damage, and +12% of the element that changed it |
+
+## Outlander's Current (Water sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Band of Starpower | Skill hits restore 6 mana, 3 times a second at most |
+| C2 | Jellyfish Necklace | The bubble is slower and lasts 3s longer |
+| C3 | Sapphire Ring | skill +25% |
+| C4 | Tidepool Charm | The torrent gives a shield of 10% max life for 10s |
+| C5 | Tide Glyph | burst +25% |
+| C6 | Ring of the Undertow | Skill hits heal 1% max life, 3 times a second at most |
+
+## Outlander's Ember (Fire sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Ember Pouch | +8% damage while the halo burns, +15% if you are on fire |
+| C2 | Lava Charm | The skill gives +80 Mastery for 13s, with any weapon |
+| C3 | Magma Stone | skill +25% |
+| C4 | Everburning Candle | The burst gives +20% damage for 9s, with any weapon |
+| C5 | Incandescent Coil | burst +25% |
+| C6 | Ember of Gods | Attacks are Fire while the halo burns, and Fire hits have +40% critical damage |
+
+## Outlander's Frost (Ice sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Ice Skates | Starlit reactions restore 10 mana, twice a second at most |
+| C2 | Frozen Ribs | Splinters give 2 Frostglow |
+| C3 | Icicle Pin | skill +25% |
+| C4 | Frozen Turtle Shell | The burst is followed by another blast for 120% |
+| C5 | Frostbite Spurs | burst +25% |
+| C6 | Deep Winter Vial | For 15s after the burst, starlit reactions deal 5% more for each Frostglow used, while you hold the sword |

@@ -1,4 +1,4 @@
-# Playtest guide (v0.30.0, single player)
+# Playtest guide (v0.31.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,20 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.31: growth, 52 four-star kits, the Outlander swords
+- [ ] Growth: the tooltip shows x1 before the mechanical bosses, and the right step after each boss. A 3-star says it never grows.
+- [ ] **Check:** does a 5-star really keep up after Plantera, the Cultist and Moon Lord, without beating the crafted weapons of that stage? This is the number I'm least sure of.
+- [ ] A 4-star feels fine through Plantera and is clearly behind after the Cultist. A 3-star is behind after the mechanical bosses.
+- [ ] Collection: all 299 fit in the panel. **Check:** small windows and high UI scale, it is wider now.
+- [ ] Guards (Dune Warden's Bulwark, Stormkeel Cleaver, Curtain-Call Banner): getting hit during the 0.75s makes the strike stronger.
+- [ ] Second right-click: Diver's Pressure Hook, Witch-Hunter's Bell, Drowsing Leaf.
+- [ ] Nightshift Lance steps behind the enemy, never into blocks or through walls.
+- [ ] Hundred Trades and Outlander's Current cost life but never kill you.
+- [ ] Tycoon's Abacus: the screen eats small hostile shots, large ones pass.
+- [ ] Helpers that chase (hound, scrap mouse, stone top, pod) reach enemies and don't jitter. **Check:** they go through walls.
+- [ ] Outlander's Verdure: the lamp changes with the first Water, Lightning or Fire hit near it.
+- [ ] Healing: the ten 4-star Menders. **Check:** two or three healing helpers out at once may be too much.
 
 ### v0.30: 12 more artifact sets
 - [ ] The new sets drop from Artifact Caches at their stage, show their bonuses, and light up at 2 and 4 pieces.
@@ -24,7 +38,6 @@ Everything is built and compiles. Little of what came after v0.9 has a confirmed
 
 ### v0.29: 26 five-stars, 33 four-stars, moonlight and starlight
 You need particular weapons for this, so a cheat mod saves a lot of gems.
-- [ ] Collection: all 240 fit in the panel (it is taller now). **Check:** high UI scale and a small window.
 - [ ] Moonlight: with a moon weapon, Lightning on a wet enemy, Water + Grass, and Stone on a wet enemy say "Moonlit". Bloom gives Dew.
 - [ ] Starlight: with a star weapon, Ice + Lightning leaves a field of stars, and Wind on an iced enemy hits twice. Both say "Starlit".
 - [ ] The light lasts 15s after you switch, so an older weapon can set off the reaction.

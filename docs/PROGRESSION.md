@@ -1,4 +1,4 @@
-# Progression (v0.30.0)
+# Progression (v0.31.0)
 
 This is the progression map for Land of Original. Several of the mod's bosses hold the key to a biome, and every boss's gear is strongest in its own territory. Vanilla bosses are tougher to match, and the vanilla bosses that had no material of their own drop one. For life, defense and summon of every boss, see the table in `DESIGN.md`.
 
@@ -6,7 +6,17 @@ Everything here can be tuned in the **Progression** config (server side): biome 
 
 ## Primal Gems and the Echo Well
 
-Every boss, vanilla or from this mod, drops 1 to 3 Primal Gems. After 5 different bosses the Echo Well opens (right-click a gem, or K) and turns each gem into a random elemental weapon. They have early Hardmode power, so a pull before Hardmode is ahead of its time and one after Plantera is behind. That is meant.
+Every boss, vanilla or from this mod, drops 1 to 3 Primal Gems. After 5 different bosses the Echo Well opens (right-click a gem, or K) and turns each gem into a random elemental weapon. They start with early Hardmode power, so a pull before Hardmode is ahead of its time. After that, stars decide how far one grows with the bosses you beat:
+
+| Beaten in this world | 3 stars | 4 stars | 5 stars |
+|---|---|---|---|
+| no mechanical boss yet | x1 | x1 | x1 |
+| a mechanical boss | x1 | x1.2 | x1.2 |
+| Plantera | x1 | x1.5 | x1.5 |
+| Golem | x1 | x1.5 | x1.75 |
+| Lunatic Cultist | x1 | x1.5 | x2.4 |
+| Moon Lord | x1 | x1.5 | x3.2 |
+| The Unwritten | x1 | x1.5 | x4.5 |
 
 ## The main path
 

@@ -377,6 +377,8 @@ namespace NotOriginal.Common.Elements
 			string kind = Element == Element.None ? grip : Language.GetTextValue("Mods.NotOriginal.Elements.Arm", ElementInfo.Name(Element), grip);
 			tooltips.Insert(1, new TooltipLine(Mod, "Element", Language.GetTextValue("Mods.NotOriginal.Elements.Stars" + Stars, kind)) { OverrideColor = ElementInfo.ColorOf(Element) });
 			tooltips.Insert(2, new TooltipLine(Mod, "Style", ArmStyles.Describe(Style)) { OverrideColor = new Color(200, 200, 215) });
+			string N(float v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+			tooltips.Insert(3, new TooltipLine(Mod, "Growth", Language.GetTextValue("Mods.NotOriginal.Elements.Growth" + Stars, N(ArmGrowth.Now(Stars)), N(ArmGrowth.Most(Stars)))) { OverrideColor = new Color(170, 230, 170) });
 			if (SlashTiles > 0f) tooltips.Insert(3, new TooltipLine(Mod, "Slash", TextWrap.Wrap(Language.GetTextValue("Mods.NotOriginal.Elements.Slash", (int)SlashTiles, (int)Math.Round(ArmWave.Share * 100f)))) { OverrideColor = new Color(200, 200, 215) });
 			if (Spare && Main.LocalPlayer.HasItem(Type)) tooltips.Add(new TooltipLine(Mod, "Break", Language.GetTextValue("Mods.NotOriginal.Elements.Break", Worth)) { OverrideColor = new Color(130, 130, 140) });
 		}

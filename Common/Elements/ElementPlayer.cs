@@ -268,6 +268,7 @@ namespace NotOriginal.Common.Elements
 			if (arm != null) {
 				hitAt = proj.Center;
 				modifiers.SourceDamage += ArmStyles.Tilt(arm.Style, s.kind);
+				modifiers.SourceDamage *= ArmGrowth.Now(arm.Stars);
 				if (s.kind != Attack.Reaction) modifiers.ArmorPenetration += ArmStyles.Pierce(arm.Style);
 			}
 			bool heavy = arm is { Heavy: true } && s.kind is Attack.Normal or Attack.Plunge;

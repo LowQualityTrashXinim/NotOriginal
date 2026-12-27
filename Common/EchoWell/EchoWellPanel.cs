@@ -18,7 +18,7 @@ namespace NotOriginal.Common.EchoWell
 	/// <summary>Draws and handles the Echo Well: a tab to pull on, and one with every weapon that can come out. Drag it by the top.</summary>
 	public class EchoWellPanel : UIElement
 	{
-		const int W = 620, H = 516, Pad = 16, CardW = 108, CardH = 118, Cols = 18, Slot = 32;
+		const int W = 740, H = 540, Pad = 18, CardW = 108, CardH = 118, Cols = 22, Slot = 32;
 
 		List<ElementalArm> results = new();
 		int age;
