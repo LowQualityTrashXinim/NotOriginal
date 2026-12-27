@@ -8,6 +8,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using NotOriginal.Common.Players;
 using NotOriginal.Content.Buffs;
+using NotOriginal.Common.Effects;
 
 namespace NotOriginal.Content.Items.SpellCards
 {
@@ -88,7 +89,12 @@ namespace NotOriginal.Content.Items.SpellCards
 
 		/// <summary>Runs a card's effect (also used by the Wild Card, the Copy Card and spell card accessories).</summary>
 		public static void Cast(Player player, CardDef card, bool remember = true) {
-			card.Effect(new CardCtx(player, card));
+			using (Fx.As(player, card.ItemType)) {
+				Fx.Trigger(player, card.ItemType);
+				Color look = Palette.OfItem(card.ItemType);
+				Fx.Cast(player, look, Palette.MotifOf(card.Name, look), remember);
+				card.Effect(new CardCtx(player, card));
+			}
 			if (remember && card.Name != "CopyCard") {
 				player.GetModPlayer<CardPlayer>().lastCard = card.Index;
 			}

@@ -7,6 +7,7 @@ using Terraria.ModLoader.IO;
 using NotOriginal.Content.Buffs;
 using NotOriginal.Content.Items.Empowerments;
 using NotOriginal.Content.Items.SpellCards;
+using NotOriginal.Common.Effects;
 
 namespace NotOriginal.Common.Players
 {
@@ -80,11 +81,11 @@ namespace NotOriginal.Common.Players
 		// ------------------------------------------------------------------ forwarding
 
 		public override void PostUpdateEquips() {
-			foreach (Empowerment e in active) e.UpdateEmpowered(Player);
+			foreach (Empowerment e in active) using (Fx.As(Player, e.Type)) e.UpdateEmpowered(Player);
 		}
 
 		public override void PostUpdate() {
-			foreach (Empowerment e in active) e.PostUpdate(Player);
+			foreach (Empowerment e in active) using (Fx.As(Player, e.Type)) e.PostUpdate(Player);
 		}
 
 		public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers) {
@@ -104,9 +105,9 @@ namespace NotOriginal.Common.Players
 				return;
 			}
 			// Copy: an effect may spawn projectiles whose hits come back here, but never change the list.
-			foreach (Empowerment e in active) e.OnHit(Player, target, hit, damageDone, item, proj);
+			foreach (Empowerment e in active) using (Fx.As(Player, e.Type, true, target)) e.OnHit(Player, target, hit, damageDone, item, proj);
 			if (target.life <= 0) {
-				foreach (Empowerment e in active) e.OnKill(Player, target);
+				foreach (Empowerment e in active) using (Fx.As(Player, e.Type, true, target)) e.OnKill(Player, target);
 			}
 		}
 
@@ -115,19 +116,25 @@ namespace NotOriginal.Common.Players
 		}
 
 		public override void OnHurt(Player.HurtInfo info) {
-			foreach (Empowerment e in active) e.OnHurt(Player, info);
+			foreach (Empowerment e in active) using (Fx.As(Player, e.Type, true)) e.OnHurt(Player, info);
 		}
 
 		public override bool FreeDodge(Player.HurtInfo info) {
 			foreach (Empowerment e in active) {
-				if (e.FreeDodge(Player, info)) return true;
+				bool dodged;
+				using (Fx.As(Player, e.Type)) dodged = e.FreeDodge(Player, info);
+				if (!dodged) continue;
+				Fx.Trigger(Player, e.Type);
+				return true;
 			}
 			return false;
 		}
 
 		public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genDust, ref PlayerDeathReason damageSource) {
 			foreach (Empowerment e in active) {
-				if (!e.PreKill(Player)) return false;
+				bool dies;
+				using (Fx.As(Player, e.Type, true)) dies = e.PreKill(Player);
+				if (!dies) return false;
 			}
 			return true;
 		}
@@ -142,7 +149,7 @@ namespace NotOriginal.Common.Players
 
 		public override bool Shoot(Item item, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			if (Player.whoAmI == Main.myPlayer && item.ModItem is not SpellCard) {
-				foreach (Empowerment e in active) e.OnShoot(Player, item, source, position, velocity, type, damage, knockback);
+				foreach (Empowerment e in active) using (Fx.As(Player, e.Type)) e.OnShoot(Player, item, source, position, velocity, type, damage, knockback);
 			}
 			return true;
 		}
@@ -155,12 +162,12 @@ namespace NotOriginal.Common.Players
 		}
 
 		public override void OnRespawn() {
-			foreach (Empowerment e in active) e.OnRespawn(Player);
+			foreach (Empowerment e in active) using (Fx.As(Player, e.Type, true)) e.OnRespawn(Player);
 		}
 
 		// Spell cards (called from SpellGearPlayer.UseCard).
 		public void CardCast(CardDef card) {
-			foreach (Empowerment e in active) e.OnCardCast(Player, card);
+			foreach (Empowerment e in active) using (Fx.As(Player, e.Type, true)) e.OnCardCast(Player, card);
 		}
 
 		public float CardCooldown(CardDef card, float seconds) {

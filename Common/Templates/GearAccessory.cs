@@ -11,6 +11,7 @@ using NotOriginal.Common.Players;
 using NotOriginal.Common.Systems;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Projectiles;
+using NotOriginal.Common.Effects;
 
 namespace NotOriginal.Common.Templates
 {
@@ -40,7 +41,7 @@ namespace NotOriginal.Common.Templates
 
 		public sealed override void UpdateAccessory(Player player, bool hideVisual) {
 			player.GetModPlayer<GearPlayer>().active.Add(this);
-			Update(player);
+			using (Fx.As(player, Type)) Update(player);
 		}
 
 		public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) {

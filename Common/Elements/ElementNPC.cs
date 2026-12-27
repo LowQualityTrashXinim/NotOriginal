@@ -8,6 +8,7 @@ using NotOriginal.Common.Players;
 using NotOriginal.Common.Systems;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Projectiles.Elements;
+using NotOriginal.Common.Effects;
 
 namespace NotOriginal.Common.Elements
 {
@@ -169,6 +170,7 @@ namespace NotOriginal.Common.Elements
 					break;
 			}
 			if (r is not (Reaction.Aggravate or Reaction.Spread) || Main.rand.NextBool(3)) CombatText.NewText(new Rectangle((int)npc.position.X, (int)npc.position.Y - 20, npc.width, 20), ElementInfo.ColorOf(r), moon || star ? Terraria.Localization.Language.GetTextValue("Mods.NotOriginal.Elements." + (moon ? "Moonlit" : "Starlit"), ElementInfo.Name(r)) : ElementInfo.Name(r));
+			Fx.React(npc.Center, ElementInfo.ColorOf(r), ElementInfo.ColorOf(was), Palette.Of(was), moon ? Motif.Moon : star ? Motif.Star : Motif.Spark);
 			p.blessed = moon || star;
 			p.Reacted(r, was, npc, s);
 			p.blessed = false;

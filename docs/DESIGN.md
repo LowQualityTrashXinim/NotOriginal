@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.31.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.32.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `ELEMENTAL_ITEMS.md` (every elemental weapon and set, and what it is based on), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
@@ -86,6 +86,16 @@ Seven of them are needed for a full run (Rootwarden, Burrowmother, Lanternkeeper
 | **Glyphs and splitters** | Change how a weapon's shots fly or how many there are; one of each works at a time | Crafted |
 | **Alchemy and Aegis** | Change debuffs and potions; barrier and overheal | Crafted |
 | **Trials** | The Omen of Trials switches elite enemies on or off | Every new character starts with it |
+
+## Effects
+
+Every item of the mod shows something when it works, through one place: `Common/Effects/`.
+
+- `Fx.cs` holds up to 1400 short-lived shapes. They are drawn **above enemies and below every projectile and player**, so an effect can be large and never hides a hostile shot.
+- `Palette.cs` gives each item a color (read from its sprite) and one of 24 shapes (from its name, or its color if the name says nothing). `Palette.Fixed` overrides a wrong guess.
+- `FxProjectile.cs` (trail, hit, end), `FxItem.cs` (wearing, using, swinging, dropping) and `FxPlayer.cs` (swing arcs, healing, shields, buffs, armor sets) cover items by themselves. A new item needs no code for it.
+- `Fx.As(player, item, true, target)` around a hook notices when that item did something: a projectile, healing, mana, barrier, a buff, or damage or a debuff on the target. Its picture then pops up above the player.
+- `VisualConfig` is each player's own: strength from 0 to 150%, and a switch for each part.
 
 ## Balance rules
 - **Trophies drop 1 in 10, like vanilla. This is intended**, for relics too: a fully upgraded relic is a long hunt.
@@ -2231,3 +2241,16 @@ The 5-star artifact sets after 5.0, 60 pieces, so 48 sets and 240 artifacts in a
 
 - **Collection tab:** wider, 22 to a row.
 - **Code:** `ArmGrowth.cs` in `Common/Elements/`, `Familiar.cs` in `Content/Projectiles/Elements/` (what most of the 41 new helpers are built on), sprites `tools/sprites/gen27_elements4.py` (run after gen26).
+
+## v0.32.0: effects for everything
+
+Only looks: no number, sprite or drop changed. The system is described in Part 1 under "Effects".
+
+- **Area blasts** (`W5Burst`, used by about 280 files) were a few dust specks. Now a ring that stops at their real reach, a flash and shapes in their style. **Beams** have a soft light around them and a flash at both ends.
+- **Projectiles:** all friendly ones have a glow, a trail, a hit and an end in their own color. Those that already had a trail get a thinner one. Whips trail at the tip.
+- **Weapons:** a flash where shots leave, a rune circle for magic and for what is summoned, an arc behind swings that had none. Runes throw off sparks in their color on hits.
+- **Accessories, runes, empowerments, held items:** their picture pops up above you when they go off. The roughly 225 oldest accessories set a flag on the player and don't know when they go off, so they only have their projectiles, their worn shapes and what the player shows (healing, buffs).
+- **Spell cards, potions, held items, elemental skills and bursts:** a circle or rising shapes. Bursts shake the screen a little.
+- **Reactions:** two rings, one for each element. Moonlit and starlit ones add a circle with moons or stars.
+- **Player:** healing, mana, elemental shield and barrier (also when they break), new buffs, a finished armor set. **Dropped items** have a light under them.
+- **Textures:** 8 white ones, `tools/sprites/gen28_effects.py`.

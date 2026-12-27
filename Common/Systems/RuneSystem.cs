@@ -12,6 +12,7 @@ using Terraria.ModLoader.IO;
 using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utils;
 using NotOriginal.Content.Items.SpellCards;
+using NotOriginal.Common.Effects;
 
 namespace NotOriginal.Common.Systems
 {
@@ -166,7 +167,7 @@ namespace NotOriginal.Common.Systems
 			Sync();
 			for (int i = 0; i < active.Length; i++) {
 				if (states[i] != null && states[i].CD > 0) states[i].CD--;
-				active[i]?.UpdateHeld(Player, Player.HeldItem, states[i]);
+				using (Fx.As(Player, active[i])) active[i]?.UpdateHeld(Player, Player.HeldItem, states[i]);
 			}
 		}
 
@@ -211,9 +212,9 @@ namespace NotOriginal.Common.Systems
 		}
 
 		void Hit(NPC target, Projectile proj, NPC.HitInfo hit, int dmg) {
-			for (int i = 0; i < active.Length; i++) active[i]?.OnHit(Player, target, proj, hit, dmg, states[i]);
+			for (int i = 0; i < active.Length; i++) using (Fx.As(Player, active[i], true, target)) active[i]?.OnHit(Player, target, proj, hit, dmg, states[i]);
 			if (target.life <= 0 && !target.SpawnedFromStatue && target.lifeMax > 5) {
-				for (int i = 0; i < active.Length; i++) active[i]?.OnKill(Player, target, proj, dmg, states[i]);
+				for (int i = 0; i < active.Length; i++) using (Fx.As(Player, active[i], true, target)) active[i]?.OnKill(Player, target, proj, dmg, states[i]);
 			}
 		}
 
@@ -227,7 +228,7 @@ namespace NotOriginal.Common.Systems
 
 		public override bool Shoot(Item item, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			if (Held(item)) {
-				for (int i = 0; i < active.Length; i++) active[i]?.Shoot(Player, item, source, position, velocity, type, damage, knockback, states[i]);
+				for (int i = 0; i < active.Length; i++) using (Fx.As(Player, active[i])) active[i]?.Shoot(Player, item, source, position, velocity, type, damage, knockback, states[i]);
 			}
 			return true;
 		}
@@ -237,7 +238,7 @@ namespace NotOriginal.Common.Systems
 		}
 
 		public override void PostHurt(Player.HurtInfo info) {
-			for (int i = 0; i < active.Length; i++) active[i]?.OnHurt(Player, info, states[i]);
+			for (int i = 0; i < active.Length; i++) using (Fx.As(Player, active[i], true)) active[i]?.OnHurt(Player, info, states[i]);
 		}
 	}
 }

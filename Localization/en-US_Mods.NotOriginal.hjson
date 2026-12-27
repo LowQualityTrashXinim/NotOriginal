@@ -29172,6 +29172,58 @@ Progression: {
 }
 
 Configs: {
+	VisualConfig: {
+		DisplayName: Effects
+
+		Strength: {
+			Label: Effect strength
+			Tooltip:
+				'''
+				How bright and how many, in percent.
+				Lower it when fights get too busy or the game slows down.
+				0 turns all of them off.
+				'''
+		}
+
+		Trails: {
+			Label: Trails
+			Tooltip: Light behind projectiles, whips and swings.
+		}
+
+		Impacts: {
+			Label: Hits
+			Tooltip: Flashes where you hit something, and where a shot ends.
+		}
+
+		Triggers: {
+			Label: Item pictures
+			Tooltip:
+				'''
+				An item shows its picture above you when its effect goes off:
+				accessories, runes, empowerments, held items, spell cards and potions.
+				'''
+		}
+
+		Worn: {
+			Label: Worn items
+			Tooltip:
+				'''
+				Small shapes that drift off what you wear and hold.
+				Hiding an accessory with its eye hides them too.
+				'''
+		}
+
+		Drops: {
+			Label: Dropped items
+			Tooltip: A light under items from this mod on the ground.
+		}
+
+		Shake: {
+			Label: Screen shake
+			Tooltip: A short shake on elemental bursts.
+		}
+	}
+
 	ProgressionConfig: {
 		DisplayName: Progression
 

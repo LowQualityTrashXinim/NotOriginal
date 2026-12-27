@@ -8,6 +8,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Utilities;
+using NotOriginal.Common.Effects;
 
 namespace NotOriginal.Content.Projectiles
 {
@@ -39,6 +40,7 @@ namespace NotOriginal.Content.Projectiles
 					Projectile.timeLeft = (int)Projectile.ai[1];
 				}
 				Vector2 end = Projectile.Center + Projectile.velocity;
+				Fx.Ray(Projectile.Center, end, W5.ColorOf(Style), Palette.Of(Style));
 				int dust = W5.DustOf(Style);
 				int steps = (int)(Projectile.velocity.Length() / 12f);
 				for (int i = 0; i <= steps; i++) {
@@ -64,6 +66,8 @@ namespace NotOriginal.Content.Projectiles
 			float t = Projectile.timeLeft / life;
 			Color c = W5.ColorOf(Style);
 			c.A = 0;
+			// Soft light around it, then the beam and its core.
+			W5.DrawLine(Projectile.Center, Projectile.Center + Projectile.velocity, c * (0.25f * t * Fx.Strength), 30f * t);
 			W5.DrawLine(Projectile.Center, Projectile.Center + Projectile.velocity, c * t, 10f * t + 2f);
 			W5.DrawLine(Projectile.Center, Projectile.Center + Projectile.velocity, new Color(255, 255, 255, 0) * t, 3f * t + 1f);
 			return false;

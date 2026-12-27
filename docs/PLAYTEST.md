@@ -1,4 +1,4 @@
-# Playtest guide (v0.31.0, single player)
+# Playtest guide (v0.32.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,19 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.32: effects
+Settings > Mod Configuration > Effects. Nothing in this wave changes a number.
+- [ ] **Check:** can you still read a busy fight (Refractor, The Original, a roguelike arena)? Enemy shots are always drawn on top. If it is too much, tell me which part.
+- [ ] **Check:** frame rate with a fast gun, 6 minions and an area burst on every hit.
+- [ ] Area blasts: the ring stops where the damage stops.
+- [ ] Trails, muzzle flashes and hits: one old weapon of each class, one elemental weapon, one whip.
+- [ ] Swung weapons without a slash of their own have an arc. **Check:** it sits on the blade facing left and right.
+- [ ] Item pictures: accessories, runes, empowerments and held items pop up above you when they go off, not all the time.
+- [ ] Worn items give off small shapes, and stop when the eye next to the slot is closed.
+- [ ] Spell cards, elemental skills and bursts open a circle around you. Reactions flash in two colors.
+- [ ] Healing, mana, shield, barrier, a finished armor set, a dropped item: each shows something.
+- [ ] Strength 0 turns all of it off, 150 is brighter.
 
 ### v0.31: growth, 52 four-star kits, the Outlander swords
 - [ ] Growth: the tooltip shows x1 before the mechanical bosses, and the right step after each boss. A 3-star says it never grows.

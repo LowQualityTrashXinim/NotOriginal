@@ -8,6 +8,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Utilities;
+using NotOriginal.Common.Effects;
 
 namespace NotOriginal.Content.Projectiles
 {
@@ -20,6 +21,7 @@ namespace NotOriginal.Content.Projectiles
 		public override string Texture => "NotOriginal/Content/Projectiles/EchoStrike";
 
 		private W5Style Style => (W5Style)(int)Projectile.ai[1];
+		public W5Style Look => Style;
 
 		public override void SetDefaults() {
 			Projectile.width = 16;
@@ -37,6 +39,7 @@ namespace NotOriginal.Content.Projectiles
 			if (Projectile.localAI[0] == 0f) {
 				Projectile.localAI[0] = 1f;
 				float r = Projectile.ai[0];
+				Fx.Burst(Projectile.Center, r, W5.ColorOf(Style), Palette.Of(Style));
 				int dust = W5.DustOf(Style);
 				int count = (int)MathHelper.Clamp(r / 4f, 8, 48);
 				for (int i = 0; i < count; i++) {
