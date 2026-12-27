@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.29.1.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.30.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
@@ -27,7 +27,7 @@ Everything in this world is a copy of something older. The True God made this la
 | Spell cards | 295, plus 140 accessories that only change spell cards |
 | Empowerments | 185 (74 cost 1 power, 64 cost 2, 47 cost 3) |
 | Held items | 75 |
-| Artifacts | 180 (36 sets of 5) |
+| Artifacts | 240 (48 sets of 5) |
 | Runes | 250 (tier 1 to 5: 50 / 50 / 53 / 55 / 42) |
 | Potions | 40 effect potions and 115 combat potions |
 | Enemies | 390, 30 of them minibosses |
@@ -2102,7 +2102,7 @@ The light belongs to you, not to the weapon that hits, so a moon weapon also hel
 | Kings at Odds | tome | Charger | 57/26 | A charged attack gives +26% damage and +100 Mastery for 6s (CD: 12s) | Clash of Kings |
 | Heavyhearted Winter | tome | Volley | 36/14 | Hits have a 15% chance to give Frostburn for 4s; +7% damage and +20 Mastery for each frozen, frostburnt or electrified enemy within 30 tiles, up to 3 | Winter's Heavy Heart |
 
-- **Not included:** the main character's own kits, and the artifact sets of that time.
+- **Not included:** the main character's own kits. The artifact sets of that time came with v0.30.
 - **Collection tab:** taller, 18 to a row.
 - **Code:** `Light` in `Common/Elements/Element.cs`, `Moonlit` and `Starlit` in `ElementNPC.cs`, `Content/Projectiles/Elements/StarField.cs`, sprites `tools/sprites/gen26_elements3.py` (run after gen25).
 
@@ -2115,3 +2115,27 @@ Elemental swords and greatswords fought at 4 to 5 tiles, which is too close in T
 - **One hit per cut:** blade and slash share a list of enemies hit, and enemies in reach of the blade are left to it. So damage per second doesn't rise up close, only the distance does. On-hit passives work from both.
 - **Color:** the element of the cut, or the blade's own color when it has none.
 - **Where to change it:** `BladeSize` and `SlashTiles` in `ElementalArm.cs` (a weapon can override both), `Share` in `ArmWave.cs`.
+
+## v0.30.0: 12 more artifact sets
+
+The 5-star artifact sets after 5.0, 60 pieces, so 48 sets and 240 artifacts in all. Bonuses are adapted from Genshin Impact, names and art are this mod's own. They drop, level, craft and shimmer like the others.
+
+| Set | Drops from | 2 pieces | 4 pieces | Based on |
+|---|---|---|---|---|
+| Cloudroad Journey | evil boss | +50 max mana and faster mana regeneration | +25% skill and burst damage | Empyrean Sojourn |
+| Kestrel's Descent | evil boss | +25% plunge damage | +15% plunge damage for 6s, up to 5 times. Plunge hits add 1, charged and skill hits 2 (CD: 1s) | Long Night's Oath |
+| Pastoral Gale | Hardmode | +8% damage | Hits with elemental weapons give +12% damage for 6s. A reaction during that time adds +12% critical strike chance until it ends | A Day Carved From Rising Winds |
+| Umbral Rime | Hardmode | +8% damage | +80% Superconduct damage; Elemental weapons get +16% critical strike chance against enemies with halved defense, as Superconduct leaves them | Disenchantment in Deep Shadow |
+| Gossamer Nocturne | Hardmode | +50 max mana and faster mana regeneration | Hits with an element give +100 Mastery for 8s; Moonlit reactions deal 10% more | Silken Moon's Serenade |
+| Witch's Keepsake | Plantera | +50 max mana and faster mana regeneration | Using a skill gives +20% damage of its element for 20s, and +20% of the element of the weapon in your hand if that is another one | Celestial Gift |
+| Curtain of Hoar | Plantera | +12% Ice damage | While your weapon's burst is on cooldown: normal hits give +40% normal damage for 6s, and burst hits +40% burst damage. Only the last of the two counts | Finale of the Deep Galleries |
+| Hearth of Falling Stars | Plantera | +8% damage | Starlit reactions deal 50% more, and give +10% damage for 12s | Heart of the Furnace |
+| Ruby Testament | Plantera | +8% damage | A starlit Swirl gives +16% critical strike chance and +40% Swirl damage for 10s | Scarlet Proof |
+| Moonset Matins | Lunatic Cultist | +80 Mastery | Moonlit reactions deal 20% more, and another 40% while the weapon in your hand carries no moonlight itself | Aubade of Morningstar and Moon |
+| Herald of Winter | Lunatic Cultist | +8% damage | Skills, bursts and normal hits (CD: 1s) light a spark for 3s, and more add to its time, up to 6s; While it burns: Ice hits get +20% critical strike chance, and starlit reactions deal 30% more | Epochal Advent |
+| Silver Zenith | Lunatic Cultist | +80 Mastery | A moonlit reaction gives +20% critical strike chance for 4s; Moonlit reactions deal 10% more | Night of the Sky's Unveiling |
+
+- **Moonlit:** Gossamer Nocturne, Moonset Matins, Silver Zenith. **Starlit:** Hearth of Falling Stars, Ruby Testament, Herald of Winter; Umbral Rime helps through Superconduct. They need a weapon with that light, but not in your hand all the time: it lasts 15s after switching.
+- **What was translated:** "off the field" became "with another weapon in your hand" (Moonset Matins), "no energy" became "burst on cooldown" (Curtain of Hoar), and quests or party members became a reaction or your held weapon (Pastoral Gale, Witch's Keepsake).
+- **Not included:** the 3 and 4 star artifact sets.
+- **Sprites:** `artifacts()` in `tools/sprites/gen26_elements3.py`.

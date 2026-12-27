@@ -21041,6 +21041,306 @@ Items: {
 		Tooltip: ""
 	}
 
+	CloudroadJourneyBloom: {
+		DisplayName: Cloudroad Journey: Bloom
+		Tooltip: ""
+	}
+
+	CloudroadJourneyPlume: {
+		DisplayName: Cloudroad Journey: Plume
+		Tooltip: ""
+	}
+
+	CloudroadJourneyHourglass: {
+		DisplayName: Cloudroad Journey: Hourglass
+		Tooltip: ""
+	}
+
+	CloudroadJourneyChalice: {
+		DisplayName: Cloudroad Journey: Chalice
+		Tooltip: ""
+	}
+
+	CloudroadJourneyCrown: {
+		DisplayName: Cloudroad Journey: Crown
+		Tooltip: ""
+	}
+
+	KestrelsDescentBloom: {
+		DisplayName: Kestrel's Descent: Bloom
+		Tooltip: ""
+	}
+
+	KestrelsDescentPlume: {
+		DisplayName: Kestrel's Descent: Plume
+		Tooltip: ""
+	}
+
+	KestrelsDescentHourglass: {
+		DisplayName: Kestrel's Descent: Hourglass
+		Tooltip: ""
+	}
+
+	KestrelsDescentChalice: {
+		DisplayName: Kestrel's Descent: Chalice
+		Tooltip: ""
+	}
+
+	KestrelsDescentCrown: {
+		DisplayName: Kestrel's Descent: Crown
+		Tooltip: ""
+	}
+
+	PastoralGaleBloom: {
+		DisplayName: Pastoral Gale: Bloom
+		Tooltip: ""
+	}
+
+	PastoralGalePlume: {
+		DisplayName: Pastoral Gale: Plume
+		Tooltip: ""
+	}
+
+	PastoralGaleHourglass: {
+		DisplayName: Pastoral Gale: Hourglass
+		Tooltip: ""
+	}
+
+	PastoralGaleChalice: {
+		DisplayName: Pastoral Gale: Chalice
+		Tooltip: ""
+	}
+
+	PastoralGaleCrown: {
+		DisplayName: Pastoral Gale: Crown
+		Tooltip: ""
+	}
+
+	UmbralRimeBloom: {
+		DisplayName: Umbral Rime: Bloom
+		Tooltip: ""
+	}
+
+	UmbralRimePlume: {
+		DisplayName: Umbral Rime: Plume
+		Tooltip: ""
+	}
+
+	UmbralRimeHourglass: {
+		DisplayName: Umbral Rime: Hourglass
+		Tooltip: ""
+	}
+
+	UmbralRimeChalice: {
+		DisplayName: Umbral Rime: Chalice
+		Tooltip: ""
+	}
+
+	UmbralRimeCrown: {
+		DisplayName: Umbral Rime: Crown
+		Tooltip: ""
+	}
+
+	GossamerNocturneBloom: {
+		DisplayName: Gossamer Nocturne: Bloom
+		Tooltip: ""
+	}
+
+	GossamerNocturnePlume: {
+		DisplayName: Gossamer Nocturne: Plume
+		Tooltip: ""
+	}
+
+	GossamerNocturneHourglass: {
+		DisplayName: Gossamer Nocturne: Hourglass
+		Tooltip: ""
+	}
+
+	GossamerNocturneChalice: {
+		DisplayName: Gossamer Nocturne: Chalice
+		Tooltip: ""
+	}
+
+	GossamerNocturneCrown: {
+		DisplayName: Gossamer Nocturne: Crown
+		Tooltip: ""
+	}
+
+	WitchsKeepsakeBloom: {
+		DisplayName: Witch's Keepsake: Bloom
+		Tooltip: ""
+	}
+
+	WitchsKeepsakePlume: {
+		DisplayName: Witch's Keepsake: Plume
+		Tooltip: ""
+	}
+
+	WitchsKeepsakeHourglass: {
+		DisplayName: Witch's Keepsake: Hourglass
+		Tooltip: ""
+	}
+
+	WitchsKeepsakeChalice: {
+		DisplayName: Witch's Keepsake: Chalice
+		Tooltip: ""
+	}
+
+	WitchsKeepsakeCrown: {
+		DisplayName: Witch's Keepsake: Crown
+		Tooltip: ""
+	}
+
+	CurtainOfHoarBloom: {
+		DisplayName: Curtain of Hoar: Bloom
+		Tooltip: ""
+	}
+
+	CurtainOfHoarPlume: {
+		DisplayName: Curtain of Hoar: Plume
+		Tooltip: ""
+	}
+
+	CurtainOfHoarHourglass: {
+		DisplayName: Curtain of Hoar: Hourglass
+		Tooltip: ""
+	}
+
+	CurtainOfHoarChalice: {
+		DisplayName: Curtain of Hoar: Chalice
+		Tooltip: ""
+	}
+
+	CurtainOfHoarCrown: {
+		DisplayName: Curtain of Hoar: Crown
+		Tooltip: ""
+	}
+
+	HearthOfFallingStarsBloom: {
+		DisplayName: Hearth of Falling Stars: Bloom
+		Tooltip: ""
+	}
+
+	HearthOfFallingStarsPlume: {
+		DisplayName: Hearth of Falling Stars: Plume
+		Tooltip: ""
+	}
+
+	HearthOfFallingStarsHourglass: {
+		DisplayName: Hearth of Falling Stars: Hourglass
+		Tooltip: ""
+	}
+
+	HearthOfFallingStarsChalice: {
+		DisplayName: Hearth of Falling Stars: Chalice
+		Tooltip: ""
+	}
+
+	HearthOfFallingStarsCrown: {
+		DisplayName: Hearth of Falling Stars: Crown
+		Tooltip: ""
+	}
+
+	RubyTestamentBloom: {
+		DisplayName: Ruby Testament: Bloom
+		Tooltip: ""
+	}
+
+	RubyTestamentPlume: {
+		DisplayName: Ruby Testament: Plume
+		Tooltip: ""
+	}
+
+	RubyTestamentHourglass: {
+		DisplayName: Ruby Testament: Hourglass
+		Tooltip: ""
+	}
+
+	RubyTestamentChalice: {
+		DisplayName: Ruby Testament: Chalice
+		Tooltip: ""
+	}
+
+	RubyTestamentCrown: {
+		DisplayName: Ruby Testament: Crown
+		Tooltip: ""
+	}
+
+	MoonsetMatinsBloom: {
+		DisplayName: Moonset Matins: Bloom
+		Tooltip: ""
+	}
+
+	MoonsetMatinsPlume: {
+		DisplayName: Moonset Matins: Plume
+		Tooltip: ""
+	}
+
+	MoonsetMatinsHourglass: {
+		DisplayName: Moonset Matins: Hourglass
+		Tooltip: ""
+	}
+
+	MoonsetMatinsChalice: {
+		DisplayName: Moonset Matins: Chalice
+		Tooltip: ""
+	}
+
+	MoonsetMatinsCrown: {
+		DisplayName: Moonset Matins: Crown
+		Tooltip: ""
+	}
+
+	HeraldOfWinterBloom: {
+		DisplayName: Herald of Winter: Bloom
+		Tooltip: ""
+	}
+
+	HeraldOfWinterPlume: {
+		DisplayName: Herald of Winter: Plume
+		Tooltip: ""
+	}
+
+	HeraldOfWinterHourglass: {
+		DisplayName: Herald of Winter: Hourglass
+		Tooltip: ""
+	}
+
+	HeraldOfWinterChalice: {
+		DisplayName: Herald of Winter: Chalice
+		Tooltip: ""
+	}
+
+	HeraldOfWinterCrown: {
+		DisplayName: Herald of Winter: Crown
+		Tooltip: ""
+	}
+
+	SilverZenithBloom: {
+		DisplayName: Silver Zenith: Bloom
+		Tooltip: ""
+	}
+
+	SilverZenithPlume: {
+		DisplayName: Silver Zenith: Plume
+		Tooltip: ""
+	}
+
+	SilverZenithHourglass: {
+		DisplayName: Silver Zenith: Hourglass
+		Tooltip: ""
+	}
+
+	SilverZenithChalice: {
+		DisplayName: Silver Zenith: Chalice
+		Tooltip: ""
+	}
+
+	SilverZenithCrown: {
+		DisplayName: Silver Zenith: Crown
+		Tooltip: ""
+	}
+
 	AbyssalMarinerBloom: {
 		DisplayName: Abyssal Mariner: Bloom
 		Tooltip: ""
@@ -28728,6 +29028,94 @@ Artifacts: {
 		Wind: +{0}% Wind damage with elemental weapons
 		Stone: +{0}% Stone damage with elemental weapons
 		Grass: +{0}% Grass damage with elemental weapons
+	}
+
+	CloudroadJourney: {
+		Name: Cloudroad Journey
+		Two: +50 max mana and faster mana regeneration
+		Four: +25% skill and burst damage
+	}
+
+	KestrelsDescent: {
+		Name: Kestrel's Descent
+		Two: +25% plunge damage
+		Four: +15% plunge damage for 6s, up to 5 times. Plunge hits add 1, charged and skill hits 2 (CD: 1s)
+	}
+
+	PastoralGale: {
+		Name: Pastoral Gale
+		Two: +8% damage
+		Four: Hits with elemental weapons give +12% damage for 6s. A reaction during that time adds +12% critical strike chance until it ends
+	}
+
+	UmbralRime: {
+		Name: Umbral Rime
+		Two: +8% damage
+		Four:
+			'''
+			+80% Superconduct damage
+			Elemental weapons get +16% critical strike chance against enemies with halved defense, as Superconduct leaves them
+			'''
+	}
+
+	GossamerNocturne: {
+		Name: Gossamer Nocturne
+		Two: +50 max mana and faster mana regeneration
+		Four:
+			'''
+			Hits with an element give +100 Mastery for 8s
+			Moonlit reactions deal 10% more
+			'''
+	}
+
+	WitchsKeepsake: {
+		Name: Witch's Keepsake
+		Two: +50 max mana and faster mana regeneration
+		Four: Using a skill gives +20% damage of its element for 20s, and +20% of the element of the weapon in your hand if that is another one
+	}
+
+	CurtainOfHoar: {
+		Name: Curtain of Hoar
+		Two: +12% Ice damage
+		Four: While your weapon's burst is on cooldown: normal hits give +40% normal damage for 6s, and burst hits +40% burst damage. Only the last of the two counts
+	}
+
+	HearthOfFallingStars: {
+		Name: Hearth of Falling Stars
+		Two: +8% damage
+		Four: Starlit reactions deal 50% more, and give +10% damage for 12s
+	}
+
+	RubyTestament: {
+		Name: Ruby Testament
+		Two: +8% damage
+		Four: A starlit Swirl gives +16% critical strike chance and +40% Swirl damage for 10s
+	}
+
+	MoonsetMatins: {
+		Name: Moonset Matins
+		Two: +80 Mastery
+		Four: Moonlit reactions deal 20% more, and another 40% while the weapon in your hand carries no moonlight itself
+	}
+
+	HeraldOfWinter: {
+		Name: Herald of Winter
+		Two: +8% damage
+		Four:
+			'''
+			Skills, bursts and normal hits (CD: 1s) light a spark for 3s, and more add to its time, up to 6s
+			While it burns: Ice hits get +20% critical strike chance, and starlit reactions deal 30% more
+			'''
+	}
+
+	SilverZenith: {
+		Name: Silver Zenith
+		Two: +80 Mastery
+		Four:
+			'''
+			A moonlit reaction gives +20% critical strike chance for 4s
+			Moonlit reactions deal 10% more
+			'''
 	}
 
 	ArenaLaurels: {

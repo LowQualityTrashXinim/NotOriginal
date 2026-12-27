@@ -1,4 +1,4 @@
-# Playtest guide (v0.29.1, single player)
+# Playtest guide (v0.30.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,13 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.30: 12 more artifact sets
+- [ ] The new sets drop from Artifact Caches at their stage, show their bonuses, and light up at 2 and 4 pieces.
+- [ ] Moonlit and starlit sets really raise those reactions. **Check:** Moonset Matins while another weapon is out, which should be the stronger half.
+- [ ] Curtain of Hoar only works while the burst is on cooldown, and switches between normal and burst damage.
+- [ ] Kestrel's Descent on Bullrush Gauntlets. **Check:** plunges at 5 stacks, +100% with the 2-piece, may be too much.
+- [ ] Herald of Winter with a fast sword: the spark basically never goes out while you attack. Is that fine?
 
 ### v0.29.1: longer swords
 - [ ] Elemental swords and greatswords swing larger and send a slash toward the cursor. **Check:** is 18 tiles at 80% damage right next to bows and tomes?

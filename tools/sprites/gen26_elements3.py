@@ -1,12 +1,12 @@
 """The elemental weapons of v0.29 (26 five-stars, 33 four-stars) and what they summon. All designs are original, drawn from each kit's theme.
 Uses the helpers of gen23 to gen25. Run from the mod root, after gen25_stars.py."""
-import math, os, sys
+import json, math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from PIL import Image
 from pixel import canvas, line, outline, poly, put, rect, ellipse  # noqa: E402
 from gen25_stars import sword, great, spear, bowed, book, BLADE
 from gen24_elements2 import star, arc, shaft
-from gen23_elements import M, G, W, OUT, Pen, bow, tome, lit, petals, with_a
+from gen23_elements import M, G, W, OUT, Pen, art, bow, tome, lit, petals, with_a
 
 
 # ------------------------------------------------------------------ swords
@@ -162,6 +162,21 @@ def entities():
     o = {k: outline(v, OUT) for k, v in o.items()}; o['TwinWyrm'] = s; return o
 
 
+# Artifact themes of v0.30: metal or cloth, and gem.
+TH3 = {'cloudroad': ('azure', 'sun'), 'kestrel': ('rust', 'teal'), 'gale': ('teal', 'gold'), 'rime': ('obsidian', 'ice2'), 'gossamer': ('silver', 'violet'), 'witch': ('violet', 'gold'), 'hoar': ('lapis', 'ice'), 'hearth': ('sun', 'red'), 'ruby': ('blood', 'white'), 'matins': ('ivory', 'violet'),
+       'winter': ('ice', 'ice2'), 'zenith': ('iron', 'white')}
+
+
+def artifacts():
+    out = []
+    for k, x in enumerate(json.load(open('tools/sprites/artifacts.json'))):
+        if x['theme'] not in TH3: continue
+        m, g = M[TH3[x['theme']][0]], G[TH3[x['theme']][1]]
+        for p in ('Bloom', 'Plume', 'Hourglass', 'Chalice', 'Crown'): i = art(p, m, g, k); i.save(f"Content/Items/Artifacts/{x['cls']}{p}.png"); out.append(i)
+    assert len(out) == 60
+    S = Image.new('RGBA', (12 * 32, 5 * 32), (52, 48, 66, 255)); [S.alpha_composite(i, (2 + k // 5 * 32, 2 + k % 5 * 32)) for k, i in enumerate(out)]; S.resize((1536, 640), Image.NEAREST).save('/tmp/art3.png')
+
+
 def wave():
     """The slash that flies out of a cut: a white crescent, tinted in game. Bright at the front, fading toward the back."""
     w, h = 48, 112; i = canvas(w, h)
@@ -173,7 +188,7 @@ def wave():
 
 
 def main():
-    wave().save('Content/Projectiles/Elements/ArmWave.png')
+    wave().save('Content/Projectiles/Elements/ArmWave.png'); artifacts()
     out = {k: f() for k, f in FIVE.items()}; assert len(out) == 26 and len(FOUR) == 33
     ent = entities(); assert len(ent) == 21
     for k, v in {**out, **FOUR}.items(): v.save(f'Content/Items/Weapons/Elemental/{k}.png')

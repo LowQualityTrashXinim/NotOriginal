@@ -11,7 +11,7 @@ Content:
 - 292 weapons, 73 for each class, each with two partner items that give it an extra effect
 - The Echo Well: spend Primal Gems from bosses on 240 elemental weapons in three rarities, with a guaranteed 5-star every 80 pulls
 - 72 of them are 5-stars with a whole kit: a combo, a charged attack, a skill, a burst, seven elements that react with each other, and six partner items that switch on new effects
-- 180 artifacts in 36 sets, with random stats to roll and level up
+- 240 artifacts in 48 sets, with random stats to roll and level up
 - 8 Relic weapons hidden in shrines underground, which grow with the boss trophies you install: 40 different effects each
 - 250 Runes to etch into any weapon, up to three at a time
 - 295 reusable spell cards, and 185 Empowerments to switch on with the power you earn from bosses

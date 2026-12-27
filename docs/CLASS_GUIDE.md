@@ -1,6 +1,6 @@
 # Class progression guide
 
-*Checked against v0.29.1 (the playstyle items and elemental weapons below are new and not played yet). The benchmarks are for normal worlds, not Living On Edge.*
+*Checked against v0.30.0 (the playstyle items and elemental weapons below are new and not played yet). The benchmarks are for normal worlds, not Living On Edge.*
 
 What a well-geared player of each class carries at each stage, so we can compare the run you actually play against what the mod
 was built for. Benchmarks are for **Expert mode**, with vanilla armour and accessories filling the gaps the mod leaves (as in
@@ -190,7 +190,7 @@ Swords, greatswords and spears are melee, bows are ranged, tomes and gauntlets a
 
 - **Good pairs:** Water and Fire (Vaporize), Fire on Ice (Melt), Water and Ice (freezes crowds), Wind after any other (spreads it), Stone after any other (shields), Water and Grass (seeds, which Lightning or Fire turn into more), Lightning and Grass (both hit harder), Fire on Grass (burns on).
 - **Constellations:** each elemental weapon lists six partner items. Carrying one is enough, and weapons of the same element share a few. Most C1 partners are easy to get early; the later ones come later. Only 5-stars have them.
-- **Artifacts** compete with your other accessories. 4 pieces of a set and 1 or 2 others is a build of its own; 2 pieces are enough for a small bonus. Chalices with your weapon's element are the ones to look for.
+- **Artifacts** compete with your other accessories. 4 pieces of a set and 1 or 2 others is a build of its own; 2 pieces are enough for a small bonus. Chalices with your weapon's element are the ones to look for. Weapons with moonlight want Gossamer Nocturne, Silver Zenith or Moonset Matins, and those with starlight Hearth of Falling Stars, Ruby Testament or Herald of Winter.
 
 ### Relic weapons
 
