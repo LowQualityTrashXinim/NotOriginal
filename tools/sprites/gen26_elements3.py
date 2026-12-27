@@ -162,7 +162,18 @@ def entities():
     o = {k: outline(v, OUT) for k, v in o.items()}; o['TwinWyrm'] = s; return o
 
 
+def wave():
+    """The slash that flies out of a cut: a white crescent, tinted in game. Bright at the front, fading toward the back."""
+    w, h = 48, 112; i = canvas(w, h)
+    for y in range(h):
+        v = (y + .5 - h / 2) / (h / 2); front = 46 - 24 * v * v; back = front - 25 * (1 - v * v) ** .8
+        for x in range(w):
+            if back <= x + .5 <= front: k = (x + .5 - back) / max(.01, front - back); a = k ** 1.6 * min(1, (front - x) / 1.5 + .35) * min(1, (1 - abs(v)) * 5); a = int(a * 255); i.putpixel((x, y), (255, 255, 255, a))
+    return i
+
+
 def main():
+    wave().save('Content/Projectiles/Elements/ArmWave.png')
     out = {k: f() for k, f in FIVE.items()}; assert len(out) == 26 and len(FOUR) == 33
     ent = entities(); assert len(ent) == 21
     for k, v in {**out, **FOUR}.items(): v.save(f'Content/Items/Weapons/Elemental/{k}.png')

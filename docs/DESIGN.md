@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.29.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.29.1.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
@@ -2105,3 +2105,13 @@ The light belongs to you, not to the weapon that hits, so a moon weapon also hel
 - **Not included:** the main character's own kits, and the artifact sets of that time.
 - **Collection tab:** taller, 18 to a row.
 - **Code:** `Light` in `Common/Elements/Element.cs`, `Moonlit` and `Starlit` in `ElementNPC.cs`, `Content/Projectiles/Elements/StarField.cs`, sprites `tools/sprites/gen26_elements3.py` (run after gen25).
+
+## v0.29.1: longer swords
+
+Elemental swords and greatswords fought at 4 to 5 tiles, which is too close in Terraria. All 99 of them, and the blade of Two-Faced Tide, changed:
+
+- **Blade:** 60% larger for swords, 45% for greatswords, with its slash and hitbox. They reach about 6 and 7.5 tiles.
+- **Flying slash:** normal and charged cuts, but not spins, plunges and skills, send a slash 18 tiles far (16 and larger for greatswords). It deals 80% of the cut's damage, goes through enemies and stops at walls.
+- **One hit per cut:** blade and slash share a list of enemies hit, and enemies in reach of the blade are left to it. So damage per second doesn't rise up close, only the distance does. On-hit passives work from both.
+- **Color:** the element of the cut, or the blade's own color when it has none.
+- **Where to change it:** `BladeSize` and `SlashTiles` in `ElementalArm.cs` (a weapon can override both), `Share` in `ArmWave.cs`.

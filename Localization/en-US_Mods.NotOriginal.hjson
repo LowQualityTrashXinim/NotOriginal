@@ -25353,6 +25353,28 @@ Projectiles: {
 	BigTuna.DisplayName: Big Tuna
 	GiftLeaf.DisplayName: Gift Leaf
 	HuntWhirl.DisplayName: Hunt Whirl
+	ArmWave.DisplayName: Arm Wave
+	BeatDisc.DisplayName: Beat Disc
+	ClockTurret.DisplayName: Clock Turret
+	DreamSnack.DisplayName: Dream Snack
+	DreamTapir.DisplayName: Dream Tapir
+	DusterDrone.DisplayName: Duster Drone
+	FrostOwl.DisplayName: Frost Owl
+	MoonDomain.DisplayName: Moon Domain
+	MoonGlade.DisplayName: Moon Glade
+	MoonRipple.DisplayName: Moon Ripple
+	PaleCrown.DisplayName: Pale Crown
+	ParfaitCart.DisplayName: Parfait Cart
+	PebblePup.DisplayName: Pebble Pup
+	ProbeCore.DisplayName: Probe Core
+	SeraphLamp.DisplayName: Seraph Lamp
+	SirenHorn.DisplayName: Siren Horn
+	StarField.DisplayName: Star Field
+	StormAnchor.DisplayName: Storm Anchor
+	SunRing.DisplayName: Sun Ring
+	SwanDouble.DisplayName: Swan Double
+	TwinWyrm.DisplayName: Twin Wyrm
+	VoidRift.DisplayName: Void Rift
 }
 
 Buffs: {
@@ -27050,7 +27072,7 @@ Buffs: {
 
 	Fanfare: {
 		DisplayName: On Stage
-		Description: "+{0}% damage. Every change of your life adds to it"
+		Description: +{0}% damage. Every change of your life adds to it
 	}
 
 	LifelineMark: {
@@ -28595,6 +28617,7 @@ Elements: {
 	Crystallize: Crystallize
 	Arm: "{0} {1}"
 	Absorbed: "{0} absorbed"
+	Slash: Normal and charged cuts (not spins) send a slash {0} tiles far, for {1}% of their damage. It goes through enemies, not walls
 	Unbound: (set the Elemental Burst key)
 
 	Grip: {
@@ -28678,37 +28701,11 @@ Elements: {
 			Down + attack: a blast at the cursor for 180% weapon damage within 5 tiles
 			'''
 	}
-	Grip.Sword: sword
-	Grip.Greatsword: greatsword
-	Grip.Spear: spear
-	Grip.Bow: bow
-	Grip.Tome: tome
-	Grip.Fists: gauntlets
+
 	Moonlit: Moonlit {0}
 	Starlit: Starlit {0}
 	Moonlight: Moonlight, while held and for 15s after: Electrocharge, Bloom, and Crystallize on Water become moonlit. They deal 40% more, the first and last strike again, and Bloom gives 1 Dew (up to 3)
 	Starlight: Starlight, while held and for 15s after: Superconduct, and Swirl on Ice become starlit. They deal 60% more, Swirl strikes again, and Superconduct leaves a field of stars
-	Style.Duelist: Duelist: +12% critical strike chance, -10% skill damage
-	Style.Flurry: Flurry: fast. +15% normal damage, -15% charged
-	Style.Crusher: Crusher: slow and heavy. Ignores 12 defense, -10% charged damage
-	Style.Charger: Charger: +20% charged damage, -10% normal
-	Style.Diver: Diver: +40% plunge damage, -15% charged
-	Style.Guardian:
-		'''
-		Guardian: +10 defense and +25% shield strength in your hand,
-		    -10% burst damage
-		'''
-	Style.Barrage: Barrage: very fast. +15% normal damage, -15% charged
-	Style.Sniper:
-		'''
-		Sniper: slow. +20% charged damage and +8% critical strike chance,
-		    -20% normal damage
-		'''
-	Style.Volley: Volley: fast. +15% normal damage, -15% charged
-	Style.Caller: Caller: +20% skill damage, -10% normal
-	Style.Finisher: Finisher: +20% burst damage, -10% normal
-	Style.Reactor: Reactor: +80 Mastery in your hand, -15% charged damage
-	Style.Mender: Mender: +25% healing from elemental weapons in your hand, -10% damage
 }
 
 Artifacts: {
@@ -28985,152 +28982,6 @@ Artifacts: {
 		Two: +15% damage while your elemental weapon is in its stance
 		Four: Using a skill or burst gives +20% critical strike chance for 6s
 	}
-	Stat.Life: +{0} max life
-	Stat.LifeShare: +{0}% max life
-	Stat.Defense: +{0} defense
-	Stat.DefenseShare: +{0}% defense
-	Stat.Damage: +{0}% damage
-	Stat.Mastery: +{0} Mastery (stronger elemental reactions)
-	Stat.Mana: +{0} max mana and faster mana regeneration
-	Stat.Crit: +{0}% critical strike chance
-	Stat.CritDamage: +{0}% critical damage
-	Stat.Healing: +{0}% healing from elemental weapons
-	Stat.Plain: +{0}% plain damage with elemental weapons
-	Stat.Fire: +{0}% Fire damage with elemental weapons
-	Stat.Water: +{0}% Water damage with elemental weapons
-	Stat.Ice: +{0}% Ice damage with elemental weapons
-	Stat.Lightning: +{0}% Lightning damage with elemental weapons
-	Stat.Wind: +{0}% Wind damage with elemental weapons
-	Stat.Stone: +{0}% Stone damage with elemental weapons
-	Stat.Grass: +{0}% Grass damage with elemental weapons
-	ArenaLaurels.Name: Arena Laurels
-	ArenaLaurels.Two: +8% damage
-	ArenaLaurels.Four: +25% normal attack damage with elemental swords, greatswords and spears
-	VagabondMinstrel.Name: Vagabond Minstrel
-	VagabondMinstrel.Two: +80 Mastery
-	VagabondMinstrel.Four: +30% charged attack damage with elemental bows and tomes
-	GentleRosary.Name: Gentle Rosary
-	GentleRosary.Two: +15% healing from elemental weapons
-	GentleRosary.Four: Using a skill or burst gives +25% more and +4 life regeneration per second for 10s
-	StormsHush.Name: Storm's Hush
-	StormsHush.Two: +6 defense and immunity to Electrified
-	StormsHush.Four: +25% damage to enemies with Lightning on them
-	AshenPilgrim.Name: Ashen Pilgrim
-	AshenPilgrim.Two: +6 defense and immunity to On Fire!
-	AshenPilgrim.Four: +25% damage to enemies with Fire on them
-	CourtlyEtiquette.Name: Courtly Etiquette
-	CourtlyEtiquette.Two: +20% burst damage
-	CourtlyEtiquette.Four: Using a burst gives +12% damage for 12s
-	EvergreenHunter.Name: Evergreen Hunter
-	EvergreenHunter.Two: +12% Wind damage
-	EvergreenHunter.Four:
-		'''
-		+60% Swirl damage
-		Swirled enemies take x1.25 damage of the swirled element for 10s
-		'''
-	TempestsIre.Name: Tempest's Ire
-	TempestsIre.Two: +12% Lightning damage
-	TempestsIre.Four:
-		'''
-		+40% Overload, Electrocharge and Superconduct damage
-		These reactions also take 1s off your skill's cooldown (CD: 0.8s)
-		'''
-	KindledCoven.Name: Kindled Coven
-	KindledCoven.Two: +12% Fire damage
-	KindledCoven.Four:
-		'''
-		+40% Overload damage, +15% Vaporize and Melt
-		Using a skill gives +6% Fire damage for 10s, up to 3 times
-		'''
-	LostInSnow.Name: Lost in Snow
-	LostInSnow.Two: +12% Ice damage
-	LostInSnow.Four: Elemental weapons get +15% critical strike chance against enemies with Ice on them, +25% if they are frozen
-	CrimsonErrantry.Name: Crimson Errantry
-	CrimsonErrantry.Two: +20% plain damage with elemental weapons
-	CrimsonErrantry.Four: A kill with an elemental weapon makes charged attacks free and deal +40% damage for 10s
-	WeatheredStrata.Name: Weathered Strata
-	WeatheredStrata.Two: +12% Stone damage
-	WeatheredStrata.Four: Picking up a crystal shard gives +25% damage of its element for 10s
-	HomewardMeteor.Name: Homeward Meteor
-	HomewardMeteor.Two: +35% shield strength
-	HomewardMeteor.Four: +30% normal and charged attack damage while you have a shield from an elemental weapon
-	AbyssalMariner.Name: Abyssal Mariner
-	AbyssalMariner.Two: +12% Water damage
-	AbyssalMariner.Four: Using a skill gives +30% normal and charged attack damage for 15s
-	ThousandfoldGarrison.Name: Thousandfold Garrison
-	ThousandfoldGarrison.Two: +10% max life
-	ThousandfoldGarrison.Four: Skill hits give +10% damage and +30% shield strength for 3s
-	WanCandle.Name: Wan Candle
-	WanCandle.Two: +20% plain damage with elemental weapons
-	WanCandle.Four:
-		'''
-		Skill hits give +6% damage for 7s, up to 2 times (CD: 0.3s)
-		At 2, the plain damage bonus is doubled
-		'''
-	ShrineCord.Name: Shrine Cord
-	ShrineCord.Two: +8% damage
-	ShrineCord.Four: Using a skill also spends 20 mana, if you have it: +40% normal, charged and plunge damage for 10s
-	PartedThreads.Name: Parted Threads
-	PartedThreads.Two: +50 max mana and faster mana regeneration
-	PartedThreads.Four: +1% burst damage for every 8 max mana, up to +60%
-	HeartwoodElegy.Name: Heartwood Elegy
-	HeartwoodElegy.Two: +12% Grass damage
-	HeartwoodElegy.Four: Skill and burst hits make enemies take x1.25 Grass damage for 8s
-	BalladOfYore.Name: Ballad of Yore
-	BalladOfYore.Two: +15% healing from elemental weapons
-	BalladOfYore.Four:
-		'''
-		Healing from elemental weapons fills a song, up to 100 life
-		Hits with elemental weapons sing it: each uses up to 20 and deals 3 damage more for each
-		'''
-	HollowedSplendor.Name: Hollowed Splendor
-	HollowedSplendor.Two: +8 defense
-	HollowedSplendor.Four: Stone hits give +4 defense and +6% Stone damage for 6s, up to 4 times (CD: 0.3s)
-	TidalNacre.Name: Tidal Nacre
-	TidalNacre.Two: +15% healing from elemental weapons
-	TidalNacre.Four: Healing from elemental weapons gathers as foam, which bursts around you after 3s for 8 damage per life healed, up to 800
-	DreamersGilt.Name: Dreamer's Gilt
-	DreamersGilt.Two: +80 Mastery
-	DreamersGilt.Four: A reaction gives +100 Mastery and +7% damage for 8s
-	CaravanOfRuins.Name: Caravan of Ruins
-	CaravanOfRuins.Two: +12% Wind damage
-	CaravanOfRuins.Four: Charged hits give +10% attack speed and +35% normal, charged and plunge damage for 15s
-	CinnabarAscent.Name: Cinnabar Ascent
-	CinnabarAscent.Two: +8% damage
-	CinnabarAscent.Four: Using a burst gives +8% damage for 16s, and +10% more each time you lose life during it, up to 4 times
-	IncenseForTheAbsent.Name: Incense for the Absent
-	IncenseForTheAbsent.Two: +8% damage
-	IncenseForTheAbsent.Four: Normal hits with elemental weapons have a 36% chance to deal +70% damage. Each one that doesn't raises the chance by 20%
-	LostEdensGarland.Name: Lost Eden's Garland
-	LostEdensGarland.Two: +80 Mastery
-	LostEdensGarland.Four: +40% Bloom, Hyperbloom and Burgeon damage, and +10% more for 10s each time one happens, up to 4 times
-	NaiadsReverie.Name: Naiad's Reverie
-	NaiadsReverie.Two: +12% Water damage
-	NaiadsReverie.Four: Hits of 1, 2 or 3 different kinds (normal, charged, plunge, skill, burst) within 8s of each other give +7%, +15% or +25% damage
-	SimurghNectar.Name: Simurgh Nectar
-	SimurghNectar.Two: +10% max life
-	SimurghNectar.Four: +10% skill and burst damage, and +8% more for 5s each time you get hit, up to 5 times
-	GrandTribunal.Name: Grand Tribunal
-	GrandTribunal.Two: +15% normal and charged attack damage
-	GrandTribunal.Four: Every time your life goes up or down by 1% or more at once: +8% critical strike chance for 5s, up to 3 times
-	GildedEnsemble.Name: Gilded Ensemble
-	GildedEnsemble.Two: +20% skill damage
-	GildedEnsemble.Four: +25% skill damage, and +25% more while no normal, charged or plunge hit of yours has landed for 2s
-	MidnightEcho.Name: Midnight Echo
-	MidnightEcho.Two: +8% damage
-	MidnightEcho.Four: Using a skill gives +20% Stone damage for 10s, +50% instead while you have a shield from an elemental weapon
-	WhimsicalRefrain.Name: Whimsical Refrain
-	WhimsicalRefrain.Two: +8% damage
-	WhimsicalRefrain.Four: Every time your Bond changes: +12% damage for 6s, up to 3 times
-	UnspokenSmoulder.Name: Unspoken Smoulder
-	UnspokenSmoulder.Two: +8% damage
-	UnspokenSmoulder.Four: +35% damage to Burning enemies with elemental weapons
-	HerosChronicle.Name: Hero's Chronicle
-	HerosChronicle.Two: +50 max mana and faster mana regeneration
-	HerosChronicle.Four: A reaction gives +22% damage for 12s, to the element that was on the enemy and to the one of the weapon you hold
-	ObsidianVow.Name: Obsidian Vow
-	ObsidianVow.Two: +15% damage while your elemental weapon is in its stance
-	ObsidianVow.Four: Using a skill or burst gives +20% critical strike chance for 6s
 }
 
 EchoWell: {

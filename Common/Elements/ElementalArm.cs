@@ -53,6 +53,11 @@ namespace NotOriginal.Common.Elements
 		public bool Melee => Grip <= Grip.Spear || Grip == Grip.Fists;
 		public bool Heavy => Grip == Grip.Greatsword;
 
+		/// <summary>How much larger its sprite is while swinging. Reach, slash and hitbox go with it.</summary>
+		protected virtual float BladeSize => Grip switch { Grip.Sword => 1.6f, Grip.Greatsword => 1.45f, _ => 1f };
+		/// <summary>How far from you the slash of a cut flies, in tiles. 0: it doesn't send one.</summary>
+		public virtual float SlashTiles => Grip switch { Grip.Sword => 18f, Grip.Greatsword => 16f, _ => 0f };
+
 		public sealed override void SetDefaults() {
 			Item.width = Item.height = 40;
 			Item.damage = BaseDamage(Speed);
@@ -230,7 +235,7 @@ namespace NotOriginal.Common.Elements
 		protected void Swing(Player p, Vector2 aim, SwingMode mode, float mult, Attack kind, int time = 0, float reach = 1f, Element? element = null, bool strong = false) {
 			int power = Power(p);
 			Projectile s = Projectile.NewProjectileDirect(Src(p), p.MountedCenter, aim, ModContent.ProjectileType<ArmSwing>(), Math.Max(1, (int)(power * mult)), Item.knockBack, p.whoAmI,
-				(int)mode, time > 0 ? time : Math.Max(8, p.itemAnimationMax), reach * p.GetAdjustedItemScale(p.HeldItem));
+				(int)mode, time > 0 ? time : Math.Max(8, p.itemAnimationMax), Math.Min(2.2f, reach * BladeSize) * p.GetAdjustedItemScale(p.HeldItem));
 			s.DamageType = Item.DamageType;
 			s.GetGlobalProjectile<ElementShot>().Set(element ?? Infusion(p, S(p)), kind, power, Type, strong);
 		}
@@ -372,6 +377,7 @@ namespace NotOriginal.Common.Elements
 			string kind = Element == Element.None ? grip : Language.GetTextValue("Mods.NotOriginal.Elements.Arm", ElementInfo.Name(Element), grip);
 			tooltips.Insert(1, new TooltipLine(Mod, "Element", Language.GetTextValue("Mods.NotOriginal.Elements.Stars" + Stars, kind)) { OverrideColor = ElementInfo.ColorOf(Element) });
 			tooltips.Insert(2, new TooltipLine(Mod, "Style", ArmStyles.Describe(Style)) { OverrideColor = new Color(200, 200, 215) });
+			if (SlashTiles > 0f) tooltips.Insert(3, new TooltipLine(Mod, "Slash", TextWrap.Wrap(Language.GetTextValue("Mods.NotOriginal.Elements.Slash", (int)SlashTiles, (int)Math.Round(ArmWave.Share * 100f)))) { OverrideColor = new Color(200, 200, 215) });
 			if (Spare && Main.LocalPlayer.HasItem(Type)) tooltips.Add(new TooltipLine(Mod, "Break", Language.GetTextValue("Mods.NotOriginal.Elements.Break", Worth)) { OverrideColor = new Color(130, 130, 140) });
 		}
 	}

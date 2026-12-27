@@ -1,4 +1,4 @@
-# Playtest guide (v0.29.0, single player)
+# Playtest guide (v0.29.1, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,14 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.29.1: longer swords
+- [ ] Elemental swords and greatswords swing larger and send a slash toward the cursor. **Check:** is 18 tiles at 80% damage right next to bows and tomes?
+- [ ] One cut never hits the same enemy twice. **Check:** an enemy right at the tip of the blade, and one that gets knocked back.
+- [ ] The slash stops at walls, but not at platforms. **Check:** cutting slightly downward on flat ground.
+- [ ] Without an element, the slash has the color of the blade.
+- [ ] The larger blades don't cover too much of the screen. **Check:** Nightwatch Rapier and Raincourt Blade during their skills, which add more reach.
+- [ ] Fast swords (Flurry) in a crowd: passives with a chance on hit shouldn't go off all the time.
 
 ### v0.29: 26 five-stars, 33 four-stars, moonlight and starlight
 You need particular weapons for this, so a cheat mod saves a lot of gems.

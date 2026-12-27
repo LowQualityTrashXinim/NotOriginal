@@ -15,6 +15,9 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Water;
 		public override Grip Grip => Grip.Bow;
+		// A bow by default, but its other half is a sword.
+		protected override float BladeSize => 1.6f;
+		public override float SlashTiles => 18f;
 		public override ArmStyle Style => ArmStyle.Duelist;
 		protected override int Speed => 17;
 		protected override float SkillCooldown => 6f;
