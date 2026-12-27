@@ -12,6 +12,13 @@ namespace NotOriginal.Common.Elements
 
 	public enum Reaction { None, Vaporize, Melt, Overload, Superconduct, Electrocharge, Freeze, Shatter, Swirl, Crystallize, Burning, Bloom, Hyperbloom, Burgeon, Quicken, Aggravate, Spread, Count }
 
+	/// <summary>
+	/// Some 5 star weapons change the reactions you cause while you hold them and for 15 seconds after:
+	///   Moon: Electrocharge also strikes, Bloom also gives Dew, Crystallize on Water also bursts. All of them hit harder
+	///   Star: Superconduct leaves a star field, Swirl on Ice comes twice. Both hit harder
+	/// </summary>
+	public enum Light { None, Moon, Star }
+
 	public static class ElementInfo
 	{
 		public static readonly Color[] Colors = {

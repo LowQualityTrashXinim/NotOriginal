@@ -101,6 +101,12 @@ namespace NotOriginal.Common.Elements
 
 			Element was = aura;
 			float grow = 1f + ElementInfo.Transform(p.mastery) + p.reaction[(int)r];
+			bool moon = p.moon > 0 && (r is Reaction.Electrocharge or Reaction.Bloom || r == Reaction.Crystallize && was == Element.Water);
+			bool star = p.star > 0 && (r == Reaction.Superconduct || r == Reaction.Swirl && was == Element.Ice);
+			if (moon) grow *= 1.4f + p.moonBoost;
+			if (star) grow *= 1.6f + p.starBoost;
+			if (moon) Moonlit(npc, p, s, r, grow);
+			if (star) Starlit(npc, p, s, r, grow);
 			switch (r) {
 				case Reaction.Vaporize:
 				case Reaction.Melt:
@@ -162,8 +168,22 @@ namespace NotOriginal.Common.Elements
 					Projectile.NewProjectile(p.Player.GetSource_Misc("Element"), npc.Center, new Vector2(Main.rand.NextFloat(-2f, 2f), -5f), ModContent.ProjectileType<ElementShard>(), 0, 0f, p.Player.whoAmI, (int)was, shield);
 					break;
 			}
-			if (r is not (Reaction.Aggravate or Reaction.Spread) || Main.rand.NextBool(3)) CombatText.NewText(new Rectangle((int)npc.position.X, (int)npc.position.Y - 20, npc.width, 20), ElementInfo.ColorOf(r), ElementInfo.Name(r));
+			if (r is not (Reaction.Aggravate or Reaction.Spread) || Main.rand.NextBool(3)) CombatText.NewText(new Rectangle((int)npc.position.X, (int)npc.position.Y - 20, npc.width, 20), ElementInfo.ColorOf(r), moon || star ? Terraria.Localization.Language.GetTextValue("Mods.NotOriginal.Elements." + (moon ? "Moonlit" : "Starlit"), ElementInfo.Name(r)) : ElementInfo.Name(r));
+			p.blessed = moon || star;
 			p.Reacted(r, was, npc, s);
+			p.blessed = false;
+		}
+
+		static void Moonlit(NPC npc, ElementPlayer p, ElementShot s, Reaction r, float grow) {
+			if (r == Reaction.Electrocharge) Arms.Blast(p.Player, npc.Center, 4f, s, 0.6f * grow, Element.Lightning, Attack.Reaction, 1f, applies: false);
+			else if (r == Reaction.Bloom) p.dew = Math.Min(3, p.dew + 1);
+			else Arms.Blast(p.Player, npc.Center, 5f, s, 0.9f * grow, Element.Stone, Attack.Reaction, 3f, applies: false);
+		}
+
+		static void Starlit(NPC npc, ElementPlayer p, ElementShot s, Reaction r, float grow) {
+			Vector2 at = npc.Center;
+			if (r == Reaction.Superconduct) StarField.Open(p.Player, at, s);
+			else Arms.Later(p.Player, 30, () => Arms.Blast(p.Player, at, 7f, s, 0.7f * grow, Element.Ice, Attack.Reaction, 3f, applies: false));
 		}
 
 		void Clear() {

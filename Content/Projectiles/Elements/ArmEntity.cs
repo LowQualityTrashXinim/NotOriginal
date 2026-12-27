@@ -71,6 +71,29 @@ namespace NotOriginal.Content.Projectiles.Elements
 
 		protected static List<NPC> Near(Vector2 at, float tiles) => SpellGearPlayer.Near(at, tiles);
 
+		/// <summary>Something this one leaves behind, with the same element, power and weapon.</summary>
+		protected T Spawn<T>(Vector2 at, Vector2 velocity) where T : ArmEntity {
+			Projectile s = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), at, velocity, ModContent.ProjectileType<T>(), 0, 0f, Projectile.owner);
+			s.DamageType = Projectile.DamageType;
+			s.GetGlobalProjectile<ElementShot>().Copy(Tag);
+			return (T)s.ModProjectile;
+		}
+
+		protected ElementPlayer Holder => Owner.GetModPlayer<ElementPlayer>();
+		protected ArmState Arm => Holder.State(Tag.arm);
+
+		protected static void Weaken(NPC n, Element e, int ticks) {
+			ElementNPC k = ElementNPC.Of(n);
+			k.weak = e;
+			k.weakTime = Math.Max(k.weakTime, ticks);
+		}
+
+		/// <summary>Follows its owner at an offset, mirrored to the side you face away from.</summary>
+		protected void Follow(Player p, float x, float y, float pull = 0.12f) {
+			Projectile.Center = Vector2.Lerp(Projectile.Center, p.Center + new Vector2(-p.direction * x, y), pull);
+			Projectile.spriteDirection = p.direction;
+		}
+
 		/// <summary>A ring of dust that shows how far it reaches.</summary>
 		protected void Edge(float tiles, int count = 3) {
 			for (int i = 0; i < count; i++) Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2CircularEdge(tiles * 16f, tiles * 16f), W5.DustOf(ElementInfo.StyleOf(Tag.element)), Vector2.Zero, 120, default, 0.9f).noGravity = true;

@@ -18,6 +18,11 @@ namespace NotOriginal.Content.Projectiles.Elements
 		/// <summary>Growth from Mastery when it was made.</summary>
 		float grow = 1f;
 		bool spent;
+		/// <summary>Taken by a weapon instead of bursting.</summary>
+		public void Take() {
+			spent = true;
+			Projectile.Kill();
+		}
 		/// <summary>Ripened by Lotus Dancer: too quick to react with, but bigger.</summary>
 		bool ripe;
 

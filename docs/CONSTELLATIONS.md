@@ -1,4 +1,4 @@
-# Constellations (v0.28.0)
+# Constellations (v0.29.0)
 
 Every 5-star elemental weapon has six constellations. Each one is on while its partner item is in your inventory, worn, or in an open Void Bag. They work on their own, in any order, and the partner can be any weapon or accessory: it doesn't have to be used.
 
@@ -511,3 +511,289 @@ The list lives in `Common/Elements/ConstellationLinks.cs`, one line per weapon, 
 | C4 | Reaper's Ledger | Collecting takes 3s off the burst and restores 60 mana (CD: 10s) |
 | C5 | Death Sickle | burst +25% |
 | C6 | Apotheosis | The burst deals 400% more weapon damage per full Bond, and for 20s after the skill: +10% critical strike chance and +60% critical damage |
+
+## Forgebeat Blade (Stone sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Rhythm Blade | The skates last 13s, and nothing knocks you back on them |
+| C2 | Hermes Boots | While the record plays, all your damage is 15% higher |
+| C3 | Tolling Charm | skill +25% |
+| C4 | Beetle Carapace | After the skill, this weapon's next 6 hits within 15s add 65% of your defense |
+| C5 | Stormcaller's Drum | burst +25% |
+| C6 | Heart of the World Turtle | On skates, hits add 160% of your defense and heal 2% max life, once every 1.5s |
+
+## Highrider's Bow (Wind bow)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Sparrow Feather | 5 of the 6 shells take the element instead of 3 |
+| C2 | Cloud In A Bottle | The first shell with an element bursts for 120% within 4 tiles |
+| C3 | Phoenix Blaster | skill +25% |
+| C4 | Fairy Wings | The burst restores 40 mana and ends with a blast of that element for 160% |
+| C5 | Starfire Plume | burst +25% |
+| C6 | Vortex Retort Bell | Emptying the drum gives +40% critical damage for 3s |
+
+## Noonfall Greatsword (Fire greatsword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Volcano | Spirit builds 25% faster, and hits deal 15% more while it is full |
+| C2 | Magma Stone | Enemies in the ring lose half their defense |
+| C3 | Sun Disk Amulet | skill +25% |
+| C4 | Warrior Emblem | The burst gives +20% damage for 10s, with any weapon |
+| C5 | Phoenix Plume | burst +25% |
+| C6 | Doll of the Burning Sun | Every 3rd turn of the ring also crashes into an enemy for 200% within 5 tiles |
+
+## Obsidian Psalter (Ice tome)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Snowglobe | The owl brings 10 glass blades: each hit of yours uses one for 50% |
+| C2 | Band of Starpower | +80 Mastery while the owl is out |
+| C3 | Hoarfrost Pin | skill +25% |
+| C4 | Rimecleaver | The owl drops a skull of ice for 180% within 6 tiles every 5s |
+| C5 | Absolute Zero Orb | burst +25% |
+| C6 | Frostfire Twin Orbs | +25% Fire and Water damage while the owl is out |
+
+## Drowsy Pillow Book (Wind tome)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Cloud In A Bottle | While drifting, a Swirl also hits for 140% within 4 tiles, once every 3s |
+| C2 | Mana Flower | While drifting: +0.1% Fire, Water, Ice and Lightning damage for each Mastery, up to +30% |
+| C3 | Wisp Lantern | skill +25% |
+| C4 | Honey Comb | Sweets that heal also burst, and all of them restore 10 mana |
+| C5 | Zephyr Charm | burst +25% |
+| C6 | Stormglass Globe | While drifting, Swirl deals another 50% more |
+
+## Bullrush Gauntlets (Lightning gauntlets)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Feral Claws | A plunge that hits gives the next one within 5s +80% |
+| C2 | Static Coil | With Passion, nothing knocks you back and plunges restore 25 mana |
+| C3 | Cobalt Shield | skill +25% |
+| C4 | Power Glove | A burst with Passion deals 40% more. Without it, the next plunge within 15s deals 180% more |
+| C5 | Thunderhead Scutum | burst +25% |
+| C6 | Fire Gauntlet | Plunges and burst have +10% critical strike chance and +60% critical damage |
+
+## Frosted Chef's Skewer (Ice spear)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Shiverthorn | For 15s after skill or burst, its Ice hits have +45% critical damage |
+| C2 | Ice Sickle | The kitchen brings 5 cold plates: Ice hits of any weapon use one for 70% |
+| C3 | Honeyed Heart | skill +25% |
+| C4 | Philosopher's Stone | The burst heals 20% over 15s and restores 40 mana |
+| C5 | Fractal Snowflake | burst +25% |
+| C6 | Stardust Frostbite Fang | The kitchen answers 6 of your hits with a special dish for 120%, once every 0.5s |
+
+## Voidfin Longsword (Ice sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Shark Tooth Necklace | Each Rift taken in sends a homing blade for 130% |
+| C2 | Frostbrand | The burst deals 80% more weapon damage and gives +20% damage for 12s |
+| C3 | Voidgem Ring | skill +25% |
+| C4 | Ectoplasm Veil | Rifts give +18% normal damage each instead of 12% |
+| C5 | Collapsar | burst +25% |
+| C6 | Event Horizon | During the skill, the 3rd and 5th cut use up a Rift for 3 waves of 55% |
+
+## Housekeeper's Storm Pole (Lightning spear)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Clay Drone Core | Moonlit reactions deal 30% more while the helper is out |
+| C2 | Stormward Bell | The burst also gives a shield of 12% max life, and strikes again after 1s for 160% |
+| C3 | Bronze Drone Core | skill +25% |
+| C4 | Celestial Magnet | Moonlit reactions restore 20 mana, once every 4s |
+| C5 | Crystal Drone Core | burst +25% |
+| C6 | Vortex Static Crown | While the helper is out, moonlit reactions call lightning for 110% within 5 tiles, once every 3.5s |
+
+## Moonhorn Hymnal (Grass tome)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Nature's Gift | Moonlit reactions heal 2.5% max life, once every 2s |
+| C2 | Band of Regeneration | The hymn gives 100% instead of 60%, and moonlit reactions deal 30% more while it lasts |
+| C3 | Seedling Pouch | skill +25% |
+| C4 | Lunar Compass | The holy ground restores 15 mana every 5s |
+| C5 | Bloomheart Staff | burst +25% |
+| C6 | Nebula Contagion Flower | The holy ground strikes 8 more times for 80%, each adding 2 reactions to the hymn. Normal hits also use it up, for 70% within 3 tiles |
+
+## Lampkeeper's Halberd (Lightning spear)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Copper Headlamp | The rain of spears has a cooldown of 3.5s |
+| C2 | Glowworm Lantern | After the rain, the next normal hit strikes for 80% more, and enemies take 25% more Lightning damage for 7s |
+| C3 | Grave Lantern | skill +25% |
+| C4 | Dark Lance | +12% damage and +50 Mastery while you hold it |
+| C5 | Watchman's Lantern | burst +25% |
+| C6 | Tesla Heart | Moonlit reactions deal 35% more while you hold it, and the burst 20% more |
+
+## Serpent's Wager (Grass tome)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Snake Tooth | Blasts and phantom deal 35% more |
+| C2 | Bone Dice | Up to 5 Veils, for 14s, with +120 Mastery at 5. The skill gives 2 |
+| C3 | Flower Boots | skill +25% |
+| C4 | Gambler's Kit | In the dance, Dew comes every 3s, and enemies within 14 tiles take 25% more Grass damage |
+| C5 | Two-Headed Snake Ring | burst +25% |
+| C6 | Shade Whip | Another phantom for 150% within 7 tiles, and moonlit reactions deal 20% more while you hold it |
+
+## Twin Wyrm Vow (Fire sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Emberheart Doll | The dragon's hits deal another 30% weapon damage |
+| C2 | Obsidian Rose | +30% Fire damage while the dragon is out |
+| C3 | Twilight Duality | skill +25% |
+| C4 | Destroyer Emblem | The burst and the dragon deal 25% more |
+| C5 | Dragon's Signet | burst +25% |
+| C6 | Solar Fever Heart | The burst and the dragon ignore half of enemy defense |
+
+## Newmoon Lullaby (Water tome)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Crescent Earring | The skill makes the rings pull at once, and every pull restores 15 mana |
+| C2 | Band of Starpower | Every 4th moonlit reaction is enough, and a pull gives +15% damage for 8s |
+| C3 | Moonsilver Earring | skill +25% |
+| C4 | Moon Charm | A pull deals 340% |
+| C5 | Siren's Heart | burst +25% |
+| C6 | Moon Unending | In the moonlight, moonlit reactions deal 90% more instead of 50% |
+
+## White Steed Saber (Stone sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Marble Laurel | The skill starts with 100 Radiance and allows 5 charges. The first one lands 50% harder |
+| C2 | Moon Charm | Charges and burst add 200% of your defense, and moonlit reactions deal 30% more during the skill |
+| C3 | Pebblebreaker | skill +25% |
+| C4 | Champion's Sash | After a charge, the next 4th cut strikes again for 220% |
+| C5 | Moon Stone | burst +25% |
+| C6 | Celestial Abacus | Hits give 15 Radiance. A charge uses all of it, and lands 1.5% harder for each above 60 |
+
+## Northwind Twinblade (Wind greatsword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Gale Saber | The first double cut of each storm deals 80% more |
+| C2 | Tsunami in a Bottle | The double cut and the burst end with another cut of Wind for 160% |
+| C3 | Twin Splitter | skill +25% |
+| C4 | Ring of Sudden Weather | Swirl gives +20% Wind damage and +20% of the swirled element for 10s |
+| C5 | Hurricane Plume | burst +25% |
+| C6 | Pendant of the Four Winds | The double cut is ready every 4s, and each stack from Swirl gives +12% critical damage |
+
+## Naturalist's Field Bow (Stone bow)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Amber Ring | The skill, and moonlit Crystallize, make the next 6 hits add 80% of your defense |
+| C2 | Apprentice's Diary | The puppy has +50% critical damage |
+| C3 | Sandstone Idol | skill +25% |
+| C4 | Granite Core | +25% defense while the puppy is out |
+| C5 | Magic Quiver | burst +25% |
+| C6 | Atlas Fragment | The grown puppy lands for 650%, and moonlit reactions deal 25% more while it is out |
+
+## Stairway of Embers (Fire tome)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Flower of Fire | The lamp answers 7 times, every 2s |
+| C2 | Hearthstone Charm | The skill gives +26% damage. The burst and lamp make enemies take 25% more damage of their element for 5s |
+| C3 | Cinder Lantern | skill +25% |
+| C4 | Angel Wings | The lamp's answers deal 270% |
+| C5 | Keeper's Wick | burst +25% |
+| C6 | Halo of the Forsaken | While the lamp is out, all your hits ignore 20 defense |
+
+## Engraver's Lance (Ice spear)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Rusty Needle | Will builds twice as fast |
+| C2 | Ice Blade | After a masterpiece or the burst, the next hit within 4s strikes for 150% more, and you get +80 Mastery for 8s |
+| C3 | Surgeon's Razor | skill +25% |
+| C4 | Whetted Buckle Belt | The skill restores 40 mana, and a burst during it counts as having 100 Will |
+| C5 | North Pole | burst +25% |
+| C6 | Razor of the Red Moon | Masterpieces use up no Will and can be made 5 times. Skill and burst have +50% critical damage |
+
+## Great Winding Key (Ice greatsword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Wind-up Mouse Key | The gunner heats up half as fast, and starlit reactions deal 30% more while it is out |
+| C2 | Keen Lens | The gunner has +50% critical damage |
+| C3 | Cog | skill +25% |
+| C4 | Mainspring | Starlit reactions call a cannon shot for 120% within 5 tiles, once every 4s |
+| C5 | Clockwork Gauntlet | burst +25% |
+| C6 | Siege Engine Cog | Great beams burst 4 times along their way for 35% |
+
+## Swan-Ice Foil (Ice sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Ice Skates | The last hit of a duet deals 350% |
+| C2 | Icicle Pin | Enemies near the double take 25% more Ice damage |
+| C3 | Dancing Blade Ring | skill +25% |
+| C4 | Frozen Turtle Shell | Starlit reactions call the double for 120% within 5 tiles, once every 3.5s |
+| C5 | Pin of the Long Winter | burst +25% |
+| C6 | Twin Soul | Starlit reactions deal 45% more while the double dances |
+
+## Banquet Blade (Wind sword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Tin Soldier | The first wind cut costs no Essence, there is one more at full strength, and starlit reactions deal 20% more during the skill |
+| C2 | Gold Pocket Dial | The skill makes spirit blades 60% stronger at once, and at 60% all your damage is 18% higher |
+| C3 | Squall Stick | skill +25% |
+| C4 | Shiny Red Balloon | Starlit reactions give +80 Mastery and +15% damage for 8s |
+| C5 | Juggler's Knives Belt | burst +25% |
+| C6 | Perpetual Gear | For 5s after a wind cut at full strength, hits send a spirit blade for 70%, once every 0.7s |
+
+## Songbook Under Ice (Water tome)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Magical Harp | Each verse of the song also gives +10% damage for 3s |
+| C2 | Siren's Lullaby | The song lasts 7s longer, and this weapon has +40% critical damage during it |
+| C3 | Jellyfish Necklace | skill +25% |
+| C4 | Frozen Tear | The song heals 50% more below 40% life |
+| C5 | Charm of Myths | burst +25% |
+| C6 | Choir of the Void Bell | During the song: +25% Water and Ice damage, and starlit reactions deal 25% more |
+
+## Gradient Theorem (Lightning tome)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Sparkgem Ring | Up to 5 Beacons. The skill makes 1 at once, and this weapon has +30% critical damage while the core is out |
+| C2 | Ion Storm Pendant | While the core is out: +60 Mastery, and enemies near it take 25% more Lightning damage, or Ice if they are iced |
+| C3 | Tesla Regalia | skill +25% |
+| C4 | Detonator Key | Every 5 Beacons set off end in a blast for 300% within 7 tiles |
+| C5 | Unstable Isotope Vial | burst +25% |
+| C6 | Gyroscope | A calm core deals 70%, an overloaded one gives back a third of the Beacons, and starlit reactions deal 20% more while you hold it |
+
+## Everwinter Crown (Ice bow)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Frost Core Pendant | The 20s after the skill also give +12% Ice damage |
+| C2 | Ice Bow | With Love, starlit reactions deal 25% more. With Honor, spears and burst deal 25% more |
+| C3 | Frost Queen's Pin | skill +25% |
+| C4 | Blizzard Globe | The bonuses after the skill are +30% critical damage and +16% Ice damage |
+| C5 | Deep Winter Vial | burst +25% |
+| C6 | Absolute Zero Orb | Once after each skill: with Love, putting the bow away strikes for 200% within 11 tiles. With Honor, right-click strikes ahead for 250% |
+
+## Palace Anchor (Lightning greatsword)
+
+| | Partner | Effect |
+|---|---|---|
+| C1 | Lead Sinker | Using 10 Resolve restores 40 mana, and Down gives +22% damage instead of 15% |
+| C2 | Anklet of the Wind | The skill starts with 6 Resolve, and the strike for 10 deals 440% |
+| C3 | Drowned Anchor | skill +25% |
+| C4 | Stormwarden's Wall | The strike also gives the shield |
+| C5 | Galvanic Shield | burst +25% |
+| C6 | Eye of the Living Storm | Starlit reactions deal 30% more while the anchor is out. Skill hits have +10% critical strike chance and +50% critical damage |

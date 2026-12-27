@@ -9,8 +9,8 @@ Content:
 - Biomes that turn you away until the right boss is beaten, with abandoned structures on the world map to point you to 10 of the bosses (the biome locks can be turned off in the config)
 - Three progression lines (Resonant, Recorded and Wild): each boss drops the key to the next, and finishing a line unlocks a weapon for every class and a new Resonance perk
 - 292 weapons, 73 for each class, each with two partner items that give it an extra effect
-- The Echo Well: spend Primal Gems from bosses on 181 elemental weapons in three rarities, with a guaranteed 5-star every 80 pulls
-- 46 of them are 5-stars with a whole kit: a combo, a charged attack, a skill, a burst, seven elements that react with each other, and six partner items that switch on new effects
+- The Echo Well: spend Primal Gems from bosses on 240 elemental weapons in three rarities, with a guaranteed 5-star every 80 pulls
+- 72 of them are 5-stars with a whole kit: a combo, a charged attack, a skill, a burst, seven elements that react with each other, and six partner items that switch on new effects
 - 180 artifacts in 36 sets, with random stats to roll and level up
 - 8 Relic weapons hidden in shrines underground, which grow with the boss trophies you install: 40 different effects each
 - 250 Runes to etch into any weapon, up to three at a time

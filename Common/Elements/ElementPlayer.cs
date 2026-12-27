@@ -61,6 +61,20 @@ namespace NotOriginal.Common.Elements
 			return s;
 		}
 
+		// ------------------------------------------------------------------ moonlight and starlight
+
+		/// <summary>Ticks left of each (15 seconds after the weapon was last in hand).</summary>
+		public int moon, star;
+		/// <summary>Per tick: how much harder moonlit and starlit reactions hit.</summary>
+		public float moonBoost, starBoost;
+		/// <summary>During AnyReaction: whether this one was moonlit or starlit.</summary>
+		public bool blessed;
+		/// <summary>From moonlit Blooms, up to 3. Some weapons drink it.</summary>
+		public int dew;
+		/// <summary>Moonhorn Hymnal's burst: this many Bloom reactions of any kind are stronger.</summary>
+		public int hymn, hymnTime;
+		public float hymnPower;
+
 		readonly Dictionary<int, (uint until, int mask)> stars = new();
 
 		/// <summary>Whether a weapon's constellation is on: its partner item is carried or worn. Checked three times a second.</summary>
@@ -87,7 +101,7 @@ namespace NotOriginal.Common.Elements
 		public override void Unload() => BurstKey = null;
 
 		public override void ResetEffects() {
-			mastery = shieldStrength = healing = cooldown = 0f;
+			mastery = shieldStrength = healing = cooldown = moonBoost = starBoost = 0f;
 			freeCharge = false;
 			Array.Clear(element);
 			Array.Clear(attack);
@@ -142,6 +156,12 @@ namespace NotOriginal.Common.Elements
 				lastHeld = held?.Type ?? 0;
 				held?.SwitchedIn(Player, State(held.Type), (Main.GameUpdateCount - State(held.Type).left) / 60f);
 			}
+			if (moon > 0 && --moon == 0) dew = 0;
+			if (star > 0) star--;
+			if (held?.Light == Light.Moon) moon = 900;
+			if (held?.Light == Light.Star) star = 900;
+			if (hymnTime > 0 && --hymnTime == 0) hymn = 0;
+			if (hymn > 0) foreach (Reaction r in new[] { Reaction.Bloom, Reaction.Hyperbloom, Reaction.Burgeon }) reaction[(int)r] += hymnPower;
 			if (held != null) ArmStyles.Hold(held.Style, Player, this);
 			held?.HoldArm(Player, State(held.Type));
 			Show<SkillRest>(held == null ? 0 : State(held.Type).skill);
@@ -282,6 +302,7 @@ namespace NotOriginal.Common.Elements
 		}
 
 		public void Reacted(Reaction r, Element with, NPC n, ElementShot s) {
+			if (hymn > 0 && r is Reaction.Bloom or Reaction.Hyperbloom or Reaction.Burgeon) hymn = Math.Max(0, hymn - 1);
 			(ItemLoader.GetItem(s.arm) as ElementalArm)?.OnReaction(Player, r, with, n, s);
 			// Weapons that care about any reaction, whoever caused it.
 			foreach (var (type, state) in states) ((ElementalArm)ItemLoader.GetItem(type)).AnyReaction(Player, state, r, with, n);

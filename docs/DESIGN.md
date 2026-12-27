@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.28.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.29.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
@@ -21,7 +21,7 @@ Everything in this world is a copy of something older. The True God made this la
 | Content | Count |
 |---|---|
 | Bosses | 21 (Tick & Tock count as one) |
-| Weapons | 292, 73 per class, plus 8 Relic weapons (2 per class) and 181 elemental weapons (46 five-star, 111 four-star, 24 three-star) |
+| Weapons | 292, 73 per class, plus 8 Relic weapons (2 per class) and 240 elemental weapons (72 five-star, 144 four-star, 24 three-star) |
 | Armor sets | 12 |
 | Accessories | 675: 139 standalone, 200 for the three playstyles, 200 in upgrade lines, 50 ore and gem, 37 template combos, 18 build line, 17 glyphs and splitters, 9 alchemy, 5 Aegis |
 | Spell cards | 295, plus 140 accessories that only change spell cards |
@@ -68,7 +68,7 @@ Seven of them are needed for a full run (Rootwarden, Burrowmother, Lanternkeeper
 
 | System | How you use it | Where it comes from |
 |---|---|---|
-| **Resonance** | Carry or equip a weapon's partner item. Every one of the 292 weapons and 46 five-star elemental weapons has 2 links | The partners themselves: trophies, materials, sister weapons |
+| **Resonance** | Carry or equip a weapon's partner item. Every one of the 292 weapons and 72 five-star elemental weapons has 2 links | The partners themselves: trophies, materials, sister weapons |
 | **Attunements** | Use once to unlock a perk for all of this mod's weapons, again to switch it | Cores of the three progression lines |
 | **Empowerments** | Favorite them in the inventory; each takes 1 to 3 power (12 at most, and at most 1 + different bosses beaten) | Empowerment Orbs from every boss, rarely elites and minibosses |
 | **Runes** | Etch up to 3 different ones into a weapon by right-clicking; they work while it's held | Crafted only, at the Rune Etcher |
@@ -2019,3 +2019,89 @@ Elemental weapons no longer follow progression. All of them are as strong as an 
 | Paired Jades | tome | Volley | 36/14 | Killing an enemy gives +12% damage and +20% movement speed for 15s | Twin Nephrite |
 
 - **Code:** `Common/EchoWell/` (pulls, panel, drops), `Common/Elements/ArmStyle.cs`, `StarArm.cs` (base of the 3 and 4 stars), `Content/Items/Weapons/Elemental/StarFamilies.cs`, sprites `tools/sprites/gen25_stars.py`.
+
+## v0.29.0: 59 more elemental weapons, moonlight and starlight
+
+26 more five-stars and 33 more four-stars, so 240 in all: 72, 144 and 24. Their kits are adapted from Genshin Impact's 5-star characters after 5.0 up to 7.3, and from the 4-star weapons of that time, which brought no new 3-stars. Names, art and numbers are this mod's own. Everything v0.28 says about power, styles and the Echo Well holds for them.
+
+- **Odds** stay the same, but the pools are bigger: one particular 5-star is now 1 in 72 instead of 1 in 46.
+- **Moonlight and starlight:** 14 of the new weapons carry one. Reactions caused while one is in your hand, or within 15s after, change:
+
+| Light | Reactions | Change |
+|---|---|---|
+| Moonlit | Electrocharge | +40% damage, and another blast for 60% within 4 tiles |
+| Moonlit | Bloom | +40% damage, and 1 Dew (up to 3), which some weapons drink |
+| Moonlit | Crystallize on Water | +40% damage, and a Stone blast for 90% within 5 tiles |
+| Starlit | Superconduct | +60% damage, and a field of stars for 6s: +20% Ice and Lightning damage while you stand within 9 tiles |
+| Starlit | Swirl on Ice | +60% damage, and an Ice blast for 70% within 7 tiles after 0.5s |
+
+The light belongs to you, not to the weapon that hits, so a moon weapon also helps the 46 older ones. Dew is gone when the moonlight ends.
+
+| 5-star | Type | Light | Style | Damage/use time | Kit | Kit based on |
+|---|---|---|---|---|---|---|
+| Forgebeat Blade | Stone sword | - | Caller | 41/17 | skates, a steady beat, and a record that opens enemies up. | Xilonen |
+| Highrider's Bow | Wind bow | - | Barrage | 33/12 | rides the air and empties six chambers at once. | Chasca |
+| Noonfall Greatsword | Fire greatsword | - | Crusher | 67/32 | Fire greatsword that gathers the spirit of a whole fight, and lets it fall like the sun at noon. | Mavuika |
+| Obsidian Psalter | Ice tome | - | Reactor | 53/24 | a shield, a glass owl, and trouble for whoever is already frozen. | Citlali |
+| Drowsy Pillow Book | Wind tome | - | Mender | 46/20 | drift through them, and leave something sweet. | Mizuki |
+| Bullrush Gauntlets | Lightning gauntlets | - | Diver | 38/15 | charge, leap, and come down on them with everything. | Varesa |
+| Frosted Chef's Skewer | Ice spear | - | Mender | 45/19 | cold sweets for the enemy, a warm meal for you. | Escoffier |
+| Voidfin Longsword | Ice sword | - | Flurry | 34/13 | cold reactions tear holes, and she drinks them. | Skirk |
+| Housekeeper's Storm Pole | Lightning spear | moon | Guardian | 46/20 | a shield, a brass helper, and a clean sweep. | Ineffa |
+| Moonhorn Hymnal | Grass tome | moon | Reactor | 50/22 | every seed that opens, opens louder. | Lauma |
+| Lampkeeper's Halberd | Lightning spear | moon | Finisher | 45/19 | the lamp goes out, and something older lights up. | Flins |
+| Serpent's Wager | Grass tome | moon | Charger | 53/24 | deals in shadows, and always plays two moves ahead. | Nefer |
+| Twin Wyrm Vow | Fire sword | - | Finisher | 43/18 | a white dragon for the crowd, a dark one for whoever is left. | Durin |
+| Newmoon Lullaby | Water tome | moon | Caller | 50/22 | the tide follows, and the moon pulls at everything. | Columbina |
+| White Steed Saber | Stone sword | moon | Duelist | 40/16 | hoofbeats, then a charge nobody hears coming. | Zibai |
+| Northwind Twinblade | Wind greatsword | - | Crusher | 64/30 | fights with all four winds, and whatever they carry. | Varka |
+| Naturalist's Field Bow | Stone bow | moon | Caller | 43/18 | Stone bow of a girl who writes everything down, and of the stone puppy that eats everything up. | Linnea |
+| Stairway of Embers | Fire tome | - | Caller | 50/22 | a shield, courage, and a lamp that answers you. | Nicole |
+| Engraver's Lance | Ice spear | - | Duelist | 43/18 | Ice lance of a man who smiles while he works, and signs every piece. | Lohen |
+| Great Winding Key | Ice greatsword | star | Charger | 67/32 | let the clockwork do the shooting, and mind the heat. | Sandrone |
+| Swan-Ice Foil | Ice sword | star | Caller | 41/17 | a double on the ice beside her, and a last turn that holds the whole house still. | Odette |
+| Banquet Blade | Wind sword | star | Flurry | 36/14 | every toast is sharper than the last. | Vesna |
+| Songbook Under Ice | Water tome | star | Mender | 50/22 | a song for you, a horn for the others. | Vodyanitsa |
+| Gradient Theorem | Lightning tome | star | Charger | 53/24 | build it up, write it down, blow it up. | Mitya |
+| Everwinter Crown | Ice bow | star | Finisher | 43/18 | loves from a distance, or fights with honor up close. | Anastasya |
+| Palace Anchor | Lightning greatsword | star | Guardian | 65/31 | an anchor, a storm, and not one speck left behind. | Danica |
+
+| 4-star | Type | Style | Damage/use time | Passive | Based on |
+|---|---|---|---|---|---|
+| Paper Aegis Blade | sword | Guardian | 50/22 | Charged hits give a shield of 8% max life for 8s (CD: 12s); While you have a shield from an elemental weapon: +18% normal and charged damage, and +8% critical strike chance | Calamity of Eshu |
+| Stout Femur | sword | Flurry | 34/13 | +24% normal damage while you run fast or dash, and for 2s after | Sturdy Bone |
+| Call of Calm | sword | Guardian | 50/22 | Hitting an enemy with an element or a debuff on it gives +50 max life and +12% damage for 12s | Serenity's Call |
+| Dawnweaver | sword | Charger | 50/22 | +16% charged damage, and +20% more while you have less than half your mana | Moonweaver's Dawn |
+| Emberspring | sword | Duelist | 43/18 | Hits have a 15% chance to set enemies on fire for 4s; Hitting an enemy with an element or a debuff on it gives +16% damage for 12s | Emberwell |
+| Apostate's Molten Edge | sword | Charger | 50/22 | For 12s after a charged attack, every 8 tiles you move give +2% damage, up to +26% | Heretic's Molten Blade |
+| Fresh Bough | sword | Flurry | 34/13 | For 12s after a charged attack, hits give +5% damage and +16 Mastery, up to 3 times (CD: 0.5s) | New Bough |
+| Silverglint | sword | Charger | 50/22 | A charged attack gives +40 Mastery and +7% damage for 12s, up to 2 times | Silver Light |
+| Forgefire Insight | greatsword | Duelist | 60/28 | Hitting a wet or electrified enemy, by element or by debuff, restores 24 mana and gives +100 Mastery and +14% damage for 12s (CD: 12s) | Flame-Forged Insight |
+| Skeleton Key | greatsword | Duelist | 60/28 | Hitting an enemy with an element or a debuff on it gives +10% damage and +60 Mastery for 12s, doubled if it has 2 or more | Master Key |
+| Penance | greatsword | Crusher | 71/34 | Hitting an enemy with an element or a debuff on it gives +70 Mastery for 12s; A critical hit on one gives +18% damage for 12s | Blade of Atonement |
+| Golden Cadenza | greatsword | Duelist | 60/28 | Every 10s in your hand its tune changes: +20% damage, then +16% critical strike chance, then +120 Mastery and +8% damage | Forged by the Golden Melody |
+| Homecoming Fang | greatsword | Crusher | 71/34 | Taking it out after 5s or more strikes around you for 280% weapon damage within 8 tiles, and gives +20% damage for 10s (CD: 14s) | Blazing Lionfang |
+| Fireside Tale | spear | Charger | 50/22 | A charged attack gives +18% damage and +15% movement speed for 10s | Tamayuratei no Ohanashi |
+| Stormdigger's Shovel | spear | Duelist | 46/20 | Hits have a 15% chance to electrify for 4s; Hitting an electrified enemy sends a spark to 2 others for 45% weapon damage (CD: 1s) | Prospector's Shovel |
+| Offering Staff | spear | Charger | 50/22 | Charged hits give +8% damage and faster mana regeneration for 6s, up to 3 times | Sacrificer's Staff |
+| Vigil Hymn | spear | Duelist | 46/20 | Hitting an enemy with an element or a debuff on it restores 10 mana (CD: 3s) and gives +14% critical strike chance for 12s | Song of the Vigil |
+| Rimebreath | spear | Charger | 50/22 | Charged hits give Frostburn for 4s; Hitting a wet or frostburnt enemy gives +18% damage for 12s, and takes 1.5s off the skills and bursts of all your elemental weapons (CD: 12s) | Frostbreath |
+| Garlanded Feathers | bow | Sniper | 60/28 | Every 0.5s without shooting gives +6% charged damage, up to 6 times. The next charged attack uses them up | Flower-Wreathed Feathers |
+| Solitary Refrain | bow | Duelist | 43/18 | A hit lets loose a blast for 50% of your max life within 5 tiles (CD: 10s) | Sequence of Solitude |
+| Snare Line | bow | Duelist | 43/18 | Charged hits root ordinary enemies for 1s (CD: 4s); Hitting an enemy with an element or a debuff on it gives +80 Mastery and +10% damage for 12s | Snare Hook |
+| Rainbow Snakebow | bow | Barrage | 29/10 | Switching to it from another elemental weapon gives +28% damage for 8s (CD: 10s) | Rainbow Serpent's Rain Bow |
+| Frostpact Bow | bow | Sniper | 60/28 | A charged attack gives +100 Mastery and +30% critical damage for 12s | Covenant of Frost and Snow |
+| Jadeview | bow | Charger | 50/22 | For each other elemental weapon in your hotbar, up to 3: +35 Mastery if it has an element, +8% damage if it has none | Jade Vista |
+| Breeze Refrain | bow | Barrage | 29/10 | Every critical hit adds a verse for 10s (CD: 0.5s). The 5th gives +18% damage for 12s, with any weapon | Breezeborne Refrain |
+| Wavecrest Whirl | tome | Charger | 57/26 | You walk on water; A charged attack gives +60 max life and +14% damage for 10s | Waveriding Whirl |
+| Emberetched Horn | tome | Duelist | 46/20 | A hit lets loose a blast for 60% of your max life within 5 tiles, setting enemies on fire for 4s (CD: 12s) | Ash-Graven Drinking Horn |
+| Marrowlight | tome | Volley | 36/14 | Hits have a 15% chance to poison for 5s, and deal 14% more to poisoned enemies; In your hand: +60% Bloom, Hyperbloom and Burgeon damage | Blackmarrow Lantern |
+| Spindle Lute | tome | Volley | 36/14 | A charged attack gives +100 Mastery for 20s; Every 4th normal hit plays a note for 70% weapon damage within 3 tiles | Etherlight Spindlelute |
+| Frostdawn | tome | Charger | 57/26 | Charged hits give +60 Mastery and +8% damage for 10s, and normal hits +40 Mastery and +8% damage. Both can be on at once | Dawning Frost |
+| Heartsong Echo | tome | Duelist | 46/20 | Hits have a 20% chance to echo after 0.5s for 80% weapon damage within 2 tiles; Hitting an enemy with an element or a debuff on it gives +70 Mastery for 12s | Echoes of the Heart |
+| Kings at Odds | tome | Charger | 57/26 | A charged attack gives +26% damage and +100 Mastery for 6s (CD: 12s) | Clash of Kings |
+| Heavyhearted Winter | tome | Volley | 36/14 | Hits have a 15% chance to give Frostburn for 4s; +7% damage and +20 Mastery for each frozen, frostburnt or electrified enemy within 30 tiles, up to 3 | Winter's Heavy Heart |
+
+- **Not included:** the main character's own kits, and the artifact sets of that time.
+- **Collection tab:** taller, 18 to a row.
+- **Code:** `Light` in `Common/Elements/Element.cs`, `Moonlit` and `Starlit` in `ElementNPC.cs`, `Content/Projectiles/Elements/StarField.cs`, sprites `tools/sprites/gen26_elements3.py` (run after gen25).

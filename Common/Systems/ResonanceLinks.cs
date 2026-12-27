@@ -373,6 +373,32 @@ namespace NotOriginal.Common.Systems
 			L<El.EncoreOfTears>(T<Mat.MirrorEssence>(), Echo); L<El.EncoreOfTears>(T<M.CoralHalberd>(), Duet);
 			L<El.SovereignTidecall>(T<Mat.OriginFragment>(), Ascend); L<El.SovereignTidecall>(T<R.RiptideSpeargun>(), Duet);
 			L<El.CrimsonDebt>(T<Mat.Godspark>(), Vamp); L<El.CrimsonDebt>(T<M.EmberRapier>(), Duet);
+			L<El.ForgebeatBlade>(T<Mat.ValorShard>(), Quake); L<El.ForgebeatBlade>(T<M.RhythmBlade>(), Duet);
+			L<El.HighridersBow>(ItemID.SoulofFlight, Haste); L<El.HighridersBow>(T<R.PocketwatchRevolver>(), Duet);
+			L<El.NoonfallGreatsword>(T<Mat.EmberBronze>(), Ignite); L<El.NoonfallGreatsword>(T<M.CoronalEdge>(), Duet);
+			L<El.ObsidianPsalter>(ItemID.IceBlock, Frost); L<El.ObsidianPsalter>(T<G.BlizzardCodex>(), Duet);
+			L<El.DrowsyPillowBook>(T<Mat.BulbPetal>(), Bloom); L<El.DrowsyPillowBook>(T<G.WishingWand>(), Duet);
+			L<El.BullrushGauntlets>(T<Mat.CogAlloy>(), Arc); L<El.BullrushGauntlets>(T<M.Cratermaker>(), Duet);
+			L<El.FrostedChefsSkewer>(T<Mat.RoyalGelatin>(), Sticky); L<El.FrostedChefsSkewer>(T<M.Rimecleaver>(), Duet);
+			L<El.VoidfinLongsword>(T<Mat.PenumbralSilk>(), Rift); L<El.VoidfinLongsword>(T<M.UmbraEdge>(), Duet);
+			L<El.HousekeepersStormPole>(T<Mat.CogAlloy>(), Tick); L<El.HousekeepersStormPole>(T<S.DroneRemote>(), Duet);
+			L<El.MoonhornHymnal>(T<Mat.Heartwood>(), Sporeburst); L<El.MoonhornHymnal>(T<G.OvergrowthCodex>(), Duet);
+			L<El.LampkeepersHalberd>(T<Mat.CursedMarrow>(), Reaper); L<El.LampkeepersHalberd>(T<G.WispLantern>(), Duet);
+			L<El.SerpentsWager>(T<Mat.MirageSilk>(), Umbral); L<El.SerpentsWager>(T<S.ShadeWhip>(), Duet);
+			L<El.TwinWyrmVow>(T<Mat.MirrorEssence>(), Echo); L<El.TwinWyrmVow>(T<G.TwilightDuality>(), Duet);
+			L<El.NewmoonLullaby>(T<Mat.SirenScale>(), Undertow); L<El.NewmoonLullaby>(T<G.TidalHymn>(), Duet);
+			L<El.WhiteSteedSaber>(ItemID.HallowedBar, Radiance); L<El.WhiteSteedSaber>(T<M.GlimmerSaber>(), Duet);
+			L<El.NorthwindTwinblade>(T<Mat.TempestFin>(), Haste); L<El.NorthwindTwinblade>(T<M.GaleSaber>(), Duet);
+			L<El.NaturalistsFieldBow>(T<Mat.PharaohsGilt>(), Gilded); L<El.NaturalistsFieldBow>(T<R.BurrowBow>(), Duet);
+			L<El.StairwayOfEmbers>(T<Mat.WatchersIris>(), Flashpoint); L<El.StairwayOfEmbers>(T<G.CandlelightCodex>(), Duet);
+			L<El.EngraversLance>(T<Mat.RimeShard>(), Shatter); L<El.EngraversLance>(T<M.EmberRapier>(), Duet);
+			L<El.GreatWindingKey>(T<Mat.CogAlloy>(), Tick); L<El.GreatWindingKey>(T<S.ClockworkSentryRod>(), Duet);
+			L<El.SwanIceFoil>(T<Mat.MirrorEssence>(), Mirror); L<El.SwanIceFoil>(T<S.TwinMirrorStaff>(), Duet);
+			L<El.BanquetBlade>(T<Mat.StarlitPlume>(), Swarm); L<El.BanquetBlade>(T<R.QuillRepeater>(), Duet);
+			L<El.SongbookUnderIce>(T<Mat.EchoCrystal>(), Tidal); L<El.SongbookUnderIce>(T<G.RepeatingHymn>(), Duet);
+			L<El.GradientTheorem>(T<Mat.ArchiveFragment>(), Arc); L<El.GradientTheorem>(T<G.NovaTome>(), Duet);
+			L<El.EverwinterCrown>(T<Mat.Godspark>(), Frost); L<El.EverwinterCrown>(T<R.DuelistsLongbow>(), Duet);
+			L<El.PalaceAnchor>(T<Mat.TempestFin>(), Arc); L<El.PalaceAnchor>(T<M.TremorCleaver>(), Duet);
 		}
 
 		public override void Unload() => Resonance.Table.Clear();

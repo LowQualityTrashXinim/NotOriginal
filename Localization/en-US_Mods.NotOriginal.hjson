@@ -23360,6 +23360,872 @@ Items: {
 			Every boss drops 1 to 3
 			'''
 	}
+
+	ForgebeatBlade: {
+		DisplayName: Forgebeat Blade
+		Tooltip:
+			'''
+			A combo of 5 cuts
+			Right-click: a dash dealing 150% weapon damage, then 9s on skates (CD: 14s)
+			[+] You are much faster, and normal and plunge hits are Stone
+			    and add 60% of your defense
+			[+] 6 of these hits start a record that plays for 15s
+			[+] It heals 1.5% max life every 2s, and enemies
+			    within 14 tiles take 25% more damage of the element on them
+			<burst>: a blast dealing 220% weapon damage + 100% of your defense
+			    within 8 tiles, and 10% max life healed over 8s (CD: 17s)
+			[+] The record plays from the start. Without one, 2 more blasts for 100%
+			'''
+		Stance: You skate. 6 hits start the record
+		C1: The skates last 13s, and nothing knocks you back on them
+		C2: While the record plays, all your damage is 15% higher
+		C4: After the skill, this weapon's next 6 hits within 15s add 65% of your defense
+		C6: On skates, hits add 160% of your defense and heal 2% max life, once every 1.5s
+	}
+
+	HighridersBow: {
+		DisplayName: Highrider's Bow
+		Tooltip:
+			'''
+			A combo of 3 arrows
+			Needs no ammo
+			Down + attack: a Wind arrow dealing 200% weapon damage
+			Right-click: a blast for 150% weapon damage,
+			    and you ride the wind for 8s (CD: 8s, after landing)
+			[+] Up, Down and Jump steer you, and Right-click again lands
+			[+] Attacks are 2 homing shells for 55%. Every 3rd one empties the drum:
+			    6 shells for 50%, the last 3 with an element it finds on enemies
+			<burst>: a blast dealing 200% weapon damage at the cursor
+			    within 6 tiles, and 6 homing shells for 60%,
+			    half of them with an element it finds (CD: 16s)
+			'''
+		Stance: You ride the wind. Every 3rd attack fires 6 shells
+		C1: 5 of the 6 shells take the element instead of 3
+		C2: The first shell with an element bursts for 120% within 4 tiles
+		C4: The burst restores 40 mana and ends with a blast of that element for 160%
+		C6: Emptying the drum gives +40% critical damage for 3s
+	}
+
+	NoonfallGreatsword: {
+		DisplayName: Noonfall Greatsword
+		Tooltip:
+			'''
+			A heavy combo of 4 blows
+			Down + attack: spins, dealing 150% weapon damage
+			Hits with it give 4 Spirit and reactions 5, up to 100.
+			Reactions count with any weapon in hand
+			Right-click: a ring of fire around you for 12s,
+			    dealing 45% weapon damage within 8 tiles every second (CD: 14s)
+			[+] Down + right-click: 8s of riding instead.
+			    Much faster, attacks are Fire and deal 30% more
+			<burst>: a falling cut dealing 240% weapon damage within 10 tiles,
+			    + 2.4% for each Spirit, which is used up (CD: 18s)
+			[+] 7s of riding, or longer if you already are
+			'''
+		Stance: You ride. Attacks are Fire and deal 30% more
+		C1: Spirit builds 25% faster, and hits deal 15% more while it is full
+		C2: Enemies in the ring lose half their defense
+		C4: The burst gives +20% damage for 10s, with any weapon
+		C6: Every 3rd turn of the ring also crashes into an enemy for 200% within 5 tiles
+	}
+
+	ObsidianPsalter: {
+		DisplayName: Obsidian Psalter
+		Tooltip:
+			'''
+			A combo of 3 homing shards of ice
+			Down + attack: a star of frost at the cursor
+			    dealing 180% weapon damage within 5 tiles
+			Right-click: a shield of 15% max life + 20% of your Mastery for 20s,
+			    and a glass owl for 15s (CD: 16s)
+			[+] It brings down frost for 45% weapon damage within 5 tiles every second
+			[+] While it is out, Frozen and Melt make the enemy take 25% more Water
+			    or Fire damage for 12s
+			<burst>: an ice storm at the cursor dealing 240% weapon damage
+			    within 7 tiles (CD: 18s)
+			[+] Up to 3 enemies in it take 100% more after 1s
+			Burst damage: +0.15% for each Mastery
+			'''
+		C1: The owl brings 10 glass blades: each hit of yours uses one for 50%
+		C2: +80 Mastery while the owl is out
+		C4: The owl drops a skull of ice for 180% within 6 tiles every 5s
+		C6: +25% Fire and Water damage while the owl is out
+	}
+
+	DrowsyPillowBook: {
+		DisplayName: Drowsy Pillow Book
+		Tooltip:
+			'''
+			A combo of 3 homing puffs of wind
+			Down + attack: a gust at the cursor dealing 170% weapon damage
+			    within 5 tiles
+			Right-click: a blast for 120% weapon damage, and you drift for 5s (CD: 14s)
+			[+] Up, Down and Jump steer you,
+			    and enemies within 5 tiles take 70% every 0.75s
+			[+] Swirl deals +30% damage, + 0.1% for each Mastery.
+			    The first 2 make the drift 2.5s longer
+			<burst>: draws enemies in for 200% weapon damage within 8 tiles,
+			    and calls a small tapir for 12s (CD: 17s)
+			[+] It leaves a sweet every 1.5s: heals 5% max life below 70% life,
+			    or bursts for 90% within 5 tiles
+			'''
+		Stance: You drift, and Swirl is stronger
+		C1: While drifting, a Swirl also hits for 140% within 4 tiles, once every 3s
+		C2: While drifting: +0.1% Fire, Water, Ice and Lightning damage for each Mastery, up to +30%
+		C4: Sweets that heal also burst, and all of them restore 10 mana
+		C6: While drifting, Swirl deals another 50% more
+	}
+
+	BullrushGauntlets: {
+		DisplayName: Bullrush Gauntlets
+		Tooltip:
+			'''
+			A combo of 4 punches of Lightning
+			Down + attack: a headbutt that throws you up, dealing 150% weapon damage
+			Down + attack in the air: a plunge dealing 210% weapon damage within 7 tiles
+			Right-click: a charge dealing 130% weapon damage (2 charges, CD: 8s each)
+			[+] The next headbutt is free
+			2 plunges that hit within 10s give 12s of Passion
+			[+] Plunges deal 340% within 9 tiles, and take 4s off the burst
+			<burst>: a flying kick dealing 320% weapon damage within 7 tiles,
+			    450% with Passion. Gives Passion (CD: 14s)
+			'''
+		Stance: Plunges are far stronger
+		C1: A plunge that hits gives the next one within 5s +80%
+		C2: With Passion, nothing knocks you back and plunges restore 25 mana
+		C4: A burst with Passion deals 40% more. Without it, the next plunge within 15s deals 180% more
+		C6: Plunges and burst have +10% critical strike chance and +60% critical damage
+	}
+
+	FrostedChefsSkewer: {
+		DisplayName: Frosted Chef's Skewer
+		Tooltip:
+			'''
+			A combo of 5 thrusts and sweeps
+			Down + attack: a rising thrust dealing 150% weapon damage
+			Right-click: a blast for 130% weapon damage,
+			    and a flying kitchen for 20s (CD: 14s)
+			[+] It throws a sweet dealing 75% weapon damage within 3.5 tiles every 1.75s
+			<burst>: a blast dealing 260% weapon damage within 8 tiles,
+			    and 8% max life healed (CD: 16s)
+			[+] And 10% more over 9s
+			Skill and burst hits make enemies take 25% more Ice damage for 12s,
+			    or Water if they are wet with it
+			'''
+		C1: For 15s after skill or burst, its Ice hits have +45% critical damage
+		C2: The kitchen brings 5 cold plates: Ice hits of any weapon use one for 70%
+		C4: The burst heals 20% over 15s and restores 40 mana
+		C6: The kitchen answers 6 of your hits with a special dish for 120%, once every 0.5s
+	}
+
+	VoidfinLongsword: {
+		DisplayName: Voidfin Longsword
+		Tooltip:
+			'''
+			A fast combo of 5 cuts
+			Down + attack: a spinning cut dealing 150% weapon damage
+			[+] It takes in every Rift within 22 tiles:
+			    +12% normal damage each for 12s, up to 3 times
+			Freeze, Superconduct, and Swirl or Crystallize on Ice leave a Rift
+			    for 15s, up to 3 (CD: 2.5s)
+			Right-click: a dash, and 10s in which attacks are Ice (CD: 14s)
+			<burst>: a storm of cuts dealing 300% weapon damage within 9 tiles,
+			    + 40% for each Rift taken in (CD: 16s)
+			[+] During the skill: also +45% on your next 10 normal hits within 10s
+			'''
+		Stance: Attacks are Ice
+		C1: Each Rift taken in sends a homing blade for 130%
+		C2: The burst deals 80% more weapon damage and gives +20% damage for 12s
+		C4: Rifts give +18% normal damage each instead of 12%
+		C6: During the skill, the 3rd and 5th cut use up a Rift for 3 waves of 55%
+	}
+
+	HousekeepersStormPole: {
+		DisplayName: Housekeeper's Storm Pole
+		Tooltip:
+			'''
+			A combo of 4 thrusts and sweeps
+			Down + attack: a sweep all around dealing 140% weapon damage
+			Right-click: a blast for 130% weapon damage, a shield of 16% max life
+			    for 20s, and a brass helper for 20s (CD: 16s)
+			[+] It strikes an enemy for 70% weapon damage every 1.7s,
+			    and 40% more around electrocharged ones
+			<burst>: a blast dealing 300% weapon damage at the cursor
+			    within 8 tiles (CD: 18s)
+			[+] +80 Mastery for 20s, and the helper stays 20s more
+			'''
+		C1: Moonlit reactions deal 30% more while the helper is out
+		C2: The burst also gives a shield of 12% max life, and strikes again after 1s for 160%
+		C4: Moonlit reactions restore 20 mana, once every 4s
+		C6: While the helper is out, moonlit reactions call lightning for 110% within 5 tiles, once every 3.5s
+	}
+
+	MoonhornHymnal: {
+		DisplayName: Moonhorn Hymnal
+		Tooltip:
+			'''
+			A combo of 3 homing leaves
+			Down + attack: a leap that leaves roots
+			    dealing 160% weapon damage within 5 tiles
+			Right-click: a blast for 150% weapon damage within 7 tiles,
+			    and holy ground around you for 15s (CD: 14s)
+			[+] It deals 50% within 9 tiles every 1.8s
+			    and makes enemies take 25% more Grass damage
+			[+] Down + right-click: drinks your Dew, for 120% more each
+			<burst>: a hymn for 15s: your next 18 Bloom,
+			    Hyperbloom and Burgeon reactions deal 60% more (CD: 17s)
+			[+] 6 reactions more for each Dew drunk in the last 15s
+			+0.1% skill damage for each Mastery, up to +50%
+			'''
+		C1: Moonlit reactions heal 2.5% max life, once every 2s
+		C2: The hymn gives 100% instead of 60%, and moonlit reactions deal 30% more while it lasts
+		C4: The holy ground restores 15 mana every 5s
+		C6: The holy ground strikes 8 more times for 80%, each adding 2 reactions to the hymn. Normal hits also use it up, for 70% within 3 tiles
+	}
+
+	LampkeepersHalberd: {
+		DisplayName: Lampkeeper's Halberd
+		Tooltip:
+			'''
+			A combo of 5 thrusts and sweeps
+			Down + attack: throws a spear of light for 160% weapon damage
+			Right-click: 10s in which the lamp burns: attacks are Lightning (CD: 13s)
+			[+] Right-click again: a rain of 5 spears for 50% weapon damage each,
+			    and 4s off the burst (CD: 5s)
+			<burst>: hits of 120%, 70%, 70% and 240% weapon damage within 8 tiles
+			    (CD: 16s)
+			[+] 2 more for 80% within 8s of a moonlit reaction
+			[+] Within 6s of the rain: a single one for 260% instead,
+			    and the cooldown is only 7s
+			'''
+		Stance: Attacks are Lightning. Right-click for a rain of spears
+		C1: The rain of spears has a cooldown of 3.5s
+		C2: After the rain, the next normal hit strikes for 80% more, and enemies take 25% more Lightning damage for 7s
+		C4: +12% damage and +50 Mastery while you hold it
+		C6: Moonlit reactions deal 35% more while you hold it, and the burst 20% more
+	}
+
+	SerpentsWager: {
+		DisplayName: Serpent's Wager
+		Tooltip:
+			'''
+			A combo of 4 homing leaves
+			Down + attack: a coil of shadow at the cursor
+			    dealing 180% weapon damage within 5 tiles
+			Right-click: a dash dealing 130% weapon damage,
+			    and 9s of shadow dance (2 charges, CD: 9s each)
+			[+] It gives 1 Dew at once and another every 4s, up to 3
+			[+] Charged attacks drink a Dew: free,
+			    2 blasts for 90% and a phantom for 130%
+			Charged attacks take in Bloom seeds within 30 tiles. Each is a Veil
+			    for 9s, up to 3: +12% charged damage, and +60 Mastery at 3
+			<burst>: a blast dealing 280% weapon damage ahead within 9 tiles,
+			    + 70% for each Veil, which are used up (CD: 16s)
+			'''
+		Stance: Charged attacks drink Dew and call phantoms
+		C1: Blasts and phantom deal 35% more
+		C2: Up to 5 Veils, for 14s, with +120 Mastery at 5. The skill gives 2
+		C4: In the dance, Dew comes every 3s, and enemies within 14 tiles take 25% more Grass damage
+		C6: Another phantom for 150% within 7 tiles, and moonlit reactions deal 20% more while you hold it
+	}
+
+	TwinWyrmVow: {
+		DisplayName: Twin Wyrm Vow
+		Tooltip:
+			'''
+			A combo of 4 cuts
+			Down + attack: a wide cut dealing 150% weapon damage
+			Right-click: a blast for 160% weapon damage within 6 tiles,
+			    and takes the white vow (CD: 10s)
+			[+] Down + right-click: 3 cuts ahead for 75% each, and the dark vow
+			[+] Both restore 15 mana
+			<burst>: 3 blasts for 90% weapon damage within 8 tiles,
+			    and a small dragon for 20s (CD: 18s)
+			[+] White: 75% weapon damage within 7 tiles every 1.25s,
+			    and enemies with Fire on them take 25% more of it
+			[+] Dark: 135% to one enemy instead, and Vaporize and Melt deal 35% more
+			[+] Its first 10 hits deal 30% more
+			'''
+		C1: The dragon's hits deal another 30% weapon damage
+		C2: +30% Fire damage while the dragon is out
+		C4: The burst and the dragon deal 25% more
+		C6: The burst and the dragon ignore half of enemy defense
+	}
+
+	NewmoonLullaby: {
+		DisplayName: Newmoon Lullaby
+		Tooltip:
+			'''
+			A combo of 3 homing drops
+			Down + attack: a wave at the cursor dealing 170% weapon damage
+			    within 5 tiles
+			[+] With Dew: drinks one, for 3 free Grass blasts of 75%
+			Right-click: a blast for 130% weapon damage,
+			    and rings on the water around you for 25s (CD: 14s)
+			[+] They deal 40% within 8 tiles every 1.5s
+			[+] Every 5th moonlit reaction makes them pull:
+			    240% within 7 tiles, of that reaction's element
+			<burst>: a blast dealing 240% weapon damage within 12 tiles,
+			    and 20s of moonlight (CD: 18s)
+			[+] Moonlit reactions deal 50% more
+			    while you are within 18 tiles of its center
+			[+] Each pull gives +5% critical strike chance for 10s, up to 3 times
+			'''
+		C1: The skill makes the rings pull at once, and every pull restores 15 mana
+		C2: Every 4th moonlit reaction is enough, and a pull gives +15% damage for 8s
+		C4: A pull deals 340%
+		C6: In the moonlight, moonlit reactions deal 90% more instead of 50%
+	}
+
+	WhiteSteedSaber: {
+		DisplayName: White Steed Saber
+		Tooltip:
+			'''
+			A combo of 4 cuts
+			Down + attack: 2 cuts dealing 90% weapon damage each
+			Right-click: a blast for 120% weapon damage,
+			    and 12s under the moon (CD: 15s)
+			[+] Attacks are Stone, and hits give 10 Radiance, up to 100
+			[+] The 4th cut strikes again for 90% within 4 tiles
+			[+] Right-click with 60 Radiance, up to 4 times: a charge for 160%,
+			    then 220% + 100% of your defense within 6 tiles
+			<burst>: hits of 160% and 280% weapon damage + 100% of your defense
+			    within 9 tiles. Makes the skill 2s longer (CD: 16s)
+			'''
+		Stance: Attacks are Stone and give Radiance. Right-click at 60
+		C1: The skill starts with 100 Radiance and allows 5 charges. The first one lands 50% harder
+		C2: Charges and burst add 200% of your defense, and moonlit reactions deal 30% more during the skill
+		C4: After a charge, the next 4th cut strikes again for 220%
+		C6: Hits give 15 Radiance. A charge uses all of it, and lands 1.5% harder for each above 60
+	}
+
+	NorthwindTwinblade: {
+		DisplayName: Northwind Twinblade
+		Tooltip:
+			'''
+			A heavy combo of 5 blows
+			Down + attack: a lunge dealing 160% weapon damage
+			Right-click: a leap dealing 180% weapon damage, and 11s of storm (CD: 14s)
+			[+] Attacks take on the element you last swirled,
+			    or one on enemies nearby, or Wind
+			[+] Right-click again: a cut of that element for 160% and one of Wind
+			    for 160%, within 7 tiles (CD: 6s). Normal hits take 0.5s off it
+			Swirl gives +8% damage with this weapon for 8s, up to 4 times
+			<burst>: 2 great cuts within 10 tiles,
+			    240% weapon damage of that element and 260% of Wind (CD: 17s)
+			'''
+		Stance: Attacks take on another element. Right-click for a double cut
+		C1: The first double cut of each storm deals 80% more
+		C2: The double cut and the burst end with another cut of Wind for 160%
+		C4: Swirl gives +20% Wind damage and +20% of the swirled element for 10s
+		C6: The double cut is ready every 4s, and each stack from Swirl gives +12% critical damage
+	}
+
+	NaturalistsFieldBow: {
+		DisplayName: Naturalist's Field Bow
+		Tooltip:
+			'''
+			A combo of 3 arrows
+			Needs no ammo
+			Down + attack: a Stone arrow dealing 210% weapon damage
+			Right-click: a stone puppy for 20s that jumps on enemies
+			    for 100% weapon damage within 5 tiles every 1.6s (CD: 14s)
+			[+] Its hits make enemies take 25% more Stone damage for 8s
+			[+] Right-click again: feeds it. The 3rd treat makes it grow
+			    and crash down for 450% within 8 tiles (CD: 5s)
+			<burst>: heals 18% max life over 12s, and the puppy stays 20s more,
+			    or comes back (CD: 17s)
+			'''
+		C1: The skill, and moonlit Crystallize, make the next 6 hits add 80% of your defense
+		C2: The puppy has +50% critical damage
+		C4: +25% defense while the puppy is out
+		C6: The grown puppy lands for 650%, and moonlit reactions deal 25% more while it is out
+	}
+
+	StairwayOfEmbers: {
+		DisplayName: Stairway of Embers
+		Tooltip:
+			'''
+			A combo of 3 homing embers
+			Down + attack: a column of fire at the cursor
+			    dealing 180% weapon damage within 5 tiles
+			Right-click: a blast for 130% weapon damage, a shield of 18% max life
+			    for 15s, and +16% damage for 20s with any weapon (CD: 16s)
+			<burst>: a blast dealing 220% weapon damage within 9 tiles,
+			    and a lamp for 16s (CD: 18s)
+			[+] When you hit with any elemental weapon, it answers for 200% within
+			    5 tiles, in the element of that hit. Every 3s, 4 times
+			'''
+		C1: The lamp answers 7 times, every 2s
+		C2: The skill gives +26% damage. The burst and lamp make enemies take 25% more damage of their element for 5s
+		C4: The lamp's answers deal 270%
+		C6: While the lamp is out, all your hits ignore 20 defense
+	}
+
+	EngraversLance: {
+		DisplayName: Engraver's Lance
+		Tooltip:
+			'''
+			A combo of 5 thrusts and sweeps
+			Down + attack: a long thrust dealing 150% weapon damage
+			Every reaction gives 12 Will, and every second the lance is put away 6,
+			    up to 100
+			Right-click: 10s in which attacks are Ice (CD: 14s)
+			[+] Every 4th normal hit readies a masterpiece.
+			    Right-click, up to 3 times: 250% weapon damage within 6 tiles,
+			    + 1% for each Will. Uses up 40 Will
+			<burst>: a storm of cuts dealing 320% weapon damage within 9 tiles,
+			    + 1.6% for each Will, which is used up (CD: 16s)
+			[+] Makes the skill 1.5s longer
+			'''
+		Stance: Attacks are Ice. Every 4th hit readies a masterpiece
+		C1: Will builds twice as fast
+		C2: After a masterpiece or the burst, the next hit within 4s strikes for 150% more, and you get +80 Mastery for 8s
+		C4: The skill restores 40 mana, and a burst during it counts as having 100 Will
+		C6: Masterpieces use up no Will and can be made 5 times. Skill and burst have +50% critical damage
+	}
+
+	GreatWindingKey: {
+		DisplayName: Great Winding Key
+		Tooltip:
+			'''
+			A heavy combo of 3 blows
+			Down + attack: winds up a gunner for 4s that aims at the cursor
+			[+] It fires 6 times a second for 22% weapon damage,
+			    and a great beam for 150% every 1.25s
+			[+] After 4s of firing without rest it runs hot,
+			    and fires half as often until it has cooled
+			Right-click: 2 homing shots for 90% weapon damage,
+			    and 6s of flying (CD: 13s)
+			[+] Cools the gunner. Each second it cools is a Tactic for 30s, up to 6
+			<burst>: 8 homing shots for 35% weapon damage,
+			    then a ray for 300% within 9 tiles at the cursor,
+			    + 25% for each Tactic, which are used up (CD: 17s)
+			'''
+		Stance: You fly. Up, Down and Jump steer you
+		C1: The gunner heats up half as fast, and starlit reactions deal 30% more while it is out
+		C2: The gunner has +50% critical damage
+		C4: Starlit reactions call a cannon shot for 120% within 5 tiles, once every 4s
+		C6: Great beams burst 4 times along their way for 35%
+	}
+
+	SwanIceFoil: {
+		DisplayName: Swan-Ice Foil
+		Tooltip:
+			'''
+			A combo of 5 cuts
+			Down + attack: a turn dealing 140% weapon damage
+			Right-click: a blast for 130% weapon damage,
+			    and a double of ice for 15s (CD: 14s)
+			[+] It dances around enemies, dealing 60% within 5 tiles every 1.5s
+			[+] Starlit reactions deal 20% more while it dances
+			[+] Right-click again within 6s: a duet,
+			    4 hits of 50% and a last one of 200% within 7 tiles
+			<burst>: 4 blasts for 70% weapon damage within 9 tiles,
+			    a new double, and another duet (CD: 17s)
+			'''
+		C1: The last hit of a duet deals 350%
+		C2: Enemies near the double take 25% more Ice damage
+		C4: Starlit reactions call the double for 120% within 5 tiles, once every 3.5s
+		C6: Starlit reactions deal 45% more while the double dances
+	}
+
+	BanquetBlade: {
+		DisplayName: Banquet Blade
+		Tooltip:
+			'''
+			A fast combo of 6 cuts
+			Down + attack: a stamping dash dealing 140% weapon damage
+			Right-click: a blast for 130% weapon damage,
+			    and 12s under arms with 2 Essence (CD: 15s)
+			[+] Attacks are Wind, and every 4th hit gives 1 Essence, up to 6
+			[+] Right-click with 2 Essence: a wind cut for 130%,
+			    then 190%, then 270% within 6 tiles
+			[+] From the second on it also sends a spirit blade for 100%.
+			    The 3rd at full strength ends the skill
+			<burst>: 5 spirit blades for 75% weapon damage, and 1 Essence (CD: 16s)
+			Wind cuts and bursts make spirit blades 10% stronger for 20s, up to 6 times
+			'''
+		Stance: Attacks are Wind. Right-click with 2 Essence
+		C1: The first wind cut costs no Essence, there is one more at full strength, and starlit reactions deal 20% more during the skill
+		C2: The skill makes spirit blades 60% stronger at once, and at 60% all your damage is 18% higher
+		C4: Starlit reactions give +80 Mastery and +15% damage for 8s
+		C6: For 5s after a wind cut at full strength, hits send a spirit blade for 70%, once every 0.7s
+	}
+
+	SongbookUnderIce: {
+		DisplayName: Songbook Under Ice
+		Tooltip:
+			'''
+			A combo of 4 homing drops
+			You walk on water while holding it
+			Down + attack: a ball of water dealing 180% weapon damage within 5 tiles
+			Right-click: a blast for 140% weapon damage, and a song for 14s (CD: 16s)
+			[+] It heals 2% max life every 2s
+			[+] A horn rushes at enemies for 60% weapon damage.
+			    They take 25% more Water damage for 8s, or Ice if they are iced
+			[+] A starlit Swirl makes enemies take 25% more Wind damage for 6s
+			<burst>: a blast dealing 300% weapon damage within 9 tiles,
+			    420% during the song (CD: 17s)
+			'''
+		C1: Each verse of the song also gives +10% damage for 3s
+		C2: The song lasts 7s longer, and this weapon has +40% critical damage during it
+		C4: The song heals 50% more below 40% life
+		C6: During the song: +25% Water and Ice damage, and starlit reactions deal 25% more
+	}
+
+	GradientTheorem: {
+		DisplayName: Gradient Theorem
+		Tooltip:
+			'''
+			A combo of 3 homing sparks
+			Down + attack: a blast at the cursor dealing 180% weapon damage
+			    within 5 tiles
+			Right-click: a blast for 120% weapon damage at the cursor,
+			    and a core there for 15s (CD: 15s)
+			[+] It deals 45% within 6 tiles every 1.5s, and makes a Beacon every 2s
+			    while enemies are near, up to 3. So do starlit reactions
+			[+] Calm: +30 Mastery for each Beacon
+			[+] Right-click again: overloads it, or calms it down (CD: 1.5s)
+			[+] Overloaded: charged attacks are free and set off every Beacon,
+			    for 130% within 5 tiles each
+			<burst>: a blast dealing 240% weapon damage within 8 tiles,
+			    and all Beacons (CD: 16s)
+			Each Beacon made gives +5% critical strike chance for 15s, up to 4 times
+			'''
+		C1: Up to 5 Beacons. The skill makes 1 at once, and this weapon has +30% critical damage while the core is out
+		C2: While the core is out: +60 Mastery, and enemies near it take 25% more Lightning damage, or Ice if they are iced
+		C4: Every 5 Beacons set off end in a blast for 300% within 7 tiles
+		C6: A calm core deals 70%, an overloaded one gives back a third of the Beacons, and starlit reactions deal 20% more while you hold it
+	}
+
+	EverwinterCrown: {
+		DisplayName: Everwinter Crown
+		Tooltip:
+			'''
+			A combo of 5 arrows
+			Needs no ammo
+			Down + attack: an Ice arrow dealing 210% weapon damage
+			Right-click: Love. A pale crown for 16s that strikes twice every 2s,
+			    for 60% weapon damage within 4.5 tiles.
+			Starlit reactions deal 10% more (CD: 15s)
+			[+] Down + right-click: Honor instead. For 10s you throw spears of ice
+			    that go through 4 enemies, and the 5th bursts for 180%
+			[+] Both: +15% critical damage for 20s, with this weapon
+			<burst> with Love: 260% weapon damage within 11 tiles, a new crown,
+			    and it makes starlit reactions 30% stronger (CD: 18s)
+			[+] With Honor: 420% ahead within 9 tiles, and 3s more of it
+			'''
+		Stance: You throw spears of ice
+		C1: The 20s after the skill also give +12% Ice damage
+		C2: With Love, starlit reactions deal 25% more. With Honor, spears and burst deal 25% more
+		C4: The bonuses after the skill are +30% critical damage and +16% Ice damage
+		C6: Once after each skill: with Love, putting the bow away strikes for 200% within 11 tiles. With Honor, right-click strikes ahead for 250%
+	}
+
+	PalaceAnchor: {
+		DisplayName: Palace Anchor
+		Tooltip:
+			'''
+			A heavy combo of 4 blows
+			Down + attack: spins, dealing 150% weapon damage
+			Right-click: a blast for 140% weapon damage,
+			    and an anchor of storm for 20s (CD: 15s)
+			[+] Attacks are Lightning while it is out
+			[+] Your Lightning and Ice hits, with any weapon,
+			    call it down for 75% within 4.5 tiles, once every 1.5s.
+			    Enemies hit take 25% more Lightning damage for 3s
+			[+] This gives 1 Resolve, and so do hits with this weapon, up to 10
+			[+] Right-click with 10 Resolve: 320% weapon damage within 8 tiles,
+			    and +20% attack speed for 8s
+			[+] Down + right-click with 10: a shield of 20% max life for 12s,
+			    and +15% damage for 15s, with any weapon
+			<burst>: 5 blasts for 75% weapon damage within 9 tiles,
+			    and +12% damage for 12s (CD: 17s)
+			'''
+		Stance: +20% attack speed
+		C1: Using 10 Resolve restores 40 mana, and Down gives +22% damage instead of 15%
+		C2: The skill starts with 6 Resolve, and the strike for 10 deals 440%
+		C4: The strike also gives the shield
+		C6: Starlit reactions deal 30% more while the anchor is out. Skill hits have +10% critical strike chance and +50% critical damage
+	}
+
+	PaperAegisBlade: {
+		DisplayName: Paper Aegis Blade
+		Tooltip:
+			'''
+			Charged hits give a shield of 8% max life for 8s (CD: 12s)
+			While you have a shield from an elemental weapon:
+			    +18% normal and charged damage, and +8% critical strike chance
+			'''
+	}
+
+	StoutFemur: {
+		DisplayName: Stout Femur
+		Tooltip: +24% normal damage while you run fast or dash, and for 2s after
+	}
+
+	CallOfCalm: {
+		DisplayName: Call of Calm
+		Tooltip:
+			'''
+			Hitting an enemy with an element or a debuff on it gives +50 max life
+			    and +12% damage for 12s
+			'''
+	}
+
+	Dawnweaver: {
+		DisplayName: Dawnweaver
+		Tooltip: +16% charged damage, and +20% more while you have less than half your mana
+	}
+
+	Emberspring: {
+		DisplayName: Emberspring
+		Tooltip:
+			'''
+			Hits have a 15% chance to set enemies on fire for 4s
+			Hitting an enemy with an element or a debuff on it gives +16% damage for 12s
+			'''
+	}
+
+	ApostatesMoltenEdge: {
+		DisplayName: Apostate's Molten Edge
+		Tooltip:
+			'''
+			For 12s after a charged attack, every 8 tiles you move give +2% damage,
+			    up to +26%
+			'''
+	}
+
+	FreshBough: {
+		DisplayName: Fresh Bough
+		Tooltip:
+			'''
+			For 12s after a charged attack, hits give +5% damage and +16 Mastery,
+			    up to 3 times (CD: 0.5s)
+			'''
+	}
+
+	Silverglint: {
+		DisplayName: Silverglint
+		Tooltip: A charged attack gives +40 Mastery and +7% damage for 12s, up to 2 times
+	}
+
+	ForgefireInsight: {
+		DisplayName: Forgefire Insight
+		Tooltip:
+			'''
+			Hitting a wet or electrified enemy, by element or by debuff, restores
+			    24 mana and gives +100 Mastery and +14% damage for 12s (CD: 12s)
+			'''
+	}
+
+	SkeletonKey: {
+		DisplayName: Skeleton Key
+		Tooltip:
+			'''
+			Hitting an enemy with an element or a debuff on it gives +10% damage
+			    and +60 Mastery for 12s, doubled if it has 2 or more
+			'''
+	}
+
+	Penance: {
+		DisplayName: Penance
+		Tooltip:
+			'''
+			Hitting an enemy with an element or a debuff on it gives +70 Mastery for 12s
+			A critical hit on one gives +18% damage for 12s
+			'''
+	}
+
+	GoldenCadenza: {
+		DisplayName: Golden Cadenza
+		Tooltip:
+			'''
+			Every 10s in your hand its tune changes: +20% damage,
+			    then +16% critical strike chance, then +120 Mastery and +8% damage
+			'''
+	}
+
+	HomecomingFang: {
+		DisplayName: Homecoming Fang
+		Tooltip:
+			'''
+			Taking it out after 5s or more strikes around you for 280% weapon damage
+			    within 8 tiles, and gives +20% damage for 10s (CD: 14s)
+			'''
+	}
+
+	FiresideTale: {
+		DisplayName: Fireside Tale
+		Tooltip: A charged attack gives +18% damage and +15% movement speed for 10s
+	}
+
+	StormdiggersShovel: {
+		DisplayName: Stormdigger's Shovel
+		Tooltip:
+			'''
+			Hits have a 15% chance to electrify for 4s
+			Hitting an electrified enemy sends a spark to 2 others
+			    for 45% weapon damage (CD: 1s)
+			'''
+	}
+
+	OfferingStaff: {
+		DisplayName: Offering Staff
+		Tooltip:
+			'''
+			Charged hits give +8% damage and faster mana regeneration for 6s,
+			    up to 3 times
+			'''
+	}
+
+	VigilHymn: {
+		DisplayName: Vigil Hymn
+		Tooltip:
+			'''
+			Hitting an enemy with an element or a debuff on it restores 10 mana
+			    (CD: 3s) and gives +14% critical strike chance for 12s
+			'''
+	}
+
+	Rimebreath: {
+		DisplayName: Rimebreath
+		Tooltip:
+			'''
+			Charged hits give Frostburn for 4s
+			Hitting a wet or frostburnt enemy gives +18% damage for 12s,
+			    and takes 1.5s off the skills
+			    and bursts of all your elemental weapons (CD: 12s)
+			'''
+	}
+
+	GarlandedFeathers: {
+		DisplayName: Garlanded Feathers
+		Tooltip:
+			'''
+			Every 0.5s without shooting gives +6% charged damage, up to 6 times.
+			The next charged attack uses them up
+			'''
+	}
+
+	SolitaryRefrain: {
+		DisplayName: Solitary Refrain
+		Tooltip: A hit lets loose a blast for 50% of your max life within 5 tiles (CD: 10s)
+	}
+
+	SnareLine: {
+		DisplayName: Snare Line
+		Tooltip:
+			'''
+			Charged hits root ordinary enemies for 1s (CD: 4s)
+			Hitting an enemy with an element or a debuff on it gives +80 Mastery
+			    and +10% damage for 12s
+			'''
+	}
+
+	RainbowSnakebow: {
+		DisplayName: Rainbow Snakebow
+		Tooltip:
+			'''
+			Switching to it from another elemental weapon gives +28% damage for 8s
+			    (CD: 10s)
+			'''
+	}
+
+	FrostpactBow: {
+		DisplayName: Frostpact Bow
+		Tooltip: A charged attack gives +100 Mastery and +30% critical damage for 12s
+	}
+
+	Jadeview: {
+		DisplayName: Jadeview
+		Tooltip:
+			'''
+			For each other elemental weapon in your hotbar, up to 3:
+			    +35 Mastery if it has an element, +8% damage if it has none
+			'''
+	}
+
+	BreezeRefrain: {
+		DisplayName: Breeze Refrain
+		Tooltip:
+			'''
+			Every critical hit adds a verse for 10s (CD: 0.5s).
+			The 5th gives +18% damage for 12s, with any weapon
+			'''
+	}
+
+	WavecrestWhirl: {
+		DisplayName: Wavecrest Whirl
+		Tooltip:
+			'''
+			You walk on water
+			A charged attack gives +60 max life and +14% damage for 10s
+			'''
+	}
+
+	EmberetchedHorn: {
+		DisplayName: Emberetched Horn
+		Tooltip:
+			'''
+			A hit lets loose a blast for 60% of your max life within 5 tiles,
+			    setting enemies on fire for 4s (CD: 12s)
+			'''
+	}
+
+	Marrowlight: {
+		DisplayName: Marrowlight
+		Tooltip:
+			'''
+			Hits have a 15% chance to poison for 5s,
+			    and deal 14% more to poisoned enemies
+			In your hand: +60% Bloom, Hyperbloom and Burgeon damage
+			'''
+	}
+
+	SpindleLute: {
+		DisplayName: Spindle Lute
+		Tooltip:
+			'''
+			A charged attack gives +100 Mastery for 20s
+			Every 4th normal hit plays a note for 70% weapon damage within 3 tiles
+			'''
+	}
+
+	Frostdawn: {
+		DisplayName: Frostdawn
+		Tooltip:
+			'''
+			Charged hits give +60 Mastery and +8% damage for 10s,
+			    and normal hits +40 Mastery and +8% damage. Both can be on at once
+			'''
+	}
+
+	HeartsongEcho: {
+		DisplayName: Heartsong Echo
+		Tooltip:
+			'''
+			Hits have a 20% chance to echo after 0.5s
+			    for 80% weapon damage within 2 tiles
+			Hitting an enemy with an element or a debuff on it gives +70 Mastery for 12s
+			'''
+	}
+
+	KingsAtOdds: {
+		DisplayName: Kings at Odds
+		Tooltip: A charged attack gives +26% damage and +100 Mastery for 6s (CD: 12s)
+	}
+
+	HeavyheartedWinter: {
+		DisplayName: Heavyhearted Winter
+		Tooltip:
+			'''
+			Hits have a 15% chance to give Frostburn for 4s
+			+7% damage and +20 Mastery for each frozen,
+			    frostburnt or electrified enemy within 30 tiles, up to 3
+			'''
+	}
 }
 
 NPCs: {
@@ -26184,7 +27050,7 @@ Buffs: {
 
 	Fanfare: {
 		DisplayName: On Stage
-		Description: +{0}% damage. Every change of your life adds to it
+		Description: "+{0}% damage. Every change of your life adds to it"
 	}
 
 	LifelineMark: {
@@ -27812,6 +28678,37 @@ Elements: {
 			Down + attack: a blast at the cursor for 180% weapon damage within 5 tiles
 			'''
 	}
+	Grip.Sword: sword
+	Grip.Greatsword: greatsword
+	Grip.Spear: spear
+	Grip.Bow: bow
+	Grip.Tome: tome
+	Grip.Fists: gauntlets
+	Moonlit: Moonlit {0}
+	Starlit: Starlit {0}
+	Moonlight: Moonlight, while held and for 15s after: Electrocharge, Bloom, and Crystallize on Water become moonlit. They deal 40% more, the first and last strike again, and Bloom gives 1 Dew (up to 3)
+	Starlight: Starlight, while held and for 15s after: Superconduct, and Swirl on Ice become starlit. They deal 60% more, Swirl strikes again, and Superconduct leaves a field of stars
+	Style.Duelist: Duelist: +12% critical strike chance, -10% skill damage
+	Style.Flurry: Flurry: fast. +15% normal damage, -15% charged
+	Style.Crusher: Crusher: slow and heavy. Ignores 12 defense, -10% charged damage
+	Style.Charger: Charger: +20% charged damage, -10% normal
+	Style.Diver: Diver: +40% plunge damage, -15% charged
+	Style.Guardian:
+		'''
+		Guardian: +10 defense and +25% shield strength in your hand,
+		    -10% burst damage
+		'''
+	Style.Barrage: Barrage: very fast. +15% normal damage, -15% charged
+	Style.Sniper:
+		'''
+		Sniper: slow. +20% charged damage and +8% critical strike chance,
+		    -20% normal damage
+		'''
+	Style.Volley: Volley: fast. +15% normal damage, -15% charged
+	Style.Caller: Caller: +20% skill damage, -10% normal
+	Style.Finisher: Finisher: +20% burst damage, -10% normal
+	Style.Reactor: Reactor: +80 Mastery in your hand, -15% charged damage
+	Style.Mender: Mender: +25% healing from elemental weapons in your hand, -10% damage
 }
 
 Artifacts: {
@@ -28088,6 +28985,152 @@ Artifacts: {
 		Two: +15% damage while your elemental weapon is in its stance
 		Four: Using a skill or burst gives +20% critical strike chance for 6s
 	}
+	Stat.Life: +{0} max life
+	Stat.LifeShare: +{0}% max life
+	Stat.Defense: +{0} defense
+	Stat.DefenseShare: +{0}% defense
+	Stat.Damage: +{0}% damage
+	Stat.Mastery: +{0} Mastery (stronger elemental reactions)
+	Stat.Mana: +{0} max mana and faster mana regeneration
+	Stat.Crit: +{0}% critical strike chance
+	Stat.CritDamage: +{0}% critical damage
+	Stat.Healing: +{0}% healing from elemental weapons
+	Stat.Plain: +{0}% plain damage with elemental weapons
+	Stat.Fire: +{0}% Fire damage with elemental weapons
+	Stat.Water: +{0}% Water damage with elemental weapons
+	Stat.Ice: +{0}% Ice damage with elemental weapons
+	Stat.Lightning: +{0}% Lightning damage with elemental weapons
+	Stat.Wind: +{0}% Wind damage with elemental weapons
+	Stat.Stone: +{0}% Stone damage with elemental weapons
+	Stat.Grass: +{0}% Grass damage with elemental weapons
+	ArenaLaurels.Name: Arena Laurels
+	ArenaLaurels.Two: +8% damage
+	ArenaLaurels.Four: +25% normal attack damage with elemental swords, greatswords and spears
+	VagabondMinstrel.Name: Vagabond Minstrel
+	VagabondMinstrel.Two: +80 Mastery
+	VagabondMinstrel.Four: +30% charged attack damage with elemental bows and tomes
+	GentleRosary.Name: Gentle Rosary
+	GentleRosary.Two: +15% healing from elemental weapons
+	GentleRosary.Four: Using a skill or burst gives +25% more and +4 life regeneration per second for 10s
+	StormsHush.Name: Storm's Hush
+	StormsHush.Two: +6 defense and immunity to Electrified
+	StormsHush.Four: +25% damage to enemies with Lightning on them
+	AshenPilgrim.Name: Ashen Pilgrim
+	AshenPilgrim.Two: +6 defense and immunity to On Fire!
+	AshenPilgrim.Four: +25% damage to enemies with Fire on them
+	CourtlyEtiquette.Name: Courtly Etiquette
+	CourtlyEtiquette.Two: +20% burst damage
+	CourtlyEtiquette.Four: Using a burst gives +12% damage for 12s
+	EvergreenHunter.Name: Evergreen Hunter
+	EvergreenHunter.Two: +12% Wind damage
+	EvergreenHunter.Four:
+		'''
+		+60% Swirl damage
+		Swirled enemies take x1.25 damage of the swirled element for 10s
+		'''
+	TempestsIre.Name: Tempest's Ire
+	TempestsIre.Two: +12% Lightning damage
+	TempestsIre.Four:
+		'''
+		+40% Overload, Electrocharge and Superconduct damage
+		These reactions also take 1s off your skill's cooldown (CD: 0.8s)
+		'''
+	KindledCoven.Name: Kindled Coven
+	KindledCoven.Two: +12% Fire damage
+	KindledCoven.Four:
+		'''
+		+40% Overload damage, +15% Vaporize and Melt
+		Using a skill gives +6% Fire damage for 10s, up to 3 times
+		'''
+	LostInSnow.Name: Lost in Snow
+	LostInSnow.Two: +12% Ice damage
+	LostInSnow.Four: Elemental weapons get +15% critical strike chance against enemies with Ice on them, +25% if they are frozen
+	CrimsonErrantry.Name: Crimson Errantry
+	CrimsonErrantry.Two: +20% plain damage with elemental weapons
+	CrimsonErrantry.Four: A kill with an elemental weapon makes charged attacks free and deal +40% damage for 10s
+	WeatheredStrata.Name: Weathered Strata
+	WeatheredStrata.Two: +12% Stone damage
+	WeatheredStrata.Four: Picking up a crystal shard gives +25% damage of its element for 10s
+	HomewardMeteor.Name: Homeward Meteor
+	HomewardMeteor.Two: +35% shield strength
+	HomewardMeteor.Four: +30% normal and charged attack damage while you have a shield from an elemental weapon
+	AbyssalMariner.Name: Abyssal Mariner
+	AbyssalMariner.Two: +12% Water damage
+	AbyssalMariner.Four: Using a skill gives +30% normal and charged attack damage for 15s
+	ThousandfoldGarrison.Name: Thousandfold Garrison
+	ThousandfoldGarrison.Two: +10% max life
+	ThousandfoldGarrison.Four: Skill hits give +10% damage and +30% shield strength for 3s
+	WanCandle.Name: Wan Candle
+	WanCandle.Two: +20% plain damage with elemental weapons
+	WanCandle.Four:
+		'''
+		Skill hits give +6% damage for 7s, up to 2 times (CD: 0.3s)
+		At 2, the plain damage bonus is doubled
+		'''
+	ShrineCord.Name: Shrine Cord
+	ShrineCord.Two: +8% damage
+	ShrineCord.Four: Using a skill also spends 20 mana, if you have it: +40% normal, charged and plunge damage for 10s
+	PartedThreads.Name: Parted Threads
+	PartedThreads.Two: +50 max mana and faster mana regeneration
+	PartedThreads.Four: +1% burst damage for every 8 max mana, up to +60%
+	HeartwoodElegy.Name: Heartwood Elegy
+	HeartwoodElegy.Two: +12% Grass damage
+	HeartwoodElegy.Four: Skill and burst hits make enemies take x1.25 Grass damage for 8s
+	BalladOfYore.Name: Ballad of Yore
+	BalladOfYore.Two: +15% healing from elemental weapons
+	BalladOfYore.Four:
+		'''
+		Healing from elemental weapons fills a song, up to 100 life
+		Hits with elemental weapons sing it: each uses up to 20 and deals 3 damage more for each
+		'''
+	HollowedSplendor.Name: Hollowed Splendor
+	HollowedSplendor.Two: +8 defense
+	HollowedSplendor.Four: Stone hits give +4 defense and +6% Stone damage for 6s, up to 4 times (CD: 0.3s)
+	TidalNacre.Name: Tidal Nacre
+	TidalNacre.Two: +15% healing from elemental weapons
+	TidalNacre.Four: Healing from elemental weapons gathers as foam, which bursts around you after 3s for 8 damage per life healed, up to 800
+	DreamersGilt.Name: Dreamer's Gilt
+	DreamersGilt.Two: +80 Mastery
+	DreamersGilt.Four: A reaction gives +100 Mastery and +7% damage for 8s
+	CaravanOfRuins.Name: Caravan of Ruins
+	CaravanOfRuins.Two: +12% Wind damage
+	CaravanOfRuins.Four: Charged hits give +10% attack speed and +35% normal, charged and plunge damage for 15s
+	CinnabarAscent.Name: Cinnabar Ascent
+	CinnabarAscent.Two: +8% damage
+	CinnabarAscent.Four: Using a burst gives +8% damage for 16s, and +10% more each time you lose life during it, up to 4 times
+	IncenseForTheAbsent.Name: Incense for the Absent
+	IncenseForTheAbsent.Two: +8% damage
+	IncenseForTheAbsent.Four: Normal hits with elemental weapons have a 36% chance to deal +70% damage. Each one that doesn't raises the chance by 20%
+	LostEdensGarland.Name: Lost Eden's Garland
+	LostEdensGarland.Two: +80 Mastery
+	LostEdensGarland.Four: +40% Bloom, Hyperbloom and Burgeon damage, and +10% more for 10s each time one happens, up to 4 times
+	NaiadsReverie.Name: Naiad's Reverie
+	NaiadsReverie.Two: +12% Water damage
+	NaiadsReverie.Four: Hits of 1, 2 or 3 different kinds (normal, charged, plunge, skill, burst) within 8s of each other give +7%, +15% or +25% damage
+	SimurghNectar.Name: Simurgh Nectar
+	SimurghNectar.Two: +10% max life
+	SimurghNectar.Four: +10% skill and burst damage, and +8% more for 5s each time you get hit, up to 5 times
+	GrandTribunal.Name: Grand Tribunal
+	GrandTribunal.Two: +15% normal and charged attack damage
+	GrandTribunal.Four: Every time your life goes up or down by 1% or more at once: +8% critical strike chance for 5s, up to 3 times
+	GildedEnsemble.Name: Gilded Ensemble
+	GildedEnsemble.Two: +20% skill damage
+	GildedEnsemble.Four: +25% skill damage, and +25% more while no normal, charged or plunge hit of yours has landed for 2s
+	MidnightEcho.Name: Midnight Echo
+	MidnightEcho.Two: +8% damage
+	MidnightEcho.Four: Using a skill gives +20% Stone damage for 10s, +50% instead while you have a shield from an elemental weapon
+	WhimsicalRefrain.Name: Whimsical Refrain
+	WhimsicalRefrain.Two: +8% damage
+	WhimsicalRefrain.Four: Every time your Bond changes: +12% damage for 6s, up to 3 times
+	UnspokenSmoulder.Name: Unspoken Smoulder
+	UnspokenSmoulder.Two: +8% damage
+	UnspokenSmoulder.Four: +35% damage to Burning enemies with elemental weapons
+	HerosChronicle.Name: Hero's Chronicle
+	HerosChronicle.Two: +50 max mana and faster mana regeneration
+	HerosChronicle.Four: A reaction gives +22% damage for 12s, to the element that was on the enemy and to the one of the weapon you hold
+	ObsidianVow.Name: Obsidian Vow
+	ObsidianVow.Two: +15% damage while your elemental weapon is in its stance
+	ObsidianVow.Four: Using a skill or burst gives +20% critical strike chance for 6s
 }
 
 EchoWell: {

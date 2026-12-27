@@ -47,6 +47,8 @@ namespace NotOriginal.Common.Elements
 		/// <summary>For weapons whose charged attacks are quicker at times.</summary>
 		protected virtual float ChargedPace(Player p, ArmState s) => ChargedTime;
 		protected virtual bool CanPlunge => Melee;
+		/// <summary>Turns some of your reactions into their moonlit or starlit versions.</summary>
+		public virtual Light Light => Light.None;
 
 		public bool Melee => Grip <= Grip.Spear || Grip == Grip.Fists;
 		public bool Heavy => Grip == Grip.Greatsword;
@@ -282,6 +284,32 @@ namespace NotOriginal.Common.Elements
 			if (cooldown > 1) cooldown = Math.Max(1, cooldown - (int)(seconds * 60f));
 		}
 
+		/// <summary>One tick of floating: Up, Down and Jump steer.</summary>
+		protected static void Hover(Player p, float speed = 6f) {
+			p.gravity = 0f;
+			p.noFallDmg = true;
+			p.fallStart = (int)(p.position.Y / 16f);
+			float want = p.controlUp || p.controlJump ? -speed : p.controlDown ? speed : 0f;
+			p.velocity.Y = MathHelper.Lerp(p.velocity.Y, want, 0.18f);
+			p.moveSpeed += 0.3f;
+			p.runAcceleration *= 1.6f;
+		}
+
+		/// <summary>Coming down from it without a hard landing.</summary>
+		protected static void Alight(Player p) {
+			p.fallStart = (int)(p.position.Y / 16f);
+			p.AddBuff(BuffID.Featherfall, 90);
+		}
+
+		/// <summary>One of the four elements found on enemies nearby, or another one if there is none.</summary>
+		protected static Element Found(Vector2 at, float tiles, Element otherwise) {
+			foreach (NPC n in Near(at, tiles)) {
+				Element e = ElementNPC.Of(n).aura;
+				if (e is Element.Fire or Element.Water or Element.Ice or Element.Lightning) return e;
+			}
+			return otherwise;
+		}
+
 		/// <summary>Drags ordinary enemies toward a point.</summary>
 		public static void Pull(Vector2 to, float tiles, float speed) {
 			foreach (NPC n in Near(to, tiles)) {
@@ -338,6 +366,7 @@ namespace NotOriginal.Common.Elements
 			var keys = ElementPlayer.BurstKey?.GetAssignedKeys();
 			string key = keys is { Count: > 0 } ? keys[0] : Language.GetTextValue("Mods.NotOriginal.Elements.Unbound");
 			foreach (TooltipLine line in tooltips) if (line.Mod == "Terraria" && line.Name.StartsWith("Tooltip")) line.Text = line.Text.Replace("<burst>", key);
+			if (Light != Light.None) tooltips.Insert(1, new TooltipLine(Mod, "Light", TextWrap.Wrap(Language.GetTextValue("Mods.NotOriginal.Elements." + Light + "light"))) { OverrideColor = Light == Light.Moon ? new Color(190, 200, 255) : new Color(170, 240, 255) });
 			AddStars(tooltips);
 			string grip = Language.GetTextValue("Mods.NotOriginal.Elements.Grip." + Grip);
 			string kind = Element == Element.None ? grip : Language.GetTextValue("Mods.NotOriginal.Elements.Arm", ElementInfo.Name(Element), grip);

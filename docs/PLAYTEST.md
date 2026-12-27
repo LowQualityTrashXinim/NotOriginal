@@ -1,4 +1,4 @@
-# Playtest guide (v0.28.0, single player)
+# Playtest guide (v0.29.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -7,13 +7,27 @@ Everything is built and compiles. Little of what came after v0.9 has a confirmed
 
 ## Newest first
 
+### v0.29: 26 five-stars, 33 four-stars, moonlight and starlight
+You need particular weapons for this, so a cheat mod saves a lot of gems.
+- [ ] Collection: all 240 fit in the panel (it is taller now). **Check:** high UI scale and a small window.
+- [ ] Moonlight: with a moon weapon, Lightning on a wet enemy, Water + Grass, and Stone on a wet enemy say "Moonlit". Bloom gives Dew.
+- [ ] Starlight: with a star weapon, Ice + Lightning leaves a field of stars, and Wind on an iced enemy hits twice. Both say "Starlit".
+- [ ] The light lasts 15s after you switch, so an older weapon can set off the reaction.
+- [ ] Flying (Highrider's Bow, Drowsy Pillow Book, Great Winding Key): steering feels controllable, landing never hurts, gravity is back when you switch in the air.
+- [ ] Weapons with a second right-click do what the tooltip says: Lampkeeper's Halberd, White Steed Saber, Northwind Twinblade, Engraver's Lance, Banquet Blade, Swan-Ice Foil, Naturalist's Field Bow, Gradient Theorem, Palace Anchor.
+- [ ] Naturalist's Field Bow: the stone puppy keeps up, gets over blocks, and the third treat lands it on an enemy.
+- [ ] Great Winding Key: the gunner aims at the cursor and the heat bar under you matches how fast it fires.
+- [ ] Bullrush Gauntlets: plunges chain from the headbutt. **Check:** Passion with C1 and C4 may hit too hard.
+- [ ] Noonfall Greatsword at 100 Spirit, and Engraver's Lance at 100 Will: big, but not a boss kill. **Check:** these are the ones I'd watch most.
+- [ ] 4-stars that ask for something: Stout Femur (running), Homecoming Fang (away 5s), Skeleton Key (two debuffs), Golden Cadenza (changes every 10s).
+
 ### v0.28: the Echo Well, 3 and 4 star weapons
 - [ ] Every boss drops 1 to 3 Primal Gems. **Check:** the Twins, Tick & Tock and the Eater of Worlds give one drop per fight, not one per part.
 - [ ] Before 5 bosses the Echo Well shows how many are beaten. At the fifth there is a message in chat, once.
 - [ ] Right-click on a gem and K both open and close it. The gem isn't used up by opening.
 - [ ] Pull 1 and Pull 10: the right number of gems is spent, cards turn over one by one, a click shows them all, and the weapons land in your inventory (or at your feet if it's full).
 - [ ] The two counters go down and reset properly, and are still right after saving and loading.
-- [ ] Collection: all 181 fit in the panel, pulled ones light up, hovering shows the tooltip. **Check:** small windows and high UI scale.
+- [ ] Collection: pulled ones light up, hovering shows the tooltip.
 - [ ] Ctrl + right-click breaks a spare. Favorited ones, and your only copy of a 5-star, can't be broken.
 - [ ] The first lines of every elemental weapon show its stars, type and style.
 - [ ] Equal power: two weapons of different speed kill an early Hardmode enemy in about the same time. **Check:** Barrage bows (use time 10) against high defense.
