@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Ice;
 		public override Grip Grip => Grip.Spear;
-		protected override int Damage => 46;
+		public override ArmStyle Style => ArmStyle.Caller;
 		protected override int Speed => 21;
-		protected override int Rarity => ItemRarityID.LightPurple;
 		protected override float SkillCooldown => 10f;
 		protected override float BurstCooldown => 20f;
 		protected override int ChargedMana => 10;
@@ -70,9 +68,5 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		public override (int, int) Gauge(Player p, ArmState s) => (E(p).quills, 7);
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.FrostCore).AddIngredient(ItemID.SoulofLight, 8).AddIngredient(ItemID.Feather, 12).AddTile(TileID.MythrilAnvil).Register();
-		}
 	}
 }

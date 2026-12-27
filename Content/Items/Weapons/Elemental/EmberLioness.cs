@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Fire;
 		public override Grip Grip => Grip.Greatsword;
-		protected override int Damage => 42;
+		public override ArmStyle Style => ArmStyle.Guardian;
 		protected override int Speed => 32;
-		protected override int Rarity => ItemRarityID.Orange;
 		protected override float SkillCooldown => 14f;
 		protected override float BurstCooldown => 18f;
 		public override int Combo => 4;
@@ -87,10 +85,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 				s.count[6]++;
 				s.stance += 30;
 			}
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.HellstoneBar, 12).AddIngredient<MirageSilk>(8).AddIngredient(ItemID.AntlionMandible, 6).AddTile(TileID.Anvils).Register();
 		}
 	}
 }

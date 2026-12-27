@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Stone;
 		public override Grip Grip => Grip.Greatsword;
-		protected override int Damage => 125;
+		public override ArmStyle Style => ArmStyle.Crusher;
 		protected override int Speed => 32;
-		protected override int Rarity => ItemRarityID.Yellow;
 		protected override float SkillCooldown => 9f;
 		protected override float BurstCooldown => 15f;
 		public override int Combo => 4;
@@ -81,9 +79,5 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		public override (int, int) Gauge(Player p, ArmState s) => (s.stacks, 6);
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<PharaohsGilt>(8).AddIngredient(ItemID.LunarTabletFragment, 8).AddIngredient(ItemID.IllegalGunParts).AddIngredient(ItemID.Umbrella).AddTile(TileID.MythrilAnvil).Register();
-		}
 	}
 }

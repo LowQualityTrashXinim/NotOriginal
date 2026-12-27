@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Ice;
 		public override Grip Grip => Grip.Bow;
-		protected override int Damage => 300;
-		protected override int Speed => 20;
-		protected override int Rarity => ItemRarityID.Purple;
+		public override ArmStyle Style => ArmStyle.Sniper;
+		protected override int Speed => 28;
 		protected override float SkillCooldown => 10f;
 		protected override float BurstCooldown => 18f;
 		public override int Combo => 6;
@@ -64,10 +62,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			if (shot.kind != Attack.Charged || !C(p, 1)) return;
 			Weaken(target, Element, 360);
 			Mana(p, 6);
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<Godspark>(8).AddIngredient(ItemID.FrostCore, 3).AddIngredient<RimeShard>(10).AddTile(TileID.LunarCraftingStation).Register();
 		}
 	}
 }

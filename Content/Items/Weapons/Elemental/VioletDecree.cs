@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Lightning;
 		public override Grip Grip => Grip.Sword;
-		protected override int Damage => 28;
-		protected override int Speed => 16;
-		protected override int Rarity => ItemRarityID.Orange;
+		public override ArmStyle Style => ArmStyle.Duelist;
+		protected override int Speed => 17;
 		protected override float SkillCooldown => 8f;
 		protected override float BurstCooldown => 14f;
 
@@ -93,10 +91,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 
 		public override void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) {
 			if (C(p, 2) && ElementNPC.Of(target).Has(Element) && Main.rand.NextFloat() < 0.3f) Mana(p, 6);
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<CursedMarrow>(10).AddIngredient(ItemID.Amethyst, 10).AddIngredient(ItemID.Wire, 20).AddTile(TileID.Anvils).Register();
 		}
 	}
 }

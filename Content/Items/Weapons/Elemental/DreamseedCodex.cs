@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Grass;
 		public override Grip Grip => Grip.Tome;
-		protected override int Damage => 63;
+		public override ArmStyle Style => ArmStyle.Reactor;
 		protected override int Speed => 22;
-		protected override int Rarity => ItemRarityID.Yellow;
 		protected override float SkillCooldown => 6f;
 		protected override float BurstCooldown => 15f;
 		public override int Combo => 4;
@@ -61,10 +59,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			s.time = 18;
 			s.count[6]--;
 			Arms.Blast(p, target.Center, 3f, shot, 2f + 0.004f * E(p).mastery, Element, Attack.Skill, 1f);
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.ChlorophyteBar, 12).AddIngredient(ItemID.JungleSpores, 15).AddIngredient(ItemID.SpellTome).AddTile(TileID.Bookcases).Register();
 		}
 	}
 }

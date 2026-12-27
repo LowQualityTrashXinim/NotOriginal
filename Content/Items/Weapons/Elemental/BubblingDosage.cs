@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Water;
 		public override Grip Grip => Grip.Bow;
-		protected override int Damage => 27;
-		protected override int Speed => 19;
-		protected override int Rarity => ItemRarityID.Orange;
+		public override ArmStyle Style => ArmStyle.Mender;
+		protected override int Speed => 20;
 		protected override float SkillCooldown => 14f;
 		protected override float BurstCooldown => 16f;
 		public override int Combo => 3;
@@ -55,10 +53,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 
 		public override void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) {
 			if (C(p, 2) && shot.kind is Attack.Skill or Attack.Burst) Weaken(target, Element.Water, 480);
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Bone, 40).AddIngredient(ItemID.Sapphire, 8).AddIngredient(ItemID.Gel, 30).AddTile(TileID.Anvils).Register();
 		}
 	}
 }

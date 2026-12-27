@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Wind;
 		public override Grip Grip => Grip.Tome;
-		protected override int Damage => 60;
-		protected override int Speed => 16;
-		protected override int Rarity => ItemRarityID.Yellow;
+		public override ArmStyle Style => ArmStyle.Volley;
+		protected override int Speed => 14;
 		protected override float SkillCooldown => 6f;
 		protected override float BurstCooldown => 14f;
 		public override int Combo => 3;
@@ -97,10 +95,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			if (s.stance <= 0 || !Took(s, Element.Lightning) || s.time > 0) return;
 			s.time = 12;
 			Mana(p, 5);
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.SoulofFlight, 20).AddIngredient(ItemID.ChlorophyteBar, 8).AddIngredient(ItemID.GiantHarpyFeather).AddTile(TileID.Bookcases).Register();
 		}
 	}
 }

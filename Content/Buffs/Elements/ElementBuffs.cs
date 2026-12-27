@@ -36,7 +36,7 @@ namespace NotOriginal.Content.Buffs.Elements
 	public class ArmStance : ElementCounter
 	{
 		public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare) {
-			if (Main.LocalPlayer.GetModPlayer<ElementPlayer>().Held is ElementalArm arm) tip = Language.GetTextValue($"Mods.NotOriginal.Items.{arm.Name}.Stance");
+			if (Main.LocalPlayer.GetModPlayer<ElementPlayer>().Held is ElementalArm arm) tip = Language.GetTextValue(arm is StarArm ? "Mods.NotOriginal.Elements.PassiveOn" : $"Mods.NotOriginal.Items.{arm.Name}.Stance");
 		}
 	}
 

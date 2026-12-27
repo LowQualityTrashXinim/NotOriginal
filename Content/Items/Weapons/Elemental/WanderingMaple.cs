@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Wind;
 		public override Grip Grip => Grip.Sword;
-		protected override int Damage => 62;
-		protected override int Speed => 18;
-		protected override int Rarity => ItemRarityID.Pink;
+		public override ArmStyle Style => ArmStyle.Diver;
+		protected override int Speed => 19;
 		protected override float SkillCooldown => 7f;
 		protected override float BurstCooldown => 16f;
 
@@ -72,10 +70,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 
 		public override void ModifyArmHit(Player p, NPC target, ElementShot shot, ref NPC.HitModifiers m) {
 			if (S(p).clock[6] > 0 && shot.kind is Attack.Normal or Attack.Charged or Attack.Plunge) m.SourceDamage += 0.0015f * E(p).mastery;
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.HallowedBar, 12).AddIngredient(ItemID.SoulofFlight, 12).AddIngredient<RimeShard>(6).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 }

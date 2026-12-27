@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Ice;
 		public override Grip Grip => Grip.Sword;
-		protected override int Damage => 185;
+		public override ArmStyle Style => ArmStyle.Finisher;
 		protected override int Speed => 16;
-		protected override int Rarity => ItemRarityID.Red;
 		protected override float SkillCooldown => 10f;
 		protected override float BurstCooldown => 20f;
 
@@ -69,10 +67,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		public override void OnArmHit(Player p, NPC target, ElementShot shot, NPC.HitInfo hit, int damage) {
 			if (shot.kind == Attack.Burst) ElementNPC.Of(target).brittle = Math.Max(ElementNPC.Of(target).brittle, C(p, 4) ? 360 : 120);
 			if (C(p, 1) && shot.element == Element && shot.kind is Attack.Normal or Attack.Charged && C(p, 1) && Main.rand.NextBool()) Cut(ref S(p).skill, 0.3f);
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.LunarBar, 12).AddIngredient<MirrorEssence>(10).AddIngredient<RimeShard>(8).AddTile(TileID.LunarCraftingStation).Register();
 		}
 	}
 }

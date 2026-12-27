@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Water;
 		public override Grip Grip => Grip.Tome;
-		protected override int Damage => 21;
-		protected override int Speed => 26;
-		protected override int Rarity => ItemRarityID.Orange;
+		public override ArmStyle Style => ArmStyle.Mender;
+		protected override int Speed => 24;
 		protected override float SkillCooldown => 14f;
 		protected override float BurstCooldown => 20f;
 		public override int Combo => 3;
@@ -64,10 +62,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			s.time = 30;
 			E(p).Heal((1f + p.statLifeMax2 * 0.006f) * (C(p, 2) && p.statLife < p.statLifeMax2 / 2 ? 2f : 1f));
 			if (C(p, 4)) Mana(p, 6);
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.Coral, 12).AddIngredient(ItemID.SharkFin, 3).AddIngredient(ItemID.GlowingMushroom, 25).AddIngredient(ItemID.Book).AddTile(TileID.Bookcases).Register();
 		}
 	}
 }

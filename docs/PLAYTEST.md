@@ -1,4 +1,4 @@
-# Playtest guide (v0.27.0, single player)
+# Playtest guide (v0.28.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -7,8 +7,22 @@ Everything is built and compiles. Little of what came after v0.9 has a confirmed
 
 ## Newest first
 
+### v0.28: the Echo Well, 3 and 4 star weapons
+- [ ] Every boss drops 1 to 3 Primal Gems. **Check:** the Twins, Tick & Tock and the Eater of Worlds give one drop per fight, not one per part.
+- [ ] Before 5 bosses the Echo Well shows how many are beaten. At the fifth there is a message in chat, once.
+- [ ] Right-click on a gem and K both open and close it. The gem isn't used up by opening.
+- [ ] Pull 1 and Pull 10: the right number of gems is spent, cards turn over one by one, a click shows them all, and the weapons land in your inventory (or at your feet if it's full).
+- [ ] The two counters go down and reset properly, and are still right after saving and loading.
+- [ ] Collection: all 181 fit in the panel, pulled ones light up, hovering shows the tooltip. **Check:** small windows and high UI scale.
+- [ ] Ctrl + right-click breaks a spare. Favorited ones, and your only copy of a 5-star, can't be broken.
+- [ ] The first lines of every elemental weapon show its stars, type and style.
+- [ ] Equal power: two weapons of different speed kill an early Hardmode enemy in about the same time. **Check:** Barrage bows (use time 10) against high defense.
+- [ ] Kits at equal damage: which 5-stars feel clearly too strong or too weak now? Their kits were tuned for different stages, so this is the balance I'm least sure of.
+- [ ] 4-star passives show on the gauge or as the Stance buff. **Check:** Backstreet Flash, Dockhand's Gaff, The Troubadour's Debut (on taking it out), Catch of the Day.
+- [ ] Weak spots (the top third of an enemy) feel fair on small and flying enemies.
+
 ### v0.27: Grass, 29 more elemental weapons, constellations
-Grass starts with Thicket Warden (Jungle materials). Water, Lightning and Fire weapons from v0.26 react with it.
+Needs 5-stars of different elements, so use a cheat mod or a lucky well.
 - [ ] Constellations: the row of six items shows in the tooltip, Left Shift lists the effects, active ones are gold. Carrying, wearing and an open Void Bag all count. **Check:** the tooltip still fits the screen with Shift held.
 - [ ] The gauge under you is readable and matches what the weapon does. **Check:** Rosethorn Parasol (charges and Shells), Thunder's Repose, Crimson Debt.
 - [ ] Seeds drop from Water + Grass, never more than 5. A Lightning hit near one sends a dart, a Fire hit sets it off.
@@ -21,11 +35,10 @@ Grass starts with Thicket Warden (Jungle materials). Water, Lightning and Fire w
 - [ ] Cold Iron Knuckles, Encore of Tears and Sovereign Tidecall cost life but never kill you.
 - [ ] Rosethorn Parasol fires Shells only after picking up crystal shards (any of the four elements + Stone).
 - [ ] Scent Lamp, seeds, dolls, masks and shrines keep working after switching weapons. **Check:** frame rate with several out at once.
-- [ ] Crimson Debt at stage 11, and Thunder's Repose with 60 Resolve: big, but not a boss kill in one burst. The balance I'm least sure of.
 - [ ] New artifact sets: Tidal Nacre's burst, Ballad of Yore's extra damage, and Grand Tribunal counting life going up and down.
 
 ### v0.26: elemental weapons and artifacts
-Reactions can be tested early with Mendfrost (Ice) and Popcracker Primer (Fire). Set the Elemental Burst key in the controls menu if C is taken.
+Set the Elemental Burst key in the controls menu if C is taken.
 - [ ] Melee swings look right in both directions: the hand holds the grip, the slash follows the blade, small enemies aren't skipped. **Check:** greatswords and spears.
 - [ ] Down + attack: charged attack on the ground, plunge in the air. It lands once, without fall damage. **Check:** on platforms, where Down also drops you through.
 - [ ] Skill and burst cooldowns show as debuffs for the weapon in hand, and keep running while another is out.
@@ -34,7 +47,6 @@ Reactions can be tested early with Mendfrost (Ice) and Popcracker Primer (Fire).
 - [ ] Frozen enemies stop, bosses only slow down. Shards fly to you and the shield takes hits.
 - [ ] Violet Decree never blinks you into a wall. Two-Faced Tide turns back into a bow with its normal look.
 - [ ] Nightbane Vigil's mask and The Last Usher's skill cost life but never kill you.
-- [ ] Winter's Grudge, Bedrock Contract and Frostlotus: big hits feel earned, not a boss kill in one burst. This is the balance I'm least sure of.
 - [ ] Artifacts: stats are rolled on pickup and stay after saving. Shift + right-click levels, Ctrl + right-click breaks (not favorited ones), plain right-click still equips. Two of the same piece can't be worn.
 - [ ] Shimmer gives the next piece of the set with new stats.
 - [ ] Set bonuses turn green in the tooltip at 2 and 4 pieces.

@@ -5,8 +5,8 @@ using NotOriginal.Content.Items.Weapons.Elemental;
 namespace NotOriginal.Common.Elements
 {
 	/// <summary>
-	/// The six partners of every elemental weapon, C1 to C6. A constellation is on while its partner is in your inventory, worn,
-	/// or in an open Void Bag. Partners start near the weapon's own stage and get later toward C6. Edit this list directly.
+	/// The six partners of every 5 star elemental weapon, C1 to C6. A constellation is on while its partner is in your inventory, worn,
+	/// or in an open Void Bag. C1 is easy to get, and they come later toward C6. Edit this list directly.
 	/// </summary>
 	public class ConstellationLinks : ModSystem
 	{

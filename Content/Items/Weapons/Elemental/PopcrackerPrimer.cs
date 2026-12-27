@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Fire;
 		public override Grip Grip => Grip.Tome;
-		protected override int Damage => 20;
-		protected override int Speed => 28;
-		protected override int Rarity => ItemRarityID.Orange;
+		public override ArmStyle Style => ArmStyle.Charger;
+		protected override int Speed => 27;
 		protected override float SkillCooldown => 12f;
 		protected override float BurstCooldown => 16f;
 		public override int Combo => 3;
@@ -64,9 +62,5 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		public override (int, int) Gauge(Player p, ArmState s) => (s.stacks, 1);
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<WatchersIris>(8).AddIngredient(ItemID.Grenade, 30).AddIngredient(ItemID.Fireblossom, 4).AddIngredient(ItemID.Book).AddTile(TileID.Bookcases).Register();
-		}
 	}
 }

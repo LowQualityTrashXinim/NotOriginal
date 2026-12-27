@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Fire;
 		public override Grip Grip => Grip.Bow;
-		protected override int Damage => 54;
-		protected override int Speed => 20;
-		protected override int Rarity => ItemRarityID.Pink;
+		public override ArmStyle Style => ArmStyle.Sniper;
+		protected override int Speed => 26;
 		protected override float SkillCooldown => 14f;
 		protected override float BurstCooldown => 15f;
 		public override int Combo => 4;
@@ -65,9 +63,5 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		public override (int, int) Gauge(Player p, ArmState s) => (s.stacks, 5);
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<EmberBronze>(10).AddIngredient(ItemID.SoulofFright, 8).AddIngredient(ItemID.Silk, 10).AddTile(TileID.MythrilAnvil).Register();
-		}
 	}
 }

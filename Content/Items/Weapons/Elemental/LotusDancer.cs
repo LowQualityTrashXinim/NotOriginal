@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Water;
 		public override Grip Grip => Grip.Sword;
-		protected override int Damage => 47;
+		public override ArmStyle Style => ArmStyle.Reactor;
 		protected override int Speed => 18;
-		protected override int Rarity => ItemRarityID.LightPurple;
 		protected override float SkillCooldown => 14f;
 		protected override float BurstCooldown => 18f;
 		public override int Combo => 3;
@@ -88,9 +86,5 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		public override (int, int) Gauge(Player p, ArmState s) => (s.stacks, s.stance > 0 ? 3 : 0);
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<SirenScale>(10).AddIngredient(ItemID.SoulofLight, 8).AddIngredient(ItemID.Waterleaf, 6).AddTile(TileID.MythrilAnvil).Register();
-		}
 	}
 }

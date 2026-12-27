@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.27.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.28.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
@@ -21,7 +21,7 @@ Everything in this world is a copy of something older. The True God made this la
 | Content | Count |
 |---|---|
 | Bosses | 21 (Tick & Tock count as one) |
-| Weapons | 292, 73 per class, plus 8 Relic weapons (2 per class) and 46 elemental weapons |
+| Weapons | 292, 73 per class, plus 8 Relic weapons (2 per class) and 181 elemental weapons (46 five-star, 111 four-star, 24 three-star) |
 | Armor sets | 12 |
 | Accessories | 675: 139 standalone, 200 for the three playstyles, 200 in upgrade lines, 50 ore and gem, 37 template combos, 18 build line, 17 glyphs and splitters, 9 alchemy, 5 Aegis |
 | Spell cards | 295, plus 140 accessories that only change spell cards |
@@ -68,12 +68,13 @@ Seven of them are needed for a full run (Rootwarden, Burrowmother, Lanternkeeper
 
 | System | How you use it | Where it comes from |
 |---|---|---|
-| **Resonance** | Carry or equip a weapon's partner item. Every one of the 292 weapons and 46 elemental weapons has 2 links | The partners themselves: trophies, materials, sister weapons |
+| **Resonance** | Carry or equip a weapon's partner item. Every one of the 292 weapons and 46 five-star elemental weapons has 2 links | The partners themselves: trophies, materials, sister weapons |
 | **Attunements** | Use once to unlock a perk for all of this mod's weapons, again to switch it | Cores of the three progression lines |
 | **Empowerments** | Favorite them in the inventory; each takes 1 to 3 power (12 at most, and at most 1 + different bosses beaten) | Empowerment Orbs from every boss, rarely elites and minibosses |
 | **Runes** | Etch up to 3 different ones into a weapon by right-clicking; they work while it's held | Crafted only, at the Rune Etcher |
-| **Elemental weapons** | A combo, charged attack, skill and burst each. Seven elements react on enemies; switch weapons to mix them | Crafted, one at a time from stage 1 to 11 |
-| **Constellations** | Six partner items for every elemental weapon, each switching on one effect. See `CONSTELLATIONS.md` | Carrying or wearing the partner |
+| **Elemental weapons** | 5-stars have a combo, charged attack, skill and burst, and seven elements that react on enemies; 3 and 4 stars have one passive. All are as strong as an early Hardmode weapon | Only from the Echo Well |
+| **Echo Well** | Spends Primal Gems on random elemental weapons, 1 gem per pull. Open after 5 different bosses | Primal Gems, 1 to 3 from every boss |
+| **Constellations** | Six partner items for every 5-star elemental weapon, each switching on one effect. See `CONSTELLATIONS.md` | Carrying or wearing the partner |
 | **Artifacts** | Accessories with random stats and set bonuses, leveled with Gilded Dust | Artifact Caches from every boss, or crafted |
 | **Relic weapons** | Install up to 40 boss trophies into each | Eight shrines in the caverns |
 | **Spell cards** | Reusable, no mana, one shared cooldown | Packets (every boss, 1% from enemies), 30% of world chests, the Copyist |
@@ -1797,3 +1798,224 @@ A harder world option, picked at world creation next to Roguelike Run (`Common/E
 | Obsidian Vow | Lunatic Cultist | +15% damage while your elemental weapon is in its stance | Using a skill or burst gives +20% critical strike chance for 6s | Obsidian Codex |
 
 - **Code:** `Common/Elements/Constellations.cs` and `ConstellationLinks.cs`, `ArmGauge.cs`, `Content/Projectiles/Elements/SeedCore.cs`, sprites `tools/sprites/gen24_elements2.py` (run after gen23).
+
+## v0.28.0: the Echo Well
+
+Elemental weapons no longer follow progression. All of them are as strong as an early Hardmode weapon, they differ in how they play, and they only come from the Echo Well. This replaces what v0.26 and v0.27 say about their stages, damage and recipes. 24 three-star and 111 four-star weapons join the 46, which are now the five-stars: 181 in all.
+
+- **Primal Gems:** every boss drops 1 to 3, once per fight (pairs count as one). They can't be bought, sold or crafted.
+- **Opening it:** right-click a gem, or press K. It works once 5 different bosses are beaten in the world, vanilla or from this mod.
+- **Pulling:** 1 gem per pull, 1 or up to 10 at a time. 1% for a 5-star, 9% for a 4-star, 90% for a 3-star. A 4-star or better comes at least every 10 pulls, a 5-star at least every 80. No featured weapons and no 50/50: every weapon of a tier is equally likely. The counts belong to the character.
+- **In numbers:** a 5-star takes 55 pulls on average, so about 28 boss fights at 2 gems each. Expect one or two in a normal playthrough, more with farming.
+- **Collection:** the second tab shows all 181 and which ones this character has pulled.
+- **Spares:** Ctrl + right-click breaks one into Gilded Dust for artifacts (3, 10 or 40). Favorited weapons are safe, and a 5-star only breaks if you carry a second copy.
+- **Power:** damage = 12 + 31 x use time / 18, for every weapon. The 12 is what an enemy with 24 defense takes off a hit, so fast and slow weapons deal the same per second against early Hardmode enemies. Stars add effects, not damage. Nothing raises it later except artifacts, constellations, reactions and your other gear.
+- **3 and 4 stars:** a combo, a charged attack, a plunge (melee) and one passive. No element, skill, burst or constellations. The passives come from the 3 and 4 star weapons of Genshin Impact up to version 5.0, rewritten for this game; names and art are this mod's own. Where the original asks for a skill, burst or team, these ask for a charged attack, a debuff or the weapons in your hotbar.
+- **Resonance:** the 5-stars' Duet partners are ordinary weapons now, because another pull can't be planned for. The 3 and 4 stars have no links.
+- **Roguelike Run:** elemental weapons are out of the chests; bosses there drop gems too.
+
+| Style | Better | Worse |
+|---|---|---|
+| Duelist | +12% critical strike chance | -10% skill damage |
+| Flurry, Barrage, Volley | fast; +15% normal damage | -15% charged damage |
+| Crusher | slow; ignores 12 defense | -10% charged damage |
+| Charger | +20% charged damage | -10% normal damage |
+| Diver | +40% plunge damage | -15% charged damage |
+| Guardian | +10 defense, +25% shield strength | -10% burst damage |
+| Sniper | slow; +20% charged damage, +8% critical strike chance | -20% normal damage |
+| Caller | +20% skill damage | -10% normal damage |
+| Finisher | +20% burst damage | -10% normal damage |
+| Reactor | +80 Mastery | -15% charged damage |
+| Mender | +25% healing from elemental weapons | -10% damage |
+
+| 5-star | Type | Style | Damage/use time |
+|---|---|---|---|
+| Mendfrost | Ice sword | Mender | 43/18 |
+| Popcracker Primer | Fire tome | Charger | 58/27 |
+| Westwind Oath | Wind sword | Mender | 46/20 |
+| Violet Decree | Lightning sword | Duelist | 41/17 |
+| Dawnwing | Fire greatsword | Crusher | 67/32 |
+| Chalkbloom | Stone sword | Caller | 46/20 |
+| Hymn of Breezes | Wind bow | Caller | 41/17 |
+| Tidereader's Almanac | Water tome | Finisher | 50/22 |
+| Midsummer Flare | Fire bow | Barrage | 31/11 |
+| Wandering Maple | Wind sword | Diver | 45/19 |
+| Two-Faced Tide | Water bow | Duelist | 41/17 |
+| Bedrock Contract | Stone spear | Guardian | 50/22 |
+| Winter's Grudge | Ice greatsword | Finisher | 67/32 |
+| Nightbane Vigil | Wind spear | Diver | 43/18 |
+| First Snow | Ice sword | Finisher | 40/16 |
+| The Last Usher | Fire spear | Charger | 46/20 |
+| Frostlotus | Ice bow | Sniper | 60/28 |
+| Scraphunter's Bow | Ice bow | Barrage | 33/12 |
+| Moonjelly Grimoire | Water tome | Mender | 53/24 |
+| Thicket Warden | Grass bow | Sniper | 57/26 |
+| White Viper Pharmacopeia | Grass tome | Mender | 53/24 |
+| Bubbling Dosage | Water bow | Mender | 46/20 |
+| Ember Lioness | Fire greatsword | Guardian | 67/32 |
+| Oni's Cudgel | Stone greatsword | Charger | 67/32 |
+| Severed Crane | Ice spear | Caller | 48/21 |
+| Foxfire Folio | Lightning tome | Caller | 53/24 |
+| Lotus Dancer | Water sword | Reactor | 43/18 |
+| Cold Iron Knuckles | Ice gauntlets | Flurry | 33/12 |
+| Jackal's Verdict | Lightning spear | Finisher | 43/18 |
+| Sleight of Flame | Fire bow | Sniper | 57/26 |
+| Raincourt Blade | Water sword | Flurry | 36/14 |
+| Dreamseed Codex | Grass tome | Reactor | 50/22 |
+| Drifter's Halo | Wind tome | Volley | 36/14 |
+| Mirrored Syllogism | Grass sword | Reactor | 41/17 |
+| Vinehook Cleaver | Grass greatsword | Caller | 64/30 |
+| Loaded Dice | Water bow | Finisher | 43/18 |
+| Rosethorn Parasol | Stone greatsword | Crusher | 67/32 |
+| Cloudcrane Fan | Wind tome | Diver | 50/22 |
+| Perfumer's Lamp | Grass spear | Caller | 46/20 |
+| Sharkwake Almanac | Water tome | Crusher | 57/26 |
+| Silken Shears | Stone sword | Caller | 40/16 |
+| Nightwatch Rapier | Lightning sword | Flurry | 36/14 |
+| Thunder's Repose | Lightning spear | Finisher | 45/19 |
+| Encore of Tears | Water sword | Caller | 40/16 |
+| Sovereign Tidecall | Water tome | Charger | 57/26 |
+| Crimson Debt | Fire spear | Duelist | 41/17 |
+
+| 4-star | Type | Style | Damage/use time | Passive | Based on |
+|---|---|---|---|---|---|
+| Cragborn Longsword | sword | Flurry | 34/13 | Killing an enemy, or 20 hits on a boss, gives +10% damage for 30s, up to 3 times | Blackcliff Longsword |
+| Cragborn Slasher | greatsword | Crusher | 71/34 | Killing an enemy, or 20 hits on a boss, gives +10% damage for 30s, up to 3 times | Blackcliff Slasher |
+| Cragborn Pole | spear | Charger | 50/22 | Killing an enemy, or 20 hits on a boss, gives +10% damage for 30s, up to 3 times | Blackcliff Pole |
+| Cragborn Warbow | bow | Barrage | 29/10 | Killing an enemy, or 20 hits on a boss, gives +10% damage for 30s, up to 3 times | Blackcliff Warbow |
+| Cragborn Agate | tome | Volley | 36/14 | Killing an enemy, or 20 hits on a boss, gives +10% damage for 30s, up to 3 times | Blackcliff Agate |
+| Zephyr Guard Sword | sword | Duelist | 43/18 | Critical hits have a 60% chance to give back 20 mana and take 1.5s off the skills and bursts of all your elemental weapons (CD: 8s) | Favonius Sword |
+| Zephyr Guard Greatsword | greatsword | Duelist | 60/28 | Critical hits have a 60% chance to give back 20 mana and take 1.5s off the skills and bursts of all your elemental weapons (CD: 8s) | Favonius Greatsword |
+| Zephyr Guard Lance | spear | Duelist | 46/20 | Critical hits have a 60% chance to give back 20 mana and take 1.5s off the skills and bursts of all your elemental weapons (CD: 8s) | Favonius Lance |
+| Zephyr Guard Warbow | bow | Duelist | 43/18 | Critical hits have a 60% chance to give back 20 mana and take 1.5s off the skills and bursts of all your elemental weapons (CD: 8s) | Favonius Warbow |
+| Zephyr Guard Codex | tome | Duelist | 46/20 | Critical hits have a 60% chance to give back 20 mana and take 1.5s off the skills and bursts of all your elemental weapons (CD: 8s) | Favonius Codex |
+| Crownguard Sword | sword | Duelist | 43/18 | Every hit that isn't critical gives +8% critical strike chance, up to 5 times. A critical hit uses them up | Royal Longsword |
+| Crownguard Greatsword | greatsword | Crusher | 71/34 | Every hit that isn't critical gives +8% critical strike chance, up to 5 times. A critical hit uses them up | Royal Greatsword |
+| Crownguard Spear | spear | Flurry | 38/15 | Every hit that isn't critical gives +8% critical strike chance, up to 5 times. A critical hit uses them up | Royal Spear |
+| Crownguard Bow | bow | Sniper | 60/28 | Every hit that isn't critical gives +8% critical strike chance, up to 5 times. A critical hit uses them up | Royal Bow |
+| Crownguard Grimoire | tome | Charger | 57/26 | Every hit that isn't critical gives +8% critical strike chance, up to 5 times. A critical hit uses them up | Royal Grimoire |
+| Playwright's Sword | sword | Charger | 50/22 | Charged hits have a 40% chance to bring an encore: the next charged attack is free and twice as fast (CD: 5s) | Sacrificial Sword |
+| Playwright's Greatsword | greatsword | Charger | 67/32 | Charged hits have a 40% chance to bring an encore: the next charged attack is free and twice as fast (CD: 5s) | Sacrificial Greatsword |
+| Playwright's Bow | bow | Sniper | 60/28 | Charged hits have a 40% chance to bring an encore: the next charged attack is free and twice as fast (CD: 5s) | Sacrificial Bow |
+| Playwright's Fragments | tome | Charger | 57/26 | Charged hits have a 40% chance to bring an encore: the next charged attack is free and twice as fast (CD: 5s) | Sacrificial Fragments |
+| Seedcutter | sword | Charger | 50/22 | Critical hits plant a seed, up to 3 (CD: 1s); A charged attack harvests them: 12 mana and a strike for 50% weapon damage each | Amenoma Kageuchi |
+| Vermilion Spindle | sword | Guardian | 50/22 | Charged hits deal 150% of your defense more (CD: 1.5s) | Cinnabar Spindle |
+| Gnawing Desire | sword | Charger | 50/22 | +16% charged damage, and charged hits poison with venom for 6s; Venom makes your hits on that enemy 12% more likely to be critical | Festering Desire |
+| Drowned Finale | sword | Charger | 50/22 | A charged attack puts a Bond of 12% max life on you, and hits pay off 1.5% each; Paying it off gives +22% damage for 12s | Finale of the Deep |
+| Ash River Sabre | sword | Charger | 50/22 | Charged attacks have +16% critical strike chance and restore 5 mana a second for 5s | Fleuve Cendre Ferryman |
+| War Flute | sword | Guardian | 50/22 | A charged attack gives +14 defense and +10% damage for 15s | Flute of Ezpitzal |
+| Iron Wasp | sword | Flurry | 34/13 | Hitting an enemy with an element or a debuff on it gives +8% damage for 6s, up to 3 times (CD: 1s); Hits have a 20% chance to poison | Iron Sting |
+| Cagebreaker | sword | Duelist | 43/18 | Hits let loose a gust for 180% weapon damage and give +15% damage for 8s (CD: 8s) | Kagotsurube Isshin |
+| Lionthroat | sword | Duelist | 43/18 | +24% damage to burning or electrified enemies, by element or by debuff; Killing one of them roars: 80% weapon damage within 7 tiles | Lion's Roar |
+| Draft: Rancor | sword | Guardian | 43/18 | Hits give +5% damage and +3 defense for 6s, up to 4 times (CD: 0.3s) | Prototype Rancour |
+| Sapling Blade | sword | Duelist | 43/18 | Every 12s, a hit drops a leaf. Picking it up gives +80 Mastery and +12% damage for 12s | Sapwood Blade |
+| Fallen Star Shortblade | sword | Flurry | 34/13 | Hits have a 50% chance to bring down a star for 200% weapon damage within 4 tiles (CD: 7s) | Sword of Descension |
+| Order of Two Faces | sword | Duelist | 43/18 | Every 6s, a hit shows one of its faces in turn; [+] White heals 4% max life; [+] Black deals 240% weapon damage within 4 tiles | Sword of Narzissenkreuz |
+| Backstreet Flash | sword | Flurry | 34/13 | +18% damage; [-] Getting hit switches this off for 5s | The Alley Flash |
+| Nightblack Sword | sword | Duelist | 43/18 | +16% normal and charged damage; Critical hits heal 2% max life (CD: 4s) | The Black Sword |
+| Dockhand's Gaff | sword | Charger | 50/22 | Getting hurt or healed by 2 or more life gives a mark, up to 3 (CD: 1s); A charged attack uses them for 10s. For each: 8 mana, +7% damage and +25 Mastery | The Dockhand's Assistant |
+| Hollow Flute | sword | Flurry | 34/13 | Every 5th hit plays a note: 120% weapon damage within 5 tiles | The Flute |
+| Rainshade Edge | sword | Duelist | 43/18 | A hit marks one enemy at a time for 10s: it takes 24% more damage from this weapon; If it dies marked, you get 30 mana and the next hit can mark at once | Toukabou Shigure |
+| Wolfsbite | sword | Charger | 50/22 | +16% charged damage. Each hit gives charged attacks +6% critical strike chance for 10s, up to 4 times (CD: 0.2s) | Wolf-Fang |
+| Moonlit Scimitar | sword | Duelist | 43/18 | Every 10s in your hand: restores 15 mana, 1 more for every 10 Mastery, and gives +15% damage for 5s | Xiphos' Moonlight |
+| Redwave Cleaver | greatsword | Charger | 67/32 | +1% charged damage for every 8 max mana, up to +50% | Akuoumaru |
+| Landsplitter | greatsword | Crusher | 71/34 | Hitting a burning enemy, by element or by debuff, gives +30% charged damage for 8s; Charged hits set enemies on fire for 4s | Earth Shaker |
+| Woodland Regalia | greatsword | Duelist | 60/28 | Every 12s, a hit drops a leaf. Picking it up gives +80 Mastery and +12% damage for 12s | Forest Regalia |
+| Orchard Hook | greatsword | Diver | 64/30 | Plunges have +20% critical strike chance and give +18% damage for 10s when they hit | Fruitful Hook |
+| Orebound Longsteel | greatsword | Charger | 67/32 | +12% charged damage, and charged attacks restore 6 mana a second for 6s | Katsuragikiri Nagamasa |
+| Stonepact Greatsword | greatsword | Duelist | 60/28 | +6% damage and +3% critical strike chance for each other elemental weapon of any star in your hotbar, up to 4 | Lithic Blade |
+| Catch of the Day | greatsword | Charger | 67/32 | +10% charged damage. Charged hits drop a giant tuna on the enemy: 200% weapon damage within 6 tiles (CD: 10s) | Luxurious Sea-Lord |
+| Armored Bloom | greatsword | Guardian | 69/33 | Charged hits, and hits on enemies with an element or a debuff, give +12% damage and +50 Mastery for 8s | Mailed Flower |
+| Aquamarine Falx | greatsword | Crusher | 71/34 | Every 10s in your hand: +8% damage for 7s, and 0.15% more for each Mastery, up to +35% | Makhaira Aquamarine |
+| Timberman's Saw | greatsword | Charger | 67/32 | Getting hurt or healed by 2 or more life gives a mark, up to 3 (CD: 1s); A charged attack uses them for 10s. For each: 8 mana, +7% damage and +25 Mastery | Portable Power Saw |
+| Draft: Archaic | greatsword | Crusher | 71/34 | Hits have a 50% chance to deal 240% weapon damage more within 5 tiles (CD: 9s) | Prototype Archaic |
+| Rainhewer | greatsword | Crusher | 71/34 | +24% damage to wet or electrified enemies, by element or by debuff | Rainslasher |
+| Serpent's Backbone | greatsword | Crusher | 71/34 | Every 4s in your hand gives +6% damage, up to 5 times; [-] And 3% more damage taken each. Getting hit takes 1 away, putting it away takes all | Serpent Spine |
+| Buried Starsilver | greatsword | Crusher | 71/34 | Hits have a 60% chance to drop an icicle for 110% weapon damage, 220% on frozen or frostburnt enemies (CD: 7s); It gives Frostburn for 4s | Snow-Tombed Starsilver |
+| Speaking Stick | greatsword | Duelist | 60/28 | +20% damage while you have a debuff, and for 8s after getting hit | Talking Stick |
+| Stillwater Bell | greatsword | Guardian | 69/33 | Getting hit gives a shield of 20% max life for 10s (CD: 25s); +14% damage while you have a shield from an elemental weapon | The Bell |
+| Undertide | greatsword | Duelist | 60/28 | Charged hits heal 2% max life (CD: 3s); Being healed by 2 or more life at once gives +18% damage for 8s | Tidal Shadow |
+| Grand Supreme Toy Sword | greatsword | Duelist | 60/28 | +1.5% damage for every townsperson living in your world, up to +24% | Ultimate Overlord's Mega Magic Sword |
+| Sightless White | greatsword | Guardian | 69/33 | Hits give +6% damage and +4 defense for 6s, up to 4 times (CD: 0.5s) | Whiteblind |
+| Fjordsong | spear | Duelist | 46/20 | +30 Mastery and +5% damage for each different element among the weapons in your hotbar, up to 4 | Ballad of the Fjords |
+| Crescent Halfpike | spear | Flurry | 38/15 | For 5s after a charged hit, every hit cuts once more for 25% weapon damage | Crescent Pike |
+| Arena Rule | spear | Duelist | 46/20 | 2 or more enemies within 20 tiles: +14% damage and +12 defense; Fewer: +24% damage | Deathmatch |
+| Sandsage Dialogues | spear | Charger | 50/22 | Charged hits heal 1.5% max life and restore 12 mana (CD: 3s) | Dialogues of the Desert Sages |
+| Fair Share | spear | Guardian | 50/22 | Getting hit restores 40 mana and heals 4% max life over 4s (CD: 8s) | Rightful Reward |
+| Wyrmbane | spear | Duelist | 46/20 | +24% damage to wet or burning enemies, by element or by debuff | Dragon's Bane |
+| Drakespine Lance | spear | Flurry | 38/15 | Hits have a 60% chance to drop an icicle for 110% weapon damage, 220% on frozen or frostburnt enemies (CD: 7s); It gives Frostburn for 4s | Dragonspine Spear |
+| Iris Strider | spear | Guardian | 50/22 | A charged attack gives +12 defense and +15% movement speed for 15s, and leaps you out of the way | Footprint of the Rainbow |
+| Crossed Kitespear | spear | Charger | 50/22 | +12% charged damage, and charged attacks restore 6 mana a second for 6s | Kitain Cross Spear |
+| Stonepact Spear | spear | Flurry | 38/15 | +6% damage and +3% critical strike chance for each other elemental weapon of any star in your hotbar, up to 4 | Lithic Spear |
+| Windborne Letter | spear | Duelist | 46/20 | Hitting an enemy with an element or a debuff on it gives +12% damage and +50 Mastery for 10s | Missive Windspear |
+| Moonfang | spear | Duelist | 46/20 | Every 12s, a hit drops a leaf. Picking it up gives +20% damage for 12s | Moonpiercer |
+| Cliffhold Bolt | spear | Charger | 50/22 | +12% charged damage, and +12% more for 10s after you switch to it from another elemental weapon; You slide down walls slowly | Mountain-Bracing Bolt |
+| Miner's Drill | spear | Charger | 50/22 | Getting hurt or healed by 2 or more life gives a mark, up to 3 (CD: 1s); A charged attack uses them for 10s. For each: 8 mana, +9% damage and 5 defense ignored | Prospector's Drill |
+| Draft: Starglitter | spear | Charger | 50/22 | A charged attack gives +10% normal and charged damage for 12s, up to 2 times | Prototype Starglitter |
+| Fisher's Due | spear | Charger | 50/22 | +16% charged damage, and +1% for every fishing quest you have finished, up to +20% more | The Catch |
+| Wavebreak Pike | spear | Charger | 50/22 | +1% charged damage for every 8 max mana, up to +50% | Wavebreaker's Fin |
+| Back-Alley Hunter | bow | Sniper | 60/28 | Every second put away gives +2% damage, up to +24%. 4s after taking it out, it loses 4% a second | Alley Hunter |
+| Chainsnapper | bow | Barrage | 29/10 | +5% damage for each other elemental weapon of any star in your hotbar, up to 4. With 3 or more, +30 Mastery too | Chain Breaker |
+| Cloudwrought | bow | Sniper | 60/28 | A charged attack gives +40 Mastery and +7% damage for 18s, up to 2 times | Cloudforged |
+| Pulley Bow | bow | Barrage | 29/10 | Hits give +3% damage and attack speed for 5s, up to 6 times (CD: 0.3s) | Compound Bow |
+| Line's End | bow | Duelist | 43/18 | After a charged attack, the next 3 hits within 15s burst for 90% weapon damage within 3 tiles (CD: 12s) | End of the Line |
+| Fading Afterglow | bow | Barrage | 29/10 | Its light changes every 7s when you hit: +8% damage, then +13%, then +18%, and around again | Fading Twilight |
+| Warding Bow | bow | Duelist | 43/18 | +10% normal and charged damage, doubled above 90% mana | Hamayumi |
+| Ibisbeak | bow | Sniper | 60/28 | A charged hit gives +40 Mastery and +8% charged damage for 6s, up to 2 times | Ibis Piercer |
+| Squire of the Wood | bow | Duelist | 43/18 | A charged attack gives +60 Mastery and +8% damage for 12s (CD: 15s); When it ends, the nearest enemy takes 180% weapon damage | King's Squire |
+| Midnight Waltz | bow | Duelist | 43/18 | Normal hits give +20% charged damage for 5s, and charged hits +20% normal damage for 5s | Mitternachts Waltz |
+| Moonwave Bow | bow | Sniper | 60/28 | +1% charged damage for every 8 max mana, up to +50% | Mouun's Moon |
+| Relentless Pursuer | bow | Barrage | 29/10 | Every hit on the same enemy gives +5% damage against it, up to 5 times. Hitting another starts over | Predator |
+| Draft: Crescent | bow | Sniper | 60/28 | Charged hits on a weak spot (the top third of an enemy) give +28% damage and +15% movement speed for 10s | Prototype Crescent |
+| Surveyor's Gauge | bow | Charger | 50/22 | Getting hurt or healed by 2 or more life gives a mark, up to 3 (CD: 1s); A charged attack uses them for 10s. For each: 8 mana, +9% damage and +4% critical strike chance | Range Gauge |
+| Rustbucket | bow | Barrage | 29/10 | +25% normal damage; [-] -25% charged damage | Rust |
+| Heir of the Noon Sun | bow | Sniper | 60/28 | A charged hit calls down a sun arrow for 120% weapon damage (CD: 8s); That enemy takes 24% more charged damage for 8s | Scion of the Blazing Sun |
+| Hushed Song | bow | Duelist | 43/18 | Critical hits heal 1% max life (CD: 2s); Being healed by 2 or more life at once gives +14% damage for 8s | Song of Stillness |
+| Unstrung | bow | Sniper | 60/28 | +24% charged damage. Charged arrows go through 3 more enemies | The Stringless |
+| Greenwood Hunt | bow | Barrage | 29/10 | Hits have a 50% chance to leave a whirl for 4s that draws enemies in and deals 40% weapon damage twice a second (CD: 12s) | The Viridescent Hunt |
+| Ode to Windflowers | bow | Charger | 50/22 | A charged attack gives +18% damage for 6s and scatters 3 homing petals for 25% weapon damage | Windblume Ode |
+| Song of the Open Blue | tome | Volley | 36/14 | Normal and charged hits give +7% normal and charged damage for 6s, up to 3 times (CD: 0.3s) | Ballad of the Boundless Blue |
+| Bangs and Buttons | tome | Charger | 57/26 | Normal hits give +24% charged damage for 6s, and charged hits +10% damage for 6s; Charged hits also throw 2 crackers for 40% weapon damage | Dodoco Tales |
+| Marble Eye | tome | Duelist | 46/20 | Hits have a 50% chance to throw a marble that jumps to 4 other enemies for 90% weapon damage each (CD: 7s) | Eye of Perception |
+| Pure Current | tome | Volley | 36/14 | A charged attack puts a Bond of 20% max life on you: +22% damage while it lasts; Each hit pays off 0.5% max life | Flowing Purity |
+| Rimefruit Branch | tome | Duelist | 46/20 | Hits have a 60% chance to drop an icicle for 110% weapon damage, 220% on frozen or frostburnt enemies (CD: 7s); It gives Frostburn for 4s | Frostbearer |
+| Ripening Fruit | tome | Charger | 57/26 | Normal hits ripen it, up to 5 times: +16 Mastery and -2% damage each (CD: 0.5s); A charged attack eats it: +25% damage for each on that attack | Fruit of Fulfillment |
+| White Thunder Ring | tome | Duelist | 46/20 | Hits have a 20% chance to electrify for 4s; Hitting an electrified enemy gives +12% damage of every element for 8s, plain too | Hakushin Ring |
+| Mapmaker's Sea | tome | Volley | 36/14 | Hitting a different enemy than the last one gives +7% damage for 10s, up to 3 times | Mappa Mare |
+| Sworn Gaze | tome | Charger | 57/26 | A charged attack makes mana come back much faster for 10s, and gives +10% damage | Oathsworn Eye |
+| Draft: Amber | tome | Charger | 57/26 | A charged attack heals 4% max life and restores 10 mana every 2s for 6s (CD: 18s) | Prototype Amber |
+| Jade Court Ring | tome | Volley | 36/14 | A charged attack gives +1% normal damage for every 20 max life for 10s, up to +30% | Ring of Yaxche |
+| Offered Jade | tome | Duelist | 46/20 | Put away for 5s or more, it comes back with +50 max life, +60 Mastery and +16% damage for 12s | Sacrificial Jade |
+| Sunpearl | tome | Duelist | 46/20 | Normal hits give +20% charged damage for 5s, and charged hits +20% normal damage for 5s | Solar Pearl |
+| The Troubadour's Debut | tome | Duelist | 46/20 | Taking it out plays one of three songs for 10s (CD: 25s); [+] Recitative: +35% damage; [+] Aria: +30% critical strike chance; [+] Interlude: +30% attack speed and +120 Mastery | The Widsith |
+| Evening Star Lantern | tome | Volley | 36/14 | Every 10s in your hand: +8% damage for 7s, and 0.15% more for each Mastery, up to +35% | Wandering Evenstar |
+| Drinking Song | tome | Volley | 36/14 | +20% damage and +15% movement speed while you are Tipsy or have Potion Sickness | Wine and Song |
+
+| 3-star | Type | Style | Damage/use time | Passive | Based on |
+|---|---|---|---|---|---|
+| Tidewater Edge | sword | Duelist | 43/18 | +20% damage to wet or frozen enemies, by element or by debuff | Cool Steel |
+| Blackiron Cutlass | sword | Duelist | 43/18 | Hitting an enemy with an element or a debuff on it gives +18% damage for 12s | Dark Iron Sword |
+| Filleting Knife | sword | Flurry | 34/13 | Hits have a 50% chance to cut again for 240% weapon damage (CD: 8s) | Fillet Blade |
+| Early Riser | sword | Flurry | 34/13 | +16% critical strike chance above 90% life | Harbinger of Dawn |
+| Cloudrunner Saber | sword | Charger | 50/22 | Charged attacks give +12% damage and +20% movement speed for 12s | Skyrider Sword |
+| Wayfarer's Sidearm | sword | Duelist | 43/18 | Every 5th hit heals 1.5% max life (CD: 1.5s) | Traveler's Handy Sword |
+| Sootred Cleaver | greatsword | Crusher | 71/34 | +20% damage to burning or electrified enemies, by element or by debuff | Bloodtainted Greatsword |
+| Final Argument | greatsword | Crusher | 71/34 | For 12s after a charged attack, hits strike the ground too: 80% weapon damage within 4 tiles, once every 2.5s | Debate Club |
+| Iron Umbrage | greatsword | Charger | 67/32 | Below 70% life: charged attacks deal +35% damage, cost no mana, and nothing knocks you back | Ferrous Shadow |
+| Cloudrunner Greatsword | greatsword | Duelist | 60/28 | Hits give +6% damage for 6s, up to 4 times (CD: 0.5s) | Skyrider Greatsword |
+| Palegrip | greatsword | Guardian | 69/33 | Killing an enemy heals 6% max life (CD: 1s) | White Iron Greatsword |
+| Slimebane Pike | spear | Duelist | 46/20 | +60% damage to slimes, and nothing knocks you back while one is close | Black Tassel |
+| Militia Halberd | spear | Flurry | 38/15 | A normal hit deals 160% weapon damage more (CD: 5s) | Halberd |
+| Pale Tassel Spear | spear | Flurry | 38/15 | +20% normal attack damage | White Tassel |
+| Courier's Bow | bow | Sniper | 60/28 | Charged hits on a weak spot (the top third of an enemy) deal 100% weapon damage more (CD: 6s) | Messenger |
+| Rookfeather Bow | bow | Duelist | 43/18 | +20% damage to wet or burning enemies, by element or by debuff | Raven Bow |
+| Gamekeeper's Recurve | bow | Barrage | 29/10 | Killing an enemy heals 4% max life (CD: 1s), and your next charged attack is free | Recurve Bow |
+| Marksman's Promise | bow | Sniper | 60/28 | +24% damage on weak spots (the top third of an enemy) | Sharpshooter's Oath |
+| Forked Slingshot | bow | Barrage | 29/10 | +30% damage to enemies within 16 tiles; [-] 10% less to those further away | Slingshot |
+| Verdigris Orb | tome | Volley | 36/14 | Hitting a wet enemy, by element or by debuff, gives +20% damage for 12s | Emerald Orb |
+| Primer of Small Spells | tome | Duelist | 46/20 | +20% damage to wet or electrified enemies, by element or by debuff | Magic Guide |
+| Tale From Elsewhere | tome | Volley | 36/14 | Hits have a 15% chance to give back 12 mana and heal 1% max life (CD: 1s) | Otherworldly Story |
+| Dragonslayer's Serial | tome | Duelist | 46/20 | Switching to another weapon gives it +24% damage for 10s (CD: 20s) | Thrilling Tales of Dragon Slayers |
+| Paired Jades | tome | Volley | 36/14 | Killing an enemy gives +12% damage and +20% movement speed for 15s | Twin Nephrite |
+
+- **Code:** `Common/EchoWell/` (pulls, panel, drops), `Common/Elements/ArmStyle.cs`, `StarArm.cs` (base of the 3 and 4 stars), `Content/Items/Weapons/Elemental/StarFamilies.cs`, sprites `tools/sprites/gen25_stars.py`.

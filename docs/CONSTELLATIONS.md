@@ -1,6 +1,6 @@
-# Constellations (v0.27.0)
+# Constellations (v0.28.0)
 
-Every elemental weapon has six constellations. Each one is on while its partner item is in your inventory, worn, or in an open Void Bag. They work on their own, in any order, and the partner can be any weapon or accessory: it doesn't have to be used.
+Every 5-star elemental weapon has six constellations. Each one is on while its partner item is in your inventory, worn, or in an open Void Bag. They work on their own, in any order, and the partner can be any weapon or accessory: it doesn't have to be used.
 
 C3 is always "the skill deals 25% more damage" and C5 "the burst deals 25% more damage". In the game, a weapon's tooltip shows its six partners; hold Left Shift for what they do.
 

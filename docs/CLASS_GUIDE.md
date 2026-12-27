@@ -1,6 +1,6 @@
 # Class progression guide
 
-*Checked against v0.27.0 (the playstyle items and elemental weapons below are new and not played yet). The benchmarks are for normal worlds, not Living On Edge.*
+*Checked against v0.28.0 (the playstyle items and elemental weapons below are new and not played yet). The benchmarks are for normal worlds, not Living On Edge.*
 
 What a well-geared player of each class carries at each stage, so we can compare the run you actually play against what the mod
 was built for. Benchmarks are for **Expert mode**, with vanilla armour and accessories filling the gaps the mod leaves (as in
@@ -170,24 +170,26 @@ Tank, Living Weapon and Debuffer items work with any class. Their rarity is thei
 - **Debuffer:** pick two or three afflictions and stack Potency; several weak ones only pay off with items that count different afflictions. Fast weapons apply more.
 
 ### Elemental weapons and artifacts
-Swords, greatswords and spears are melee, bows are ranged, tomes and gauntlets are magic. Their base damage is a little under other weapons of the stage, because skills, bursts and reactions add to it. Carry two of different elements.
+Swords, greatswords and spears are melee, bows are ranged, tomes and gauntlets are magic. They only come from the Echo Well (right-click a Primal Gem, after 5 different bosses), and all of them are as strong as an early Hardmode weapon. They carry you through early and middle Hardmode; past Plantera they need artifacts and constellations to keep up. The 5-stars are also worth carrying for their skills: use one, then switch back.
 
-| Stage | Elemental weapons |
-|---|---|
-| 1 | Mendfrost (Ice) |
-| 2 | Popcracker Primer (Fire), Scraphunter's Bow (Ice) |
-| 3 | Westwind Oath (Wind), Moonjelly Grimoire (Water), Thicket Warden (Grass) |
-| 4 | Violet Decree (Lightning), Dawnwing (Fire), White Viper Pharmacopeia (Grass), Bubbling Dosage (Water), Ember Lioness (Fire) |
-| 5 | Chalkbloom (Stone), Hymn of Breezes (Wind), Tidereader's Almanac (Water), Oni's Cudgel (Stone), Severed Crane (Ice), Foxfire Folio (Lightning), Lotus Dancer (Water) |
-| 6 | Midsummer Flare (Fire), Wandering Maple (Wind), Cold Iron Knuckles (Ice), Jackal's Verdict (Lightning), Sleight of Flame (Fire), Raincourt Blade (Water) |
-| 7 | Two-Faced Tide (Water), Dreamseed Codex (Grass), Drifter's Halo (Wind), Mirrored Syllogism (Grass), Vinehook Cleaver (Grass), Loaded Dice (Water) |
-| 8 | Bedrock Contract (Stone), Winter's Grudge (Ice), Rosethorn Parasol (Stone), Cloudcrane Fan (Wind), Perfumer's Lamp (Grass), Sharkwake Almanac (Water) |
-| 9 | Nightbane Vigil (Wind), Silken Shears (Stone), Nightwatch Rapier (Lightning) |
-| 10 | First Snow (Ice), The Last Usher (Fire), Thunder's Repose (Lightning), Encore of Tears (Water), Sovereign Tidecall (Water) |
-| 11 | Frostlotus (Ice), Crimson Debt (Fire) |
+| Style | Play it by | 5-star | 4-star |
+|---|---|---|---|
+| Duelist | steady attacks and critical hits | Violet Decree, Two-Faced Tide, Crimson Debt | Zephyr Guard Sword, Zephyr Guard Greatsword, Zephyr Guard Lance, Zephyr Guard Warbow, Zephyr Guard Codex, Crownguard Sword, Cagebreaker, Lionthroat, Sapling Blade, Order of Two Faces, Nightblack Sword, Rainshade Edge, Moonlit Scimitar, Woodland Regalia, Stonepact Greatsword, Speaking Stick, Undertide, Grand Supreme Toy Sword, Fjordsong, Arena Rule, Wyrmbane, Windborne Letter, Moonfang, Line's End, Warding Bow, Squire of the Wood, Midnight Waltz, Hushed Song, Marble Eye, Rimefruit Branch, White Thunder Ring, Offered Jade, Sunpearl, The Troubadour's Debut |
+| Flurry | staying close and never stopping | Cold Iron Knuckles, Raincourt Blade, Nightwatch Rapier | Cragborn Longsword, Crownguard Spear, Iron Wasp, Fallen Star Shortblade, Backstreet Flash, Hollow Flute, Crescent Halfpike, Drakespine Lance, Stonepact Spear |
+| Barrage | spamming arrows | Midsummer Flare, Scraphunter's Bow | Cragborn Warbow, Chainsnapper, Pulley Bow, Fading Afterglow, Relentless Pursuer, Rustbucket, Greenwood Hunt |
+| Volley | spamming bolts | Drifter's Halo | Cragborn Agate, Song of the Open Blue, Pure Current, Mapmaker's Sea, Jade Court Ring, Evening Star Lantern, Drinking Song |
+| Crusher | few, heavy hits | Dawnwing, Rosethorn Parasol, Sharkwake Almanac | Cragborn Slasher, Crownguard Greatsword, Landsplitter, Aquamarine Falx, Draft: Archaic, Rainhewer, Serpent's Backbone, Buried Starsilver |
+| Charger | charged attacks | Popcracker Primer, The Last Usher, Oni's Cudgel, Sovereign Tidecall | Cragborn Pole, Crownguard Grimoire, Playwright's Sword, Playwright's Greatsword, Playwright's Fragments, Seedcutter, Gnawing Desire, Drowned Finale, Ash River Sabre, Dockhand's Gaff, Wolfsbite, Redwave Cleaver, Orebound Longsteel, Catch of the Day, Timberman's Saw, Sandsage Dialogues, Crossed Kitespear, Cliffhold Bolt, Miner's Drill, Draft: Starglitter, Fisher's Due, Wavebreak Pike, Surveyor's Gauge, Ode to Windflowers, Bangs and Buttons, Ripening Fruit, Sworn Gaze, Draft: Amber |
+| Sniper | charged shots from far away | Frostlotus, Thicket Warden, Sleight of Flame | Crownguard Bow, Playwright's Bow, Back-Alley Hunter, Cloudwrought, Ibisbeak, Moonwave Bow, Draft: Crescent, Heir of the Noon Sun, Unstrung |
+| Diver | jumping and plunging | Wandering Maple, Nightbane Vigil, Cloudcrane Fan | Orchard Hook |
+| Guardian | standing your ground | Bedrock Contract, Ember Lioness | Vermilion Spindle, War Flute, Draft: Rancor, Armored Bloom, Stillwater Bell, Sightless White, Fair Share, Iris Strider |
+| Caller | keeping the skill's helpers out | Chalkbloom, Hymn of Breezes, Severed Crane, Foxfire Folio, Vinehook Cleaver, Perfumer's Lamp, Silken Shears, Encore of Tears | - |
+| Finisher | building up to the burst | Tidereader's Almanac, Winter's Grudge, First Snow, Jackal's Verdict, Loaded Dice, Thunder's Repose | - |
+| Reactor | mixing elements | Lotus Dancer, Dreamseed Codex, Mirrored Syllogism | - |
+| Mender | healing while you fight | Mendfrost, Westwind Oath, Moonjelly Grimoire, White Viper Pharmacopeia, Bubbling Dosage | - |
 
 - **Good pairs:** Water and Fire (Vaporize), Fire on Ice (Melt), Water and Ice (freezes crowds), Wind after any other (spreads it), Stone after any other (shields), Water and Grass (seeds, which Lightning or Fire turn into more), Lightning and Grass (both hit harder), Fire on Grass (burns on).
-- **Constellations:** each elemental weapon lists six partner items. Carrying one is enough, and weapons of the same element share a few. C1 can be had around the weapon's own stage; the later ones come later.
+- **Constellations:** each elemental weapon lists six partner items. Carrying one is enough, and weapons of the same element share a few. Most C1 partners are easy to get early; the later ones come later. Only 5-stars have them.
 - **Artifacts** compete with your other accessories. 4 pieces of a set and 1 or 2 others is a build of its own; 2 pieces are enough for a small bonus. Chalices with your weapon's element are the ones to look for.
 
 ### Relic weapons

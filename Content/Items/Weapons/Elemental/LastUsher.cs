@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Fire;
 		public override Grip Grip => Grip.Spear;
-		protected override int Damage => 265;
-		protected override int Speed => 19;
-		protected override int Rarity => ItemRarityID.Purple;
+		public override ArmStyle Style => ArmStyle.Charger;
+		protected override int Speed => 20;
 		protected override float SkillCooldown => 14f;
 		protected override float BurstCooldown => 16f;
 		public override int Combo => 6;
@@ -72,10 +70,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			if (!C(p, 6) || !Common.Utilities.Kit.LastStand(p, 0.25f, 120f)) return false;
 			s.clock[6] = 600;
 			return true;
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<OriginFragment>(12).AddIngredient(ItemID.Ectoplasm, 15).AddIngredient(ItemID.Torch, 99).AddTile(TileID.LunarCraftingStation).Register();
 		}
 	}
 }

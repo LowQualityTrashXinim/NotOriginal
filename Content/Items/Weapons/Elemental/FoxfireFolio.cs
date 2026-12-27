@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Lightning;
 		public override Grip Grip => Grip.Tome;
-		protected override int Damage => 45;
+		public override ArmStyle Style => ArmStyle.Caller;
 		protected override int Speed => 24;
-		protected override int Rarity => ItemRarityID.LightPurple;
 		protected override float SkillCooldown => 4f;
 		protected override float BurstCooldown => 20f;
 		public override int Combo => 3;
@@ -70,10 +68,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 
 		public override void ModifyArmHit(Player p, NPC target, ElementShot shot, ref NPC.HitModifiers m) {
 			if (shot.kind == Attack.Skill && C(p, 6)) m.ArmorPenetration += target.defense * 0.6f;
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<CursedMarrow>(8).AddIngredient(ItemID.SoulofNight, 8).AddIngredient(ItemID.SpellTome).AddTile(TileID.Bookcases).Register();
 		}
 	}
 }

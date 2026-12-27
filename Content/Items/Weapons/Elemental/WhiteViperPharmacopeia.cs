@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Grass;
 		public override Grip Grip => Grip.Tome;
-		protected override int Damage => 26;
+		public override ArmStyle Style => ArmStyle.Mender;
 		protected override int Speed => 24;
-		protected override int Rarity => ItemRarityID.Orange;
 		protected override float SkillCooldown => 10f;
 		protected override float BurstCooldown => 20f;
 		public override int Combo => 4;
@@ -51,10 +49,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		public override void HoldArm(Player p, ArmState s) {
 			if (p.statLife > p.statLifeMax2 / 2) E(p).element[(int)Element.Grass] += 0.2f;
 			else E(p).healing += 0.2f;
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<Thornhide>(8).AddIngredient(ItemID.Stinger, 8).AddIngredient(ItemID.Book).AddTile(TileID.Bookcases).Register();
 		}
 	}
 }

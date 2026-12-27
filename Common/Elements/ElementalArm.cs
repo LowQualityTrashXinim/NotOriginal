@@ -27,9 +27,15 @@ namespace NotOriginal.Common.Elements
 	{
 		public abstract Element Element { get; }
 		public abstract Grip Grip { get; }
-		protected abstract int Damage { get; }
+		/// <summary>5, 4 or 3. More stars mean a bigger kit, not more damage.</summary>
+		public virtual int Stars => 5;
+		public abstract ArmStyle Style { get; }
 		protected abstract int Speed { get; }
-		protected abstract int Rarity { get; }
+		/// <summary>
+		/// Every elemental weapon is as strong as an early Hardmode one. The 12 is what an enemy with 24 defense takes off each hit,
+		/// so fast and slow weapons really deal the same per second against the enemies of that time.
+		/// </summary>
+		public static int BaseDamage(int speed) => 12 + (int)System.Math.Round(31f * speed / 18f);
 		/// <summary>Seconds.</summary>
 		protected abstract float SkillCooldown { get; }
 		protected abstract float BurstCooldown { get; }
@@ -47,7 +53,8 @@ namespace NotOriginal.Common.Elements
 
 		public sealed override void SetDefaults() {
 			Item.width = Item.height = 40;
-			Item.damage = Damage;
+			Item.damage = BaseDamage(Speed);
+			Item.crit = ArmStyles.Crit(Style);
 			Item.DamageType = Grip switch { Grip.Bow => DamageClass.Ranged, Grip.Tome or Grip.Fists => DamageClass.Magic, _ => DamageClass.Melee };
 			Item.knockBack = Heavy ? 7f : 4f;
 			Item.useTime = Item.useAnimation = Speed;
@@ -58,8 +65,8 @@ namespace NotOriginal.Common.Elements
 			Item.shoot = Melee ? ModContent.ProjectileType<ArmSwing>() : ModContent.ProjectileType<ArmBolt>();
 			Item.shootSpeed = 12f;
 			Item.UseSound = Grip switch { Grip.Bow => SoundID.Item5, Grip.Tome => SoundID.Item20, _ => SoundID.Item1 };
-			Item.rare = Rarity;
-			Item.value = Item.sellPrice(gold: Math.Max(1, Rarity));
+			Item.rare = Stars switch { 5 => ItemRarityID.Orange, 4 => ItemRarityID.LightPurple, _ => ItemRarityID.Blue };
+			Item.value = Item.sellPrice(silver: Stars switch { 5 => 500, 4 => 100, _ => 20 });
 		}
 
 		public override Vector2? HoldoutOffset() => Grip == Grip.Bow ? new Vector2(-4f, 0f) : null;
@@ -125,7 +132,7 @@ namespace NotOriginal.Common.Elements
 			return false;
 		}
 
-		public void TryBurst(Player p) {
+		public virtual void TryBurst(Player p) {
 			ArmState s = S(p);
 			if (s.burst > 0) return;
 			s.burst = Cool(p, BurstCooldown);
@@ -181,6 +188,10 @@ namespace NotOriginal.Common.Elements
 		/// <summary>What it saves up, shown under you while held: pips up to 7, a bar with a number above that. A max of 0 hides it.</summary>
 		public virtual (int now, int max) Gauge(Player p, ArmState s) => (0, 0);
 
+		/// <summary>You just took it out, after this many seconds without it.</summary>
+		public virtual void SwitchedIn(Player p, ArmState s, float away) { }
+		/// <summary>You just switched to something else.</summary>
+		public virtual void SwitchedOut(Player p, ArmState s) { }
 		/// <summary>Every tick while held, after equipment.</summary>
 		public virtual void HoldArm(Player p, ArmState s) { }
 		public virtual void StanceEnd(Player p, ArmState s) { }
@@ -286,6 +297,22 @@ namespace NotOriginal.Common.Elements
 		protected static void Later(Player p, int ticks, Action act) => Arms.Later(p, ticks, act);
 		protected static void Sound(SoundStyle s, Vector2 at) => SoundEngine.PlaySound(s, at);
 
+		// ------------------------------------------------------------------ breaking spares
+
+		/// <summary>Gilded Dust from breaking it.</summary>
+		int Worth => Stars switch { 5 => 40, 4 => 10, _ => 3 };
+
+		/// <summary>5 stars are too rare to lose by accident: only a second copy can be broken.</summary>
+		bool Spare => !Item.favorited && (Stars < 5 || Main.LocalPlayer.CountItem(Type, 2) >= 2);
+
+		// The same as artifacts: Ctrl + right-click, and never a favorited one.
+		public override bool CanRightClick() => Spare && Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.LeftControl);
+
+		public override void RightClick(Player player) {
+			player.QuickSpawnItem(player.GetSource_OpenItem(Type), ModContent.ItemType<Content.Items.Artifacts.GildedDust>(), Worth);
+			SoundEngine.PlaySound(SoundID.Shatter);
+		}
+
 		// ------------------------------------------------------------------ tooltip
 
 		/// <summary>One line with the six partner items, or what each one does while Shift is held.</summary>
@@ -312,7 +339,11 @@ namespace NotOriginal.Common.Elements
 			string key = keys is { Count: > 0 } ? keys[0] : Language.GetTextValue("Mods.NotOriginal.Elements.Unbound");
 			foreach (TooltipLine line in tooltips) if (line.Mod == "Terraria" && line.Name.StartsWith("Tooltip")) line.Text = line.Text.Replace("<burst>", key);
 			AddStars(tooltips);
-			tooltips.Insert(1, new TooltipLine(Mod, "Element", Language.GetTextValue("Mods.NotOriginal.Elements.Arm", ElementInfo.Name(Element), Language.GetTextValue("Mods.NotOriginal.Elements.Grip." + Grip))) { OverrideColor = ElementInfo.ColorOf(Element) });
+			string grip = Language.GetTextValue("Mods.NotOriginal.Elements.Grip." + Grip);
+			string kind = Element == Element.None ? grip : Language.GetTextValue("Mods.NotOriginal.Elements.Arm", ElementInfo.Name(Element), grip);
+			tooltips.Insert(1, new TooltipLine(Mod, "Element", Language.GetTextValue("Mods.NotOriginal.Elements.Stars" + Stars, kind)) { OverrideColor = ElementInfo.ColorOf(Element) });
+			tooltips.Insert(2, new TooltipLine(Mod, "Style", ArmStyles.Describe(Style)) { OverrideColor = new Color(200, 200, 215) });
+			if (Spare && Main.LocalPlayer.HasItem(Type)) tooltips.Add(new TooltipLine(Mod, "Break", Language.GetTextValue("Mods.NotOriginal.Elements.Break", Worth)) { OverrideColor = new Color(130, 130, 140) });
 		}
 	}
 }

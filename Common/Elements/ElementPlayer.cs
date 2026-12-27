@@ -21,6 +21,8 @@ namespace NotOriginal.Common.Elements
 		public int stance;
 		/// <summary>Free to use by the weapon.</summary>
 		public int time, time2, stacks, charges;
+		/// <summary>When you last put it away.</summary>
+		public uint left;
 		/// <summary>Timers and counters of the constellations, by their number (1 to 6). A counter goes back to 0 when its timer runs out.</summary>
 		public readonly int[] clock = new int[7], count = new int[7];
 	}
@@ -72,6 +74,12 @@ namespace NotOriginal.Common.Elements
 			}
 			return (known.mask & 1 << n) != 0;
 		}
+
+		int lastHeld;
+		/// <summary>The elemental weapon you switched from, or 0.</summary>
+		public int from;
+		/// <summary>Where the hit being worked out is, for weapons that care about weak spots.</summary>
+		public Vector2 hitAt;
 
 		public ElementalArm Held => Player.HeldItem.ModItem as ElementalArm;
 
@@ -125,6 +133,16 @@ namespace NotOriginal.Common.Elements
 			if (budget < 5 && Main.GameUpdateCount % 8 == 0) budget++;
 			if (comboTime > 0 && --comboTime == 0) combo = 0;
 			ElementalArm held = Held;
+			if ((held?.Type ?? 0) != lastHeld) {
+				if (lastHeld > 0) {
+					State(lastHeld).left = Main.GameUpdateCount;
+					((ElementalArm)ItemLoader.GetItem(lastHeld)).SwitchedOut(Player, State(lastHeld));
+				}
+				from = lastHeld;
+				lastHeld = held?.Type ?? 0;
+				held?.SwitchedIn(Player, State(held.Type), (Main.GameUpdateCount - State(held.Type).left) / 60f);
+			}
+			if (held != null) ArmStyles.Hold(held.Style, Player, this);
 			held?.HoldArm(Player, State(held.Type));
 			Show<SkillRest>(held == null ? 0 : State(held.Type).skill);
 			Show<BurstRest>(held == null ? 0 : State(held.Type).burst);
@@ -181,6 +199,15 @@ namespace NotOriginal.Common.Elements
 			foreach (var (type, s) in states) if (type != except) s.burst = Math.Max(0, s.burst - (int)(seconds * 60f));
 		}
 
+		/// <summary>Takes seconds off the skills and bursts of every weapon.</summary>
+		public void CutAll(float seconds) {
+			int ticks = (int)(seconds * 60f);
+			foreach (ArmState s in states.Values) {
+				if (s.skill > 1) s.skill = Math.Max(1, s.skill - ticks);
+				if (s.burst > 0) s.burst = Math.Max(0, s.burst - ticks);
+			}
+		}
+
 		public void ShardTaken() {
 			foreach (var (type, s) in states) ((ElementalArm)ItemLoader.GetItem(type)).OnShard(Player, s);
 		}
@@ -218,6 +245,11 @@ namespace NotOriginal.Common.Elements
 			ElementalArm arm = ItemLoader.GetItem(s.arm) as ElementalArm;
 			if (s.kind != Attack.Reaction) modifiers.SourceDamage += element[(int)s.element] + attack[(int)s.kind];
 			if (s.kind == Attack.Skill && Star(s.arm, 3) || s.kind == Attack.Burst && Star(s.arm, 5)) modifiers.SourceDamage += 0.25f;
+			if (arm != null) {
+				hitAt = proj.Center;
+				modifiers.SourceDamage += ArmStyles.Tilt(arm.Style, s.kind);
+				if (s.kind != Attack.Reaction) modifiers.ArmorPenetration += ArmStyles.Pierce(arm.Style);
+			}
 			bool heavy = arm is { Heavy: true } && s.kind is Attack.Normal or Attack.Plunge;
 			modifiers.FinalDamage *= ElementNPC.Of(target).Prepare(this, s, heavy);
 			if (s.kind == Attack.Reaction) {

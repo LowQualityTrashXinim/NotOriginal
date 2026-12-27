@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Grass;
 		public override Grip Grip => Grip.Spear;
-		protected override int Damage => 92;
+		public override ArmStyle Style => ArmStyle.Caller;
 		protected override int Speed => 20;
-		protected override int Rarity => ItemRarityID.Yellow;
 		protected override float SkillCooldown => 12f;
 		protected override float BurstCooldown => 14f;
 		public override int Combo => 4;
@@ -62,10 +60,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			if (s.clock[6] <= 0 || s.count[6] <= 0 || shot.kind is not (Attack.Normal or Attack.Charged)) return;
 			s.count[6]--;
 			Find<ScentLamp>(p)?.Gather();
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<BloomCore>(10).AddIngredient(ItemID.Ectoplasm, 8).AddIngredient(ItemID.Fireblossom, 6).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 }

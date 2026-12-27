@@ -1167,7 +1167,6 @@ Items: {
 			'''
 	}
 
-
 	Epilogue: {
 		DisplayName: Epilogue
 		Tooltip:
@@ -1928,7 +1927,6 @@ Items: {
 			[+] Bigger, and +50% of the other star's damage
 			'''
 	}
-
 
 	ShardStorm: {
 		DisplayName: Shard Storm
@@ -7743,7 +7741,6 @@ Items: {
 			'''
 	}
 
-
 	Workshop: {
 		DisplayName: Workshop
 		Tooltip:
@@ -10082,58 +10079,37 @@ Items: {
 
 	BrimmingHeart: {
 		DisplayName: Brimming Heart
-		Tooltip:
-			'''
-			[+] Healing past full life becomes overheal, up to 20
-			'''
+		Tooltip: "[+] Healing past full life becomes overheal, up to 20"
 	}
 
 	FeatherweightWings: {
 		DisplayName: Featherweight Wings
-		Tooltip:
-			'''
-			[+] +25% wing flight time
-			'''
+		Tooltip: "[+] +25% wing flight time"
 	}
 
 	MagnetPalm: {
 		DisplayName: Magnet Palm
-		Tooltip:
-			'''
-			[+] Double item pickup range
-			'''
+		Tooltip: "[+] Double item pickup range"
 	}
 
 	BloodTithe: {
 		DisplayName: Blood Tithe
-		Tooltip:
-			'''
-			[+] Hits heal 1% of the damage dealt (at most once per second)
-			'''
+		Tooltip: "[+] Hits heal 1% of the damage dealt (at most once per second)"
 	}
 
 	AegisCore: {
 		DisplayName: Aegis Core
-		Tooltip:
-			'''
-			[+] +35 barrier (soaks damage before your life, refills when you avoid hits)
-			'''
+		Tooltip: "[+] +35 barrier (soaks damage before your life, refills when you avoid hits)"
 	}
 
 	LingeringPain: {
 		DisplayName: Lingering Pain
-		Tooltip:
-			'''
-			[+] Debuffs you inflict last 40% longer
-			'''
+		Tooltip: "[+] Debuffs you inflict last 40% longer"
 	}
 
 	LongGrace: {
 		DisplayName: Long Grace
-		Tooltip:
-			'''
-			[+] +30% invincibility time after being hit
-			'''
+		Tooltip: "[+] +30% invincibility time after being hit"
 	}
 
 	TwinEcho: {
@@ -10147,18 +10123,12 @@ Items: {
 
 	RazorFocus: {
 		DisplayName: Razor Focus
-		Tooltip:
-			'''
-			[+] +20% critical strike damage
-			'''
+		Tooltip: "[+] +20% critical strike damage"
 	}
 
 	ReapersToll: {
 		DisplayName: Reaper's Toll
-		Tooltip:
-			'''
-			[+] Kills heal 3 life
-			'''
+		Tooltip: "[+] Kills heal 3 life"
 	}
 
 	DescentSigil: {
@@ -10908,156 +10878,6 @@ Items: {
 		DisplayName: Rune Etcher
 		Tooltip: Used to cut Blank Runes and craft runes
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	SkyrendHalberd: {
 		DisplayName: Skyrend Halberd
@@ -18214,7 +18034,7 @@ Items: {
 		DisplayName: Mendfrost
 		Tooltip:
 			'''
-			A quick combo of 5 cuts
+			A combo of 5 cuts
 			Down + attack: 2 cuts dealing 90% weapon damage each
 			Right-click: an ice blast dealing 150% weapon damage, and a frost sprite circles you for 15s (CD: 14s)
 			[+] It deals 40% weapon damage and heals 3 + 1% max life every 2.5s
@@ -18269,7 +18089,7 @@ Items: {
 		DisplayName: Violet Decree
 		Tooltip:
 			'''
-			A fast combo of 5 cuts
+			A combo of 5 cuts
 			Down + attack: 2 cuts dealing 100% weapon damage each
 			Right-click: throws a mark to the cursor for 5s, dealing 80% weapon damage around it (CD: 8s)
 			[+] Right-click again: blinks to it, dealing 220% weapon damage
@@ -18487,7 +18307,7 @@ Items: {
 		DisplayName: First Snow
 		Tooltip:
 			'''
-			A fast combo of 5 cuts
+			A combo of 5 cuts
 			Down + attack: a cut for 60% weapon damage, and 3 more that appear on the nearest enemies, dealing 75% each
 			Right-click: ice bursts around you, dealing 260% weapon damage and throwing enemies up (CD: 10s)
 			[+] For 6s, attacks are Ice and deal 30% more, with +18% Ice damage
@@ -19440,7 +19260,7 @@ Items: {
 		DisplayName: Silken Shears
 		Tooltip:
 			'''
-			A fast combo of 4 cuts
+			A combo of 4 cuts
 			Down + attack: 2 cuts dealing 100% weapon damage each
 			Right-click: a dash and a sweep dealing 200% weapon damage + 100% of your defense, and a doll for 17s (CD: 13s)
 			[+] It cuts for 110% + 120% of your defense every 3s. A second one joins if a stone flower, a pillar or a straw bull is out
@@ -19497,7 +19317,7 @@ Items: {
 		DisplayName: Encore of Tears
 		Tooltip:
 			'''
-			A fast combo of 4 cuts
+			A combo of 4 cuts
 			Down + attack: a turn dealing 140% weapon damage
 			Right-click: three masks for 25s that strike enemies on their own for 40%, 75% and 140% weapon damage (CD: 16s)
 			[+] Above half life they take a little of it and strike 40% harder
@@ -19998,6 +19818,822 @@ Items: {
 		DisplayName: Obsidian Vow: Crown
 		Tooltip: ""
 	}
+
+	TidewaterEdge: {
+		DisplayName: Tidewater Edge
+		Tooltip: +20% damage to wet or frozen enemies, by element or by debuff
+	}
+
+	BlackironCutlass: {
+		DisplayName: Blackiron Cutlass
+		Tooltip: Hitting an enemy with an element or a debuff on it gives +18% damage for 12s
+	}
+
+	FilletingKnife: {
+		DisplayName: Filleting Knife
+		Tooltip: Hits have a 50% chance to cut again for 240% weapon damage (CD: 8s)
+	}
+
+	EarlyRiser: {
+		DisplayName: Early Riser
+		Tooltip: +16% critical strike chance above 90% life
+	}
+
+	CloudrunnerSaber: {
+		DisplayName: Cloudrunner Saber
+		Tooltip: Charged attacks give +12% damage and +20% movement speed for 12s
+	}
+
+	WayfarersSidearm: {
+		DisplayName: Wayfarer's Sidearm
+		Tooltip: Every 5th hit heals 1.5% max life (CD: 1.5s)
+	}
+
+	SootredCleaver: {
+		DisplayName: Sootred Cleaver
+		Tooltip: +20% damage to burning or electrified enemies, by element or by debuff
+	}
+
+	FinalArgument: {
+		DisplayName: Final Argument
+		Tooltip: For 12s after a charged attack, hits strike the ground too: 80% weapon damage within 4 tiles, once every 2.5s
+	}
+
+	IronUmbrage: {
+		DisplayName: Iron Umbrage
+		Tooltip: Below 70% life: charged attacks deal +35% damage, cost no mana, and nothing knocks you back
+	}
+
+	CloudrunnerGreatsword: {
+		DisplayName: Cloudrunner Greatsword
+		Tooltip: Hits give +6% damage for 6s, up to 4 times (CD: 0.5s)
+	}
+
+	Palegrip: {
+		DisplayName: Palegrip
+		Tooltip: Killing an enemy heals 6% max life (CD: 1s)
+	}
+
+	SlimebanePike: {
+		DisplayName: Slimebane Pike
+		Tooltip: +60% damage to slimes, and nothing knocks you back while one is close
+	}
+
+	MilitiaHalberd: {
+		DisplayName: Militia Halberd
+		Tooltip: A normal hit deals 160% weapon damage more (CD: 5s)
+	}
+
+	PaleTasselSpear: {
+		DisplayName: Pale Tassel Spear
+		Tooltip: +20% normal attack damage
+	}
+
+	CouriersBow: {
+		DisplayName: Courier's Bow
+		Tooltip: Charged hits on a weak spot (the top third of an enemy) deal 100% weapon damage more (CD: 6s)
+	}
+
+	RookfeatherBow: {
+		DisplayName: Rookfeather Bow
+		Tooltip: +20% damage to wet or burning enemies, by element or by debuff
+	}
+
+	GamekeepersRecurve: {
+		DisplayName: Gamekeeper's Recurve
+		Tooltip: Killing an enemy heals 4% max life (CD: 1s), and your next charged attack is free
+	}
+
+	MarksmansPromise: {
+		DisplayName: Marksman's Promise
+		Tooltip: +24% damage on weak spots (the top third of an enemy)
+	}
+
+	ForkedSlingshot: {
+		DisplayName: Forked Slingshot
+		Tooltip:
+			'''
+			+30% damage to enemies within 16 tiles
+			[-] 10% less to those further away
+			'''
+	}
+
+	VerdigrisOrb: {
+		DisplayName: Verdigris Orb
+		Tooltip: Hitting a wet enemy, by element or by debuff, gives +20% damage for 12s
+	}
+
+	PrimerOfSmallSpells: {
+		DisplayName: Primer of Small Spells
+		Tooltip: +20% damage to wet or electrified enemies, by element or by debuff
+	}
+
+	TaleFromElsewhere: {
+		DisplayName: Tale From Elsewhere
+		Tooltip: Hits have a 15% chance to give back 12 mana and heal 1% max life (CD: 1s)
+	}
+
+	DragonslayersSerial: {
+		DisplayName: Dragonslayer's Serial
+		Tooltip: Switching to another weapon gives it +24% damage for 10s (CD: 20s)
+	}
+
+	PairedJades: {
+		DisplayName: Paired Jades
+		Tooltip: Killing an enemy gives +12% damage and +20% movement speed for 15s
+	}
+
+	CragbornLongsword: {
+		DisplayName: Cragborn Longsword
+		Tooltip: Killing an enemy, or 20 hits on a boss, gives +10% damage for 30s, up to 3 times
+	}
+
+	CragbornSlasher: {
+		DisplayName: Cragborn Slasher
+		Tooltip: Killing an enemy, or 20 hits on a boss, gives +10% damage for 30s, up to 3 times
+	}
+
+	CragbornPole: {
+		DisplayName: Cragborn Pole
+		Tooltip: Killing an enemy, or 20 hits on a boss, gives +10% damage for 30s, up to 3 times
+	}
+
+	CragbornWarbow: {
+		DisplayName: Cragborn Warbow
+		Tooltip: Killing an enemy, or 20 hits on a boss, gives +10% damage for 30s, up to 3 times
+	}
+
+	CragbornAgate: {
+		DisplayName: Cragborn Agate
+		Tooltip: Killing an enemy, or 20 hits on a boss, gives +10% damage for 30s, up to 3 times
+	}
+
+	ZephyrGuardSword: {
+		DisplayName: Zephyr Guard Sword
+		Tooltip: Critical hits have a 60% chance to give back 20 mana and take 1.5s off the skills and bursts of all your elemental weapons (CD: 8s)
+	}
+
+	ZephyrGuardGreatsword: {
+		DisplayName: Zephyr Guard Greatsword
+		Tooltip: Critical hits have a 60% chance to give back 20 mana and take 1.5s off the skills and bursts of all your elemental weapons (CD: 8s)
+	}
+
+	ZephyrGuardLance: {
+		DisplayName: Zephyr Guard Lance
+		Tooltip: Critical hits have a 60% chance to give back 20 mana and take 1.5s off the skills and bursts of all your elemental weapons (CD: 8s)
+	}
+
+	ZephyrGuardWarbow: {
+		DisplayName: Zephyr Guard Warbow
+		Tooltip: Critical hits have a 60% chance to give back 20 mana and take 1.5s off the skills and bursts of all your elemental weapons (CD: 8s)
+	}
+
+	ZephyrGuardCodex: {
+		DisplayName: Zephyr Guard Codex
+		Tooltip: Critical hits have a 60% chance to give back 20 mana and take 1.5s off the skills and bursts of all your elemental weapons (CD: 8s)
+	}
+
+	CrownguardSword: {
+		DisplayName: Crownguard Sword
+		Tooltip: Every hit that isn't critical gives +8% critical strike chance, up to 5 times. A critical hit uses them up
+	}
+
+	CrownguardGreatsword: {
+		DisplayName: Crownguard Greatsword
+		Tooltip: Every hit that isn't critical gives +8% critical strike chance, up to 5 times. A critical hit uses them up
+	}
+
+	CrownguardSpear: {
+		DisplayName: Crownguard Spear
+		Tooltip: Every hit that isn't critical gives +8% critical strike chance, up to 5 times. A critical hit uses them up
+	}
+
+	CrownguardBow: {
+		DisplayName: Crownguard Bow
+		Tooltip: Every hit that isn't critical gives +8% critical strike chance, up to 5 times. A critical hit uses them up
+	}
+
+	CrownguardGrimoire: {
+		DisplayName: Crownguard Grimoire
+		Tooltip: Every hit that isn't critical gives +8% critical strike chance, up to 5 times. A critical hit uses them up
+	}
+
+	PlaywrightsSword: {
+		DisplayName: Playwright's Sword
+		Tooltip: Charged hits have a 40% chance to bring an encore: the next charged attack is free and twice as fast (CD: 5s)
+	}
+
+	PlaywrightsGreatsword: {
+		DisplayName: Playwright's Greatsword
+		Tooltip: Charged hits have a 40% chance to bring an encore: the next charged attack is free and twice as fast (CD: 5s)
+	}
+
+	PlaywrightsBow: {
+		DisplayName: Playwright's Bow
+		Tooltip: Charged hits have a 40% chance to bring an encore: the next charged attack is free and twice as fast (CD: 5s)
+	}
+
+	PlaywrightsFragments: {
+		DisplayName: Playwright's Fragments
+		Tooltip: Charged hits have a 40% chance to bring an encore: the next charged attack is free and twice as fast (CD: 5s)
+	}
+
+	Seedcutter: {
+		DisplayName: Seedcutter
+		Tooltip:
+			'''
+			Critical hits plant a seed, up to 3 (CD: 1s)
+			A charged attack harvests them: 12 mana and a strike for 50% weapon damage each
+			'''
+	}
+
+	VermilionSpindle: {
+		DisplayName: Vermilion Spindle
+		Tooltip: Charged hits deal 150% of your defense more (CD: 1.5s)
+	}
+
+	GnawingDesire: {
+		DisplayName: Gnawing Desire
+		Tooltip:
+			'''
+			+16% charged damage, and charged hits poison with venom for 6s
+			Venom makes your hits on that enemy 12% more likely to be critical
+			'''
+	}
+
+	DrownedFinale: {
+		DisplayName: Drowned Finale
+		Tooltip:
+			'''
+			A charged attack puts a Bond of 12% max life on you, and hits pay off 1.5% each
+			Paying it off gives +22% damage for 12s
+			'''
+	}
+
+	AshRiverSabre: {
+		DisplayName: Ash River Sabre
+		Tooltip: Charged attacks have +16% critical strike chance and restore 5 mana a second for 5s
+	}
+
+	WarFlute: {
+		DisplayName: War Flute
+		Tooltip: A charged attack gives +14 defense and +10% damage for 15s
+	}
+
+	IronWasp: {
+		DisplayName: Iron Wasp
+		Tooltip:
+			'''
+			Hitting an enemy with an element or a debuff on it gives +8% damage for 6s, up to 3 times (CD: 1s)
+			Hits have a 20% chance to poison
+			'''
+	}
+
+	Cagebreaker: {
+		DisplayName: Cagebreaker
+		Tooltip: Hits let loose a gust for 180% weapon damage and give +15% damage for 8s (CD: 8s)
+	}
+
+	Lionthroat: {
+		DisplayName: Lionthroat
+		Tooltip:
+			'''
+			+24% damage to burning or electrified enemies, by element or by debuff
+			Killing one of them roars: 80% weapon damage within 7 tiles
+			'''
+	}
+
+	DraftRancor: {
+		DisplayName: Draft: Rancor
+		Tooltip: Hits give +5% damage and +3 defense for 6s, up to 4 times (CD: 0.3s)
+	}
+
+	SaplingBlade: {
+		DisplayName: Sapling Blade
+		Tooltip: Every 12s, a hit drops a leaf. Picking it up gives +80 Mastery and +12% damage for 12s
+	}
+
+	FallenStarShortblade: {
+		DisplayName: Fallen Star Shortblade
+		Tooltip: Hits have a 50% chance to bring down a star for 200% weapon damage within 4 tiles (CD: 7s)
+	}
+
+	OrderOfTwoFaces: {
+		DisplayName: Order of Two Faces
+		Tooltip:
+			'''
+			Every 6s, a hit shows one of its faces in turn
+			[+] White heals 4% max life
+			[+] Black deals 240% weapon damage within 4 tiles
+			'''
+	}
+
+	BackstreetFlash: {
+		DisplayName: Backstreet Flash
+		Tooltip:
+			'''
+			+18% damage
+			[-] Getting hit switches this off for 5s
+			'''
+	}
+
+	NightblackSword: {
+		DisplayName: Nightblack Sword
+		Tooltip:
+			'''
+			+16% normal and charged damage
+			Critical hits heal 2% max life (CD: 4s)
+			'''
+	}
+
+	DockhandsGaff: {
+		DisplayName: Dockhand's Gaff
+		Tooltip:
+			'''
+			Getting hurt or healed by 2 or more life gives a mark, up to 3 (CD: 1s)
+			A charged attack uses them for 10s. For each: 8 mana, +7% damage and +25 Mastery
+			'''
+	}
+
+	HollowFlute: {
+		DisplayName: Hollow Flute
+		Tooltip: Every 5th hit plays a note: 120% weapon damage within 5 tiles
+	}
+
+	RainshadeEdge: {
+		DisplayName: Rainshade Edge
+		Tooltip:
+			'''
+			A hit marks one enemy at a time for 10s: it takes 24% more damage from this weapon
+			If it dies marked, you get 30 mana and the next hit can mark at once
+			'''
+	}
+
+	Wolfsbite: {
+		DisplayName: Wolfsbite
+		Tooltip: +16% charged damage. Each hit gives charged attacks +6% critical strike chance for 10s, up to 4 times (CD: 0.2s)
+	}
+
+	MoonlitScimitar: {
+		DisplayName: Moonlit Scimitar
+		Tooltip: Every 10s in your hand: restores 15 mana, 1 more for every 10 Mastery, and gives +15% damage for 5s
+	}
+
+	RedwaveCleaver: {
+		DisplayName: Redwave Cleaver
+		Tooltip: +1% charged damage for every 8 max mana, up to +50%
+	}
+
+	Landsplitter: {
+		DisplayName: Landsplitter
+		Tooltip:
+			'''
+			Hitting a burning enemy, by element or by debuff, gives +30% charged damage for 8s
+			Charged hits set enemies on fire for 4s
+			'''
+	}
+
+	WoodlandRegalia: {
+		DisplayName: Woodland Regalia
+		Tooltip: Every 12s, a hit drops a leaf. Picking it up gives +80 Mastery and +12% damage for 12s
+	}
+
+	OrchardHook: {
+		DisplayName: Orchard Hook
+		Tooltip: Plunges have +20% critical strike chance and give +18% damage for 10s when they hit
+	}
+
+	OreboundLongsteel: {
+		DisplayName: Orebound Longsteel
+		Tooltip: +12% charged damage, and charged attacks restore 6 mana a second for 6s
+	}
+
+	StonepactGreatsword: {
+		DisplayName: Stonepact Greatsword
+		Tooltip: +6% damage and +3% critical strike chance for each other elemental weapon of any star in your hotbar, up to 4
+	}
+
+	CatchOfTheDay: {
+		DisplayName: Catch of the Day
+		Tooltip: +10% charged damage. Charged hits drop a giant tuna on the enemy: 200% weapon damage within 6 tiles (CD: 10s)
+	}
+
+	ArmoredBloom: {
+		DisplayName: Armored Bloom
+		Tooltip: Charged hits, and hits on enemies with an element or a debuff, give +12% damage and +50 Mastery for 8s
+	}
+
+	AquamarineFalx: {
+		DisplayName: Aquamarine Falx
+		Tooltip: Every 10s in your hand: +8% damage for 7s, and 0.15% more for each Mastery, up to +35%
+	}
+
+	TimbermansSaw: {
+		DisplayName: Timberman's Saw
+		Tooltip:
+			'''
+			Getting hurt or healed by 2 or more life gives a mark, up to 3 (CD: 1s)
+			A charged attack uses them for 10s. For each: 8 mana, +7% damage and +25 Mastery
+			'''
+	}
+
+	DraftArchaic: {
+		DisplayName: Draft: Archaic
+		Tooltip: Hits have a 50% chance to deal 240% weapon damage more within 5 tiles (CD: 9s)
+	}
+
+	Rainhewer: {
+		DisplayName: Rainhewer
+		Tooltip: +24% damage to wet or electrified enemies, by element or by debuff
+	}
+
+	SerpentsBackbone: {
+		DisplayName: Serpent's Backbone
+		Tooltip:
+			'''
+			Every 4s in your hand gives +6% damage, up to 5 times
+			[-] And 3% more damage taken each. Getting hit takes 1 away, putting it away takes all
+			'''
+	}
+
+	BuriedStarsilver: {
+		DisplayName: Buried Starsilver
+		Tooltip:
+			'''
+			Hits have a 60% chance to drop an icicle for 110% weapon damage, 220% on frozen or frostburnt enemies (CD: 7s)
+			It gives Frostburn for 4s
+			'''
+	}
+
+	SpeakingStick: {
+		DisplayName: Speaking Stick
+		Tooltip: +20% damage while you have a debuff, and for 8s after getting hit
+	}
+
+	StillwaterBell: {
+		DisplayName: Stillwater Bell
+		Tooltip:
+			'''
+			Getting hit gives a shield of 20% max life for 10s (CD: 25s)
+			+14% damage while you have a shield from an elemental weapon
+			'''
+	}
+
+	Undertide: {
+		DisplayName: Undertide
+		Tooltip:
+			'''
+			Charged hits heal 2% max life (CD: 3s)
+			Being healed by 2 or more life at once gives +18% damage for 8s
+			'''
+	}
+
+	GrandSupremeToySword: {
+		DisplayName: Grand Supreme Toy Sword
+		Tooltip: +1.5% damage for every townsperson living in your world, up to +24%
+	}
+
+	SightlessWhite: {
+		DisplayName: Sightless White
+		Tooltip: Hits give +6% damage and +4 defense for 6s, up to 4 times (CD: 0.5s)
+	}
+
+	Fjordsong: {
+		DisplayName: Fjordsong
+		Tooltip: +30 Mastery and +5% damage for each different element among the weapons in your hotbar, up to 4
+	}
+
+	CrescentHalfpike: {
+		DisplayName: Crescent Halfpike
+		Tooltip: For 5s after a charged hit, every hit cuts once more for 25% weapon damage
+	}
+
+	ArenaRule: {
+		DisplayName: Arena Rule
+		Tooltip:
+			'''
+			2 or more enemies within 20 tiles: +14% damage and +12 defense
+			Fewer: +24% damage
+			'''
+	}
+
+	SandsageDialogues: {
+		DisplayName: Sandsage Dialogues
+		Tooltip: Charged hits heal 1.5% max life and restore 12 mana (CD: 3s)
+	}
+
+	FairShare: {
+		DisplayName: Fair Share
+		Tooltip: Getting hit restores 40 mana and heals 4% max life over 4s (CD: 8s)
+	}
+
+	Wyrmbane: {
+		DisplayName: Wyrmbane
+		Tooltip: +24% damage to wet or burning enemies, by element or by debuff
+	}
+
+	DrakespineLance: {
+		DisplayName: Drakespine Lance
+		Tooltip:
+			'''
+			Hits have a 60% chance to drop an icicle for 110% weapon damage, 220% on frozen or frostburnt enemies (CD: 7s)
+			It gives Frostburn for 4s
+			'''
+	}
+
+	IrisStrider: {
+		DisplayName: Iris Strider
+		Tooltip: A charged attack gives +12 defense and +15% movement speed for 15s, and leaps you out of the way
+	}
+
+	CrossedKitespear: {
+		DisplayName: Crossed Kitespear
+		Tooltip: +12% charged damage, and charged attacks restore 6 mana a second for 6s
+	}
+
+	StonepactSpear: {
+		DisplayName: Stonepact Spear
+		Tooltip: +6% damage and +3% critical strike chance for each other elemental weapon of any star in your hotbar, up to 4
+	}
+
+	WindborneLetter: {
+		DisplayName: Windborne Letter
+		Tooltip: Hitting an enemy with an element or a debuff on it gives +12% damage and +50 Mastery for 10s
+	}
+
+	Moonfang: {
+		DisplayName: Moonfang
+		Tooltip: Every 12s, a hit drops a leaf. Picking it up gives +20% damage for 12s
+	}
+
+	CliffholdBolt: {
+		DisplayName: Cliffhold Bolt
+		Tooltip:
+			'''
+			+12% charged damage, and +12% more for 10s after you switch to it from another elemental weapon
+			You slide down walls slowly
+			'''
+	}
+
+	MinersDrill: {
+		DisplayName: Miner's Drill
+		Tooltip:
+			'''
+			Getting hurt or healed by 2 or more life gives a mark, up to 3 (CD: 1s)
+			A charged attack uses them for 10s. For each: 8 mana, +9% damage and 5 defense ignored
+			'''
+	}
+
+	DraftStarglitter: {
+		DisplayName: Draft: Starglitter
+		Tooltip: A charged attack gives +10% normal and charged damage for 12s, up to 2 times
+	}
+
+	FishersDue: {
+		DisplayName: Fisher's Due
+		Tooltip: +16% charged damage, and +1% for every fishing quest you have finished, up to +20% more
+	}
+
+	WavebreakPike: {
+		DisplayName: Wavebreak Pike
+		Tooltip: +1% charged damage for every 8 max mana, up to +50%
+	}
+
+	BackAlleyHunter: {
+		DisplayName: Back-Alley Hunter
+		Tooltip: Every second put away gives +2% damage, up to +24%. 4s after taking it out, it loses 4% a second
+	}
+
+	Chainsnapper: {
+		DisplayName: Chainsnapper
+		Tooltip: +5% damage for each other elemental weapon of any star in your hotbar, up to 4. With 3 or more, +30 Mastery too
+	}
+
+	Cloudwrought: {
+		DisplayName: Cloudwrought
+		Tooltip: A charged attack gives +40 Mastery and +7% damage for 18s, up to 2 times
+	}
+
+	PulleyBow: {
+		DisplayName: Pulley Bow
+		Tooltip: Hits give +3% damage and attack speed for 5s, up to 6 times (CD: 0.3s)
+	}
+
+	LinesEnd: {
+		DisplayName: Line's End
+		Tooltip: After a charged attack, the next 3 hits within 15s burst for 90% weapon damage within 3 tiles (CD: 12s)
+	}
+
+	FadingAfterglow: {
+		DisplayName: Fading Afterglow
+		Tooltip: Its light changes every 7s when you hit: +8% damage, then +13%, then +18%, and around again
+	}
+
+	WardingBow: {
+		DisplayName: Warding Bow
+		Tooltip: +10% normal and charged damage, doubled above 90% mana
+	}
+
+	Ibisbeak: {
+		DisplayName: Ibisbeak
+		Tooltip: A charged hit gives +40 Mastery and +8% charged damage for 6s, up to 2 times
+	}
+
+	SquireOfTheWood: {
+		DisplayName: Squire of the Wood
+		Tooltip:
+			'''
+			A charged attack gives +60 Mastery and +8% damage for 12s (CD: 15s)
+			When it ends, the nearest enemy takes 180% weapon damage
+			'''
+	}
+
+	MidnightWaltz: {
+		DisplayName: Midnight Waltz
+		Tooltip: Normal hits give +20% charged damage for 5s, and charged hits +20% normal damage for 5s
+	}
+
+	MoonwaveBow: {
+		DisplayName: Moonwave Bow
+		Tooltip: +1% charged damage for every 8 max mana, up to +50%
+	}
+
+	RelentlessPursuer: {
+		DisplayName: Relentless Pursuer
+		Tooltip: Every hit on the same enemy gives +5% damage against it, up to 5 times. Hitting another starts over
+	}
+
+	DraftCrescent: {
+		DisplayName: Draft: Crescent
+		Tooltip: Charged hits on a weak spot (the top third of an enemy) give +28% damage and +15% movement speed for 10s
+	}
+
+	SurveyorsGauge: {
+		DisplayName: Surveyor's Gauge
+		Tooltip:
+			'''
+			Getting hurt or healed by 2 or more life gives a mark, up to 3 (CD: 1s)
+			A charged attack uses them for 10s. For each: 8 mana, +9% damage and +4% critical strike chance
+			'''
+	}
+
+	Rustbucket: {
+		DisplayName: Rustbucket
+		Tooltip:
+			'''
+			+25% normal damage
+			[-] -25% charged damage
+			'''
+	}
+
+	HeirOfTheNoonSun: {
+		DisplayName: Heir of the Noon Sun
+		Tooltip:
+			'''
+			A charged hit calls down a sun arrow for 120% weapon damage (CD: 8s)
+			That enemy takes 24% more charged damage for 8s
+			'''
+	}
+
+	HushedSong: {
+		DisplayName: Hushed Song
+		Tooltip:
+			'''
+			Critical hits heal 1% max life (CD: 2s)
+			Being healed by 2 or more life at once gives +14% damage for 8s
+			'''
+	}
+
+	Unstrung: {
+		DisplayName: Unstrung
+		Tooltip: +24% charged damage. Charged arrows go through 3 more enemies
+	}
+
+	GreenwoodHunt: {
+		DisplayName: Greenwood Hunt
+		Tooltip: Hits have a 50% chance to leave a whirl for 4s that draws enemies in and deals 40% weapon damage twice a second (CD: 12s)
+	}
+
+	OdeToWindflowers: {
+		DisplayName: Ode to Windflowers
+		Tooltip: A charged attack gives +18% damage for 6s and scatters 3 homing petals for 25% weapon damage
+	}
+
+	SongOfTheOpenBlue: {
+		DisplayName: Song of the Open Blue
+		Tooltip: Normal and charged hits give +7% normal and charged damage for 6s, up to 3 times (CD: 0.3s)
+	}
+
+	BangsAndButtons: {
+		DisplayName: Bangs and Buttons
+		Tooltip:
+			'''
+			Normal hits give +24% charged damage for 6s, and charged hits +10% damage for 6s
+			Charged hits also throw 2 crackers for 40% weapon damage
+			'''
+	}
+
+	MarbleEye: {
+		DisplayName: Marble Eye
+		Tooltip: Hits have a 50% chance to throw a marble that jumps to 4 other enemies for 90% weapon damage each (CD: 7s)
+	}
+
+	PureCurrent: {
+		DisplayName: Pure Current
+		Tooltip:
+			'''
+			A charged attack puts a Bond of 20% max life on you: +22% damage while it lasts
+			Each hit pays off 0.5% max life
+			'''
+	}
+
+	RimefruitBranch: {
+		DisplayName: Rimefruit Branch
+		Tooltip:
+			'''
+			Hits have a 60% chance to drop an icicle for 110% weapon damage, 220% on frozen or frostburnt enemies (CD: 7s)
+			It gives Frostburn for 4s
+			'''
+	}
+
+	RipeningFruit: {
+		DisplayName: Ripening Fruit
+		Tooltip:
+			'''
+			Normal hits ripen it, up to 5 times: +16 Mastery and -2% damage each (CD: 0.5s)
+			A charged attack eats it: +25% damage for each on that attack
+			'''
+	}
+
+	WhiteThunderRing: {
+		DisplayName: White Thunder Ring
+		Tooltip:
+			'''
+			Hits have a 20% chance to electrify for 4s
+			Hitting an electrified enemy gives +12% damage of every element for 8s, plain too
+			'''
+	}
+
+	MapmakersSea: {
+		DisplayName: Mapmaker's Sea
+		Tooltip: Hitting a different enemy than the last one gives +7% damage for 10s, up to 3 times
+	}
+
+	SwornGaze: {
+		DisplayName: Sworn Gaze
+		Tooltip: A charged attack makes mana come back much faster for 10s, and gives +10% damage
+	}
+
+	DraftAmber: {
+		DisplayName: Draft: Amber
+		Tooltip: A charged attack heals 4% max life and restores 10 mana every 2s for 6s (CD: 18s)
+	}
+
+	JadeCourtRing: {
+		DisplayName: Jade Court Ring
+		Tooltip: A charged attack gives +1% normal damage for every 20 max life for 10s, up to +30%
+	}
+
+	OfferedJade: {
+		DisplayName: Offered Jade
+		Tooltip: Put away for 5s or more, it comes back with +50 max life, +60 Mastery and +16% damage for 12s
+	}
+
+	Sunpearl: {
+		DisplayName: Sunpearl
+		Tooltip: Normal hits give +20% charged damage for 5s, and charged hits +20% normal damage for 5s
+	}
+
+	TroubadoursDebut: {
+		DisplayName: The Troubadour's Debut
+		Tooltip:
+			'''
+			Taking it out plays one of three songs for 10s (CD: 25s)
+			[+] Recitative: +35% damage
+			[+] Aria: +30% critical strike chance
+			[+] Interlude: +30% attack speed and +120 Mastery
+			'''
+	}
+
+	EveningStarLantern: {
+		DisplayName: Evening Star Lantern
+		Tooltip: Every 10s in your hand: +8% damage for 7s, and 0.15% more for each Mastery, up to +35%
+	}
+
+	DrinkingSong: {
+		DisplayName: Drinking Song
+		Tooltip: +20% damage and +15% movement speed while you are Tipsy or have Potion Sickness
+	}
+
+	PrimalGem: {
+		DisplayName: Primal Gem
+		Tooltip:
+			'''
+			Buys one pull from the Echo Well
+			Right-click to look into it
+			Every boss drops 1 to 3
+			'''
+	}
 }
 
 NPCs: {
@@ -20009,10 +20645,27 @@ NPCs: {
 		Chat4: Bosses carry packets of cards. They keep what they cannot use.
 		Chat5: My stock changes every day. The Gear turns, and I copy what it shows me.
 		Chat6: If you die, the cards forget they were used. So do I.
+
+		TownNPCMood: {
+			Content: I am content.
+			NoHome: I hate not having a home.
+			FarFromHome: I am too far from home.
+			LoveSpace: I love having so much space.
+			DislikeCrowded: I dislike how crowded I am.
+			HateCrowded: I hate how crowded I am.
+			LikeNPC_Princess: I like {NPCName}.
+			Princess_LovesNPC: I like {NPCName}.
+		}
 	}
-	Rootwarden.DisplayName: The Rootwarden
-	Rootwarden.Lore.Spawn: Someone walks the first forest. God? My function is to guard. I will guard.
-	Rootwarden.Lore.Death: Guarded... until the end. Did I do it right?
+
+	Rootwarden: {
+		DisplayName: The Rootwarden
+
+		Lore: {
+			Spawn: Someone walks the first forest. God? My function is to guard. I will guard.
+			Death: Guarded... until the end. Did I do it right?
+		}
+	}
 
 	Mimesis: {
 		DisplayName: Mimesis, the Hollow Reflection
@@ -20025,12 +20678,23 @@ NPCs: {
 		}
 	}
 
-	GloomcapSovereign.DisplayName: Gloomcap Sovereign
-	GloomcapSovereign.Lore.Spawn: My subjects, bow. God is here.
-	GloomcapSovereign.Lore.Death: The spores will grow again. They always copy.
-	CantorOfTheDeep.DisplayName: Cantor of the Deep
-	CantorOfTheDeep.Lore.Spawn: I sing your song, God. It is the only one I know.
-	CantorOfTheDeep.Lore.Death: ...The song ends here.
+	GloomcapSovereign: {
+		DisplayName: Gloomcap Sovereign
+
+		Lore: {
+			Spawn: My subjects, bow. God is here.
+			Death: The spores will grow again. They always copy.
+		}
+	}
+
+	CantorOfTheDeep: {
+		DisplayName: Cantor of the Deep
+
+		Lore: {
+			Spawn: I sing your song, God. It is the only one I know.
+			Death: ...The song ends here.
+		}
+	}
 
 	Archivist: {
 		DisplayName: The Archivist
@@ -20043,12 +20707,23 @@ NPCs: {
 		}
 	}
 
-	Cinderbell.DisplayName: Cinderbell
-	Cinderbell.Lore.Spawn: I rang for judgement and no one came. Now you came.
-	Cinderbell.Lore.Death: The last toll... is yours.
-	Rimeheart.DisplayName: Rimeheart
-	Rimeheart.Lore.Spawn: This winter is only an echo. You are the storm, God.
-	Rimeheart.Lore.Death: The storm... has passed.
+	Cinderbell: {
+		DisplayName: Cinderbell
+
+		Lore: {
+			Spawn: I rang for judgement and no one came. Now you came.
+			Death: The last toll... is yours.
+		}
+	}
+
+	Rimeheart: {
+		DisplayName: Rimeheart
+
+		Lore: {
+			Spawn: This winter is only an echo. You are the storm, God.
+			Death: The storm... has passed.
+		}
+	}
 
 	StarfallHerald: {
 		DisplayName: Starfall Herald
@@ -20061,12 +20736,23 @@ NPCs: {
 		}
 	}
 
-	MirageMatriarch.DisplayName: Mirage Matriarch
-	MirageMatriarch.Lore.Spawn: I show travellers what they want to see. What does God want to see?
-	MirageMatriarch.Lore.Death: I forgot my face. You never gave me one.
-	Refractor.DisplayName: Refractor
-	Refractor.Lore.Spawn: I break your light into colours. It is all I can do.
-	Refractor.Lore.Death: White again. As you made it.
+	MirageMatriarch: {
+		DisplayName: Mirage Matriarch
+
+		Lore: {
+			Spawn: I show travellers what they want to see. What does God want to see?
+			Death: I forgot my face. You never gave me one.
+		}
+	}
+
+	Refractor: {
+		DisplayName: Refractor
+
+		Lore: {
+			Spawn: I break your light into colours. It is all I can do.
+			Death: White again. As you made it.
+		}
+	}
 
 	TheOriginal: {
 		DisplayName: The Original
@@ -20079,9 +20765,14 @@ NPCs: {
 		}
 	}
 
-	Burrowmother.DisplayName: Burrowmother
-	Burrowmother.Lore.Spawn: God walks above my nest. My function is to keep the brood.
-	Burrowmother.Lore.Death: The brood... keep them...
+	Burrowmother: {
+		DisplayName: Burrowmother
+
+		Lore: {
+			Spawn: God walks above my nest. My function is to keep the brood.
+			Death: The brood... keep them...
+		}
+	}
 
 	Lanternkeeper: {
 		DisplayName: The Lanternkeeper
@@ -20093,9 +20784,14 @@ NPCs: {
 		}
 	}
 
-	VerdantColossus.DisplayName: Verdant Colossus
-	VerdantColossus.Lore.Spawn: The jungle grew over me while I waited. I am awake now, God.
-	VerdantColossus.Lore.Death: Return me... to the stone.
+	VerdantColossus: {
+		DisplayName: Verdant Colossus
+
+		Lore: {
+			Spawn: The jungle grew over me while I waited. I am awake now, God.
+			Death: Return me... to the stone.
+		}
+	}
 
 	SerMirrin: {
 		DisplayName: Ser Mirrin, the Echo Duelist
@@ -20110,18 +20806,29 @@ NPCs: {
 
 	ClockworkTick: {
 		DisplayName: Tick
+
 		Lore: {
 			Spawn: Tick. Tock. We kept time for you, God. Every beat.
 			Death: Tick... stops.
 		}
+
 		BossChecklistIntegration.EntryName: Clockwork
 	}
 
-	ClockworkTock.DisplayName: Tock
-	ClockworkTock.Lore.Death: Tock... keeps no more time.
-	Heartbloom.DisplayName: Heartbloom
-	Heartbloom.Lore.Spawn: A heart fell here, and I grew from it. Was it yours, God?
-	Heartbloom.Lore.Death: I wilt... and grow again.
+	ClockworkTock: {
+		DisplayName: Tock
+		Lore.Death: Tock... keeps no more time.
+	}
+
+	Heartbloom: {
+		DisplayName: Heartbloom
+
+		Lore: {
+			Spawn: A heart fell here, and I grew from it. Was it yours, God?
+			Death: I wilt... and grow again.
+		}
+	}
+
 	PollenPod.DisplayName: Pollen Pod
 	HangingLantern.DisplayName: Hanging Lantern
 
@@ -20208,1414 +20915,357 @@ NPCs: {
 	UnwrittenAcolyte.DisplayName: Unwritten Acolyte
 	FallenSeraph.DisplayName: Fallen Seraph
 	EchoKnight.DisplayName: Echo Knight
-
-	BarkSentinel: {
-		DisplayName: Bark Sentinel
-	}
-
-	RootSnapper: {
-		DisplayName: Root Snapper
-	}
-
-	AcornSlinger: {
-		DisplayName: Acorn Slinger
-	}
-
-	TunnelGrub: {
-		DisplayName: Tunnel Grub
-	}
-
-	BroodBurrower: {
-		DisplayName: Brood Burrower
-	}
-
-	PebbleSpitter: {
-		DisplayName: Pebble Spitter
-	}
-
-	Sporeling: {
-		DisplayName: Sporeling
-	}
-
-	MyceliumCrawler: {
-		DisplayName: Mycelium Crawler
-	}
-
-	Glowmite: {
-		DisplayName: Glowmite
-	}
-
-	MirageDancer: {
-		DisplayName: Mirage Dancer
-	}
-
-	VeilAssassin: {
-		DisplayName: Veil Assassin
-	}
-
-	OasisSerpent: {
-		DisplayName: Oasis Serpent
-	}
-
-	Lightseeker: {
-		DisplayName: Lightseeker
-	}
-
-	LanternBearer: {
-		DisplayName: Lantern Bearer
-	}
-
-	WickWraith: {
-		DisplayName: Wick Wraith
-	}
-
-	EmberChimer: {
-		DisplayName: Ember Chimer
-	}
-
-	SlagHound: {
-		DisplayName: Slag Hound
-	}
-
-	BellclapperImp: {
-		DisplayName: Bellclapper Imp
-	}
-
-	MossGiantling: {
-		DisplayName: Moss Giantling
-	}
-
-	ThornSpitter: {
-		DisplayName: Thorn Spitter
-	}
-
-	Vinewhip: {
-		DisplayName: Vinewhip
-	}
-
-	ChoirFish: {
-		DisplayName: Choir Fish
-	}
-
-	TideAcolyte: {
-		DisplayName: Tide Acolyte
-	}
-
-	Sirenling: {
-		DisplayName: Sirenling
-	}
-
-	SquireRecruit: {
-		DisplayName: Squire Recruit
-	}
-
-	LanceCharger: {
-		DisplayName: Lance Charger
-	}
-
-	BannerBearer: {
-		DisplayName: Banner Bearer
-	}
-
-	LensSprite: {
-		DisplayName: Lens Sprite
-	}
-
-	PrismCrawler: {
-		DisplayName: Prism Crawler
-	}
-
-	Refractling: {
-		DisplayName: Refractling
-	}
-
-	Cogling: {
-		DisplayName: Cogling
-	}
-
-	TickTurret: {
-		DisplayName: Tick Turret
-	}
-
-	SpringHopper: {
-		DisplayName: Spring Hopper
-	}
-
-	FrostbiteWolf: {
-		DisplayName: Frostbite Wolf
-	}
-
-	IcicleBat: {
-		DisplayName: Icicle Bat
-	}
-
-	GlacierGolem: {
-		DisplayName: Glacier Golem
-	}
-
-	Bookwing: {
-		DisplayName: Bookwing
-	}
-
-	InkScribe: {
-		DisplayName: Ink Scribe
-	}
-
-	MarginGhoul: {
-		DisplayName: Margin Ghoul
-	}
-
-	PetalSprite: {
-		DisplayName: Petal Sprite
-	}
-
-	PollenPuffer: {
-		DisplayName: Pollen Puffer
-	}
-
-	BloomGuard: {
-		DisplayName: Bloom Guard
-	}
-
-	TombWarden: {
-		DisplayName: Tomb Warden
-	}
-
-	CurseBearer: {
-		DisplayName: Curse Bearer
-	}
-
-	SunDisk: {
-		DisplayName: Sun Disk
-	}
-
-	StarfallAcolyte: {
-		DisplayName: Starfall Acolyte
-	}
-
-	CometRunner: {
-		DisplayName: Comet Runner
-	}
-
-	Constellate: {
-		DisplayName: Constellate
-	}
-
-	DuskStalker: {
-		DisplayName: Dusk Stalker
-	}
-
-	UmbraBat: {
-		DisplayName: Umbra Bat
-	}
-
-	CoronaWisp: {
-		DisplayName: Corona Wisp
-	}
-
-	Surveyor: {
-		DisplayName: Surveyor
-	}
-
-	CompassDrone: {
-		DisplayName: Compass Drone
-	}
-
-	Mapwraith: {
-		DisplayName: Mapwraith
-	}
-
-	Mimicling: {
-		DisplayName: Mimicling
-	}
-
-	MirrorStalker: {
-		DisplayName: Mirror Stalker
-	}
-
-	EchoMask: {
-		DisplayName: Echo Mask
-	}
-
-	PrimalShard: {
-		DisplayName: Primal Shard
-	}
-
-	FirstbornKnight: {
-		DisplayName: Firstborn Knight
-	}
-
-	GenesisEye: {
-		DisplayName: Genesis Eye
-	}
-
-	BlankScribe: {
-		DisplayName: Blank Scribe
-	}
-
-	Unseen: {
-		DisplayName: Unseen
-	}
-
-	HymnChorister: {
-		DisplayName: Hymn Chorister
-	}
-
-	CrownedSlimeling: {
-		DisplayName: Crowned Slimeling
-	}
-
-	GelSentry: {
-		DisplayName: Gel Sentry
-	}
-
-	Bloodshot: {
-		DisplayName: Bloodshot
-	}
-
-	OcularStalker: {
-		DisplayName: Ocular Stalker
-	}
-
-	Vilemaw: {
-		DisplayName: Vilemaw
-	}
-
-	Eaterling: {
-		DisplayName: Eaterling
-	}
-
-	CerebralNode: {
-		DisplayName: Cerebral Node
-	}
-
-	HiveDrone: {
-		DisplayName: Hive Drone
-	}
-
-	HoneyBrute: {
-		DisplayName: Honey Brute
-	}
-
-	SkeletalHand: {
-		DisplayName: Skeletal Hand
-	}
-
-	Skullcaster: {
-		DisplayName: Skullcaster
-	}
-
-	Antlerkin: {
-		DisplayName: Antlerkin
-	}
-
-	FleshLeech: {
-		DisplayName: Flesh Leech
-	}
-
-	WallEye: {
-		DisplayName: Wall Eye
-	}
-
-	PrismaticSlime: {
-		DisplayName: Prismatic Slime
-	}
-
-	CrystalWinglet: {
-		DisplayName: Crystal Winglet
-	}
-
-	SporeTendril: {
-		DisplayName: Spore Tendril
-	}
-
-	JungleMaw: {
-		DisplayName: Jungle Maw
-	}
-
-	SunstoneSentry: {
-		DisplayName: Sunstone Sentry
-	}
-
-	TempleFist: {
-		DisplayName: Temple Fist
-	}
-
-	TyphoonSpawn: {
-		DisplayName: Typhoon Spawn
-	}
-
-	BubbleBomber: {
-		DisplayName: Bubble Bomber
-	}
-
-	RainbowSylph: {
-		DisplayName: Rainbow Sylph
-	}
-
-	DawnDancer: {
-		DisplayName: Dawn Dancer
-	}
-
-	LunarDevotee: {
-		DisplayName: Lunar Devotee
-	}
-
-	MoonEye: {
-		DisplayName: Moon Eye
-	}
-
-	LunarHand: {
-		DisplayName: Lunar Hand
-	}
-
-	ProbeSwarmer: {
-		DisplayName: Probe Swarmer
-	}
-
-	SegmentCrawler: {
-		DisplayName: Segment Crawler
-	}
-
-	LaserSentinel: {
-		DisplayName: Laser Sentinel
-	}
-
-	FlameSentinel: {
-		DisplayName: Flame Sentinel
-	}
-
-	PrimeSaw: {
-		DisplayName: Prime Saw
-	}
-
-	PrimeVice: {
-		DisplayName: Prime Vice
-	}
-
-	PrimeCannon: {
-		DisplayName: Prime Cannon
-	}
-
-	MechHound: {
-		DisplayName: Mech Hound
-	}
-
-	RocketDrone: {
-		DisplayName: Rocket Drone
-	}
-
-	OverseerUnit: {
-		DisplayName: Overseer Unit
-	}
-
-	Sapwalker: {
-		DisplayName: Sapwalker
-	}
-
-	Gnatcloud: {
-		DisplayName: Gnatcloud
-	}
-
-	Squirrelthief: {
-		DisplayName: Squirrel Thief
-	}
-
-	Nightcrawler: {
-		DisplayName: Nightcrawler
-	}
-
-	Starsnatcher: {
-		DisplayName: Starsnatcher
-	}
-
-	Moonmoth: {
-		DisplayName: Moonmoth
-	}
-
-	StalactiteBat: {
-		DisplayName: Stalactite Bat
-	}
-
-	GemBeetle: {
-		DisplayName: Gem Beetle
-	}
-
-	FuseMiner: {
-		DisplayName: Fuse Miner
-	}
-
-	GraniteSentinel: {
-		DisplayName: Granite Sentinel
-	}
-
-	GraniteWisp: {
-		DisplayName: Granite Wisp
-	}
-
-	Monolith: {
-		DisplayName: Monolith
-	}
-
-	Hoplite: {
-		DisplayName: Hoplite
-	}
-
-	GorgonBust: {
-		DisplayName: Gorgon Bust
-	}
-
-	MarblePillar: {
-		DisplayName: Marble Pillar
-	}
-
-	Mourner: {
-		DisplayName: Mourner
-	}
-
-	Gravedigger: {
-		DisplayName: Gravedigger
-	}
-
-	RestlessCorpse: {
-		DisplayName: Restless Corpse
-	}
-
-	Hemomancer: {
-		DisplayName: Hemomancer
-	}
-
-	Gorehound: {
-		DisplayName: Gorehound
-	}
-
-	Clotspawn: {
-		DisplayName: Clotspawn
-	}
-
-	Clotling: {
-		DisplayName: Clotling
-	}
-
-	Puddlejumper: {
-		DisplayName: Puddlejumper
-	}
-
-	Stormcrow: {
-		DisplayName: Stormcrow
-	}
-
-	Rainwraith: {
-		DisplayName: Rainwraith
-	}
-
-	Snowroller: {
-		DisplayName: Snowroller
-	}
-
-	Frostkite: {
-		DisplayName: Frostkite
-	}
-
-	DriftLurker: {
-		DisplayName: Drift Lurker
-	}
-
-	DuneBurrower: {
-		DisplayName: Dune Burrower
-	}
-
-	Scorpling: {
-		DisplayName: Scorpling
-	}
-
-	MirageNest: {
-		DisplayName: Mirage Nest
-	}
-
-	Sandling: {
-		DisplayName: Sandling
-	}
-
-	PitcherTrap: {
-		DisplayName: Pitcher Trap
-	}
-
-	HornetArcher: {
-		DisplayName: Hornet Archer
-	}
-
-	SporeMother: {
-		DisplayName: Spore Mother
-	}
-
-	ShieldSkeleton: {
-		DisplayName: Shield Skeleton
-	}
-
-	SpectralLibrarian: {
-		DisplayName: Spectral Librarian
-	}
-
-	ChainWraith: {
-		DisplayName: Chain Wraith
-	}
-
-	MagmaFuse: {
-		DisplayName: Magma Fuse
-	}
-
-	AshWraith: {
-		DisplayName: Ash Wraith
-	}
-
-	BrimstoneTotem: {
-		DisplayName: Brimstone Totem
-	}
-
-	Cloudray: {
-		DisplayName: Cloudray
-	}
-
-	HarpyThief: {
-		DisplayName: Harpy Thief
-	}
-
-	GustSpirit: {
-		DisplayName: Gust Spirit
-	}
-
-	CapHopper: {
-		DisplayName: Cap Hopper
-	}
-
-	Capling: {
-		DisplayName: Capling
-	}
-
-	DizzySporePod: {
-		DisplayName: Dizzy Spore Pod
-	}
-
-	HermitCrab: {
-		DisplayName: Hermit Crab
-	}
-
-	GullBomber: {
-		DisplayName: Gull Bomber
-	}
-
-	TidepoolLurker: {
-		DisplayName: Tidepool Lurker
-	}
-
-	CrystalBurrower: {
-		DisplayName: Crystal Burrower
-	}
-
-	GeodeGolem: {
-		DisplayName: Geode Golem
-	}
-
-	SonarBat: {
-		DisplayName: Sonar Bat
-	}
-
-	BlizzardElemental: {
-		DisplayName: Blizzard Elemental
-	}
-
-	YetiStomper: {
-		DisplayName: Yeti Stomper
-	}
-
-	FrozenSentinel: {
-		DisplayName: Frozen Sentinel
-	}
-
-	SandstormDjinn: {
-		DisplayName: Sandstorm Djinn
-	}
-
-	GhoulRaider: {
-		DisplayName: Ghoul Raider
-	}
-
-	AntlionPit: {
-		DisplayName: Antlion Pit
-	}
-
-	MirrorUnicorn: {
-		DisplayName: Mirror Unicorn
-	}
-
-	PixieSwarm: {
-		DisplayName: Pixie Swarm
-	}
-
-	PixieMote: {
-		DisplayName: Pixie Mote
-	}
-
-	Lightbearer: {
-		DisplayName: Lightbearer
-	}
-
-	CursedMaw: {
-		DisplayName: Cursed Maw
-	}
-
-	RotFly: {
-		DisplayName: Rot Fly
-	}
-
-	IchorLobber: {
-		DisplayName: Ichor Lobber
-	}
-
-	FleshTether: {
-		DisplayName: Flesh Tether
-	}
-
-	BloodClotMass: {
-		DisplayName: Blood Clot Mass
-	}
-
-	HellforgedKnight: {
-		DisplayName: Hellforged Knight
-	}
-
-	InfernalTotem: {
-		DisplayName: Infernal Totem
-	}
-
-	DemonScribe: {
-		DisplayName: Demon Scribe
-	}
-
-	AbyssalAngler: {
-		DisplayName: Abyssal Angler
-	}
-
-	TidalWraith: {
-		DisplayName: Tidal Wraith
-	}
-
-	WyvernHatchling: {
-		DisplayName: Wyvern Hatchling
-	}
-
-	SkySentinel: {
-		DisplayName: Sky Sentinel
-	}
-
-	Mantrap: {
-		DisplayName: Mantrap
-	}
-
-	HornetMatron: {
-		DisplayName: Hornet Matron
-	}
-
-	Stinglet: {
-		DisplayName: Stinglet
-	}
-
-	VineStrangler: {
-		DisplayName: Vine Strangler
-	}
-
-	Nightmare: {
-		DisplayName: Nightmare
-	}
-
-	SoulThief: {
-		DisplayName: Soul Thief
-	}
-
-	ShadeSniper: {
-		DisplayName: Shade Sniper
-	}
-
-	BloodShaman: {
-		DisplayName: Blood Shaman
-	}
-
-	GoreFuse: {
-		DisplayName: Gore Fuse
-	}
-
-	VampireBat: {
-		DisplayName: Vampire Bat
-	}
-
-	NecromancerAdept: {
-		DisplayName: Necromancer Adept
-	}
-
-	SpectralPaladin: {
-		DisplayName: Spectral Paladin
-	}
-
-	EctoWisp: {
-		DisplayName: Ecto Wisp
-	}
-
-	LihzahrdSniper: {
-		DisplayName: Lihzahrd Sniper
-	}
-
-	SunTotem: {
-		DisplayName: Sun Totem
-	}
-
-	TrapGolem: {
-		DisplayName: Trap Golem
-	}
-
-	ShadowReaper: {
-		DisplayName: Shadow Reaper
-	}
-
-	UmbralMirror: {
-		DisplayName: Umbral Mirror
-	}
-
-	SwampStalker: {
-		DisplayName: Swamp Stalker
-	}
-
-	StarbornTitan: {
-		DisplayName: Starborn Titan
-	}
-
-	NebulaLeech: {
-		DisplayName: Nebula Leech
-	}
-
-	VortexSniper: {
-		DisplayName: Vortex Sniper
-	}
-
-	SolarFuse: {
-		DisplayName: Solar Fuse
-	}
-
-	StardustWeaver: {
-		DisplayName: Stardust Weaver
-	}
-
-	StardustMote: {
-		DisplayName: Stardust Mote
-	}
-
-	Thornmother: {
-		DisplayName: Thornmother
-	}
-
-	TheGravekeeper: {
-		DisplayName: The Gravekeeper
-	}
-
-	GraniteColossus: {
-		DisplayName: Granite Colossus
-	}
-
-	MarbleMedusa: {
-		DisplayName: Marble Medusa
-	}
-
-	BloodMatriarch: {
-		DisplayName: Blood Matriarch
-	}
-
-	SandTyrant: {
-		DisplayName: Sand Tyrant
-	}
-
-	FrostMatron: {
-		DisplayName: Frost Matron
-	}
-
-	HiveOverseer: {
-		DisplayName: Hive Overseer
-	}
-
-	BoneWarden: {
-		DisplayName: Bone Warden
-	}
-
-	EmberTyrant: {
-		DisplayName: Ember Tyrant
-	}
-
-	StormHerald: {
-		DisplayName: Storm Herald
-	}
-
-	ShroomKing: {
-		DisplayName: Shroom King
-	}
-
-	ReefTyrant: {
-		DisplayName: Reef Tyrant
-	}
-
-	NightTerror: {
-		DisplayName: Night Terror
-	}
-
-	CavernWarlord: {
-		DisplayName: Cavern Warlord
-	}
-
-	CrystalHydra: {
-		DisplayName: Crystal Hydra
-	}
-
-	CursedJuggernaut: {
-		DisplayName: Cursed Juggernaut
-	}
-
-	IchorSovereign: {
-		DisplayName: Ichor Sovereign
-	}
-
-	PyreKnight: {
-		DisplayName: Pyre Knight
-	}
-
-	LeviathanCalf: {
-		DisplayName: Leviathan Calf
-	}
-
-	SkyTyrant: {
-		DisplayName: Sky Tyrant
-	}
-
-	GlacialTitan: {
-		DisplayName: Glacial Titan
-	}
-
-	DjinnSultan: {
-		DisplayName: Djinn Sultan
-	}
-
-	NightSovereign: {
-		DisplayName: Night Sovereign
-	}
-
-	JungleBehemoth: {
-		DisplayName: Jungle Behemoth
-	}
-
-	LichLord: {
-		DisplayName: Lich Lord
-	}
-
-	SunIdol: {
-		DisplayName: Sun Idol
-	}
-
-	EclipseReaper: {
-		DisplayName: Eclipse Reaper
-	}
-
-	CelestialTitan: {
-		DisplayName: Celestial Titan
-	}
-
-	VoidLeviathan: {
-		DisplayName: Void Leviathan
-	}
-
-	WanderingPeddler: {
-		DisplayName: Wandering Peddler
-	}
-
-	Thistleback: {
-		DisplayName: Thistleback
-	}
-
-	Dewling: {
-		DisplayName: Dewling
-	}
-
-	Pollenmote: {
-		DisplayName: Pollen Mote
-	}
-
-	Duskhound: {
-		DisplayName: Duskhound
-	}
-
-	Lampwick: {
-		DisplayName: Lampwick
-	}
-
-	Gravemoth: {
-		DisplayName: Gravemoth
-	}
-
-	Puddlehopper: {
-		DisplayName: Puddlehopper
-	}
-
-	Updraft: {
-		DisplayName: Updraft
-	}
-
-	Sandpiper: {
-		DisplayName: Sandpiper
-	}
-
-	Shellgrinder: {
-		DisplayName: Shellgrinder
-	}
-
-	Rootgnawer: {
-		DisplayName: Rootgnawer
-	}
-
-	Claymite: {
-		DisplayName: Claymite
-	}
-
-	Candlelurker: {
-		DisplayName: Candlelurker
-	}
-
-	Echobat: {
-		DisplayName: Echo Bat
-	}
-
-	Gemstalker: {
-		DisplayName: Gemstalker
-	}
-
-	Drillworm: {
-		DisplayName: Drillworm
-	}
-
-	Frostfang: {
-		DisplayName: Frostfang
-	}
-
-	Icicler: {
-		DisplayName: Icicler
-	}
-
-	Snowshrike: {
-		DisplayName: Snowshrike
-	}
-
-	Dunecrawler: {
-		DisplayName: Dunecrawler
-	}
-
-	Sunbleached: {
-		DisplayName: Sunbleached
-	}
-
-	Sporelamp: {
-		DisplayName: Sporelamp
-	}
-
-	Mycowalker: {
-		DisplayName: Mycowalker
-	}
-
-	Fossilhound: {
-		DisplayName: Fossil Hound
-	}
-
-	Sandspitter: {
-		DisplayName: Sandspitter
-	}
-
-	Tombwisp: {
-		DisplayName: Tomb Wisp
-	}
-
-
-	Mossback: {
-		DisplayName: Mossback
-	}
-
-	Barbspitter: {
-		DisplayName: Barbspitter
-	}
-
-	Rotgrub: {
-		DisplayName: Rotgrub
-	}
-
-	Vilespore: {
-		DisplayName: Vilespore
-	}
-
-	Veinlasher: {
-		DisplayName: Veinlasher
-	}
-
-	Gorehopper: {
-		DisplayName: Gorehopper
-	}
-
-	Shimmerling: {
-		DisplayName: Shimmerling
-	}
-
-	Aetherglass: {
-		DisplayName: Aetherglass
-	}
-
-	Inversion: {
-		DisplayName: Inversion
-	}
-
-	Magmite: {
-		DisplayName: Magmite
-	}
-
-	Cinderhawk: {
-		DisplayName: Cinderhawk
-	}
-
-	Ashgolem: {
-		DisplayName: Ash Golem
-	}
-
-	Cryptwarden: {
-		DisplayName: Crypt Warden
-	}
-
-	Bookwyrm: {
-		DisplayName: Bookwyrm
-	}
-
-	Lockjaw: {
-		DisplayName: Lockjaw
-	}
-
-	Bloodbat: {
-		DisplayName: Bloodbat
-	}
-
-	Weeping: {
-		DisplayName: Weeping One
-	}
-
-	GraniteSprite: {
-		DisplayName: Granite Sprite
-	}
-
-	MarbleSentinel: {
-		DisplayName: Marble Sentinel
-	}
-
-	Shardback: {
-		DisplayName: Shardback
-	}
-
-	Prismwing: {
-		DisplayName: Prismwing
-	}
-
-	Lumenshade: {
-		DisplayName: Lumenshade
-	}
-
-	Glacierback: {
-		DisplayName: Glacierback
-	}
-
-	Rimewraith: {
-		DisplayName: Rimewraith
-	}
-
-	Snowblind: {
-		DisplayName: Snowblind
-	}
-
-	Scarabite: {
-		DisplayName: Scarabite
-	}
-
-	Mirageist: {
-		DisplayName: Mirageist
-	}
-
-
-
-	Ichorspitter: {
-		DisplayName: Ichor Spitter
-	}
-
-	Tidecaller: {
-		DisplayName: Tidecaller
-	}
-
-	Stormgull: {
-		DisplayName: Stormgull
-	}
-
-	Brimstoker: {
-		DisplayName: Brimstoker
-	}
-
-	Bloodmaw: {
-		DisplayName: Bloodmaw
-	}
-
-	Shardminer: {
-		DisplayName: Shard Miner
-	}
-
-	Quartzling: {
-		DisplayName: Quartzling
-	}
-
-	Gearhound: {
-		DisplayName: Gearhound
-	}
-
-	Rivetdrone: {
-		DisplayName: Rivet Drone
-	}
-
-	Sawsentry: {
-		DisplayName: Saw Sentry
-	}
-
-	Mirelurker: {
-		DisplayName: Mirelurker
-	}
-
-	Sporequeen: {
-		DisplayName: Spore Queen
-	}
-
-	Chlorovine: {
-		DisplayName: Chlorovine
-	}
-
-	Dreadmare: {
-		DisplayName: Dreadmare
-	}
-
-	Moonhowler: {
-		DisplayName: Moonhowler
-	}
-
-	Wraithknight: {
-		DisplayName: Wraith Knight
-	}
-
-	Soulcaller: {
-		DisplayName: Soulcaller
-	}
-
-	Hexbinder: {
-		DisplayName: Hexbinder
-	}
-
-
-	Templeguard: {
-		DisplayName: Temple Guard
-	}
-
-	Eclipseye: {
-		DisplayName: Eclipseye
-	}
-
-	Ghoulhound: {
-		DisplayName: Ghoul Hound
-	}
-
-	Beetlelord: {
-		DisplayName: Beetle Lord
-	}
-
-	Sunshard: {
-		DisplayName: Sunshard
-	}
-
-	Lihzahrdsage: {
-		DisplayName: Lihzahrd Sage
-	}
-
-	Starzealot: {
-		DisplayName: Star Zealot
-	}
-
-	Voidseer: {
-		DisplayName: Voidseer
-	}
-
-	Pillarshade: {
-		DisplayName: Pillar Shade
-	}
-
-	Starmaw: {
-		DisplayName: Starmaw
-	}
-
-	Moonforged: {
-		DisplayName: Moonforged
-	}
-
-	Riftweaver: {
-		DisplayName: Riftweaver
-	}
-
-	Deepcrawler: {
-		DisplayName: Deepcrawler
-	}
-
-	Coreling: {
-		DisplayName: Coreling
-	}
-
-	Luminant: {
-		DisplayName: Luminant
-	}
-
-	Barkbeetle: {
-		DisplayName: Bark Beetle
-	}
-
-	Wailwind: {
-		DisplayName: Wailwind
-	}
-
-	Glowmole: {
-		DisplayName: Glowmole
-	}
-
-	Crystalwing: {
-		DisplayName: Crystal Wing
-	}
-
-	Frostwisp: {
-		DisplayName: Frost Wisp
-	}
-
-	Saltshaker: {
-		DisplayName: Salt Shaker
-	}
-
-	Kelpstrangler: {
-		DisplayName: Kelp Strangler
-	}
-
-	Nimbus: {
-		DisplayName: Nimbus
-	}
-
-	Scorchwing: {
-		DisplayName: Scorchwing
-	}
-
-	Hollowhelm: {
-		DisplayName: Hollow Helm
-	}
-
-	Thornmaiden: {
-		DisplayName: Thorn Maiden
-	}
-
-	Pyrefly: {
-		DisplayName: Pyrefly
-	}
-
-	Pixiebane: {
-		DisplayName: Pixiebane
-	}
-
-	Slagstrider: {
-		DisplayName: Slagstrider
-	}
-
-	Abyssquid: {
-		DisplayName: Abyssquid
-	}
-
-	Galebird: {
-		DisplayName: Galebird
-	}
-
-	Clockling: {
-		DisplayName: Clockling
-	}
-
-	Rotbloom: {
-		DisplayName: Rotbloom
-	}
-
-	Veinbloom: {
-		DisplayName: Veinbloom
-	}
-
-	Wyrmling: {
-		DisplayName: Wyrmling
-	}
-
-	Plaguebearer: {
-		DisplayName: Plaguebearer
-	}
-
-	Necrowisp: {
-		DisplayName: Necrowisp
-	}
-
-	Sunscarab: {
-		DisplayName: Sun Scarab
-	}
-
-	Celestine: {
-		DisplayName: Celestine
-	}
-
-	Voidhound: {
-		DisplayName: Voidhound
-	}
-
-	Starhusk: {
-		DisplayName: Starhusk
-	}
-
-	Embermite: {
-		DisplayName: Embermite
-	}
-
-	Wraithmoth: {
-		DisplayName: Wraith Moth
-	}
-
-	Grimwarden: {
-		DisplayName: Grim Warden
-	}
-
-	Mudslinger: {
-		DisplayName: Mudslinger
-	}
-
-	Combdrone: {
-		DisplayName: Comb Drone
-	}
-
-	Gritwhirl: {
-		DisplayName: Gritwhirl
-	}
-
-	Blightcarrier: {
-		DisplayName: Blightcarrier
-	}
-
-	Solarchanter: {
-		DisplayName: Solar Chanter
-	}
+	BarkSentinel.DisplayName: Bark Sentinel
+	RootSnapper.DisplayName: Root Snapper
+	AcornSlinger.DisplayName: Acorn Slinger
+	TunnelGrub.DisplayName: Tunnel Grub
+	BroodBurrower.DisplayName: Brood Burrower
+	PebbleSpitter.DisplayName: Pebble Spitter
+	Sporeling.DisplayName: Sporeling
+	MyceliumCrawler.DisplayName: Mycelium Crawler
+	Glowmite.DisplayName: Glowmite
+	MirageDancer.DisplayName: Mirage Dancer
+	VeilAssassin.DisplayName: Veil Assassin
+	OasisSerpent.DisplayName: Oasis Serpent
+	Lightseeker.DisplayName: Lightseeker
+	LanternBearer.DisplayName: Lantern Bearer
+	WickWraith.DisplayName: Wick Wraith
+	EmberChimer.DisplayName: Ember Chimer
+	SlagHound.DisplayName: Slag Hound
+	BellclapperImp.DisplayName: Bellclapper Imp
+	MossGiantling.DisplayName: Moss Giantling
+	ThornSpitter.DisplayName: Thorn Spitter
+	Vinewhip.DisplayName: Vinewhip
+	ChoirFish.DisplayName: Choir Fish
+	TideAcolyte.DisplayName: Tide Acolyte
+	Sirenling.DisplayName: Sirenling
+	SquireRecruit.DisplayName: Squire Recruit
+	LanceCharger.DisplayName: Lance Charger
+	BannerBearer.DisplayName: Banner Bearer
+	LensSprite.DisplayName: Lens Sprite
+	PrismCrawler.DisplayName: Prism Crawler
+	Refractling.DisplayName: Refractling
+	Cogling.DisplayName: Cogling
+	TickTurret.DisplayName: Tick Turret
+	SpringHopper.DisplayName: Spring Hopper
+	FrostbiteWolf.DisplayName: Frostbite Wolf
+	IcicleBat.DisplayName: Icicle Bat
+	GlacierGolem.DisplayName: Glacier Golem
+	Bookwing.DisplayName: Bookwing
+	InkScribe.DisplayName: Ink Scribe
+	MarginGhoul.DisplayName: Margin Ghoul
+	PetalSprite.DisplayName: Petal Sprite
+	PollenPuffer.DisplayName: Pollen Puffer
+	BloomGuard.DisplayName: Bloom Guard
+	TombWarden.DisplayName: Tomb Warden
+	CurseBearer.DisplayName: Curse Bearer
+	SunDisk.DisplayName: Sun Disk
+	StarfallAcolyte.DisplayName: Starfall Acolyte
+	CometRunner.DisplayName: Comet Runner
+	Constellate.DisplayName: Constellate
+	DuskStalker.DisplayName: Dusk Stalker
+	UmbraBat.DisplayName: Umbra Bat
+	CoronaWisp.DisplayName: Corona Wisp
+	Surveyor.DisplayName: Surveyor
+	CompassDrone.DisplayName: Compass Drone
+	Mapwraith.DisplayName: Mapwraith
+	Mimicling.DisplayName: Mimicling
+	MirrorStalker.DisplayName: Mirror Stalker
+	EchoMask.DisplayName: Echo Mask
+	PrimalShard.DisplayName: Primal Shard
+	FirstbornKnight.DisplayName: Firstborn Knight
+	GenesisEye.DisplayName: Genesis Eye
+	BlankScribe.DisplayName: Blank Scribe
+	Unseen.DisplayName: Unseen
+	HymnChorister.DisplayName: Hymn Chorister
+	CrownedSlimeling.DisplayName: Crowned Slimeling
+	GelSentry.DisplayName: Gel Sentry
+	Bloodshot.DisplayName: Bloodshot
+	OcularStalker.DisplayName: Ocular Stalker
+	Vilemaw.DisplayName: Vilemaw
+	Eaterling.DisplayName: Eaterling
+	CerebralNode.DisplayName: Cerebral Node
+	HiveDrone.DisplayName: Hive Drone
+	HoneyBrute.DisplayName: Honey Brute
+	SkeletalHand.DisplayName: Skeletal Hand
+	Skullcaster.DisplayName: Skullcaster
+	Antlerkin.DisplayName: Antlerkin
+	FleshLeech.DisplayName: Flesh Leech
+	WallEye.DisplayName: Wall Eye
+	PrismaticSlime.DisplayName: Prismatic Slime
+	CrystalWinglet.DisplayName: Crystal Winglet
+	SporeTendril.DisplayName: Spore Tendril
+	JungleMaw.DisplayName: Jungle Maw
+	SunstoneSentry.DisplayName: Sunstone Sentry
+	TempleFist.DisplayName: Temple Fist
+	TyphoonSpawn.DisplayName: Typhoon Spawn
+	BubbleBomber.DisplayName: Bubble Bomber
+	RainbowSylph.DisplayName: Rainbow Sylph
+	DawnDancer.DisplayName: Dawn Dancer
+	LunarDevotee.DisplayName: Lunar Devotee
+	MoonEye.DisplayName: Moon Eye
+	LunarHand.DisplayName: Lunar Hand
+	ProbeSwarmer.DisplayName: Probe Swarmer
+	SegmentCrawler.DisplayName: Segment Crawler
+	LaserSentinel.DisplayName: Laser Sentinel
+	FlameSentinel.DisplayName: Flame Sentinel
+	PrimeSaw.DisplayName: Prime Saw
+	PrimeVice.DisplayName: Prime Vice
+	PrimeCannon.DisplayName: Prime Cannon
+	MechHound.DisplayName: Mech Hound
+	RocketDrone.DisplayName: Rocket Drone
+	OverseerUnit.DisplayName: Overseer Unit
+	Sapwalker.DisplayName: Sapwalker
+	Gnatcloud.DisplayName: Gnatcloud
+	Squirrelthief.DisplayName: Squirrel Thief
+	Nightcrawler.DisplayName: Nightcrawler
+	Starsnatcher.DisplayName: Starsnatcher
+	Moonmoth.DisplayName: Moonmoth
+	StalactiteBat.DisplayName: Stalactite Bat
+	GemBeetle.DisplayName: Gem Beetle
+	FuseMiner.DisplayName: Fuse Miner
+	GraniteSentinel.DisplayName: Granite Sentinel
+	GraniteWisp.DisplayName: Granite Wisp
+	Monolith.DisplayName: Monolith
+	Hoplite.DisplayName: Hoplite
+	GorgonBust.DisplayName: Gorgon Bust
+	MarblePillar.DisplayName: Marble Pillar
+	Mourner.DisplayName: Mourner
+	Gravedigger.DisplayName: Gravedigger
+	RestlessCorpse.DisplayName: Restless Corpse
+	Hemomancer.DisplayName: Hemomancer
+	Gorehound.DisplayName: Gorehound
+	Clotspawn.DisplayName: Clotspawn
+	Clotling.DisplayName: Clotling
+	Puddlejumper.DisplayName: Puddlejumper
+	Stormcrow.DisplayName: Stormcrow
+	Rainwraith.DisplayName: Rainwraith
+	Snowroller.DisplayName: Snowroller
+	Frostkite.DisplayName: Frostkite
+	DriftLurker.DisplayName: Drift Lurker
+	DuneBurrower.DisplayName: Dune Burrower
+	Scorpling.DisplayName: Scorpling
+	MirageNest.DisplayName: Mirage Nest
+	Sandling.DisplayName: Sandling
+	PitcherTrap.DisplayName: Pitcher Trap
+	HornetArcher.DisplayName: Hornet Archer
+	SporeMother.DisplayName: Spore Mother
+	ShieldSkeleton.DisplayName: Shield Skeleton
+	SpectralLibrarian.DisplayName: Spectral Librarian
+	ChainWraith.DisplayName: Chain Wraith
+	MagmaFuse.DisplayName: Magma Fuse
+	AshWraith.DisplayName: Ash Wraith
+	BrimstoneTotem.DisplayName: Brimstone Totem
+	Cloudray.DisplayName: Cloudray
+	HarpyThief.DisplayName: Harpy Thief
+	GustSpirit.DisplayName: Gust Spirit
+	CapHopper.DisplayName: Cap Hopper
+	Capling.DisplayName: Capling
+	DizzySporePod.DisplayName: Dizzy Spore Pod
+	HermitCrab.DisplayName: Hermit Crab
+	GullBomber.DisplayName: Gull Bomber
+	TidepoolLurker.DisplayName: Tidepool Lurker
+	CrystalBurrower.DisplayName: Crystal Burrower
+	GeodeGolem.DisplayName: Geode Golem
+	SonarBat.DisplayName: Sonar Bat
+	BlizzardElemental.DisplayName: Blizzard Elemental
+	YetiStomper.DisplayName: Yeti Stomper
+	FrozenSentinel.DisplayName: Frozen Sentinel
+	SandstormDjinn.DisplayName: Sandstorm Djinn
+	GhoulRaider.DisplayName: Ghoul Raider
+	AntlionPit.DisplayName: Antlion Pit
+	MirrorUnicorn.DisplayName: Mirror Unicorn
+	PixieSwarm.DisplayName: Pixie Swarm
+	PixieMote.DisplayName: Pixie Mote
+	Lightbearer.DisplayName: Lightbearer
+	CursedMaw.DisplayName: Cursed Maw
+	RotFly.DisplayName: Rot Fly
+	IchorLobber.DisplayName: Ichor Lobber
+	FleshTether.DisplayName: Flesh Tether
+	BloodClotMass.DisplayName: Blood Clot Mass
+	HellforgedKnight.DisplayName: Hellforged Knight
+	InfernalTotem.DisplayName: Infernal Totem
+	DemonScribe.DisplayName: Demon Scribe
+	AbyssalAngler.DisplayName: Abyssal Angler
+	TidalWraith.DisplayName: Tidal Wraith
+	WyvernHatchling.DisplayName: Wyvern Hatchling
+	SkySentinel.DisplayName: Sky Sentinel
+	Mantrap.DisplayName: Mantrap
+	HornetMatron.DisplayName: Hornet Matron
+	Stinglet.DisplayName: Stinglet
+	VineStrangler.DisplayName: Vine Strangler
+	Nightmare.DisplayName: Nightmare
+	SoulThief.DisplayName: Soul Thief
+	ShadeSniper.DisplayName: Shade Sniper
+	BloodShaman.DisplayName: Blood Shaman
+	GoreFuse.DisplayName: Gore Fuse
+	VampireBat.DisplayName: Vampire Bat
+	NecromancerAdept.DisplayName: Necromancer Adept
+	SpectralPaladin.DisplayName: Spectral Paladin
+	EctoWisp.DisplayName: Ecto Wisp
+	LihzahrdSniper.DisplayName: Lihzahrd Sniper
+	SunTotem.DisplayName: Sun Totem
+	TrapGolem.DisplayName: Trap Golem
+	ShadowReaper.DisplayName: Shadow Reaper
+	UmbralMirror.DisplayName: Umbral Mirror
+	SwampStalker.DisplayName: Swamp Stalker
+	StarbornTitan.DisplayName: Starborn Titan
+	NebulaLeech.DisplayName: Nebula Leech
+	VortexSniper.DisplayName: Vortex Sniper
+	SolarFuse.DisplayName: Solar Fuse
+	StardustWeaver.DisplayName: Stardust Weaver
+	StardustMote.DisplayName: Stardust Mote
+	Thornmother.DisplayName: Thornmother
+	TheGravekeeper.DisplayName: The Gravekeeper
+	GraniteColossus.DisplayName: Granite Colossus
+	MarbleMedusa.DisplayName: Marble Medusa
+	BloodMatriarch.DisplayName: Blood Matriarch
+	SandTyrant.DisplayName: Sand Tyrant
+	FrostMatron.DisplayName: Frost Matron
+	HiveOverseer.DisplayName: Hive Overseer
+	BoneWarden.DisplayName: Bone Warden
+	EmberTyrant.DisplayName: Ember Tyrant
+	StormHerald.DisplayName: Storm Herald
+	ShroomKing.DisplayName: Shroom King
+	ReefTyrant.DisplayName: Reef Tyrant
+	NightTerror.DisplayName: Night Terror
+	CavernWarlord.DisplayName: Cavern Warlord
+	CrystalHydra.DisplayName: Crystal Hydra
+	CursedJuggernaut.DisplayName: Cursed Juggernaut
+	IchorSovereign.DisplayName: Ichor Sovereign
+	PyreKnight.DisplayName: Pyre Knight
+	LeviathanCalf.DisplayName: Leviathan Calf
+	SkyTyrant.DisplayName: Sky Tyrant
+	GlacialTitan.DisplayName: Glacial Titan
+	DjinnSultan.DisplayName: Djinn Sultan
+	NightSovereign.DisplayName: Night Sovereign
+	JungleBehemoth.DisplayName: Jungle Behemoth
+	LichLord.DisplayName: Lich Lord
+	SunIdol.DisplayName: Sun Idol
+	EclipseReaper.DisplayName: Eclipse Reaper
+	CelestialTitan.DisplayName: Celestial Titan
+	VoidLeviathan.DisplayName: Void Leviathan
+	WanderingPeddler.DisplayName: Wandering Peddler
+	Thistleback.DisplayName: Thistleback
+	Dewling.DisplayName: Dewling
+	Pollenmote.DisplayName: Pollen Mote
+	Duskhound.DisplayName: Duskhound
+	Lampwick.DisplayName: Lampwick
+	Gravemoth.DisplayName: Gravemoth
+	Puddlehopper.DisplayName: Puddlehopper
+	Updraft.DisplayName: Updraft
+	Sandpiper.DisplayName: Sandpiper
+	Shellgrinder.DisplayName: Shellgrinder
+	Rootgnawer.DisplayName: Rootgnawer
+	Claymite.DisplayName: Claymite
+	Candlelurker.DisplayName: Candlelurker
+	Echobat.DisplayName: Echo Bat
+	Gemstalker.DisplayName: Gemstalker
+	Drillworm.DisplayName: Drillworm
+	Frostfang.DisplayName: Frostfang
+	Icicler.DisplayName: Icicler
+	Snowshrike.DisplayName: Snowshrike
+	Dunecrawler.DisplayName: Dunecrawler
+	Sunbleached.DisplayName: Sunbleached
+	Sporelamp.DisplayName: Sporelamp
+	Mycowalker.DisplayName: Mycowalker
+	Fossilhound.DisplayName: Fossil Hound
+	Sandspitter.DisplayName: Sandspitter
+	Tombwisp.DisplayName: Tomb Wisp
+	Mossback.DisplayName: Mossback
+	Barbspitter.DisplayName: Barbspitter
+	Rotgrub.DisplayName: Rotgrub
+	Vilespore.DisplayName: Vilespore
+	Veinlasher.DisplayName: Veinlasher
+	Gorehopper.DisplayName: Gorehopper
+	Shimmerling.DisplayName: Shimmerling
+	Aetherglass.DisplayName: Aetherglass
+	Inversion.DisplayName: Inversion
+	Magmite.DisplayName: Magmite
+	Cinderhawk.DisplayName: Cinderhawk
+	Ashgolem.DisplayName: Ash Golem
+	Cryptwarden.DisplayName: Crypt Warden
+	Bookwyrm.DisplayName: Bookwyrm
+	Lockjaw.DisplayName: Lockjaw
+	Bloodbat.DisplayName: Bloodbat
+	Weeping.DisplayName: Weeping One
+	GraniteSprite.DisplayName: Granite Sprite
+	MarbleSentinel.DisplayName: Marble Sentinel
+	Shardback.DisplayName: Shardback
+	Prismwing.DisplayName: Prismwing
+	Lumenshade.DisplayName: Lumenshade
+	Glacierback.DisplayName: Glacierback
+	Rimewraith.DisplayName: Rimewraith
+	Snowblind.DisplayName: Snowblind
+	Scarabite.DisplayName: Scarabite
+	Mirageist.DisplayName: Mirageist
+	Ichorspitter.DisplayName: Ichor Spitter
+	Tidecaller.DisplayName: Tidecaller
+	Stormgull.DisplayName: Stormgull
+	Brimstoker.DisplayName: Brimstoker
+	Bloodmaw.DisplayName: Bloodmaw
+	Shardminer.DisplayName: Shard Miner
+	Quartzling.DisplayName: Quartzling
+	Gearhound.DisplayName: Gearhound
+	Rivetdrone.DisplayName: Rivet Drone
+	Sawsentry.DisplayName: Saw Sentry
+	Mirelurker.DisplayName: Mirelurker
+	Sporequeen.DisplayName: Spore Queen
+	Chlorovine.DisplayName: Chlorovine
+	Dreadmare.DisplayName: Dreadmare
+	Moonhowler.DisplayName: Moonhowler
+	Wraithknight.DisplayName: Wraith Knight
+	Soulcaller.DisplayName: Soulcaller
+	Hexbinder.DisplayName: Hexbinder
+	Templeguard.DisplayName: Temple Guard
+	Eclipseye.DisplayName: Eclipseye
+	Ghoulhound.DisplayName: Ghoul Hound
+	Beetlelord.DisplayName: Beetle Lord
+	Sunshard.DisplayName: Sunshard
+	Lihzahrdsage.DisplayName: Lihzahrd Sage
+	Starzealot.DisplayName: Star Zealot
+	Voidseer.DisplayName: Voidseer
+	Pillarshade.DisplayName: Pillar Shade
+	Starmaw.DisplayName: Starmaw
+	Moonforged.DisplayName: Moonforged
+	Riftweaver.DisplayName: Riftweaver
+	Deepcrawler.DisplayName: Deepcrawler
+	Coreling.DisplayName: Coreling
+	Luminant.DisplayName: Luminant
+	Barkbeetle.DisplayName: Bark Beetle
+	Wailwind.DisplayName: Wailwind
+	Glowmole.DisplayName: Glowmole
+	Crystalwing.DisplayName: Crystal Wing
+	Frostwisp.DisplayName: Frost Wisp
+	Saltshaker.DisplayName: Salt Shaker
+	Kelpstrangler.DisplayName: Kelp Strangler
+	Nimbus.DisplayName: Nimbus
+	Scorchwing.DisplayName: Scorchwing
+	Hollowhelm.DisplayName: Hollow Helm
+	Thornmaiden.DisplayName: Thorn Maiden
+	Pyrefly.DisplayName: Pyrefly
+	Pixiebane.DisplayName: Pixiebane
+	Slagstrider.DisplayName: Slagstrider
+	Abyssquid.DisplayName: Abyssquid
+	Galebird.DisplayName: Galebird
+	Clockling.DisplayName: Clockling
+	Rotbloom.DisplayName: Rotbloom
+	Veinbloom.DisplayName: Veinbloom
+	Wyrmling.DisplayName: Wyrmling
+	Plaguebearer.DisplayName: Plaguebearer
+	Necrowisp.DisplayName: Necrowisp
+	Sunscarab.DisplayName: Sun Scarab
+	Celestine.DisplayName: Celestine
+	Voidhound.DisplayName: Voidhound
+	Starhusk.DisplayName: Starhusk
+	Embermite.DisplayName: Embermite
+	Wraithmoth.DisplayName: Wraith Moth
+	Grimwarden.DisplayName: Grim Warden
+	Mudslinger.DisplayName: Mudslinger
+	Combdrone.DisplayName: Comb Drone
+	Gritwhirl.DisplayName: Gritwhirl
+	Blightcarrier.DisplayName: Blightcarrier
+	Solarchanter.DisplayName: Solar Chanter
 }
 
 Projectiles: {
@@ -22038,94 +21688,76 @@ Projectiles: {
 	MetronomeLashProjectile.DisplayName: Metronome Lash
 	BookbindersLashProjectile.DisplayName: Bookbinder's Lash
 	MothsilkLashProjectile.DisplayName: Mothsilk Lash
-
-	GlyphMine: {
-		DisplayName: Glyph Mine
-	}
-
-	SkyrendStrike: {
-		DisplayName: Skyrend Halberd
-	}
-
-	AuroraBolt: {
-		DisplayName: Aurora Bolt
-	}
-
-	AuroraCurtain: {
-		DisplayName: Aurora Curtain
-	}
-
-	VerdictLashWhip: {
-		DisplayName: Verdict Lash
-	}
-
-	CardBolt: {
-		DisplayName: Card Bolt
-	}
-
-	CardField: {
-		DisplayName: Card Field
-	}
-
-	CardMine: {
-		DisplayName: Card Mine
-	}
-
-	CardOrbiter: {
-		DisplayName: Card Orbiter
-	}
-
-	CardSpirit: {
-		DisplayName: Card Spirit
-	}
-
-	CardTornado: {
-		DisplayName: Card Tornado
-	}
-
-	CardTurret: {
-		DisplayName: Card Turret
-	}
-
-	CardWall: {
-		DisplayName: Card Wall
-	}
-
-	CodexGlyph: {
-		DisplayName: Codex Glyph
-	}
-
-	GlyphBolt: {
-		DisplayName: Glyph Bolt
-	}
-
-	GuardianOrb: {
-		DisplayName: Guardian Orb
-	}
-
-	GuardianSlot: {
-		DisplayName: Guardian Slot
-	}
-
-	HorizonArrow: {
-		DisplayName: Horizon Arrow
-	}
-
-	HorizonDraw: {
-		DisplayName: Horizon Draw
-	}
-
-	OathSwing: {
-		DisplayName: Oath Swing
-	}
-
-	OathWave: {
-		DisplayName: Oath Wave
-	}
-
-	ShrineGuardian: {
-		DisplayName: Shrine Guardian
-	}
+	GlyphMine.DisplayName: Glyph Mine
+	SkyrendStrike.DisplayName: Skyrend Halberd
+	AuroraBolt.DisplayName: Aurora Bolt
+	AuroraCurtain.DisplayName: Aurora Curtain
+	VerdictLashWhip.DisplayName: Verdict Lash
+	CardBolt.DisplayName: Card Bolt
+	CardField.DisplayName: Card Field
+	CardMine.DisplayName: Card Mine
+	CardOrbiter.DisplayName: Card Orbiter
+	CardSpirit.DisplayName: Card Spirit
+	CardTornado.DisplayName: Card Tornado
+	CardTurret.DisplayName: Card Turret
+	CardWall.DisplayName: Card Wall
+	CodexGlyph.DisplayName: Codex Glyph
+	GlyphBolt.DisplayName: Glyph Bolt
+	GuardianOrb.DisplayName: Guardian Orb
+	GuardianSlot.DisplayName: Guardian Slot
+	HorizonArrow.DisplayName: Horizon Arrow
+	HorizonDraw.DisplayName: Horizon Draw
+	OathSwing.DisplayName: Oath Swing
+	OathWave.DisplayName: Oath Wave
+	ShrineGuardian.DisplayName: Shrine Guardian
+	ArmBolt.DisplayName: Arm Bolt
+	ArmSwing.DisplayName: Arm Swing
+	BounceCracker.DisplayName: Bounce Cracker
+	BreezeField.DisplayName: Breeze Field
+	CannonSalute.DisplayName: Cannon Salute
+	ChalkFlower.DisplayName: Chalk Flower
+	CrackerMine.DisplayName: Cracker Mine
+	CureBubble.DisplayName: Cure Bubble
+	DiceThrow.DisplayName: Dice Throw
+	DreamShrine.DisplayName: Dream Shrine
+	ElementShard.DisplayName: Element Shard
+	EmberBird.DisplayName: Ember Bird
+	EmberSanctum.DisplayName: Ember Sanctum
+	FallingStone.DisplayName: Falling Stone
+	FoxShrine.DisplayName: Fox Shrine
+	FrostPearl.DisplayName: Frost Pearl
+	FrostSprite.DisplayName: Frost Sprite
+	GaleEye.DisplayName: Gale Eye
+	GrudgeBlade.DisplayName: Grudge Blade
+	IceLotus.DisplayName: Ice Lotus
+	JungleMask.DisplayName: Jungle Mask
+	LotusWheel.DisplayName: Lotus Wheel
+	MapleGale.DisplayName: Maple Gale
+	MindGrove.DisplayName: Mind Grove
+	MirrorRing.DisplayName: Mirror Ring
+	MoonJelly.DisplayName: Moon Jelly
+	PaleViper.DisplayName: Pale Viper
+	PaperDoll.DisplayName: Paper Doll
+	PopStorm.DisplayName: Pop Storm
+	QuietRite.DisplayName: Quiet Rite
+	RainGarden.DisplayName: Rain Garden
+	RainShade.DisplayName: Rain Shade
+	RemedyVeil.DisplayName: Remedy Veil
+	ScentLamp.DisplayName: Scent Lamp
+	SeedCore.DisplayName: Seed Core
+	SnowSquall.DisplayName: Snow Squall
+	SourceDrop.DisplayName: Source Drop
+	SparkParade.DisplayName: Spark Parade
+	StageMask.DisplayName: Stage Mask
+	StageSinger.DisplayName: Stage Singer
+	StarCrane.DisplayName: Star Crane
+	StarMark.DisplayName: Star Mark
+	StonePillar.DisplayName: Stone Pillar
+	StormEye.DisplayName: Storm Eye
+	StrawBull.DisplayName: Straw Bull
+	TideStream.DisplayName: Tide Stream
+	TideTwin.DisplayName: Tide Twin
+	TopHat.DisplayName: Top Hat
 }
 
 Buffs: {
@@ -23724,17 +23356,9 @@ Tiles: {
 		Sealed: It is sealed shut. It will open when the world changes.
 	}
 
-	RelicAltar: {
-		MapEntry: Relic Altar
-	}
-
-	BossSeal: {
-		MapEntry: Boss Seal
-	}
-
-	RuneEtcher: {
-		MapEntry: Rune Etcher
-	}
+	RelicAltar.MapEntry: Relic Altar
+	BossSeal.MapEntry: Boss Seal
+	RuneEtcher.MapEntry: Rune Etcher
 }
 
 Bestiary: {
@@ -24268,11 +23892,13 @@ Misc: {
 	Enraged: "{0} is enraged! Return to its home to calm it."
 	ComboShift: Hold Shift to see what it combines
 	CardEnemyDrop: Dropped by ordinary enemies
+
 	CardType: {
 		Offensive: Offensive
 		Defensive: Defensive
 		Utility: Utility
 	}
+
 	CardFx: {
 		Jump: Jump boost
 		Haste: Haste
@@ -24343,6 +23969,7 @@ Misc: {
 		Pierce: Penetrator
 		Velocity: Velocity
 	}
+
 	CardScale: Damage grows as your world progresses
 	CardShared: All spell cards share one cooldown, which resets when you die
 	TrophyBonus: Trophy bonus: +6% damage and +4 defense
@@ -24561,202 +24188,215 @@ Empowerment: {
 Relic: {
 	NotInstalled: The relic doesn't have this trophy yet
 	Upgrades: Trophies installed: {0} of {1} (+{2} damage, +{3}% critical strike chance)
-	OathboundBlade.KingSlime: The thrust also throws a bouncing gel ball (50% damage)
-	OathboundBlade.Rootwarden: While you stand still, hits deal +15% damage
-	OathboundBlade.EyeOfCthulhu: Every 3rd hit on the same enemy bursts its eye mark (50% damage within 4 tiles)
-	OathboundBlade.Burrowmother: The Vow shockwave drags enemies within 12 tiles toward you
-	OathboundBlade.Gloomcap: Every 3rd hit leaves a spore cloud that hurts enemies inside for 2s
-	OathboundBlade.EaterOfWorlds: Kills split into 3 seeking vile shards
-	OathboundBlade.BrainOfCthulhu: Every 4th swing leaves an afterimage that repeats it 0.5s later (50% damage)
-	OathboundBlade.Matriarch: Swings throw a sand crescent (30% damage) that slows enemies
-	OathboundBlade.Lanternkeeper: Hits on burning enemies deal +20% damage and set enemies within 5 tiles on fire
-	OathboundBlade.QueenBee: Every 2nd hit releases a bee
-	OathboundBlade.Skeletron: Every 3rd hit sends a bone blade circling you for 3s
-	OathboundBlade.Deerclops: The Vow shockwave raises shadow hands from the ground on both sides
-	OathboundBlade.Cinderbell: The thrust rings a bell: a shockwave around you (60% damage)
-	OathboundBlade.Colossus:
-		'''
-		While held: +8 defense
-		Swing hits inflict Broken Armor
-		'''
-	OathboundBlade.WallOfFlesh: Hits heal you 1 life (up to 3 per swing)
-	OathboundBlade.QueenSlime: The thrust launches 3 crystal shards that rain down ahead
-	OathboundBlade.Cantor: In water or rain: +25% damage, and hits soak enemies
-	OathboundBlade.Mirrin: Getting hit while holding the blade makes your next swing deal x2 damage
-	OathboundBlade.Refractor: Swings fire 3 prism shards (20% damage each)
-	OathboundBlade.Destroyer: Every 3rd hit calls a probe laser down on the enemy (30% damage)
-	OathboundBlade.Retinazer: Critical hits fire a laser from your eye at the enemy (60% damage)
-	OathboundBlade.Spazmatism: Hits inflict Cursed Inferno
-	OathboundBlade.SkeletronPrime: The thrust becomes a saw: it hits the same enemy again and again
-	OathboundBlade.Clockwork: Each hit gives +2% attack speed (up to +30%) until you stop hitting for 2s
-	OathboundBlade.Rimeheart: Hits chill enemies; the 4th hit on a chilled enemy shatters it (80% damage within 4 tiles)
-	OathboundBlade.Plantera: Hits have a 1 in 5 chance to burst into thorns (40% damage within 3 tiles)
-	OathboundBlade.Archivist: Kills write pages; at 10 pages, your next thrust is a tome blast (x3 wave and an ink explosion)
-	OathboundBlade.Heartbloom:
-		'''
-		Hits grow a heart bloom
-		(CD: 5s)
-		'''
-	OathboundBlade.Golem: The thrust also punches a stone fist forward with huge knockback
-	OathboundBlade.Sovereign: The Vow shockwave calls 6 sun spears down around you
-	OathboundBlade.Herald: Every 10th hit calls a falling star onto the enemy
-	OathboundBlade.DukeFishron: The Vow shockwave leaves a sharknado for 3s
-	OathboundBlade.EmpressOfLight:
-		'''
-		Swings call an ethereal lance down at the cursor (40% damage)
-		(CD: 1s)
-		'''
-	OathboundBlade.LunaticCultist: Kills summon 2 ancient lights that hunt other enemies
-	OathboundBlade.Penumbra: Every 6s, your next swing is an eclipse slash: x2 damage, confuses enemies
-	OathboundBlade.MoonLord:
-		'''
-		The thrust opens a phantasmal eye that fires a deathray at the enemy nearest the cursor (150% damage)
-		(CD: 3s)
-		'''
-	OathboundBlade.Cartographer: Oath waves fly twice as far and explode at the end
-	OathboundBlade.Mimesis: 1 in 4 swings also slash mirrored on the other side (75% damage)
-	OathboundBlade.Original: +1% damage for each installed trophy
-	OathboundBlade.Unwritten:
-		'''
-		A killing blow while holding the blade leaves you at 50% life instead
-		(CD: 60s)
-		'''
-	HorizonBow.KingSlime: Horizon Shots bounce off walls twice
-	HorizonBow.Rootwarden: While you stand still, you draw 30% faster
-	HorizonBow.EyeOfCthulhu: Hits on the marked enemy fire a blood tear at another enemy (35% damage)
-	HorizonBow.Burrowmother: Arrows that hit the ground send out a tremor (40% damage)
-	HorizonBow.Gloomcap: Kills burst into spores that poison enemies within 5 tiles
-	HorizonBow.EaterOfWorlds: The second draw level fires 3 arrows instead of 2
-	HorizonBow.BrainOfCthulhu: Arrows have a 1 in 4 chance to confuse enemies
-	HorizonBow.Matriarch: With no mark, arrows curve toward enemies near the cursor
-	HorizonBow.Lanternkeeper: Arrows set enemies on fire, and deal +10% damage to burning enemies
-	HorizonBow.QueenBee: Arrows that miss release a bee
-	HorizonBow.Skeletron: Every 5th shot also fires a homing skull (60% damage)
-	HorizonBow.Deerclops: Hits on the marked enemy raise a shadow hand under it (50% damage)
-	HorizonBow.Cinderbell: Horizon Shots ring a bell where they hit (60% damage within 5 tiles)
-	HorizonBow.Colossus: Each arrow hit on a boss gives +2% arrow damage against it (up to +20%)
-	HorizonBow.WallOfFlesh: Holding a full draw for 1s more fires a laser instead (x2.5 damage, pierces everything)
-	HorizonBow.QueenSlime: Horizon Shots shatter into 4 crystal shards on hit
-	HorizonBow.Cantor: In water or rain, arrows fly 50% faster and deal +20% damage
-	HorizonBow.Mirrin: Releasing within 0.2s of reaching a full draw is a Perfect Shot: x1.5 damage and a sure critical hit
-	HorizonBow.Refractor: Horizon Shots refract a beam to another enemy (60% damage)
-	HorizonBow.Destroyer: Arrows pierce 2 more enemies
-	HorizonBow.Retinazer: Marking an enemy fires 3 lasers at it
-	HorizonBow.Spazmatism: Arrows inflict Cursed Inferno
-	HorizonBow.SkeletronPrime: Every 3rd shot also lobs a bomb
-	HorizonBow.Clockwork: Draw time is 25% shorter
-	HorizonBow.Rimeheart: Arrows chill enemies; Horizon Shots freeze chilled enemies for 1s (not bosses)
-	HorizonBow.Plantera: Arrows that land grow thorns that hurt enemies there for 3s
-	HorizonBow.Archivist: Each kill gives +1% arrow damage against that kind of enemy (up to +25%)
-	HorizonBow.Heartbloom:
-		'''
-		Hits on the marked enemy heal you 3 life
-		(CD: 1s)
-		'''
-	HorizonBow.Golem: Horizon Shots also fire a stone fist with huge knockback
-	HorizonBow.Sovereign: Horizon Shots call 3 sunbeams down along their path
-	HorizonBow.Herald: Every 8th arrow calls 3 falling stars where it lands
-	HorizonBow.DukeFishron: Hits leave a bubble that pops 1s later (30% damage)
-	HorizonBow.EmpressOfLight: A Horizon Shot's path lights up 0.5s later, hurting enemies along it
-	HorizonBow.LunaticCultist: While an enemy is marked, an ancient vision fires at it every second
-	HorizonBow.Penumbra: At night, arrows pass through walls
-	HorizonBow.MoonLord: Horizon Shots split into 5 phantasmal arrows on the first enemy they hit
-	HorizonBow.Cartographer: Arrows home hard on the marked enemy, from anywhere on screen
-	HorizonBow.Mimesis: 1 in 5 shots also fires a mirrored arrow from behind the target
-	HorizonBow.Original: +1% critical strike chance for each installed trophy
-	HorizonBow.Unwritten: A marked enemy explodes in holy light when it dies (5x weapon damage, up to its max life)
-	FirstCodex.KingSlime: Glyphs drift slowly toward enemies
-	FirstCodex.Rootwarden: Glyph bolts root enemies for 0.3s (not bosses)
-	FirstCodex.EyeOfCthulhu: Glyphs fire 2 bolts at a time
-	FirstCodex.Burrowmother: Glyphs near the ground shake it every 2s (100% damage)
-	FirstCodex.Gloomcap: Glyph bolts poison enemies
-	FirstCodex.EaterOfWorlds: Recite beams fan out into 3
-	FirstCodex.BrainOfCthulhu: Glyph bolts have a 1 in 3 chance to confuse enemies
-	FirstCodex.Matriarch: Writing a glyph also writes a mirage glyph mirrored across you
-	FirstCodex.Lanternkeeper: Glyphs set enemies within 5 tiles on fire
-	FirstCodex.QueenBee: Glyphs that fade on their own release 3 bees
-	FirstCodex.Skeletron: You can keep 4 glyphs at once
-	FirstCodex.Deerclops: Reciting raises shadow hands under up to 5 enemies near the cursor
-	FirstCodex.Cinderbell: Reciting rings each glyph like a bell (shockwave within 6 tiles)
-	FirstCodex.Colossus: Glyphs destroy enemy projectiles that touch them (each costs the glyph 1s)
-	FirstCodex.WallOfFlesh: Glyph bolt hits heal you 1 life (up to 3 per second)
-	FirstCodex.QueenSlime: Glyphs that fade on their own burst into 6 crystal shards
-	FirstCodex.Cantor: Glyph bolts soak enemies, and +10% damage to soaked enemies
-	FirstCodex.Mirrin:
-		'''
-		Enemies that touch a glyph are answered with a riposte bolt (x2 damage)
-		(CD: 1s per glyph)
-		'''
-	FirstCodex.Refractor: Glyph bolts refract to another enemy on hit (50% damage)
-	FirstCodex.Destroyer: Glyph bolts fly faster and pierce 2 more enemies
-	FirstCodex.Retinazer: Reciting exposes enemies near the cursor: +15% damage from the codex for 5s
-	FirstCodex.Spazmatism: Glyphs scorch enemies within 4 tiles with Cursed Inferno
-	FirstCodex.SkeletronPrime: Glyphs spin as blades: enemies that touch them take damage
-	FirstCodex.Clockwork: Glyphs fire 25% faster
-	FirstCodex.Rimeheart: Reciting freezes enemies near the cursor for 1s (not bosses)
-	FirstCodex.Plantera: Vines link your glyphs; enemies touching a vine take 30% damage twice a second
-	FirstCodex.Archivist: Every 8th glyph is a Grand Glyph: bigger, firing twice as many bolts
-	FirstCodex.Heartbloom: Reciting heals 2% of your max life for each glyph
-	FirstCodex.Golem: Reciting also launches a stone fist from each glyph
-	FirstCodex.Sovereign: Glyphs call a sunbeam down on an enemy below them every 3s
-	FirstCodex.Herald: Glyphs call a falling star onto their target every 3s
-	FirstCodex.DukeFishron: Reciting raises a typhoon at the cursor for 3s
-	FirstCodex.EmpressOfLight: Recite beams sweep a rainbow arc
-	FirstCodex.LunaticCultist: Writing a glyph has a 1 in 4 chance to write an extra ice glyph nearby
-	FirstCodex.Penumbra: Glyphs in darkness deal +20% damage
-	FirstCodex.MoonLord: Reciting 3 or more glyphs calls a phantasmal deathray onto the cursor (x5 damage)
-	FirstCodex.Cartographer: Enemies inside the triangle of your first 3 glyphs take 30% damage twice a second
-	FirstCodex.Mimesis: Reciting also casts your last spell card at 30% damage (not Utility cards or ones that cost life)
-	FirstCodex.Original: -1% mana cost for each installed trophy
-	FirstCodex.Unwritten: Reciting restores 10% of your max mana for each glyph
-	ShrineBell.KingSlime: The Guardian's dashes end in a gel splash (40% damage)
-	ShrineBell.Rootwarden: +1 minion slot while the bell is in your inventory
-	ShrineBell.EyeOfCthulhu: A servant eye circles the Guardian and shoots every second
-	ShrineBell.Burrowmother: Every 4s, the Guardian burrows and bursts up under its target
-	ShrineBell.Gloomcap: The Guardian poisons enemies within 5 tiles
-	ShrineBell.EaterOfWorlds: The Guardian's dashes leave vile seeds that burst 1s later
-	ShrineBell.BrainOfCthulhu: Dashes bring 2 illusions that strike from the sides (20% damage)
-	ShrineBell.Matriarch: Every 3s, the Guardian blinks behind its target
-	ShrineBell.Lanternkeeper: The Guardian's lantern sets enemies within 6 tiles on fire
-	ShrineBell.QueenBee: Guardian hits have a 1 in 3 chance to release a bee
-	ShrineBell.Skeletron: Every 3s, a bone hand slams down on the Guardian's target
-	ShrineBell.Deerclops: The Guardian's orbs become shadow hands rising under its target
-	ShrineBell.Cinderbell: Every 5s, the Guardian rings out a shockwave
-	ShrineBell.Colossus: While the Guardian is out, you take 10% less damage
-	ShrineBell.WallOfFlesh:
-		'''
-		Guardian hits heal you 1 life
-		(CD: 0.5s)
-		'''
-	ShrineBell.QueenSlime: Each dash sheds 4 crystal shards
-	ShrineBell.Cantor: While the Guardian is within 15 tiles of you: +2 life regeneration per second
-	ShrineBell.Mirrin: When you get hit, the Guardian charges the attacker for x3 damage
-	ShrineBell.Refractor: Guardian orbs split into 3 prisms on hit
-	ShrineBell.Destroyer: Every 4s, the Guardian launches a seeking probe
-	ShrineBell.Retinazer: Every 2s, the Guardian fires a laser at the farthest enemy
-	ShrineBell.Spazmatism: Dashes spray cursed flames, and dash hits inflict Cursed Inferno
-	ShrineBell.SkeletronPrime: The Guardian's touch hits twice as often
-	ShrineBell.Clockwork: The Guardian attacks 20% faster
-	ShrineBell.Rimeheart: Guardian hits chill enemies, and chilled enemies take +10% Guardian damage
-	ShrineBell.Plantera: The Guardian hooks itself to far-away targets
-	ShrineBell.Archivist: Each kill gives the Guardian +0.5% damage (up to +25%) until you leave the world
-	ShrineBell.Heartbloom: Guardian kills have a 1 in 3 chance to drop a heart
-	ShrineBell.Golem: Every 5s, the Guardian slams down in a row of shockwaves
-	ShrineBell.Sovereign: Every 5s, the Guardian calls a sun spear onto its target
-	ShrineBell.Herald: Dashes leave stardust that hurts enemies
-	ShrineBell.DukeFishron: Every 10s, the Guardian raises a sharknado on its target
-	ShrineBell.EmpressOfLight: Every 3s, the Guardian fires a fan of 5 prismatic bolts
-	ShrineBell.LunaticCultist: Every 6s, the Guardian chains lightning through enemies near its target
-	ShrineBell.Penumbra: At night, the Guardian deals +20% damage and attacks faster
-	ShrineBell.MoonLord: Every 8s, the Guardian fires a phantasmal deathray (x3 damage)
-	ShrineBell.Cartographer: The Guardian attacks the enemy nearest your cursor first
-	ShrineBell.Mimesis: At 4 or more empowerments, each orb is echoed from the other side of the target
-	ShrineBell.Original: +1 empowerment for every 8 installed trophies
-	ShrineBell.Unwritten:
-		'''
-		If you would die, the Guardian falls in your place and you survive with 30% life
-		(CD: 2 minutes)
-		'''
+
+	OathboundBlade: {
+		KingSlime: The thrust also throws a bouncing gel ball (50% damage)
+		Rootwarden: While you stand still, hits deal +15% damage
+		EyeOfCthulhu: Every 3rd hit on the same enemy bursts its eye mark (50% damage within 4 tiles)
+		Burrowmother: The Vow shockwave drags enemies within 12 tiles toward you
+		Gloomcap: Every 3rd hit leaves a spore cloud that hurts enemies inside for 2s
+		EaterOfWorlds: Kills split into 3 seeking vile shards
+		BrainOfCthulhu: Every 4th swing leaves an afterimage that repeats it 0.5s later (50% damage)
+		Matriarch: Swings throw a sand crescent (30% damage) that slows enemies
+		Lanternkeeper: Hits on burning enemies deal +20% damage and set enemies within 5 tiles on fire
+		QueenBee: Every 2nd hit releases a bee
+		Skeletron: Every 3rd hit sends a bone blade circling you for 3s
+		Deerclops: The Vow shockwave raises shadow hands from the ground on both sides
+		Cinderbell: The thrust rings a bell: a shockwave around you (60% damage)
+		Colossus:
+			'''
+			While held: +8 defense
+			Swing hits inflict Broken Armor
+			'''
+		WallOfFlesh: Hits heal you 1 life (up to 3 per swing)
+		QueenSlime: The thrust launches 3 crystal shards that rain down ahead
+		Cantor: In water or rain: +25% damage, and hits soak enemies
+		Mirrin: Getting hit while holding the blade makes your next swing deal x2 damage
+		Refractor: Swings fire 3 prism shards (20% damage each)
+		Destroyer: Every 3rd hit calls a probe laser down on the enemy (30% damage)
+		Retinazer: Critical hits fire a laser from your eye at the enemy (60% damage)
+		Spazmatism: Hits inflict Cursed Inferno
+		SkeletronPrime: The thrust becomes a saw: it hits the same enemy again and again
+		Clockwork: Each hit gives +2% attack speed (up to +30%) until you stop hitting for 2s
+		Rimeheart: Hits chill enemies; the 4th hit on a chilled enemy shatters it (80% damage within 4 tiles)
+		Plantera: Hits have a 1 in 5 chance to burst into thorns (40% damage within 3 tiles)
+		Archivist: Kills write pages; at 10 pages, your next thrust is a tome blast (x3 wave and an ink explosion)
+		Heartbloom:
+			'''
+			Hits grow a heart bloom
+			(CD: 5s)
+			'''
+		Golem: The thrust also punches a stone fist forward with huge knockback
+		Sovereign: The Vow shockwave calls 6 sun spears down around you
+		Herald: Every 10th hit calls a falling star onto the enemy
+		DukeFishron: The Vow shockwave leaves a sharknado for 3s
+		EmpressOfLight:
+			'''
+			Swings call an ethereal lance down at the cursor (40% damage)
+			(CD: 1s)
+			'''
+		LunaticCultist: Kills summon 2 ancient lights that hunt other enemies
+		Penumbra: Every 6s, your next swing is an eclipse slash: x2 damage, confuses enemies
+		MoonLord:
+			'''
+			The thrust opens a phantasmal eye that fires a deathray at the enemy nearest the cursor (150% damage)
+			(CD: 3s)
+			'''
+		Cartographer: Oath waves fly twice as far and explode at the end
+		Mimesis: 1 in 4 swings also slash mirrored on the other side (75% damage)
+		Original: +1% damage for each installed trophy
+		Unwritten:
+			'''
+			A killing blow while holding the blade leaves you at 50% life instead
+			(CD: 60s)
+			'''
+	}
+
+	HorizonBow: {
+		KingSlime: Horizon Shots bounce off walls twice
+		Rootwarden: While you stand still, you draw 30% faster
+		EyeOfCthulhu: Hits on the marked enemy fire a blood tear at another enemy (35% damage)
+		Burrowmother: Arrows that hit the ground send out a tremor (40% damage)
+		Gloomcap: Kills burst into spores that poison enemies within 5 tiles
+		EaterOfWorlds: The second draw level fires 3 arrows instead of 2
+		BrainOfCthulhu: Arrows have a 1 in 4 chance to confuse enemies
+		Matriarch: With no mark, arrows curve toward enemies near the cursor
+		Lanternkeeper: Arrows set enemies on fire, and deal +10% damage to burning enemies
+		QueenBee: Arrows that miss release a bee
+		Skeletron: Every 5th shot also fires a homing skull (60% damage)
+		Deerclops: Hits on the marked enemy raise a shadow hand under it (50% damage)
+		Cinderbell: Horizon Shots ring a bell where they hit (60% damage within 5 tiles)
+		Colossus: Each arrow hit on a boss gives +2% arrow damage against it (up to +20%)
+		WallOfFlesh: Holding a full draw for 1s more fires a laser instead (x2.5 damage, pierces everything)
+		QueenSlime: Horizon Shots shatter into 4 crystal shards on hit
+		Cantor: In water or rain, arrows fly 50% faster and deal +20% damage
+		Mirrin: Releasing within 0.2s of reaching a full draw is a Perfect Shot: x1.5 damage and a sure critical hit
+		Refractor: Horizon Shots refract a beam to another enemy (60% damage)
+		Destroyer: Arrows pierce 2 more enemies
+		Retinazer: Marking an enemy fires 3 lasers at it
+		Spazmatism: Arrows inflict Cursed Inferno
+		SkeletronPrime: Every 3rd shot also lobs a bomb
+		Clockwork: Draw time is 25% shorter
+		Rimeheart: Arrows chill enemies; Horizon Shots freeze chilled enemies for 1s (not bosses)
+		Plantera: Arrows that land grow thorns that hurt enemies there for 3s
+		Archivist: Each kill gives +1% arrow damage against that kind of enemy (up to +25%)
+		Heartbloom:
+			'''
+			Hits on the marked enemy heal you 3 life
+			(CD: 1s)
+			'''
+		Golem: Horizon Shots also fire a stone fist with huge knockback
+		Sovereign: Horizon Shots call 3 sunbeams down along their path
+		Herald: Every 8th arrow calls 3 falling stars where it lands
+		DukeFishron: Hits leave a bubble that pops 1s later (30% damage)
+		EmpressOfLight: A Horizon Shot's path lights up 0.5s later, hurting enemies along it
+		LunaticCultist: While an enemy is marked, an ancient vision fires at it every second
+		Penumbra: At night, arrows pass through walls
+		MoonLord: Horizon Shots split into 5 phantasmal arrows on the first enemy they hit
+		Cartographer: Arrows home hard on the marked enemy, from anywhere on screen
+		Mimesis: 1 in 5 shots also fires a mirrored arrow from behind the target
+		Original: +1% critical strike chance for each installed trophy
+		Unwritten: A marked enemy explodes in holy light when it dies (5x weapon damage, up to its max life)
+	}
+
+	FirstCodex: {
+		KingSlime: Glyphs drift slowly toward enemies
+		Rootwarden: Glyph bolts root enemies for 0.3s (not bosses)
+		EyeOfCthulhu: Glyphs fire 2 bolts at a time
+		Burrowmother: Glyphs near the ground shake it every 2s (100% damage)
+		Gloomcap: Glyph bolts poison enemies
+		EaterOfWorlds: Recite beams fan out into 3
+		BrainOfCthulhu: Glyph bolts have a 1 in 3 chance to confuse enemies
+		Matriarch: Writing a glyph also writes a mirage glyph mirrored across you
+		Lanternkeeper: Glyphs set enemies within 5 tiles on fire
+		QueenBee: Glyphs that fade on their own release 3 bees
+		Skeletron: You can keep 4 glyphs at once
+		Deerclops: Reciting raises shadow hands under up to 5 enemies near the cursor
+		Cinderbell: Reciting rings each glyph like a bell (shockwave within 6 tiles)
+		Colossus: Glyphs destroy enemy projectiles that touch them (each costs the glyph 1s)
+		WallOfFlesh: Glyph bolt hits heal you 1 life (up to 3 per second)
+		QueenSlime: Glyphs that fade on their own burst into 6 crystal shards
+		Cantor: Glyph bolts soak enemies, and +10% damage to soaked enemies
+		Mirrin:
+			'''
+			Enemies that touch a glyph are answered with a riposte bolt (x2 damage)
+			(CD: 1s per glyph)
+			'''
+		Refractor: Glyph bolts refract to another enemy on hit (50% damage)
+		Destroyer: Glyph bolts fly faster and pierce 2 more enemies
+		Retinazer: Reciting exposes enemies near the cursor: +15% damage from the codex for 5s
+		Spazmatism: Glyphs scorch enemies within 4 tiles with Cursed Inferno
+		SkeletronPrime: Glyphs spin as blades: enemies that touch them take damage
+		Clockwork: Glyphs fire 25% faster
+		Rimeheart: Reciting freezes enemies near the cursor for 1s (not bosses)
+		Plantera: Vines link your glyphs; enemies touching a vine take 30% damage twice a second
+		Archivist: Every 8th glyph is a Grand Glyph: bigger, firing twice as many bolts
+		Heartbloom: Reciting heals 2% of your max life for each glyph
+		Golem: Reciting also launches a stone fist from each glyph
+		Sovereign: Glyphs call a sunbeam down on an enemy below them every 3s
+		Herald: Glyphs call a falling star onto their target every 3s
+		DukeFishron: Reciting raises a typhoon at the cursor for 3s
+		EmpressOfLight: Recite beams sweep a rainbow arc
+		LunaticCultist: Writing a glyph has a 1 in 4 chance to write an extra ice glyph nearby
+		Penumbra: Glyphs in darkness deal +20% damage
+		MoonLord: Reciting 3 or more glyphs calls a phantasmal deathray onto the cursor (x5 damage)
+		Cartographer: Enemies inside the triangle of your first 3 glyphs take 30% damage twice a second
+		Mimesis: Reciting also casts your last spell card at 30% damage (not Utility cards or ones that cost life)
+		Original: -1% mana cost for each installed trophy
+		Unwritten: Reciting restores 10% of your max mana for each glyph
+	}
+
+	ShrineBell: {
+		KingSlime: The Guardian's dashes end in a gel splash (40% damage)
+		Rootwarden: +1 minion slot while the bell is in your inventory
+		EyeOfCthulhu: A servant eye circles the Guardian and shoots every second
+		Burrowmother: Every 4s, the Guardian burrows and bursts up under its target
+		Gloomcap: The Guardian poisons enemies within 5 tiles
+		EaterOfWorlds: The Guardian's dashes leave vile seeds that burst 1s later
+		BrainOfCthulhu: Dashes bring 2 illusions that strike from the sides (20% damage)
+		Matriarch: Every 3s, the Guardian blinks behind its target
+		Lanternkeeper: The Guardian's lantern sets enemies within 6 tiles on fire
+		QueenBee: Guardian hits have a 1 in 3 chance to release a bee
+		Skeletron: Every 3s, a bone hand slams down on the Guardian's target
+		Deerclops: The Guardian's orbs become shadow hands rising under its target
+		Cinderbell: Every 5s, the Guardian rings out a shockwave
+		Colossus: While the Guardian is out, you take 10% less damage
+		WallOfFlesh:
+			'''
+			Guardian hits heal you 1 life
+			(CD: 0.5s)
+			'''
+		QueenSlime: Each dash sheds 4 crystal shards
+		Cantor: While the Guardian is within 15 tiles of you: +2 life regeneration per second
+		Mirrin: When you get hit, the Guardian charges the attacker for x3 damage
+		Refractor: Guardian orbs split into 3 prisms on hit
+		Destroyer: Every 4s, the Guardian launches a seeking probe
+		Retinazer: Every 2s, the Guardian fires a laser at the farthest enemy
+		Spazmatism: Dashes spray cursed flames, and dash hits inflict Cursed Inferno
+		SkeletronPrime: The Guardian's touch hits twice as often
+		Clockwork: The Guardian attacks 20% faster
+		Rimeheart: Guardian hits chill enemies, and chilled enemies take +10% Guardian damage
+		Plantera: The Guardian hooks itself to far-away targets
+		Archivist: Each kill gives the Guardian +0.5% damage (up to +25%) until you leave the world
+		Heartbloom: Guardian kills have a 1 in 3 chance to drop a heart
+		Golem: Every 5s, the Guardian slams down in a row of shockwaves
+		Sovereign: Every 5s, the Guardian calls a sun spear onto its target
+		Herald: Dashes leave stardust that hurts enemies
+		DukeFishron: Every 10s, the Guardian raises a sharknado on its target
+		EmpressOfLight: Every 3s, the Guardian fires a fan of 5 prismatic bolts
+		LunaticCultist: Every 6s, the Guardian chains lightning through enemies near its target
+		Penumbra: At night, the Guardian deals +20% damage and attacks faster
+		MoonLord: Every 8s, the Guardian fires a phantasmal deathray (x3 damage)
+		Cartographer: The Guardian attacks the enemy nearest your cursor first
+		Mimesis: At 4 or more empowerments, each orb is echoed from the other side of the target
+		Original: +1 empowerment for every 8 installed trophies
+		Unwritten:
+			'''
+			If you would die, the Guardian falls in your place and you survive with 30% life
+			(CD: 2 minutes)
+			'''
+	}
+
 	OpenPanel: Right-click to open the relic panel
 	NotCarried: You aren't carrying this relic
 	HintAltar: Hold a trophy and click its slot to install it
@@ -24767,171 +24407,181 @@ Relic: {
 	Missing: Not installed (+{0} damage when installed)
 	Reloading: Reloading
 	Rounds: Rounds: {0} of {1}
-	SkyrendHalberd.KingSlime: The slam bounces you up for a second, smaller slam
-	SkyrendHalberd.Rootwarden: While you stand still, thrusts deal +15% damage
-	SkyrendHalberd.EyeOfCthulhu: Thrust critical hits release a seeking eye (33% damage)
-	SkyrendHalberd.Burrowmother: The slam throws up 4 rock shards
-	SkyrendHalberd.Gloomcap: Sweeps release 3 spore clouds
-	SkyrendHalberd.EaterOfWorlds: Thrusts are echoed by a vile lance 0.15s later (50% damage)
-	SkyrendHalberd.BrainOfCthulhu: Hits have a 10% chance to confuse
-	SkyrendHalberd.Matriarch: Kills heal you 3 life
-	SkyrendHalberd.Lanternkeeper: The halberd lights your way; +8% critical strike chance at night
-	SkyrendHalberd.QueenBee: Sweep hits have a 1 in 3 chance to release a bee
-	SkyrendHalberd.Skeletron: The slam deals +50% damage
-	SkyrendHalberd.Deerclops: The slam raises ice spikes along the ground on both sides
-	SkyrendHalberd.Cinderbell: Hits set enemies ablaze
-	SkyrendHalberd.Colossus: Take 25% less damage while dashing or plunging
-	SkyrendHalberd.WallOfFlesh: Every 5th thrust fires a piercing flesh beam (150% damage)
-	SkyrendHalberd.QueenSlime: The slam launches 3 crystal shards
-	SkyrendHalberd.Cantor: Sweeps send out a piercing sound wave (40% damage)
-	SkyrendHalberd.Mirrin: Thrusts are mirrored behind you (40% damage)
-	SkyrendHalberd.Refractor: Critical hits refract into up to 3 light beams (33% damage)
-	SkyrendHalberd.Destroyer: The slam calls probe lasers down on up to 3 nearby enemies
-	SkyrendHalberd.Retinazer: At full Momentum, fires a laser at the cursor every second
-	SkyrendHalberd.Spazmatism: Hits inflict Cursed Inferno
-	SkyrendHalberd.SkeletronPrime: The slam sends out 4 saw blades
-	SkyrendHalberd.Clockwork: +10% attack speed
-	SkyrendHalberd.Rimeheart: Hits inflict Frostbite
-	SkyrendHalberd.Plantera: Every 4th thrust lobs a bursting thorn seed (75% damage)
-	SkyrendHalberd.Archivist: Momentum lasts twice as long, and fades by half instead of all at once
-	SkyrendHalberd.Heartbloom: At full Momentum, hits heal you 1 life (3 times a second at most)
-	SkyrendHalberd.Golem: The slam is 50% wider and knocks enemies far away
-	SkyrendHalberd.Sovereign: The dash recharges twice as fast
-	SkyrendHalberd.Herald: Kills recharge the dash (once a second)
-	SkyrendHalberd.DukeFishron: Sweeps send out a small sharknado
-	SkyrendHalberd.EmpressOfLight: Thrusts fire 3 prismatic lances (25% damage each)
-	SkyrendHalberd.LunaticCultist: The slam calls lightning down on up to 5 nearby enemies
-	SkyrendHalberd.Penumbra: Hits on enemies below 25% life deal +30% damage
-	SkyrendHalberd.MoonLord: The slam releases 8 phantasmal eyes that seek enemies
-	SkyrendHalberd.Cartographer: The dash goes 30% farther
-	SkyrendHalberd.Mimesis: Hits have a 1 in 7 chance to strike again for the same damage
-	SkyrendHalberd.Original: Momentum stacks up to 20
-	SkyrendHalberd.Unwritten: The slam leaves a rift that tears at enemies for 3s
-	ThunderclapRevolver.KingSlime: Reloading knocks back nearby enemies with a gel burst
-	ThunderclapRevolver.Rootwarden: While you stand still: +10% damage
-	ThunderclapRevolver.EyeOfCthulhu: The last round also fires a seeking eye bolt (50% damage)
-	ThunderclapRevolver.Burrowmother: Reloading is 25% faster
-	ThunderclapRevolver.Gloomcap: Fanned shots have a 1 in 5 chance to leave a spore cloud on hit
-	ThunderclapRevolver.EaterOfWorlds: Bullets pierce one more enemy
-	ThunderclapRevolver.BrainOfCthulhu: Fanned shots have +15% critical strike chance
-	ThunderclapRevolver.Matriarch: Kills put a round back in the cylinder
-	ThunderclapRevolver.Lanternkeeper: The revolver lights your way; +10% critical strike chance at night
-	ThunderclapRevolver.QueenBee: The last round releases 3 bees
-	ThunderclapRevolver.Skeletron: Fanning the hammer fires 2 extra shots that use no rounds
-	ThunderclapRevolver.Deerclops: The last round shatters into 4 ice shards on hit
-	ThunderclapRevolver.Cinderbell: Hits set enemies ablaze
-	ThunderclapRevolver.Colossus: Take 30% less damage while reloading
-	ThunderclapRevolver.WallOfFlesh: The cylinder holds 8 rounds
-	ThunderclapRevolver.QueenSlime: Reloading lobs 3 gel globs at the cursor
-	ThunderclapRevolver.Cantor: Shots have a 10% chance to echo 0.15s later
-	ThunderclapRevolver.Mirrin: Critical hits bounce a light beam to another enemy (50% damage)
-	ThunderclapRevolver.Refractor: The last round splits into 3
-	ThunderclapRevolver.Destroyer: Reloading calls probe lasers down on up to 3 nearby enemies
-	ThunderclapRevolver.Retinazer: Every 3rd shot also fires a laser
-	ThunderclapRevolver.Spazmatism: Hits inflict Cursed Inferno
-	ThunderclapRevolver.SkeletronPrime: The last fanned round is joined by a rocket
-	ThunderclapRevolver.Clockwork: +10% firing speed
-	ThunderclapRevolver.Rimeheart: Hits inflict Frostbite
-	ThunderclapRevolver.Plantera: Kills scatter 3 seeds
-	ThunderclapRevolver.Archivist: After emptying the cylinder: +15% damage for 3s
-	ThunderclapRevolver.Heartbloom: Last-round hits heal you 2 life
-	ThunderclapRevolver.Golem: The last round explodes on hit (100% damage)
-	ThunderclapRevolver.Sovereign: Fanning the hammer barely spreads
-	ThunderclapRevolver.Herald: Kills instantly reload the cylinder (once every 3s)
-	ThunderclapRevolver.DukeFishron: The last round summons a small sharknado
-	ThunderclapRevolver.EmpressOfLight: During the day, shots also fire a seeking prism bolt (25% damage)
-	ThunderclapRevolver.LunaticCultist: Every 12th shot that hits calls lightning down on the enemy (200% damage)
-	ThunderclapRevolver.Penumbra: Hits on enemies below 25% life are always critical
-	ThunderclapRevolver.MoonLord: Fanned shots are joined by a luminite bullet (50% damage)
-	ThunderclapRevolver.Cartographer: Bullets fly 30% faster
-	ThunderclapRevolver.Mimesis: Shots have a 1 in 5 chance not to use a round
-	ThunderclapRevolver.Original: The last round deals triple damage instead of +50%
-	ThunderclapRevolver.Unwritten: Emptying the cylinder opens a rift that fires 6 seeking void bolts
-	AuroraScepter.KingSlime: Curtain hits bounce enemies upward
-	AuroraScepter.Rootwarden: While you stand still, bolts cost half mana
-	AuroraScepter.EyeOfCthulhu: Pink bolts seek twice as hard
-	AuroraScepter.Burrowmother: Curtains pull enemies toward their middle
-	AuroraScepter.Gloomcap: Green bolts leave a spore cloud where they fade
-	AuroraScepter.EaterOfWorlds: Green bolts pierce 2 more enemies
-	AuroraScepter.BrainOfCthulhu: Blue bolts have a 1 in 5 chance to confuse
-	AuroraScepter.Matriarch: Kills restore 10 mana
-	AuroraScepter.Lanternkeeper: Curtains shine brightly and last 2s longer
-	AuroraScepter.QueenBee: Pink bolts release a bee on hit
-	AuroraScepter.Skeletron: Every 9th cast fires all three hues at once
-	AuroraScepter.Deerclops: Kills by blue bolts shatter into 4 ice shards
-	AuroraScepter.Cinderbell: Hits set enemies ablaze
-	AuroraScepter.Colossus: Standing inside your curtain: +10 defense
-	AuroraScepter.WallOfFlesh: Curtains are twice as tall
-	AuroraScepter.QueenSlime: Empowered bolts split into 4 instead of 2
-	AuroraScepter.Cantor: Curtains fire a seeking note every second
-	AuroraScepter.Mirrin: A mirrored curtain rises on your other side
-	AuroraScepter.Refractor: Empowered bolts also fire a light beam at the nearest enemy
-	AuroraScepter.Destroyer: Curtains call a probe laser down on an enemy inside every second
-	AuroraScepter.Retinazer: Critical hits fire a laser from you at the enemy
-	AuroraScepter.Spazmatism: Hits inflict Cursed Inferno
-	AuroraScepter.SkeletronPrime: Raising a curtain throws 2 saw blades
-	AuroraScepter.Clockwork: +10% casting speed
-	AuroraScepter.Rimeheart: Blue bolts and curtains inflict Frostbite
-	AuroraScepter.Plantera: Green bolts scatter 3 leaves on hit
-	AuroraScepter.Archivist: The curtain recharges in 5s instead of 8s
-	AuroraScepter.Heartbloom: Standing inside your curtain heals you 1 life a second
-	AuroraScepter.Golem: Empowered bolts explode on hit
-	AuroraScepter.Sovereign: 15% reduced mana cost
-	AuroraScepter.Herald: Kills recharge the curtain 1s faster
-	AuroraScepter.DukeFishron: Raising a curtain summons a small sharknado
-	AuroraScepter.EmpressOfLight: During the day, every bolt has all three hues' effects
-	AuroraScepter.LunaticCultist: Raising a curtain releases 3 seeking ancient lights
-	AuroraScepter.Penumbra: Hits on enemies below 25% life deal +30% damage
-	AuroraScepter.MoonLord: Every 3s, curtains fire a phantasmal beam at the toughest enemy nearby (200% damage)
-	AuroraScepter.Cartographer: Bolts fly 30% faster and farther
-	AuroraScepter.Mimesis: Casts have a 1 in 7 chance to fire twice
-	AuroraScepter.Original: Empowered bolts deal +60% damage instead of +30%
-	AuroraScepter.Unwritten: A curtain collapses into a void burst when it ends (300% damage)
-	VerdictLash.KingSlime: Every 2nd swing that hits flings a gel glob
-	VerdictLash.Rootwarden: While you stand still, minions deal +10% damage to enemies with Verdict
-	VerdictLash.EyeOfCthulhu: Judgment on an enemy with 3+ Verdict releases a seeking eye
-	VerdictLash.Burrowmother: Judgment drags judged enemies toward the cursor
-	VerdictLash.Gloomcap: Minion hits on enemies with Verdict have a 10% chance to leave a spore cloud
-	VerdictLash.EaterOfWorlds: Verdict stacks up to 7
-	VerdictLash.BrainOfCthulhu: Enemies at full Verdict are confused when lashed
-	VerdictLash.Matriarch: Killing an enemy with Verdict heals you 3 life
-	VerdictLash.Lanternkeeper: Enemies with Verdict glow, and minion hits on them have a 10% chance to be critical
-	VerdictLash.QueenBee: Lash hits have a 1 in 3 chance to release a bee
-	VerdictLash.Skeletron: Judgment deals +50% damage
-	VerdictLash.Deerclops: Judgment raises ice spikes beneath judged enemies
-	VerdictLash.Cinderbell: Lash hits set enemies ablaze
-	VerdictLash.Colossus: While held: +6 defense
-	VerdictLash.WallOfFlesh: The lash reaches 30% farther
-	VerdictLash.QueenSlime: Judgment on an enemy at 5+ Verdict scatters 3 crystal shards
-	VerdictLash.Cantor: Each swing sends a seeking note at the nearest enemy with Verdict
-	VerdictLash.Mirrin: Judgment strikes a second time 0.4s later (50% damage)
-	VerdictLash.Refractor: Lash critical hits chain light beams to 2 more enemies
-	VerdictLash.Destroyer: Minion hits on enemies with Verdict have a 10% chance to call a probe laser
-	VerdictLash.Retinazer: Verdict tag damage +1 per stack
-	VerdictLash.Spazmatism: Lash hits inflict Cursed Inferno
-	VerdictLash.SkeletronPrime: Judgment throws a saw blade at each judged enemy
-	VerdictLash.Clockwork: +10% swing speed
-	VerdictLash.Rimeheart: Lash hits inflict Frostbite
-	VerdictLash.Plantera: Minion hits on enemies at full Verdict have a 1 in 5 chance to release a seeking leaf
-	VerdictLash.Archivist: Verdict lasts 16s
-	VerdictLash.Heartbloom: Judgment heals you 1 life per stack used (up to 10)
-	VerdictLash.Golem: Judged enemies explode, hurting enemies around them
-	VerdictLash.Sovereign: Minions deal +8% damage to enemies with Verdict
-	VerdictLash.Herald: Killing an enemy with Verdict recharges Judgment (once every 3s)
-	VerdictLash.DukeFishron: Judgment summons a small sharknado at the cursor
-	VerdictLash.EmpressOfLight: During the day, lash hits add 2 Verdict
-	VerdictLash.LunaticCultist: Judgment calls a second bolt of lightning on each judged enemy
-	VerdictLash.Penumbra: Hits by you and your minions on enemies below 25% life deal +30% damage
-	VerdictLash.MoonLord: Judgment on an enemy at 5+ Verdict releases 3 phantasmal eyes
-	VerdictLash.Cartographer: Judgment reaches 45 tiles from the cursor
-	VerdictLash.Mimesis: Lash hits have a 1 in 7 chance to add an extra Verdict
-	VerdictLash.Original: Judgment deals 100% weapon damage per stack instead of 60%
-	VerdictLash.Unwritten: Judgment leaves a void rift at the cursor that pulses for 3s
+
+	SkyrendHalberd: {
+		KingSlime: The slam bounces you up for a second, smaller slam
+		Rootwarden: While you stand still, thrusts deal +15% damage
+		EyeOfCthulhu: Thrust critical hits release a seeking eye (33% damage)
+		Burrowmother: The slam throws up 4 rock shards
+		Gloomcap: Sweeps release 3 spore clouds
+		EaterOfWorlds: Thrusts are echoed by a vile lance 0.15s later (50% damage)
+		BrainOfCthulhu: Hits have a 10% chance to confuse
+		Matriarch: Kills heal you 3 life
+		Lanternkeeper: The halberd lights your way; +8% critical strike chance at night
+		QueenBee: Sweep hits have a 1 in 3 chance to release a bee
+		Skeletron: The slam deals +50% damage
+		Deerclops: The slam raises ice spikes along the ground on both sides
+		Cinderbell: Hits set enemies ablaze
+		Colossus: Take 25% less damage while dashing or plunging
+		WallOfFlesh: Every 5th thrust fires a piercing flesh beam (150% damage)
+		QueenSlime: The slam launches 3 crystal shards
+		Cantor: Sweeps send out a piercing sound wave (40% damage)
+		Mirrin: Thrusts are mirrored behind you (40% damage)
+		Refractor: Critical hits refract into up to 3 light beams (33% damage)
+		Destroyer: The slam calls probe lasers down on up to 3 nearby enemies
+		Retinazer: At full Momentum, fires a laser at the cursor every second
+		Spazmatism: Hits inflict Cursed Inferno
+		SkeletronPrime: The slam sends out 4 saw blades
+		Clockwork: +10% attack speed
+		Rimeheart: Hits inflict Frostbite
+		Plantera: Every 4th thrust lobs a bursting thorn seed (75% damage)
+		Archivist: Momentum lasts twice as long, and fades by half instead of all at once
+		Heartbloom: At full Momentum, hits heal you 1 life (3 times a second at most)
+		Golem: The slam is 50% wider and knocks enemies far away
+		Sovereign: The dash recharges twice as fast
+		Herald: Kills recharge the dash (once a second)
+		DukeFishron: Sweeps send out a small sharknado
+		EmpressOfLight: Thrusts fire 3 prismatic lances (25% damage each)
+		LunaticCultist: The slam calls lightning down on up to 5 nearby enemies
+		Penumbra: Hits on enemies below 25% life deal +30% damage
+		MoonLord: The slam releases 8 phantasmal eyes that seek enemies
+		Cartographer: The dash goes 30% farther
+		Mimesis: Hits have a 1 in 7 chance to strike again for the same damage
+		Original: Momentum stacks up to 20
+		Unwritten: The slam leaves a rift that tears at enemies for 3s
+	}
+
+	ThunderclapRevolver: {
+		KingSlime: Reloading knocks back nearby enemies with a gel burst
+		Rootwarden: While you stand still: +10% damage
+		EyeOfCthulhu: The last round also fires a seeking eye bolt (50% damage)
+		Burrowmother: Reloading is 25% faster
+		Gloomcap: Fanned shots have a 1 in 5 chance to leave a spore cloud on hit
+		EaterOfWorlds: Bullets pierce one more enemy
+		BrainOfCthulhu: Fanned shots have +15% critical strike chance
+		Matriarch: Kills put a round back in the cylinder
+		Lanternkeeper: The revolver lights your way; +10% critical strike chance at night
+		QueenBee: The last round releases 3 bees
+		Skeletron: Fanning the hammer fires 2 extra shots that use no rounds
+		Deerclops: The last round shatters into 4 ice shards on hit
+		Cinderbell: Hits set enemies ablaze
+		Colossus: Take 30% less damage while reloading
+		WallOfFlesh: The cylinder holds 8 rounds
+		QueenSlime: Reloading lobs 3 gel globs at the cursor
+		Cantor: Shots have a 10% chance to echo 0.15s later
+		Mirrin: Critical hits bounce a light beam to another enemy (50% damage)
+		Refractor: The last round splits into 3
+		Destroyer: Reloading calls probe lasers down on up to 3 nearby enemies
+		Retinazer: Every 3rd shot also fires a laser
+		Spazmatism: Hits inflict Cursed Inferno
+		SkeletronPrime: The last fanned round is joined by a rocket
+		Clockwork: +10% firing speed
+		Rimeheart: Hits inflict Frostbite
+		Plantera: Kills scatter 3 seeds
+		Archivist: After emptying the cylinder: +15% damage for 3s
+		Heartbloom: Last-round hits heal you 2 life
+		Golem: The last round explodes on hit (100% damage)
+		Sovereign: Fanning the hammer barely spreads
+		Herald: Kills instantly reload the cylinder (once every 3s)
+		DukeFishron: The last round summons a small sharknado
+		EmpressOfLight: During the day, shots also fire a seeking prism bolt (25% damage)
+		LunaticCultist: Every 12th shot that hits calls lightning down on the enemy (200% damage)
+		Penumbra: Hits on enemies below 25% life are always critical
+		MoonLord: Fanned shots are joined by a luminite bullet (50% damage)
+		Cartographer: Bullets fly 30% faster
+		Mimesis: Shots have a 1 in 5 chance not to use a round
+		Original: The last round deals triple damage instead of +50%
+		Unwritten: Emptying the cylinder opens a rift that fires 6 seeking void bolts
+	}
+
+	AuroraScepter: {
+		KingSlime: Curtain hits bounce enemies upward
+		Rootwarden: While you stand still, bolts cost half mana
+		EyeOfCthulhu: Pink bolts seek twice as hard
+		Burrowmother: Curtains pull enemies toward their middle
+		Gloomcap: Green bolts leave a spore cloud where they fade
+		EaterOfWorlds: Green bolts pierce 2 more enemies
+		BrainOfCthulhu: Blue bolts have a 1 in 5 chance to confuse
+		Matriarch: Kills restore 10 mana
+		Lanternkeeper: Curtains shine brightly and last 2s longer
+		QueenBee: Pink bolts release a bee on hit
+		Skeletron: Every 9th cast fires all three hues at once
+		Deerclops: Kills by blue bolts shatter into 4 ice shards
+		Cinderbell: Hits set enemies ablaze
+		Colossus: Standing inside your curtain: +10 defense
+		WallOfFlesh: Curtains are twice as tall
+		QueenSlime: Empowered bolts split into 4 instead of 2
+		Cantor: Curtains fire a seeking note every second
+		Mirrin: A mirrored curtain rises on your other side
+		Refractor: Empowered bolts also fire a light beam at the nearest enemy
+		Destroyer: Curtains call a probe laser down on an enemy inside every second
+		Retinazer: Critical hits fire a laser from you at the enemy
+		Spazmatism: Hits inflict Cursed Inferno
+		SkeletronPrime: Raising a curtain throws 2 saw blades
+		Clockwork: +10% casting speed
+		Rimeheart: Blue bolts and curtains inflict Frostbite
+		Plantera: Green bolts scatter 3 leaves on hit
+		Archivist: The curtain recharges in 5s instead of 8s
+		Heartbloom: Standing inside your curtain heals you 1 life a second
+		Golem: Empowered bolts explode on hit
+		Sovereign: 15% reduced mana cost
+		Herald: Kills recharge the curtain 1s faster
+		DukeFishron: Raising a curtain summons a small sharknado
+		EmpressOfLight: During the day, every bolt has all three hues' effects
+		LunaticCultist: Raising a curtain releases 3 seeking ancient lights
+		Penumbra: Hits on enemies below 25% life deal +30% damage
+		MoonLord: Every 3s, curtains fire a phantasmal beam at the toughest enemy nearby (200% damage)
+		Cartographer: Bolts fly 30% faster and farther
+		Mimesis: Casts have a 1 in 7 chance to fire twice
+		Original: Empowered bolts deal +60% damage instead of +30%
+		Unwritten: A curtain collapses into a void burst when it ends (300% damage)
+	}
+
+	VerdictLash: {
+		KingSlime: Every 2nd swing that hits flings a gel glob
+		Rootwarden: While you stand still, minions deal +10% damage to enemies with Verdict
+		EyeOfCthulhu: Judgment on an enemy with 3+ Verdict releases a seeking eye
+		Burrowmother: Judgment drags judged enemies toward the cursor
+		Gloomcap: Minion hits on enemies with Verdict have a 10% chance to leave a spore cloud
+		EaterOfWorlds: Verdict stacks up to 7
+		BrainOfCthulhu: Enemies at full Verdict are confused when lashed
+		Matriarch: Killing an enemy with Verdict heals you 3 life
+		Lanternkeeper: Enemies with Verdict glow, and minion hits on them have a 10% chance to be critical
+		QueenBee: Lash hits have a 1 in 3 chance to release a bee
+		Skeletron: Judgment deals +50% damage
+		Deerclops: Judgment raises ice spikes beneath judged enemies
+		Cinderbell: Lash hits set enemies ablaze
+		Colossus: While held: +6 defense
+		WallOfFlesh: The lash reaches 30% farther
+		QueenSlime: Judgment on an enemy at 5+ Verdict scatters 3 crystal shards
+		Cantor: Each swing sends a seeking note at the nearest enemy with Verdict
+		Mirrin: Judgment strikes a second time 0.4s later (50% damage)
+		Refractor: Lash critical hits chain light beams to 2 more enemies
+		Destroyer: Minion hits on enemies with Verdict have a 10% chance to call a probe laser
+		Retinazer: Verdict tag damage +1 per stack
+		Spazmatism: Lash hits inflict Cursed Inferno
+		SkeletronPrime: Judgment throws a saw blade at each judged enemy
+		Clockwork: +10% swing speed
+		Rimeheart: Lash hits inflict Frostbite
+		Plantera: Minion hits on enemies at full Verdict have a 1 in 5 chance to release a seeking leaf
+		Archivist: Verdict lasts 16s
+		Heartbloom: Judgment heals you 1 life per stack used (up to 10)
+		Golem: Judged enemies explode, hurting enemies around them
+		Sovereign: Minions deal +8% damage to enemies with Verdict
+		Herald: Killing an enemy with Verdict recharges Judgment (once every 3s)
+		DukeFishron: Judgment summons a small sharknado at the cursor
+		EmpressOfLight: During the day, lash hits add 2 Verdict
+		LunaticCultist: Judgment calls a second bolt of lightning on each judged enemy
+		Penumbra: Hits by you and your minions on enemies below 25% life deal +30% damage
+		MoonLord: Judgment on an enemy at 5+ Verdict releases 3 phantasmal eyes
+		Cartographer: Judgment reaches 45 tiles from the cursor
+		Mimesis: Lash hits have a 1 in 7 chance to add an extra Verdict
+		Original: Judgment deals 100% weapon damage per stack instead of 60%
+		Unwritten: Judgment leaves a void rift at the cursor that pulses for 3s
+	}
 }
 
-Build: {
-	Phased: Phased!
-}
+Build.Phased: Phased!
 
 Elite: {
 	Warded: Warded
@@ -24969,13 +24619,19 @@ Roguelike: {
 		Dying loses everything you carry and starts the run over at depth 0.
 		'''
 	Hud: Depth {0}/{1}  {2}  {3}
-	State.Waiting: (boss room ahead)
-	State.Fighting: (fighting)
-	State.Defeated: (cleared: use the Descent Sigil)
-	Peddler.Chat1: Coins are coins, wherever they come from. Take a look.
-	Peddler.Chat2: I've walked these halls longer than the walls have stood. Buy something before they move again.
-	Peddler.Chat3: One of each, no restocks. If you want it, take it now.
-	Peddler.Chat4: The boss ahead won't wait forever. Neither will my stock.
+
+	State: {
+		Waiting: (boss room ahead)
+		Fighting: (fighting)
+		Defeated: (cleared: use the Descent Sigil)
+	}
+
+	Peddler: {
+		Chat1: Coins are coins, wherever they come from. Take a look.
+		Chat2: I've walked these halls longer than the walls have stood. Buy something before they move again.
+		Chat3: One of each, no restocks. If you want it, take it now.
+		Chat4: The boss ahead won't wait forever. Neither will my stock.
+	}
 }
 
 Rune: {
@@ -25001,25 +24657,32 @@ Edge: {
 	Guard: Not yet
 	NurseBoss: Not while that thing is out there! Come back when it is dead.
 	BloodMoon: The Blood Moon is rising...
-	Hazard.Cold: Cold
-	Hazard.Heat: Heat
-	Hazard.Dark: Dark
-	Hazard.Spores: Spores
-	Hazard.Blight: Blight
-	Warn.Cold: The cold is getting to you. Stay near a campfire or drink a Warmth Potion.
-	Warn.Heat: The heat is getting to you. Get wet or find shade; in the Underworld, use an Obsidian Skin Potion.
-	Warn.Dark: Something moves in the dark. Get to a light!
-	Warn.Spores: The spores are filling your lungs. Leave, become immune to Poisoned, or drink a Gills Potion.
-	Warn.Blight: The blight is eating at you. Leave, plant a sunflower, or become immune to Weak.
-	Death.Cold: "{0} froze to death."
-	Death.Heat: "{0} collapsed in the heat."
-	Death.Dark: "{0} was taken by the dark."
-	Death.Spores: "{0} breathed in too many spores."
+
+	Hazard: {
+		Cold: Cold
+		Heat: Heat
+		Dark: Dark
+		Spores: Spores
+		Blight: Blight
+	}
+
+	Warn: {
+		Cold: The cold is getting to you. Stay near a campfire or drink a Warmth Potion.
+		Heat: The heat is getting to you. Get wet or find shade; in the Underworld, use an Obsidian Skin Potion.
+		Dark: Something moves in the dark. Get to a light!
+		Spores: The spores are filling your lungs. Leave, become immune to Poisoned, or drink a Gills Potion.
+		Blight: The blight is eating at you. Leave, plant a sunflower, or become immune to Weak.
+	}
+
+	Death: {
+		Cold: "{0} froze to death."
+		Heat: "{0} collapsed in the heat."
+		Dark: "{0} was taken by the dark."
+		Spores: "{0} breathed in too many spores."
+	}
 }
 
-Gear: {
-	UpgradesInto: Upgrades into {0} [i:{1}]
-}
+Gear.UpgradesInto: Upgrades into {0} [i:{1}]
 
 Style: {
 	Tank: Tank
@@ -25029,38 +24692,45 @@ Style: {
 	Linger: Keeps working for {0}s after you switch to another item
 	Blocked: Blocked
 	Boost: "{0} {1} ({2}s)"
-	Word.Thorns: Thorns: raises the damage of every Tank effect, and of vanilla thorns
-	Word.Barrier: Barrier: a second bar that takes damage before your life; refills when you haven't been hit for a while
-	Word.Might: Might: raises the damage of every Living Weapon and Debuffer attack
-	Word.Tempo: Tempo: everything that happens "every Xs" happens faster, at most +150%
-	Word.Reach: Reach: raises the size of blasts, rays, orbits and clouds
-	Word.Amount: Amount: more bolts, orbs, beams, jumps, rays and spirits in every attack that has them, at most +6
-	Word.Potency: Potency: raises the damage of afflictions
-	Word.Lasting: Lasting: afflictions last longer
-	Word.Bleed: Bleed: damage per second for each stack (10 at most, 5s), +50% while the enemy moves
-	Word.Burn: Burn: damage per second for each stack (10 at most, 5s); on death, half the stacks jump to enemies within 12 tiles
-	Word.Toxin: Toxin: damage per second for each stack (20 at most, 8s)
-	Word.Frost: Frost: 60% of the usual damage (10 stacks at most, 5s), but each stack slows non-boss enemies by 4%
-	Word.Shock: Shock: damage per second for each stack (10 at most, 5s); half of it also hits another enemy within 14 tiles
-	Word.Rot: Rot: 60% of the usual damage (10 stacks at most, 5s), but each stack takes 2 defense and 1% contact damage
-	Word.Hex: Hex: deals nothing until it runs out (10 stacks at most, 5s), then x1.5 of all its damage at once
-	Stat.Defense: defense
-	Stat.Resist: damage reduction
-	Stat.Thorns: Thorns
-	Stat.Barrier: Barrier
-	Stat.Life: max life
-	Stat.Regen: life regeneration
-	Stat.Might: Might
-	Stat.Tempo: Tempo
-	Stat.Reach: Reach
-	Stat.Amount: Amount
-	Stat.Potency: Potency
-	Stat.Lasting: Lasting
-	Stat.Stacks: maximum stacks
-	Stat.Damage: damage
-	Stat.Crit: critical strike chance
-	Stat.Speed: movement speed
-	Stat.AttackSpeed: attack speed
+
+	Word: {
+		Thorns: Thorns: raises the damage of every Tank effect, and of vanilla thorns
+		Barrier: Barrier: a second bar that takes damage before your life; refills when you haven't been hit for a while
+		Might: Might: raises the damage of every Living Weapon and Debuffer attack
+		Tempo: Tempo: everything that happens "every Xs" happens faster, at most +150%
+		Reach: Reach: raises the size of blasts, rays, orbits and clouds
+		Amount: Amount: more bolts, orbs, beams, jumps, rays and spirits in every attack that has them, at most +6
+		Potency: Potency: raises the damage of afflictions
+		Lasting: Lasting: afflictions last longer
+		Bleed: Bleed: damage per second for each stack (10 at most, 5s), +50% while the enemy moves
+		Burn: Burn: damage per second for each stack (10 at most, 5s); on death, half the stacks jump to enemies within 12 tiles
+		Toxin: Toxin: damage per second for each stack (20 at most, 8s)
+		Frost: Frost: 60% of the usual damage (10 stacks at most, 5s), but each stack slows non-boss enemies by 4%
+		Shock: Shock: damage per second for each stack (10 at most, 5s); half of it also hits another enemy within 14 tiles
+		Rot: Rot: 60% of the usual damage (10 stacks at most, 5s), but each stack takes 2 defense and 1% contact damage
+		Hex: Hex: deals nothing until it runs out (10 stacks at most, 5s), then x1.5 of all its damage at once
+	}
+
+	Stat: {
+		Defense: defense
+		Resist: damage reduction
+		Thorns: Thorns
+		Barrier: Barrier
+		Life: max life
+		Regen: life regeneration
+		Might: Might
+		Tempo: Tempo
+		Reach: Reach
+		Amount: Amount
+		Potency: Potency
+		Lasting: Lasting
+		Stacks: maximum stacks
+		Damage: damage
+		Crit: critical strike chance
+		Speed: movement speed
+		AttackSpeed: attack speed
+	}
+
 	Dose: Each affliction stack deals {0} damage per second to an enemy right now (raised by your damage bonuses and Potency)
 	ThornGrows: Damage is raised by Thorns
 	PowerGrows: Damage is raised by your damage bonuses and Might
@@ -25087,11 +24757,16 @@ Elements: {
 	Arm: "{0} {1}"
 	Absorbed: "{0} absorbed"
 	Unbound: (set the Elemental Burst key)
-	Grip.Sword: sword
-	Grip.Greatsword: greatsword
-	Grip.Spear: spear
-	Grip.Bow: bow
-	Grip.Tome: tome
+
+	Grip: {
+		Sword: sword
+		Greatsword: greatsword
+		Spear: spear
+		Bow: bow
+		Tome: tome
+		Fists: gauntlets
+	}
+
 	Grass: Grass
 	Burning: Burning
 	Bloom: Bloom
@@ -25100,14 +24775,314 @@ Elements: {
 	Quicken: Quicken
 	Aggravate: Aggravate
 	Spread: Spread
-	Grip.Fists: gauntlets
 	Star: "[i:{1}] C{0}, {2}: {3}"
 	Stars: Constellations {0}/6: {1}(hold Left Shift)
 	StarSkill: The skill deals 25% more damage
 	StarBurst: The burst deals 25% more damage
+	Grip.Sword: sword
+	Grip.Greatsword: greatsword
+	Grip.Spear: spear
+	Grip.Bow: bow
+	Grip.Tome: tome
+	Grip.Fists: gauntlets
+	Stars5: 5-star {0}
+	Stars4: 4-star {0}
+	Stars3: 3-star {0}
+	Break: Ctrl + right-click: breaks into {0} Gilded Dust
+	PassiveOn: Your weapon's passive is active
+	Song0: Recitative
+	Song1: Aria
+	Song2: Interlude
+	Style.Duelist: Duelist: +12% critical strike chance, -10% skill damage
+	Style.Flurry: Flurry: fast. +15% normal damage, -15% charged
+	Style.Crusher: Crusher: slow and heavy. Ignores 12 defense, -10% charged damage
+	Style.Charger: Charger: +20% charged damage, -10% normal
+	Style.Diver: Diver: +40% plunge damage, -15% charged
+	Style.Guardian: Guardian: +10 defense and +25% shield strength in your hand, -10% burst damage
+	Style.Barrage: Barrage: very fast. +15% normal damage, -15% charged
+	Style.Sniper: Sniper: slow. +20% charged damage and +8% critical strike chance, -20% normal damage
+	Style.Volley: Volley: fast. +15% normal damage, -15% charged
+	Style.Caller: Caller: +20% skill damage, -10% normal
+	Style.Finisher: Finisher: +20% burst damage, -10% normal
+	Style.Reactor: Reactor: +80 Mastery in your hand, -15% charged damage
+	Style.Mender: Mender: +25% healing from elemental weapons in your hand, -10% damage
+	Basic.Sword: A combo of {0} cuts. Down + attack: a cut for 160% weapon damage, or a plunge in the air
+	Basic.Greatsword: A heavy combo of {0} blows. Down + attack: a spin for 160% weapon damage, or a plunge in the air
+	Basic.Spear: A combo of {0} thrusts and sweeps. Down + attack: a cut for 160% weapon damage, or a plunge in the air
+	Basic.Bow: A combo of {0} arrows, no ammo needed. Down + attack: a piercing arrow for 220% weapon damage
+	Basic.Tome: A combo of {0} bolts. Down + attack: a blast at the cursor for 180% weapon damage within 5 tiles
 }
 
 Artifacts: {
+	Stat: {
+		Life: +{0} max life
+		LifeShare: +{0}% max life
+		Defense: +{0} defense
+		DefenseShare: +{0}% defense
+		Damage: +{0}% damage
+		Mastery: +{0} Mastery (stronger elemental reactions)
+		Mana: +{0} max mana and faster mana regeneration
+		Crit: +{0}% critical strike chance
+		CritDamage: +{0}% critical damage
+		Healing: +{0}% healing from elemental weapons
+		Plain: +{0}% plain damage with elemental weapons
+		Fire: +{0}% Fire damage with elemental weapons
+		Water: +{0}% Water damage with elemental weapons
+		Ice: +{0}% Ice damage with elemental weapons
+		Lightning: +{0}% Lightning damage with elemental weapons
+		Wind: +{0}% Wind damage with elemental weapons
+		Stone: +{0}% Stone damage with elemental weapons
+		Grass: +{0}% Grass damage with elemental weapons
+	}
+
+	ArenaLaurels: {
+		Name: Arena Laurels
+		Two: +8% damage
+		Four: +25% normal attack damage with elemental swords, greatswords and spears
+	}
+
+	VagabondMinstrel: {
+		Name: Vagabond Minstrel
+		Two: +80 Mastery
+		Four: +30% charged attack damage with elemental bows and tomes
+	}
+
+	GentleRosary: {
+		Name: Gentle Rosary
+		Two: +15% healing from elemental weapons
+		Four: Using a skill or burst gives +25% more and +4 life regeneration per second for 10s
+	}
+
+	StormsHush: {
+		Name: Storm's Hush
+		Two: +6 defense and immunity to Electrified
+		Four: +25% damage to enemies with Lightning on them
+	}
+
+	AshenPilgrim: {
+		Name: Ashen Pilgrim
+		Two: +6 defense and immunity to On Fire!
+		Four: +25% damage to enemies with Fire on them
+	}
+
+	CourtlyEtiquette: {
+		Name: Courtly Etiquette
+		Two: +20% burst damage
+		Four: Using a burst gives +12% damage for 12s
+	}
+
+	EvergreenHunter: {
+		Name: Evergreen Hunter
+		Two: +12% Wind damage
+		Four:
+			'''
+			+60% Swirl damage
+			Swirled enemies take x1.25 damage of the swirled element for 10s
+			'''
+	}
+
+	TempestsIre: {
+		Name: Tempest's Ire
+		Two: +12% Lightning damage
+		Four:
+			'''
+			+40% Overload, Electrocharge and Superconduct damage
+			These reactions also take 1s off your skill's cooldown (CD: 0.8s)
+			'''
+	}
+
+	KindledCoven: {
+		Name: Kindled Coven
+		Two: +12% Fire damage
+		Four:
+			'''
+			+40% Overload damage, +15% Vaporize and Melt
+			Using a skill gives +6% Fire damage for 10s, up to 3 times
+			'''
+	}
+
+	LostInSnow: {
+		Name: Lost in Snow
+		Two: +12% Ice damage
+		Four: Elemental weapons get +15% critical strike chance against enemies with Ice on them, +25% if they are frozen
+	}
+
+	CrimsonErrantry: {
+		Name: Crimson Errantry
+		Two: +20% plain damage with elemental weapons
+		Four: A kill with an elemental weapon makes charged attacks free and deal +40% damage for 10s
+	}
+
+	WeatheredStrata: {
+		Name: Weathered Strata
+		Two: +12% Stone damage
+		Four: Picking up a crystal shard gives +25% damage of its element for 10s
+	}
+
+	HomewardMeteor: {
+		Name: Homeward Meteor
+		Two: +35% shield strength
+		Four: +30% normal and charged attack damage while you have a shield from an elemental weapon
+	}
+
+	AbyssalMariner: {
+		Name: Abyssal Mariner
+		Two: +12% Water damage
+		Four: Using a skill gives +30% normal and charged attack damage for 15s
+	}
+
+	ThousandfoldGarrison: {
+		Name: Thousandfold Garrison
+		Two: +10% max life
+		Four: Skill hits give +10% damage and +30% shield strength for 3s
+	}
+
+	WanCandle: {
+		Name: Wan Candle
+		Two: +20% plain damage with elemental weapons
+		Four:
+			'''
+			Skill hits give +6% damage for 7s, up to 2 times (CD: 0.3s)
+			At 2, the plain damage bonus is doubled
+			'''
+	}
+
+	ShrineCord: {
+		Name: Shrine Cord
+		Two: +8% damage
+		Four: Using a skill also spends 20 mana, if you have it: +40% normal, charged and plunge damage for 10s
+	}
+
+	PartedThreads: {
+		Name: Parted Threads
+		Two: +50 max mana and faster mana regeneration
+		Four: +1% burst damage for every 8 max mana, up to +60%
+	}
+
+	Random: Its stats are rolled when you get it
+	Level: Level {0} of {1}
+	Worn: "{0} ({1} of 5 worn)"
+	TwoPieces: 2 pieces: {0}
+	FourPieces: 4 pieces: {0}
+	LevelHint: Shift + right-click: 4 more levels for {0} Gilded Dust
+	CapHint: Level {0} is the highest this world allows for now
+	BreakHint: Ctrl + right-click: breaks into {0} Gilded Dust. Shimmer turns it into the next piece of its set
+	Favorite: Favorited artifacts can't be broken
+	Capped: Level {0} is the highest for now
+	NoDust: Needs {0} Gilded Dust
+	Leveled: Level {0}!
+
+	HeartwoodElegy: {
+		Name: Heartwood Elegy
+		Two: +12% Grass damage
+		Four: Skill and burst hits make enemies take x1.25 Grass damage for 8s
+	}
+
+	BalladOfYore: {
+		Name: Ballad of Yore
+		Two: +15% healing from elemental weapons
+		Four:
+			'''
+			Healing from elemental weapons fills a song, up to 100 life
+			Hits with elemental weapons sing it: each uses up to 20 and deals 3 damage more for each
+			'''
+	}
+
+	HollowedSplendor: {
+		Name: Hollowed Splendor
+		Two: +8 defense
+		Four: Stone hits give +4 defense and +6% Stone damage for 6s, up to 4 times (CD: 0.3s)
+	}
+
+	TidalNacre: {
+		Name: Tidal Nacre
+		Two: +15% healing from elemental weapons
+		Four: Healing from elemental weapons gathers as foam, which bursts around you after 3s for 8 damage per life healed, up to 800
+	}
+
+	DreamersGilt: {
+		Name: Dreamer's Gilt
+		Two: +80 Mastery
+		Four: A reaction gives +100 Mastery and +7% damage for 8s
+	}
+
+	CaravanOfRuins: {
+		Name: Caravan of Ruins
+		Two: +12% Wind damage
+		Four: Charged hits give +10% attack speed and +35% normal, charged and plunge damage for 15s
+	}
+
+	CinnabarAscent: {
+		Name: Cinnabar Ascent
+		Two: +8% damage
+		Four: Using a burst gives +8% damage for 16s, and +10% more each time you lose life during it, up to 4 times
+	}
+
+	IncenseForTheAbsent: {
+		Name: Incense for the Absent
+		Two: +8% damage
+		Four: Normal hits with elemental weapons have a 36% chance to deal +70% damage. Each one that doesn't raises the chance by 20%
+	}
+
+	LostEdensGarland: {
+		Name: Lost Eden's Garland
+		Two: +80 Mastery
+		Four: +40% Bloom, Hyperbloom and Burgeon damage, and +10% more for 10s each time one happens, up to 4 times
+	}
+
+	NaiadsReverie: {
+		Name: Naiad's Reverie
+		Two: +12% Water damage
+		Four: Hits of 1, 2 or 3 different kinds (normal, charged, plunge, skill, burst) within 8s of each other give +7%, +15% or +25% damage
+	}
+
+	SimurghNectar: {
+		Name: Simurgh Nectar
+		Two: +10% max life
+		Four: +10% skill and burst damage, and +8% more for 5s each time you get hit, up to 5 times
+	}
+
+	GrandTribunal: {
+		Name: Grand Tribunal
+		Two: +15% normal and charged attack damage
+		Four: Every time your life goes up or down by 1% or more at once: +8% critical strike chance for 5s, up to 3 times
+	}
+
+	GildedEnsemble: {
+		Name: Gilded Ensemble
+		Two: +20% skill damage
+		Four: +25% skill damage, and +25% more while no normal, charged or plunge hit of yours has landed for 2s
+	}
+
+	MidnightEcho: {
+		Name: Midnight Echo
+		Two: +8% damage
+		Four: Using a skill gives +20% Stone damage for 10s, +50% instead while you have a shield from an elemental weapon
+	}
+
+	WhimsicalRefrain: {
+		Name: Whimsical Refrain
+		Two: +8% damage
+		Four: Every time your Bond changes: +12% damage for 6s, up to 3 times
+	}
+
+	UnspokenSmoulder: {
+		Name: Unspoken Smoulder
+		Two: +8% damage
+		Four: +35% damage to Burning enemies with elemental weapons
+	}
+
+	HerosChronicle: {
+		Name: Hero's Chronicle
+		Two: +50 max mana and faster mana regeneration
+		Four: A reaction gives +22% damage for 12s, to the element that was on the enemy and to the one of the weapon you hold
+	}
+
+	ObsidianVow: {
+		Name: Obsidian Vow
+		Two: +15% damage while your elemental weapon is in its stance
+		Four: Using a skill or burst gives +20% critical strike chance for 6s
+	}
 	Stat.Life: +{0} max life
 	Stat.LifeShare: +{0}% max life
 	Stat.Defense: +{0} defense
@@ -25125,6 +25100,7 @@ Artifacts: {
 	Stat.Lightning: +{0}% Lightning damage with elemental weapons
 	Stat.Wind: +{0}% Wind damage with elemental weapons
 	Stat.Stone: +{0}% Stone damage with elemental weapons
+	Stat.Grass: +{0}% Grass damage with elemental weapons
 	ArenaLaurels.Name: Arena Laurels
 	ArenaLaurels.Two: +8% damage
 	ArenaLaurels.Four: +25% normal attack damage with elemental swords, greatswords and spears
@@ -25195,19 +25171,6 @@ Artifacts: {
 	PartedThreads.Name: Parted Threads
 	PartedThreads.Two: +50 max mana and faster mana regeneration
 	PartedThreads.Four: +1% burst damage for every 8 max mana, up to +60%
-	Random: Its stats are rolled when you get it
-	Level: Level {0} of {1}
-	Worn: "{0} ({1} of 5 worn)"
-	TwoPieces: 2 pieces: {0}
-	FourPieces: 4 pieces: {0}
-	LevelHint: Shift + right-click: 4 more levels for {0} Gilded Dust
-	CapHint: Level {0} is the highest this world allows for now
-	BreakHint: Ctrl + right-click: breaks into {0} Gilded Dust. Shimmer turns it into the next piece of its set
-	Favorite: Favorited artifacts can't be broken
-	Capped: Level {0} is the highest for now
-	NoDust: Needs {0} Gilded Dust
-	Leveled: Level {0}!
-	Stat.Grass: +{0}% Grass damage with elemental weapons
 	HeartwoodElegy.Name: Heartwood Elegy
 	HeartwoodElegy.Two: +12% Grass damage
 	HeartwoodElegy.Four: Skill and burst hits make enemies take x1.25 Grass damage for 8s
@@ -25268,6 +25231,22 @@ Artifacts: {
 	ObsidianVow.Four: Using a skill or burst gives +20% critical strike chance for 6s
 }
 
+Keybinds.ElementalBurst.DisplayName: Elemental Burst
+
+EchoWell: {
+	Opened: Five have fallen, and something answers. The Echo Well is open: right-click a Primal Gem
+	TabPull: Echo Well
+	TabAll: Collection
+	Locked: The Echo Well opens after {0} different bosses ({1} beaten)
+	Odds: 5-star 1%, 4-star 9%, 3-star 90%. Every weapon of a tier is equally likely
+	Pity: 4-star or better within {0} pulls, 5-star within {1}
+	Empty: 1 Primal Gem for each pull
+	PullOne: Pull 1
+	PullMany: Pull {0}
+	Group: "{0}-star: {1} of {2}"
+}
+
 Keybinds: {
 	ElementalBurst.DisplayName: Elemental Burst
+	EchoWell.DisplayName: Open the Echo Well
 }

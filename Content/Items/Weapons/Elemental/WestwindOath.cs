@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Wind;
 		public override Grip Grip => Grip.Sword;
-		protected override int Damage => 25;
+		public override ArmStyle Style => ArmStyle.Mender;
 		protected override int Speed => 20;
-		protected override int Rarity => ItemRarityID.Orange;
 		protected override float SkillCooldown => 7f;
 		protected override float BurstCooldown => 20f;
 
@@ -66,9 +64,5 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		protected override float Pace(Player p, ArmState s) => s.clock[2] > 0 ? 1.15f : 1f;
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<MirageSilk>(8).AddIngredient(ItemID.Feather, 8).AddIngredient(ItemID.Cloud, 30).AddTile(TileID.Anvils).Register();
-		}
 	}
 }

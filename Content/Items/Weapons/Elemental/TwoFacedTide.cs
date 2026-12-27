@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Water;
 		public override Grip Grip => Grip.Bow;
-		protected override int Damage => 62;
+		public override ArmStyle Style => ArmStyle.Duelist;
 		protected override int Speed => 17;
-		protected override int Rarity => ItemRarityID.Yellow;
 		protected override float SkillCooldown => 6f;
 		protected override float BurstCooldown => 16f;
 		public override int Combo => 6;
@@ -105,10 +103,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 				Arms.Blast(p, target.Center, 5f, shot, 0.6f, Element, Attack.Skill, 1f);
 			}
 			if (!blades && shot.kind is Attack.Charged or Attack.Burst || blades && hit.Crit) target.AddBuff(riptide, 1080);
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<TempestFin>(12).AddIngredient(ItemID.SharkFin, 5).AddIngredient(ItemID.ChlorophyteBar, 8).AddTile(TileID.MythrilAnvil).Register();
 		}
 	}
 }

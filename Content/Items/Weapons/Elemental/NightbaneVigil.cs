@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Wind;
 		public override Grip Grip => Grip.Spear;
-		protected override int Damage => 122;
+		public override ArmStyle Style => ArmStyle.Diver;
 		protected override int Speed => 18;
-		protected override int Rarity => ItemRarityID.Red;
 		protected override float SkillCooldown => 8f;
 		protected override float BurstCooldown => 18f;
 		public override int Combo => 6;
@@ -82,10 +80,6 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 			if (!C(p, 2) || shot.kind != Attack.Skill || s.stance > 0 || s.clock[2] > 0) return;
 			s.clock[2] = 30;
 			Cut(ref s.burst, 1f);
-		}
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<EldritchSigil>(12).AddIngredient<PenumbralSilk>(8).AddIngredient(ItemID.Ectoplasm, 10).AddTile(TileID.LunarCraftingStation).Register();
 		}
 	}
 }

@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Water;
 		public override Grip Grip => Grip.Sword;
-		protected override int Damage => 205;
+		public override ArmStyle Style => ArmStyle.Caller;
 		protected override int Speed => 16;
-		protected override int Rarity => ItemRarityID.Red;
 		protected override float SkillCooldown => 16f;
 		protected override float BurstCooldown => 16f;
 		public override int Combo => 4;
@@ -57,9 +55,5 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		public override (int, int) Gauge(Player p, ArmState s) => ((int)(E(p).fanfare * 100f), E(p).fanfareTime > 0 ? C(p, 1) ? 60 : 45 : 0);
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient(ItemID.LunarBar, 12).AddIngredient<MirrorEssence>(10).AddIngredient(ItemID.Sapphire, 15).AddTile(TileID.LunarCraftingStation).Register();
-		}
 	}
 }

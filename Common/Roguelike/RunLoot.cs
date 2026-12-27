@@ -50,7 +50,7 @@ namespace NotOriginal.Common.Roguelike
 					runes[Math.Clamp(rune.Tier, 1, 5)].Add(type);
 					continue;
 				}
-				if (item.ModItem is RelicWeapon || item.ModItem?.GetType().Namespace?.Contains("Roguelike") == true) continue;
+				if (item.ModItem is RelicWeapon or Elements.ElementalArm || item.ModItem?.GetType().Namespace?.Contains("Roguelike") == true) continue;
 				if (item.ammo > 0 && item.consumable && item.damage > 0 && item.rare >= 0) {
 					if (!ammo.TryGetValue(item.ammo, out List<int> a)) ammo[item.ammo] = a = new List<int>();
 					a.Add(type);

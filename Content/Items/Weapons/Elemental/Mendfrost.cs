@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using NotOriginal.Common.Elements;
 using NotOriginal.Content.Buffs.Elements;
-using NotOriginal.Content.Items.Materials;
 using NotOriginal.Content.Projectiles.Elements;
 
 namespace NotOriginal.Content.Items.Weapons.Elemental
@@ -16,9 +15,8 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 	{
 		public override Element Element => Element.Ice;
 		public override Grip Grip => Grip.Sword;
-		protected override int Damage => 13;
+		public override ArmStyle Style => ArmStyle.Mender;
 		protected override int Speed => 18;
-		protected override int Rarity => ItemRarityID.Blue;
 		protected override float SkillCooldown => 14f;
 		protected override float BurstCooldown => 20f;
 
@@ -56,9 +54,5 @@ namespace NotOriginal.Content.Items.Weapons.Elemental
 		}
 
 		public override bool LastChance(Player p, ArmState s) => C(p, 6) && Common.Utilities.Kit.LastStand(p, 0.5f, 180f);
-
-		public override void AddRecipes() {
-			CreateRecipe().AddIngredient<Heartwood>(10).AddIngredient(ItemID.IceBlock, 40).AddIngredient(ItemID.Shiverthorn, 3).AddTile(TileID.Anvils).Register();
-		}
 	}
 }
