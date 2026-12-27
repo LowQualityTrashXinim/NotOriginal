@@ -192,9 +192,9 @@ namespace NotOriginal.Common.Elements
 			}
 			int worn = a.Worn(Set);
 			Add("Set", T("Worn", T(Set.Name + ".Name"), worn), gold);
-			foreach (string l in T(Set.Name + ".Two").Split('\n')) Add("Two", T("TwoPieces", l), worn >= 2 ? on : gray);
+			foreach (string l in T(Set.Name + ".Two").Split('\n')) Add("Two", Utilities.TextWrap.Wrap(T("TwoPieces", l)), worn >= 2 ? on : gray);
 			string[] four = T(Set.Name + ".Four").Split('\n');
-			for (int i = 0; i < four.Length; i++) Add("Four" + i, i == 0 ? T("FourPieces", four[i]) : four[i], worn >= 4 ? on : gray);
+			for (int i = 0; i < four.Length; i++) Add("Four" + i, Utilities.TextWrap.Wrap(i == 0 ? T("FourPieces", four[i]) : four[i]), worn >= 4 ? on : gray);
 			if (level < MaxLevel) Add("LevelHint", level >= Cap ? T("CapHint", Cap) : T("LevelHint", Cost(level)), gray);
 			Add("BreakHint", T("BreakHint", Worth), gray);
 		}

@@ -30,6 +30,7 @@ namespace NotOriginal.Common.Templates
 		public static void Add(Mod mod, List<TooltipLine> lines, Playstyle style, int tier) {
 			string all = "";
 			foreach (TooltipLine l in lines) if (l.Mod == "Terraria" && l.Name.StartsWith("Tooltip")) all += l.Text + "\n";
+			all = System.Text.RegularExpressions.Regex.Replace(all, @"\s+", " "); // a phrase may go on in the next line
 			lines.Insert(1, new TooltipLine(mod, "Playstyle", Text(style.ToString())) { OverrideColor = ColorOf(style) });
 			if (all.Contains("of your defense)")) lines.Add(new TooltipLine(mod, "StyleGrows", Text("ThornGrows")) { OverrideColor = Color.Gray });
 			else if (all.Contains(" damage") && all.Contains("dealing ")) lines.Add(new TooltipLine(mod, "StyleGrows", Text("PowerGrows")) { OverrideColor = Color.Gray });

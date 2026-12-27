@@ -54,8 +54,8 @@ namespace NotOriginal.Common.Systems
 			tooltips.Add(new TooltipLine(Mod, "RuneHeader", Language.GetTextValue("Mods.NotOriginal.Rune.Header", Count, Slots)) { OverrideColor = new Color(170, 200, 255) });
 			int i = 0;
 			foreach (Rune r in Etched()) {
-				string effect = Language.GetTextValue("Mods.NotOriginal.Items." + r.Name + ".Tooltip").Split('\n')[0];
-				tooltips.Add(new TooltipLine(Mod, "Rune" + i++, $"[i:{r.Type}] {Lang.GetItemNameValue(r.Type)}: {effect}") { OverrideColor = new Color(200, 215, 255) });
+				string effect = Language.GetTextValue("Mods.NotOriginal.Items." + r.Name + ".Tooltip");
+				tooltips.Add(new TooltipLine(Mod, "Rune" + i++, Utilities.TextWrap.Wrap($"[i:{r.Type}] {Lang.GetItemNameValue(r.Type)}: {Utilities.TextWrap.Join(effect)}")) { OverrideColor = new Color(200, 215, 255) });
 			}
 		}
 

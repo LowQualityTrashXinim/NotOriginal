@@ -21,6 +21,7 @@ The house style for every tooltip in this mod, from the Everlasting (Roguelike) 
 - Distances in tiles, times in seconds (never ticks or frames), speeds in mph.
 
 ## Rules
+- A line is at most 76 characters, so it never fills the screen. `python tools/wrap_tooltips.py` breaks longer ones at a good place; a line that goes on in the middle of a sentence starts with 4 spaces. Lines that code builds go through `TextWrap.Wrap`.
 - Anything that deals damage states how much.
 - The trigger is exact: who, what kind of hit, which health threshold.
 - Durations and cooldowns are stated, with when they start.

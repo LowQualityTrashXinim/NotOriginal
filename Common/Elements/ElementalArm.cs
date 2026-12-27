@@ -329,7 +329,7 @@ namespace NotOriginal.Common.Elements
 				row += $"[i:{partners[n - 1]}] ";
 				if (!shift) continue;
 				string text = Language.GetTextValue(n switch { 3 => "Mods.NotOriginal.Elements.StarSkill", 5 => "Mods.NotOriginal.Elements.StarBurst", _ => $"Mods.NotOriginal.Items.{Name}.C{n}" });
-				tooltips.Add(new TooltipLine(Mod, "Star" + n, Language.GetTextValue("Mods.NotOriginal.Elements.Star", n, partners[n - 1], Lang.GetItemNameValue(partners[n - 1]), text)) { OverrideColor = active ? on : off });
+				tooltips.Add(new TooltipLine(Mod, "Star" + n, TextWrap.Wrap(Language.GetTextValue("Mods.NotOriginal.Elements.Star", n, partners[n - 1], Lang.GetItemNameValue(partners[n - 1]), text))) { OverrideColor = active ? on : off });
 			}
 			if (!shift) tooltips.Add(new TooltipLine(Mod, "Stars", Language.GetTextValue("Mods.NotOriginal.Elements.Stars", count, row)) { OverrideColor = count > 0 ? on : off });
 		}
