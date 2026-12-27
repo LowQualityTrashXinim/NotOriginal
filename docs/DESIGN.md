@@ -4,7 +4,7 @@
 
 **Current as of v0.30.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
-Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
+Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `ELEMENTAL_ITEMS.md` (every elemental weapon and set, and what it is based on), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
 
 # Part 1: the current build
 
