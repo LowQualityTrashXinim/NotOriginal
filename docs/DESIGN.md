@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.36.2.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.36.3.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `ELEMENTAL_ITEMS.md` (every elemental weapon and set, and what it is based on), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `STRUCTURES.md` (building rooms and structures), `roguelike/README.md` (run database).
 
@@ -2318,3 +2318,7 @@ The Mirage Matriarch's pyramid holds the Mirage Doorknob instead of a Shimmering
 - Checked by building 120 of each outside the game: every door, shell, plate, page, lamp and pod can be reached with a normal jump (and the caps), the Undercap's climbs need the caps, cover from the bell is always near, the walking light never leaves the floor, and every hidden place can be enclosed. How it feels is untested.
 - **v0.36.1:** structure files have layers of keys (`@1a`), LowQualityTrashXinim's idea, so a structure can have any number of different tiles in plain letters. See `STRUCTURES.md`.
 - **v0.36.2:** rooms say what belongs where with marks instead of gemspark blocks, after LowQualityTrashXinim's MarkerWand. Marks change no tile, have a note and a size, and are saved in the room's file. All 59 rooms are converted. The fifth shell in the Cantor's arena and the fifth lamp in Penumbra's were missing, because a pedestal's marker had taken their place.
+- **v0.36.3:** fixes from testing the structures and dimensions in the real game code, without graphics: a bot played every dimension hundreds of times with the real bosses and enemies in Normal, Expert and Master.
+  - **Abandoned structures:** about half of the small worlds were missing one, mostly the Matriarch's or Heartbloom's, because rubble, fallen leaves and drips counted as obstacles. 20 of 20 new worlds have all ten now.
+  - **Dimensions:** no second boss after dying, no locked door that can't open in a room with missing marks, and no "[Down]" on things that only have to be touched. On the Blank Page a locked door no longer takes the Down press for a pin, triangles are more forgiving next to walls, and its packs no longer fly through walls.
+  - **Structure files:** plain blocks are saved without their frames, which halves the number of keys. Chests in placed structures can be opened.

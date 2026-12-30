@@ -93,11 +93,15 @@ public struct TileData : ICloneable {
 	public TileData(Tile tile) {
 		if (tile.Get<TileWallWireStateData>().HasTile) {
 			Tile_Type = tile.TileType;
-			if (tile.TileFrameX != -1) {
-				Tile_FrameX = tile.TileFrameX;
-			}
-			if (tile.TileFrameY != -1) {
-				Tile_FrameY = tile.TileFrameY;
+			// Only furniture and the like: the game works out the frames of plain blocks itself, and with them
+			// one kind of dirt became dozens of kinds.
+			if (Main.tileFrameImportant[tile.TileType]) {
+				if (tile.TileFrameX != -1) {
+					Tile_FrameX = tile.TileFrameX;
+				}
+				if (tile.TileFrameY != -1) {
+					Tile_FrameY = tile.TileFrameY;
+				}
 			}
 		}
 		else {

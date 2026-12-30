@@ -1,4 +1,4 @@
-# Structures and rooms (v0.36.2)
+# Structures and rooms (v0.36.3)
 
 The structure code is LowQualityTrashXinim's, from the Roguelike mod, with fixes: `Common/Structures/`. A structure is a text file in `Assets/Structures/`. Its name in code is the path without the ending, like `MirageHall/Doors1`.
 
@@ -14,7 +14,7 @@ Single player, in any world. Commands use the tile under the cursor.
 | `/room mark Note` | Sets a mark at the cursor, or takes it away if the same one is there. Add a size at the end for an area: `/room mark mirage 3x5`, with the cursor on its top left corner |
 | `/room clear` | Takes all marks away |
 
-It saves blocks, walls, furniture, slopes, half blocks, wires, actuators, liquids, paint and coatings, also of other mods. Not what is inside chests, and mirroring breaks furniture larger than one tile.
+It saves blocks, walls, furniture, slopes, half blocks, wires, actuators, liquids, paint and coatings, also of other mods. Not what is inside chests: they are placed empty. Mirroring breaks furniture larger than one tile, so don't mirror a room with a chest.
 
 **Marks** say what belongs in a place, like a door. They lie on top of the tiles, change none of them, and several can share a spot. You see them as red boxes with their note. `/room save` writes the ones between the corners into the file. They are based on LowQualityTrashXinim's MarkerWand.
 
@@ -67,7 +67,7 @@ The first rooms were written by `tools/structures/mirage_hall.py`. Running it ag
 
 ## Rooms of the other dimensions
 
-Folders `Undercap`, `Belfry`, `DrownedChoir`, `EndlessArchive`, `Totality` and `BlankPage`. These rooms are closed: no openings, you leave through a door. **Every room needs `arrive`** (on the floor) **and a `door`**. `Entrance` has two doors, and the left one leads home. `Arena` has one, and three `pedestal`. `pack` works everywhere. A room may be up to 200 high. All six together may be up to 700 wide.
+Folders `Undercap`, `Belfry`, `DrownedChoir`, `EndlessArchive`, `Totality` and `BlankPage`. These rooms are closed: no openings, you leave through a door. **Every room needs `arrive`** (on the floor) **and a `door`**. If one is missing, the game puts it somewhere on the floor and says so in the log. `Entrance` has two doors, and the left one leads home. `Arena` has one, and three `pedestal`. `pack` works everywhere. A room may be up to 200 high. All six together may be up to 700 wide.
 
 | Folder | Names (besides `Entrance`, `Pack`, `Arena`) | Marks |
 |---|---|---|

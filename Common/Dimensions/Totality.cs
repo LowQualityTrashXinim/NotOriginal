@@ -79,7 +79,7 @@ namespace NotOriginal.Common.Dimensions
 			else if (hall.Kind != "Arena") Shine(start, 150f);
 			foreach (Thing t in Things) if (t.Hall == hall && t.Kind == ThingKind.Door && !t.Hidden) Shine(t.Feet - new Vector2(0f, 30f), 90f);
 			switch (hall.Kind) {
-				case "Procession": Shine(Walk(hall, hall.Clock), 140f); break;
+				case "Procession" when hall.Air.Count > 0: Shine(Walk(hall, hall.Clock), 140f); break;
 				case "Crossing":
 					for (int i = 0; i < hall.Air.Count; i++) if (Blinks(i, hall.Clock)) Shine(hall.Air[i], 130f);
 					break;

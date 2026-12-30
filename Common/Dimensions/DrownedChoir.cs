@@ -51,11 +51,11 @@ namespace NotOriginal.Common.Dimensions
 			Array.Clear(shine);
 		}
 
-		public override bool Locks(Hall hall) => hall.Kind is not ("Entrance" or "Arena");
+		public override bool Locks(Hall hall) => base.Locks(hall) && (hall.Kind == "Pack" || Own(hall).Count > 1);
 
 		protected override void Arrange(Hall hall, UnifiedRandom rand) {
 			int n = 0;
-			foreach (Vector2 at in hall.Spots.OrderBy(s => s.X)) AddThing(hall, at, n++);
+			foreach (Vector2 at in hall.Spots.OrderBy(s => s.X).Take(Colors.Length)) AddThing(hall, at, n++);
 		}
 
 		/// <summary>How many notes each song of a hall has.</summary>
@@ -73,7 +73,8 @@ namespace NotOriginal.Common.Dimensions
 
 		public override void Update(Hall hall, Player p) {
 			for (int i = 0; i < shine.Length; i++) if (shine[i] > 0) shine[i]--;
-			int[] songs = Songs(hall);
+			// A song needs two shells.
+			int[] songs = Own(hall).Count > 1 ? Songs(hall) : Array.Empty<int>();
 			if (songs.Length == 0) {
 				base.Update(hall, p);
 				return;
@@ -153,6 +154,7 @@ namespace NotOriginal.Common.Dimensions
 		/// <summary>Every 20 seconds he starts a song. You have 15 to sing it back: he is struck dumb, or everyone else is.</summary>
 		public override void Fight(Hall arena, Player p, NPC boss, int ticks) {
 			if (ticks == 1) Stop();
+			if (Own(arena).Count < 2) return;
 			if (answered) {
 				answered = false;
 				limit = 0;
@@ -181,8 +183,6 @@ namespace NotOriginal.Common.Dimensions
 			Stop();
 			answered = false;
 		}
-
-		public override string Prompt(Thing t) => "";
 
 		public override void DrawThing(SpriteBatch sb, Thing t, Color light) {
 			Color c = Colors[t.Item];

@@ -1,4 +1,4 @@
-# Playtest guide (v0.36.2, single player)
+# Playtest guide (v0.36.3, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,12 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.36.3: tested without graphics
+A bot has played every dimension with the real bosses, so rules, doors, rewards and coming back work. **What it can't see is how things look and feel**, so look at that first:
+- [ ] Doors, caps, bells, shells, lamps, pins and rings are drawn in the right place.
+- [ ] Your echo in the Endless Archive, with armor, dyes and wings.
+- [ ] A new small world has all ten structure icons on the map.
 
 ### v0.36.2: marks in rooms
 - [ ] `/room load Undercap/Gulf1` shows red boxes with notes on the caps and the door. `/room mark test` adds one, the same again removes it.

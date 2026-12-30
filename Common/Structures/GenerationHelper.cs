@@ -33,10 +33,13 @@ public static class GenerationHelper {
 		int length = structure.Get_TotalLength(), height = structure.Height > 0 ? structure.Height : rect.Height, width = (length + height - 1) / height;
 		bool horizontal = style is GenerateStyle.FlipHorizon or GenerateStyle.FlipBoth, vertical = style is GenerateStyle.FlipVertical or GenerateStyle.FlipBoth;
 		int index = 0;
+		List<Point> chests = new();
 		foreach (GenPassData run in structure.Get_Data) {
 			TileData data = run.tileData.Mirrored(horizontal, vertical);
 			// The first tile of a run is built, the others get the same numbers.
 			bool built = false;
+			// The top left piece of a chest. Without a Chest behind the tiles it could never be opened.
+			bool chest = !data.Tile_Air && data.Tile_Type < TileLoader.TileCount && TileID.Sets.BasicChest[data.Tile_Type] && data.Tile_FrameX % 36 == 0 && data.Tile_FrameY == 0;
 			TileTypeData type = default;
 			WallTypeData wall = default;
 			LiquidData liquid = default;
@@ -47,6 +50,9 @@ public static class GenerationHelper {
 				int holdX = rect.X + (horizontal ? width - 1 - x : x), holdY = rect.Y + (vertical ? height - 1 - y : y);
 				if (!WorldGen.InWorld(holdX, holdY)) {
 					continue;
+				}
+				if (chest) {
+					chests.Add(new Point(holdX, holdY));
 				}
 				Tile tile = Main.tile[holdX, holdY];
 				if (built) {
@@ -64,6 +70,12 @@ public static class GenerationHelper {
 				state = tile.Get<TileWallWireStateData>();
 				coating = tile.Get<TileWallBrightnessInvisibilityData>();
 				built = true;
+			}
+		}
+		foreach (Point at in chests) {
+			// Not in a mirror: there its pieces are in the wrong order.
+			if (style == GenerateStyle.None && Chest.FindChest(at.X, at.Y) < 0) {
+				Chest.CreateChest(at.X, at.Y);
 			}
 		}
 	}

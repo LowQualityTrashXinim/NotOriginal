@@ -140,6 +140,6 @@ namespace NotOriginal.Common.Dimensions
 			HallSystem.Stand(sb, tex, t.Feet + new Vector2(0f, tex.Height / 2 + 3f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 2f + t.Feet.X)), Color.White);
 		}
 
-		public override string Prompt(Thing t) => "";
+		public override bool Usable(Thing t) => t.Kind != ThingKind.Own;
 	}
 }

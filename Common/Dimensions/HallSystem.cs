@@ -80,6 +80,8 @@ namespace NotOriginal.Common.Dimensions
 					// A few steps to look around first.
 					if (Math.Abs(p.Center.X - hall.Enter.X * 16f) < 320f) return;
 					stage = Stage.On;
+					// If you died, the last one may not have left yet.
+					foreach (NPC old in Main.ActiveNPCs) if (old.type == d.Boss) old.active = false;
 					ticks = 0;
 					Killed = false;
 					int side = p.Center.X < hall.Area.Center.X * 16 ? 1 : -1;
@@ -126,7 +128,7 @@ namespace NotOriginal.Common.Dimensions
 			near = null;
 			float best = 34f;
 			foreach (Thing t in HallDimension.Things) {
-				if (t.Hidden || t.Used) continue;
+				if (t.Hidden || t.Used || !d.Usable(t)) continue;
 				float dx = Math.Abs(p.Center.X - t.Feet.X), dy = Math.Abs(p.Bottom.Y - t.Feet.Y);
 				if (dx < best && dy < 24f) (near, best) = (t, dx);
 			}

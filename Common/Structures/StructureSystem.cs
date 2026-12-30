@@ -99,6 +99,8 @@ public class StructureSystem : ModSystem {
 			FileFormatVer1(ref currentchar, r, ref strbld, ref amount, ref tile);
 		}
 		Structure_XinimVer structure = new(fileName, list_genPass, width, height, marks);
+		// Loading one again, as /room load does, replaces it.
+		list_Structure.RemoveAll(s => s.Get_FilePath == fileName);
 		list_Structure.Add(structure);
 		byName[fileName] = structure;
 		dict_Struture[fileName] = new(list_genPass);
@@ -297,7 +299,7 @@ public class Structure_XinimVer {
 	private string filePath = "";
 	private GenPassData[] data = null;
 	// Which run each tile belongs to, so finding one is a single step in any order.
-	private readonly ushort[] runOf;
+	private readonly int[] runOf;
 	/// <summary>0 for files from before the size was saved.</summary>
 	public readonly int Width, Height;
 	public string Get_FilePath => filePath;
@@ -315,9 +317,9 @@ public class Structure_XinimVer {
 		foreach (GenPassData g in data) {
 			total += g.Count;
 		}
-		runOf = new ushort[total];
+		runOf = new int[total];
 		for (int i = 0, at = 0; i < data.Length; i++) {
-			Array.Fill(runOf, (ushort)i, at, data[i].Count);
+			Array.Fill(runOf, i, at, data[i].Count);
 			at += data[i].Count;
 		}
 	}

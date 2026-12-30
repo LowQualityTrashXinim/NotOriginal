@@ -97,11 +97,13 @@ namespace NotOriginal.Common.Dimensions
 			if (hall.Kind is "Plates" or "Pages" && Own(hall).All(t => t.Used)) Solve(hall);
 			if (hall.Kind == "Gate") {
 				List<Thing> plates = Own(hall);
-				for (int i = 0; i < hall.Regions.Count && i < plates.Count; i++) {
+				for (int i = 0; i < hall.Regions.Count; i++) {
 					Rectangle r = hall.Regions[i];
 					bool open = !Main.tile[r.X, r.Y].HasTile;
 					// Never shuts on you.
-					if (plates[i].Used != open && (plates[i].Used || !ToWorld(r).Intersects(p.Hitbox))) Fill(r, plates[i].Used ? -1 : RegionBlock);
+					// A gate without a plate stays open.
+					bool should = i >= plates.Count || plates[i].Used;
+					if (should != open && (should || !ToWorld(r).Intersects(p.Hitbox))) Fill(r, should ? -1 : RegionBlock);
 				}
 			}
 		}
@@ -117,8 +119,7 @@ namespace NotOriginal.Common.Dimensions
 			}
 		}
 
-		public override string Prompt(Thing t) => "";
-		public override bool Use(Thing t, Player p) => t.Kind == ThingKind.Own;
+		public override bool Usable(Thing t) => t.Kind != ThingKind.Own;
 
 		public override void DrawThing(SpriteBatch sb, Thing t, Color light) {
 			if (t.Item >= 0) {

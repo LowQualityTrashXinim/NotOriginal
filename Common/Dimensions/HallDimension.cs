@@ -31,8 +31,9 @@ namespace NotOriginal.Common.Dimensions
 
 		// ------------------------------------------------------------------ what it is
 
-		public override int Width => 900;
-		public override int Height => 320;
+		// Terraria keeps track of a world in sections of 200 x 150.
+		public override int Width => 1000;
+		public override int Height => 300;
 		public override List<GenPass> Tasks => new() { new Pass(this) };
 
 		/// <summary>The halls between the entrance and the arena. A room file belongs to the hall its name starts with.</summary>
@@ -91,7 +92,10 @@ namespace NotOriginal.Common.Dimensions
 		/// <summary>Any file whose name starts with the kind will do, so new ones join in by themselves.</summary>
 		void Place(string kind, ref int x, UnifiedRandom rand) {
 			List<Structure_XinimVer> rooms = ModContent.GetInstance<StructureSystem>().list_Structure.Where(s => s.Get_FilePath.StartsWith($"{Name}/{kind}") && s.Width > 0).ToList();
-			if (rooms.Count == 0) return;
+			if (rooms.Count == 0) {
+				Mod.Logger.Error($"{Name} has no room for {kind}. Did its file fail to load?");
+				return;
+			}
 			Structure_XinimVer room = rooms[rand.Next(rooms.Count)];
 			Hall hall = new() { Kind = kind, Area = new Rectangle(x, Top(room), room.Width, room.Height) };
 			hall.Enter = new Point(x + 2, hall.Area.Bottom - 6);
@@ -100,6 +104,8 @@ namespace NotOriginal.Common.Dimensions
 			GenerationHelper.PlaceStructure(room.Get_FilePath, hall.Area, style);
 			Halls.Add(hall);
 			foreach (Marker m in room.Get_Marks(hall.Area.Location, style).OrderBy(m => m.Number).ThenBy(m => m.point.X).ThenBy(m => m.point.Y)) Mark(hall, m);
+			if (Closed) Rescue(hall, room.Get_FilePath);
+			if (kind == "Entrance") (Main.spawnTileX, Main.spawnTileY) = (hall.Enter.X, hall.Enter.Y);
 			Doors(hall, rand);
 			Arrange(hall, rand);
 			x += room.Width + Gap;
@@ -122,7 +128,7 @@ namespace NotOriginal.Common.Dimensions
 				case "pedestal": Things.Add(new Thing { Kind = ThingKind.Pedestal, Feet = on, Hall = hall, Hidden = true }); break;
 				case "arrive":
 					hall.Enter = mark.point;
-					if (hall.Kind == "Entrance") (Main.spawnTileX, Main.spawnTileY) = (x, y);
+					hall.HasEnter = true;
 					break;
 				case "brazier" or "shell" or "plate" or "lamp": hall.Spots.Add(on); break;
 				case "bell" or "pod" or "page" or "light" or "seal":
@@ -135,6 +141,28 @@ namespace NotOriginal.Common.Dimensions
 					break;
 				default: Mod.Logger.Warn($"{Name}, {hall.Kind}: nothing is called \"{mark.note}\""); break;
 			}
+		}
+
+		/// <summary>Halls are apart from each other, and doors are the only way on.</summary>
+		protected virtual bool Closed => true;
+
+		/// <summary>A room without arrive or door would trap you. It gets them somewhere, and the log says so.</summary>
+		void Rescue(Hall hall, string file) {
+			Rectangle a = hall.Area;
+			bool Solid(int x, int y) => Main.tile[x, y].HasTile && Main.tileSolid[Main.tile[x, y].TileType];
+			bool Stands(int x, int y) => Solid(x, y) && Enumerable.Range(1, 3).All(up => Enumerable.Range(-1, 3).All(side => !Solid(x + side, y - up)));
+			if (!hall.HasEnter) {
+				Mod.Logger.Warn($"{file} has no mark called arrive");
+				for (int i = 0; i < a.Width * a.Height; i++) {
+					(int x, int y) = (a.X + i / a.Height, a.Bottom - 1 - i % a.Height);
+					if (x <= a.Left || x >= a.Right - 1 || y < a.Top + 3 || !Stands(x, y)) continue;
+					hall.Enter = new Point(x, y);
+					break;
+				}
+			}
+			if (Things.Any(t => t.Hall == hall && t.Kind == ThingKind.Door)) return;
+			Mod.Logger.Warn($"{file} has no mark called door");
+			Things.Add(new Thing { Kind = ThingKind.Door, Feet = hall.Enter.ToWorldCoordinates(8f, 0f), Hall = hall });
 		}
 
 		/// <summary>In the entrance the door on the left leads home. In the arena the only one does, once the fight is won.</summary>
@@ -152,7 +180,10 @@ namespace NotOriginal.Common.Dimensions
 				for (int j = r.Top; j < r.Bottom; j++) {
 					Tile t = Main.tile[i, j];
 					t.HasTile = type >= 0;
-					if (type >= 0) t.TileType = (ushort)type;
+					if (type < 0) continue;
+					t.TileType = (ushort)type;
+					t.Slope = SlopeType.Solid;
+					t.IsHalfBlock = false;
 				}
 			}
 			if (!WorldGen.generatingWorld) WorldGen.RangeFrame(r.Left - 1, r.Top - 1, r.Right, r.Bottom);
@@ -182,6 +213,8 @@ namespace NotOriginal.Common.Dimensions
 		public virtual void Moved(Player p) { }
 		/// <summary>A door that has to be opened by solving its hall first.</summary>
 		public virtual bool Locks(Hall hall) => hall.Kind is not ("Entrance" or "Arena");
+		/// <summary>Whether Down does something here. Some things only have to be touched or stood on.</summary>
+		public virtual bool Usable(Thing t) => true;
 		/// <summary>Something was used with Down. True if that was all there is to it.</summary>
 		public virtual bool Use(Thing t, Player p) => false;
 		/// <summary>Down, with nothing to use nearby.</summary>
@@ -239,7 +272,7 @@ namespace NotOriginal.Common.Dimensions
 		/// <summary>Damage of the place itself: a share of max life that ignores defense and can't be dodged. Hits once per immunity.</summary>
 		protected bool Sting(Player p, float share) {
 			if (p.immune || p.dead) return false;
-			p.Hurt(PlayerDeathReason.ByCustomReason(string.Format(Text("Death"), p.name)), Math.Max(1, (int)(p.statLifeMax2 * share)), 0, dodgeable: false, armorPenetration: 9999f, knockback: 0f);
+			p.Hurt(PlayerDeathReason.ByCustomReason(NetworkText.FromLiteral(string.Format(Text("Death"), p.name))), Math.Max(1, (int)(p.statLifeMax2 * share)), 0, dodgeable: false, armorPenetration: 9999f, knockback: 0f);
 			return true;
 		}
 	}
@@ -254,6 +287,8 @@ namespace NotOriginal.Common.Dimensions
 		public bool Entered, Solved, Flipped;
 		/// <summary>The lights have numbers, and are in that order already.</summary>
 		public bool Numbered;
+		/// <summary>Its room says where you arrive.</summary>
+		public bool HasEnter;
 		/// <summary>Ticks since you came in. Stands still while you are elsewhere.</summary>
 		public int Clock;
 		/// <summary>What was marked: stretches (in blocks), spots on the ground and in the air (in the world).</summary>

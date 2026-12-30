@@ -38,6 +38,7 @@ namespace NotOriginal.Common.Dimensions
 		public override ushort Brick => TileID.SandstoneBrick;
 		protected override ushort Wall => WallID.SandstoneBrick;
 		protected override int Gap => 0;
+		protected override bool Closed => false;
 		protected override int[] Foes => Main.hardMode
 			? new[] { ModContent.NPCType<VeilAssassin>(), ModContent.NPCType<MirageDancer>(), ModContent.NPCType<Fossilhound>() }
 			: new[] { ModContent.NPCType<Scorpling>(), ModContent.NPCType<Sunbleached>(), ModContent.NPCType<Fossilhound>() };

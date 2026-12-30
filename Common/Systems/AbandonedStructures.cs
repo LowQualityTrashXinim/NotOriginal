@@ -77,10 +77,11 @@ namespace NotOriginal.Common.Systems
 
 		/// <summary>
 		/// Keeps trying until a structure fits, loosening the rules as it goes: random spots with strict rules, then random
-		/// spots that may clear trees and accept rougher ground, then looser still, and finally every column of the world
-		/// in turn. Only if all of that fails is the structure left out (and the log says so).
+		/// spots that may clear trees and rubble and accept rougher ground, then looser still, and finally every column of
+		/// the world in turn, the second time over ponds too. Only if all of that fails is the structure left out (and the
+		/// log says so).
 		/// </summary>
-		/// <param name="build">Takes the stage (0 to 3) and, on the last stage, the column to try (-1 = pick at random).</param>
+		/// <param name="build">Takes the stage (0 to 4) and, on the last two, the column to try (-1 = pick at random).</param>
 		bool Stages(Key key, Func<int, int, bool> build, bool quiet = false) {
 			int[] attempts = { 1500, 2500, 4000 };
 			for (int stage = 0; stage < attempts.Length; stage++) {
@@ -91,10 +92,12 @@ namespace NotOriginal.Common.Systems
 				}
 			}
 			int start = WorldGen.genRand.Next(160, Main.maxTilesX - 160);
-			for (int k = 0; k < Main.maxTilesX; k += 3) {
-				int mid = 160 + (start - 160 + k) % (Main.maxTilesX - 320);
-				if (build(3, mid)) {
-					return true;
+			for (int stage = 3; stage <= 4; stage++) {
+				for (int k = 0; k < Main.maxTilesX - 320; k++) {
+					int mid = 160 + (start - 160 + k) % (Main.maxTilesX - 320);
+					if (build(stage, mid)) {
+						return true;
+					}
 				}
 			}
 			if (!quiet) {
@@ -109,11 +112,12 @@ namespace NotOriginal.Common.Systems
 		/// The ground's surface in a column, or -1 if it's under water. Floating islands are skipped: a solid layer with
 		/// a long drop of open air under it isn't the ground.
 		/// </summary>
-		static int SurfaceY(int x) {
+		/// <param name="wet">Look through water, at the bottom of a pond.</param>
+		static int SurfaceY(int x, bool wet = false) {
 			int y = 40;
 			while (y < Main.worldSurface + 40) {
 				Tile t = Main.tile[x, y];
-				if (t.LiquidAmount > 0) {
+				if (t.LiquidAmount > 0 && !wet) {
 					return -1;
 				}
 				if (t.HasTile && Main.tileSolid[t.TileType] && !Main.tileSolidTop[t.TileType]) {
@@ -142,13 +146,19 @@ namespace NotOriginal.Common.Systems
 			|| type == TileID.HardenedSand || type == TileID.Sandstone || type == TileID.Copper || type == TileID.Tin || type == TileID.Iron
 			|| type == TileID.Lead || type == TileID.Silver || type == TileID.Tungsten || type == TileID.Gold || type == TileID.Platinum
 			|| type == TileID.MushroomGrass || type == TileID.Silt || type == TileID.Slush || type == TileID.CorruptGrass
-			|| type == TileID.CrimsonGrass || Main.tileCut[type];
+			|| type == TileID.CrimsonGrass || type == TileID.DesertFossil || TileID.Sets.Corrupt[type] || TileID.Sets.Crimson[type] || Main.tileCut[type];
 
 		/// <summary>Trees, cacti and giant mushrooms: things an axe takes down.</summary>
 		static bool Tree(ushort type) => Main.tileAxe[type];
 
+		/// <summary>Things that only lie or hang around: rubble, fallen leaves, shells, drips. They used to count as an obstacle, which could rule out a whole desert.</summary>
+		static bool Rubble(Tile t) => t.TileType is TileID.SmallPiles or TileID.LargePiles or TileID.PlantDetritus or TileID.BeachPiles or TileID.OasisPlants
+			or TileID.Bamboo or TileID.Stalactite or TileID.DyePlants or TileID.WaterDrip or TileID.LavaDrip or TileID.HoneyDrip or TileID.SandDrip
+			// Not a sword in its stone.
+			|| t.TileType == TileID.LargePiles2 && t.TileFrameX / 54 != 17;
+
 		/// <summary>True if every cell the layout touches can be replaced: natural ground, plants or air, no liquid, no built walls.</summary>
-		static bool Clear(Blueprint bp, int left, int top, bool cutTrees = false) {
+		static bool Clear(Blueprint bp, int left, int top, bool cutTrees = false, bool wet = false) {
 			for (int y = 0; y < bp.Rows.Length; y++) {
 				for (int x = 0; x < bp.Rows[y].Length; x++) {
 					if (bp.Rows[y][x] == ' ') {
@@ -159,8 +169,8 @@ namespace NotOriginal.Common.Systems
 						return false;
 					}
 					Tile t = Main.tile[i, j];
-					bool removable = !t.HasTile || Natural(t.TileType) || (cutTrees && Tree(t.TileType));
-					if (!removable || t.LiquidAmount > 0 || Main.wallHouse[t.WallType]) {
+					bool removable = !t.HasTile || Natural(t.TileType) || (cutTrees && (Tree(t.TileType) || Rubble(t)));
+					if (!removable || (t.LiquidAmount > 0 && !wet) || Main.wallHouse[t.WallType]) {
 						return false;
 					}
 				}
@@ -168,12 +178,12 @@ namespace NotOriginal.Common.Systems
 			return true;
 		}
 
-		/// <summary>Removes every whole tree (or cactus) that reaches into the layout, so no stump or floating top is left.</summary>
+		/// <summary>Removes every whole tree, cactus or heap of rubble that reaches into the layout, so no stump or floating top is left.</summary>
 		static void CutTrees(Blueprint bp, int left, int top) {
 			Stack<Point16> open = new Stack<Point16>();
 			for (int y = 0; y < bp.Rows.Length; y++) {
 				for (int x = 0; x < bp.Rows[y].Length; x++) {
-					if (bp.Rows[y][x] != ' ' && Main.tile[left + x, top + y].HasTile && Tree(Main.tile[left + x, top + y].TileType)) {
+					if (bp.Rows[y][x] != ' ' && Main.tile[left + x, top + y] is { HasTile: true } t && (Tree(t.TileType) || Rubble(t))) {
 						open.Push(new Point16(left + x, top + y));
 					}
 				}
@@ -182,7 +192,7 @@ namespace NotOriginal.Common.Systems
 			while (open.Count > 0 && budget-- > 0) {
 				Point16 p = open.Pop();
 				Tile t = Main.tile[p.X, p.Y];
-				if (!t.HasTile || !Tree(t.TileType)) {
+				if (!t.HasTile || !(Tree(t.TileType) || Rubble(t))) {
 					continue;
 				}
 				t.ClearTile();
@@ -216,13 +226,13 @@ namespace NotOriginal.Common.Systems
 			return count >= 25;
 		}
 
-		/// <param name="stage">0 strict, 1 may cut trees and accept rougher ground, 2 looser still, 3 the final sweep.</param>
+		/// <param name="stage">0 strict, 1 may cut trees and accept rougher ground, 2 looser still, 3 the final sweep, 4 again with ponds.</param>
 		/// <param name="fixedMid">The column to try on the final sweep, or -1 for a random one.</param>
 		/// <param name="nearSpawn">Place it 45 to 220 tiles to either side of the spawn point instead of anywhere.</param>
 		bool Surface(Key key, Blueprint bp, int chestStyle, int stage, int fixedMid, bool nearSpawn = false) {
 			int w = bp.Width;
 			int tolerance = stage switch { 0 => 4, 1 => 6, 2 => 10, _ => 14 };
-			bool cutTrees = stage >= 1;
+			bool cutTrees = stage >= 1, wet = stage >= 4;
 			int mid = fixedMid >= 0 ? fixedMid
 				: nearSpawn ? Main.spawnTileX + WorldGen.genRand.Next(45, 221) * (WorldGen.genRand.NextBool() ? 1 : -1)
 				: WorldGen.genRand.Next(160 + w / 2, Main.maxTilesX - 160 - w / 2);
@@ -246,7 +256,7 @@ namespace NotOriginal.Common.Systems
 				if (bp.At(x, bp.FloorRow) == ' ') {
 					continue;
 				}
-				int y = SurfaceY(left + x);
+				int y = SurfaceY(left + x, wet);
 				if (y < 0 || Math.Abs(y - floor) > tolerance) {
 					return false;
 				}
@@ -259,7 +269,7 @@ namespace NotOriginal.Common.Systems
 				return false;
 			}
 			int top = floor - bp.FloorRow;
-			if ((stage < 2 ? TooClose(mid, floor) : Overlaps(mid, floor, w)) || !Clear(bp, left, top, cutTrees)) {
+			if ((stage < 2 ? TooClose(mid, floor) : Overlaps(mid, floor, w)) || !Clear(bp, left, top, cutTrees, wet)) {
 				return false;
 			}
 			if (cutTrees) {

@@ -76,15 +76,17 @@ namespace NotOriginal.Common.Dimensions
 	{
 		static Vector2 door;
 		static System.Guid world;
+		static string who;
 
 		public static void Remember(Player player) {
 			door = player.position;
 			world = Main.ActiveWorldFileData.UniqueId;
+			who = player.name;
 		}
 
 		public override void OnEnterWorld() {
 			if (SubworldSystem.AnyActive() || door == Vector2.Zero) return;
-			if (Main.ActiveWorldFileData.UniqueId == world) {
+			if (Main.ActiveWorldFileData.UniqueId == world && Player.name == who) {
 				Player.Teleport(door, TeleportationStyleID.DebugTeleport);
 				Player.velocity = Vector2.Zero;
 			}

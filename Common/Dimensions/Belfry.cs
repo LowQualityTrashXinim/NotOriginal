@@ -48,7 +48,7 @@ namespace NotOriginal.Common.Dimensions
 			(left, ring) = (9999, 0);
 		}
 
-		public override bool Locks(Hall hall) => hall.Kind is "Hush" or "Pack";
+		public override bool Locks(Hall hall) => hall.Kind == "Pack" || hall.Kind == "Hush" && Own(hall).Count > 0;
 
 		protected override void Arrange(Hall hall, UnifiedRandom rand) {
 			if (hall.Kind == "Hush") foreach (Vector2 at in hall.Spots) AddThing(hall, at);
