@@ -4,7 +4,7 @@ import os
 OUT = 'Assets/Structures/MirageHall'
 BRICK, SLAB, SMOOTH, COLUMN, PLATFORM, TORCH = 151, 274, 479, 577, 19, 4
 WALL, WALL2 = 34, 187
-PACK, CHEST, GROUP, PEDESTAL, DOOR, ARRIVE = 262, 263, 264, 265, 266, 267   # gemspark blocks
+PACK, CHEST, GROUP, PEDESTAL, DOOR, ARRIVE = 'pack', 'chest', 'mirage', 'pedestal', 'door', 'arrive'
 PLATFORM_ROW = 42 * 18
 AIR = None
 
@@ -12,10 +12,14 @@ AIR = None
 class Room:
     def __init__(self, w, h, floor, wall=WALL):
         self.w, self.h, self.floor = w, h, floor
+        self.marks = []
         self.t = [[(BRICK, 0, 0) for _ in range(h)] for _ in range(w)]
         self.b = [[wall] * h for _ in range(w)]
 
     def fill(self, x, y, w, h, tile=BRICK, fx=0, fy=0):
+        if tile == GROUP:
+            self.marks.append(f'mirage:{x},{y},{w},{h}')
+            tile = BRICK
         for i in range(x, x + w):
             for j in range(y, y + h):
                 self.t[i][j] = AIR if tile is AIR else (tile, fx, fy)
@@ -27,7 +31,7 @@ class Room:
         self.fill(x, y, w, 1, PLATFORM, 0, PLATFORM_ROW)
 
     def mark(self, kind, x, y):
-        self.fill(x, y, 1, 1, kind)
+        self.marks.append(f'{kind}:{x},{y}')
 
     def torch(self, x, y):
         self.fill(x, y, 1, 1, TORCH, 0, 0)
@@ -60,7 +64,7 @@ class Room:
                     runs.append([kinds[s], 1])
         head = ''.join(c + s for s, c in kinds.items())
         with open(f'{OUT}/{name}.txt', 'w') as f:
-            f.write(f'2({self.w}x{self.h}){head}>' + ''.join(f'{c}{n}' for c, n in runs))
+            f.write(f'2({self.w}x{self.h}){head}>' + ''.join(f'{c}{n}' for c, n in runs) + ''.join('|' + m for m in self.marks))
 
 
 W, H, F = 72, 36, 30   # a hall: 72x36, floor at row 30, openings in rows 25 to 29 on both sides
@@ -102,7 +106,7 @@ r.fill(0, 16, 4, 9); r.dig(0, 25, 4, 5)
 r.fill(60, 21, 12, 15); r.dig(60, 16, 8, 14); r.fill(60, 30, 12, 6); r.dig(60, 25, 12, 5); r.fill(68, 4, 4, 21)
 r.platform(60, 25, 8); r.platform(60, 21, 8)
 r.fill(12, 21, 2, 15); r.fill(58, 21, 2, 15)
-for i in range(6): r.fill(14 + i * 8, 21, 6, 1, GROUP); r.fill(20 + i * 8 if i < 5 else 56, 21, 2, 1)
+for i in range(6): r.fill(14 + i * 8, 21, 6 if i < 5 else 2, 1, GROUP); r.fill(20 + i * 8 if i < 5 else 56, 21, 2, 1)
 r.platform(14, 26, 4); r.platform(54, 26, 4)
 r.fill(12, 21, 2, 1, PLATFORM, 0, PLATFORM_ROW); r.fill(58, 21, 2, 1, PLATFORM, 0, PLATFORM_ROW)
 r.dig(12, 22, 2, 4); r.dig(58, 22, 2, 4)

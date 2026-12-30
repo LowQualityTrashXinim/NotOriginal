@@ -2,7 +2,8 @@
 Rooms are meant to be replaced by ones built in game. Run from the mod root: this overwrites the files it made."""
 import os
 AIR = None
-PACK, SPOT, GROUP, PEDESTAL, DOOR, ARRIVE, FLOAT = 262, 263, 264, 265, 266, 267, 268   # gemspark blocks
+PACK, PEDESTAL, DOOR, ARRIVE = 'pack', 'pedestal', 'door', 'arrive'
+SPOT, FLOAT, GROUP = 0, 1, 2   # on the ground, in the air, a stretch of blocks: their names are in MARKS
 PLATFORM, TORCH = 19, 4
 # name: block, wall, second wall, platform style, torch style
 THEME = {
@@ -14,6 +15,15 @@ THEME = {
     'BlankPage': (357, 179, 183, 29, 9),
 }
 
+MARKS = {
+    'Undercap': ('', 'pod', 'cap', 190),
+    'Belfry': ('brazier', 'bell', 'slab', 76),
+    'DrownedChoir': ('shell', '', '', 0),
+    'EndlessArchive': ('plate', 'page', 'gate', 385),
+    'Totality': ('lamp', 'light', '', 0),
+    'BlankPage': ('', 'seal', '', 0),
+}
+
 
 class Room:
     theme = 'Undercap'
@@ -22,6 +32,7 @@ class Room:
         self.brick, self.wall, self.wall2, style, self.flame = THEME[Room.theme]
         self.step = style * 18
         self.w, self.h, self.floor, self.top = w, h, floor, top
+        self.marks = []
         self.t = [[(self.brick, 0, 0) for _ in range(h)] for _ in range(w)]
         self.b = [[self.wall] * h for _ in range(w)]
         self.fill(4, top, w - 8, floor - top, AIR)
@@ -40,9 +51,15 @@ class Room:
     def solid(self, *all):
         for a in all: self.fill(*a)
     def group(self, *all):
-        for a in all: self.fill(*a, GROUP)
+        *_, name, block = MARKS[Room.theme]
+        for x, y, w, h in all:
+            self.fill(x, y, w, h, block)
+            self.marks.append(f'{name}:{x},{y},{w},{h}')
     def mark(self, kind, *at):
-        for x, y in at: self.fill(x, y, 1, 1, kind)
+        name = kind if isinstance(kind, str) else MARKS[Room.theme][kind]
+        for i, (x, y) in enumerate(at):
+            # The order of the lights is the way to go.
+            self.marks.append(f"{name}{f' {i + 1}' if name == 'light' else ''}:{x},{y}")
     def torches(self, *at):
         if Room.theme == 'Totality': return
         for x, y in at: self.fill(x, y, 1, 1, TORCH, 0, self.flame * 22)
@@ -60,7 +77,7 @@ class Room:
         out = f'Assets/Structures/{Room.theme}'
         os.makedirs(out, exist_ok=True)
         with open(f'{out}/{name}.txt', 'w') as f:
-            f.write(f'2({self.w}x{self.h})' + ''.join(c + s for s, c in kinds.items()) + '>' + ''.join(f'{c}{n}' for c, n in runs))
+            f.write(f'2({self.w}x{self.h})' + ''.join(c + s for s, c in kinds.items()) + '>' + ''.join(f'{c}{n}' for c, n in runs) + ''.join('|' + m for m in self.marks))
 
 
 def entrance():
@@ -81,7 +98,7 @@ def arena(ledges=(), groups=(), spots=(), solid=()):
 
 def cap(r, *all):
     """A mushroom cap, 5 wide."""
-    for x, y in all: r.fill(x, y, 5, 1, GROUP)
+    r.group(*[(x, y, 5, 1) for x, y in all])
 
 
 LEDGES = [(x, 48, 9) for x in (22, 47, 72, 97)] + [(x, 42, 9) for x in (34, 60, 85)] + [(x, 36, 9) for x in (22, 47, 72, 97)] + [(x, 30, 9) for x in (34, 60, 85)]
@@ -137,7 +154,7 @@ r = Room(top=6); r.mark(ARRIVE, (6, 30)); r.solid((30, 21, 12, 2)); r.steps((22,
 r = Room(top=7); r.mark(ARRIVE, (6, 30)); r.steps((14, 25, 10), (48, 25, 10), (30, 21, 12)); r.mark(SPOT, (12, 30), (24, 30), (36, 30), (48, 30), (60, 30)); r.mark(PACK, (30, 30), (54, 30)); r.mark(DOOR, (66, 30))
 r.torches((9, 22), (22, 15), (36, 12), (50, 15), (62, 22)); r.save('Undertow1')
 r = Room(top=7); r.mark(ARRIVE, (6, 30)); r.steps((12, 25, 12), (48, 25, 12), (28, 21, 16)); r.mark(PACK, (28, 30), (44, 30), (58, 30)); r.mark(DOOR, (65, 30)); r.torches((9, 20), (26, 14), (45, 14), (62, 20)); r.save('Pack1')
-arena(ledges=LEDGES, spots=((20, 54), (40, 54), (64, 54), (88, 54), (106, 54)))
+arena(ledges=LEDGES, spots=((20, 54), (40, 54), (69, 54), (88, 54), (106, 54)))
 
 # ================================================================ Endless Archive: your echo, 3 seconds behind
 Room.theme = 'EndlessArchive'
@@ -165,7 +182,7 @@ r = Room(top=6); r.mark(ARRIVE, (6, 30)); r.steps((22, 25, 8), (42, 25, 8)); r.s
 r = Room(92, 40, 34, 6); r.mark(ARRIVE, (45, 34)); r.solid((10, 24, 12, 2), (70, 24, 12, 2)); r.steps((22, 28, 8), (62, 28, 8)); r.mark(SPOT, (14, 24), (18, 34), (32, 34), (59, 34), (74, 34), (78, 24)); r.mark(DOOR, (50, 34)); r.save('Lamps2')
 r = Room(100, 36, 30, 8); r.mark(ARRIVE, (6, 30)); r.mark(FLOAT, *[(x, 27) for x in range(20, 92, 12)]); r.mark(DOOR, (93, 30)); r.solid((36, 27, 4, 3), (60, 27, 4, 3)); r.save('Crossing1')
 r = Room(top=7); r.mark(ARRIVE, (6, 30)); r.steps((14, 25, 10), (48, 25, 10)); r.mark(PACK, (28, 30), (48, 30)); r.mark(DOOR, (65, 30)); r.save('Pack1')
-arena(ledges=LEDGES, spots=((16, 54), (40, 54), (64, 54), (88, 54), (108, 54)))
+arena(ledges=LEDGES, spots=((16, 54), (40, 54), (69, 54), (88, 54), (108, 54)))
 
 # ================================================================ Blank Page: three pins make a map
 Room.theme = 'BlankPage'

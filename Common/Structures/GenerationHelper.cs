@@ -74,7 +74,7 @@ public static class GenerationHelper {
 	/// </summary>
 	/// <param name="target">The region of the world to save, in tile coordinates</param>
 	/// <param name="targetPath">The name of the file to save. Automatically defaults to a file named after the date in the SavedStructures folder</param>
-	public static void SaveToFile(Rectangle target, string name = "unnamed structure") {
+	public static void SaveToFile(Rectangle target, string name = "unnamed structure", IEnumerable<Marker> marks = null) {
 		if (name == "")
 			name = "unnamed structure";
 
@@ -82,7 +82,7 @@ public static class GenerationHelper {
 
 		if (!Directory.Exists(path))
 			Directory.CreateDirectory(path);
-		SaveStructureV2(target, path, name);
+		SaveStructureV2(target, path, name, marks);
 		Main.NewText("Structure saved as " + Path.Combine(path, name), Color.Yellow);
 	}
 	private const string Keys = "abcdefghijklmnopqstuvwxyzABCDEFGHIJKLMNOPQSTUVWXYZ";
@@ -94,7 +94,8 @@ public static class GenerationHelper {
 	/// <param name="target">The region to transform</param>
 	/// <param name="path">Path to save</param>
 	/// <param name="name">File's name</param>
-	public static void SaveStructureV2(Rectangle target, string path, string name) {
+	/// <param name="marks">Marks in the world. The ones inside the region are saved with it</param>
+	public static void SaveStructureV2(Rectangle target, string path, string name, IEnumerable<Marker> marks = null) {
 		try {
 			// Which kinds of tile there are and how many runs each has.
 			Dictionary<TileData, int> kinds = new();
@@ -136,6 +137,12 @@ public static class GenerationHelper {
 			}
 			foreach ((int kind, int count) in runs) {
 				structureData.Append(keys[kind]).Append(count);
+			}
+			Rectangle whole = new(target.X, target.Y, target.Width + 1, target.Height + 1);
+			foreach (Marker mark in marks ?? Array.Empty<Marker>()) {
+				if (whole.Contains(mark.Area)) {
+					structureData.Append('|').Append(mark.Moved(-target.X, -target.Y));
+				}
 			}
 			File.WriteAllText(Path.Combine(path, name), $"2({target.Width + 1}x{target.Height + 1}){td}>{structureData}");
 		}

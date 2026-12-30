@@ -96,14 +96,10 @@ namespace NotOriginal.Common.Dimensions
 			Hall hall = new() { Kind = kind, Area = new Rectangle(x, Top(room), room.Width, room.Height) };
 			hall.Enter = new Point(x + 2, hall.Area.Bottom - 6);
 			hall.Flipped = kind != "Entrance" && CanFlip(kind) && rand.NextBool();
-			GenerationHelper.PlaceStructure(room.Get_FilePath, hall.Area, hall.Flipped ? GenerateStyle.FlipHorizon : GenerateStyle.None);
+			GenerateStyle style = hall.Flipped ? GenerateStyle.FlipHorizon : GenerateStyle.None;
+			GenerationHelper.PlaceStructure(room.Get_FilePath, hall.Area, style);
 			Halls.Add(hall);
-			Rectangle a = hall.Area;
-			for (int i = a.Left; i < a.Right; i++) {
-				for (int j = a.Top; j < a.Bottom; j++) {
-					if (Main.tile[i, j].HasTile && Main.tile[i, j].TileType is >= TileID.AmethystGemspark and <= TileID.AmberGemspark) Marker(hall, Main.tile[i, j].TileType, i, j);
-				}
-			}
+			foreach (Marker m in room.Get_Marks(hall.Area.Location, style).OrderBy(m => m.Number).ThenBy(m => m.point.X).ThenBy(m => m.point.Y)) Mark(hall, m);
 			Doors(hall, rand);
 			Arrange(hall, rand);
 			x += room.Width + Gap;
@@ -112,30 +108,33 @@ namespace NotOriginal.Common.Dimensions
 		/// <summary>The row its top goes to.</summary>
 		protected virtual int Top(Structure_XinimVer room) => 230 - room.Height;
 
-		/// <summary>Gemspark blocks in a room file say what belongs there. Each has to turn into something else here.</summary>
-		/// <summary>Sapphire marks stretches of this block: whatever the dimension does with them, <see cref="Hall.Regions"/> has them.</summary>
+		/// <summary>Marked stretches (cap, slab, gate) are made of this block. <see cref="Hall.Regions"/> has them.</summary>
 		protected virtual ushort RegionBlock => Brick;
 
-		protected virtual void Marker(Hall hall, ushort type, int x, int y) {
-			Vector2 on = new(x * 16 + 8, y * 16);
-			switch (type) {
-				case TileID.RubyGemspark: Things.Add(new Thing { Kind = ThingKind.Door, Feet = on, Hall = hall }); break;
-				case TileID.AmethystGemspark: hall.Packs.Add(new Point(x, y)); break;
-				case TileID.TopazGemspark: hall.Spots.Add(on); break;
-				case TileID.AmberGemspark:
-					hall.Air.Add(on + new Vector2(0f, 8f));
-					Empty(Main.tile[x, y]);
-					return;
-				case TileID.SapphireGemspark:
-					hall.Regions.Add(Region(hall, x, y, t => t.TileType = RegionBlock));
-					return;
-				case TileID.EmeraldGemspark: Things.Add(new Thing { Kind = ThingKind.Pedestal, Feet = on, Hall = hall, Hidden = true }); break;
-				case TileID.DiamondGemspark:
-					hall.Enter = new Point(x, y);
+		/// <summary>Marks in a room file say what belongs there (docs/STRUCTURES.md).</summary>
+		protected virtual void Mark(Hall hall, Marker mark) {
+			(int x, int y) = (mark.point.X, mark.point.Y);
+			// Most things stand on their block, others hang in the middle of it.
+			Vector2 on = new(x * 16 + 8, y * 16), inside = on + new Vector2(0f, 8f);
+			switch (mark.Name) {
+				case "door": Things.Add(new Thing { Kind = ThingKind.Door, Feet = on, Hall = hall }); break;
+				case "pack": hall.Packs.Add(mark.point); break;
+				case "pedestal": Things.Add(new Thing { Kind = ThingKind.Pedestal, Feet = on, Hall = hall, Hidden = true }); break;
+				case "arrive":
+					hall.Enter = mark.point;
 					if (hall.Kind == "Entrance") (Main.spawnTileX, Main.spawnTileY) = (x, y);
 					break;
+				case "brazier" or "shell" or "plate" or "lamp": hall.Spots.Add(on); break;
+				case "bell" or "pod" or "page" or "light" or "seal":
+					hall.Air.Add(inside);
+					hall.Numbered |= mark.Number > 0;
+					break;
+				case "cap" or "slab" or "gate":
+					Fill(mark.Area, RegionBlock);
+					hall.Regions.Add(mark.Area);
+					break;
+				default: Mod.Logger.Warn($"{Name}, {hall.Kind}: nothing is called \"{mark.note}\""); break;
 			}
-			Main.tile[x, y].TileType = Brick;
 		}
 
 		/// <summary>In the entrance the door on the left leads home. In the arena the only one does, once the fight is won.</summary>
@@ -146,20 +145,6 @@ namespace NotOriginal.Common.Dimensions
 				d.Hidden = hall.Kind == "Arena";
 			}
 		}
-
-		/// <summary>Takes a rectangle of touching blocks of this kind and makes it air or something else.</summary>
-		protected static Rectangle Region(Hall hall, int x, int y, Action<Tile> make) {
-			ushort type = Main.tile[x, y].TileType;
-			bool Same(int i, int j) => hall.Area.Contains(i, j) && Main.tile[i, j].HasTile && Main.tile[i, j].TileType == type;
-			int w = 1, h = 1;
-			while (Same(x + w, y)) w++;
-			while (Same(x, y + h)) h++;
-			Rectangle r = new(x, y, w, h);
-			for (int i = r.Left; i < r.Right; i++) for (int j = r.Top; j < r.Bottom; j++) make(Main.tile[i, j]);
-			return r;
-		}
-
-		protected static void Empty(Tile t) => t.HasTile = false;
 
 		/// <summary>Fills a rectangle with a block, or empties it. While playing.</summary>
 		protected static void Fill(Rectangle r, int type) {
@@ -179,7 +164,7 @@ namespace NotOriginal.Common.Dimensions
 
 		/// <summary>Forget everything about the last visit.</summary>
 		protected virtual void Clear() { }
-		/// <summary>After a room's markers were read.</summary>
+		/// <summary>After a room's marks were read.</summary>
 		protected virtual void Arrange(Hall hall, UnifiedRandom rand) { }
 		/// <summary>You came into a hall for the first time.</summary>
 		public virtual void Enter(Hall hall, Player p) {
@@ -267,9 +252,11 @@ namespace NotOriginal.Common.Dimensions
 		public Point Enter;
 		public List<Point> Packs = new();
 		public bool Entered, Solved, Flipped;
+		/// <summary>The lights have numbers, and are in that order already.</summary>
+		public bool Numbered;
 		/// <summary>Ticks since you came in. Stands still while you are elsewhere.</summary>
 		public int Clock;
-		/// <summary>What the markers found: sapphire stretches (in blocks), topaz spots on the ground and amber ones in the air (in the world).</summary>
+		/// <summary>What was marked: stretches (in blocks), spots on the ground and in the air (in the world).</summary>
 		public List<Rectangle> Regions = new();
 		public List<Vector2> Spots = new(), Air = new();
 		/// <summary>Npc numbers of its enemies.</summary>

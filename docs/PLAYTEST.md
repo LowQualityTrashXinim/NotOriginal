@@ -1,4 +1,4 @@
-# Playtest guide (v0.36.1, single player)
+# Playtest guide (v0.36.2, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,11 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.36.2: marks in rooms
+- [ ] `/room load Undercap/Gulf1` shows red boxes with notes on the caps and the door. `/room mark test` adds one, the same again removes it.
+- [ ] Save a room with marks and load it mirrored (`h`): the marks move along.
+- [ ] Five shells in the Cantor's arena, five lamps in Penumbra's.
 
 ### v0.36: six more dimensions
 Recipes and places are in `PROGRESSION.md`. For each: does the sign at the start explain enough, is the rule still fun in the fourth hall, and does the fight feel different from the one outside?

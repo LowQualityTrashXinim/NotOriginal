@@ -70,14 +70,13 @@ namespace NotOriginal.Common.Dimensions
 			return -1;
 		}
 
-		protected override void Marker(Hall hall, ushort type, int x, int y) {
-			if (type == TileID.SapphireGemspark) {
-				Stretch s = new() { Hall = hall, Tiles = Region(hall, x, y, t => t.TileType = Real) };
-				Stretches.Add(s);
-				return;
+		protected override void Mark(Hall hall, Marker mark) {
+			if (mark.Name == "mirage") {
+				Fill(mark.Area, Real);
+				Stretches.Add(new Stretch { Hall = hall, Tiles = mark.Area });
 			}
-			if (type == TileID.TopazGemspark) Things.Add(new Thing { Kind = ThingKind.Chest, Feet = new Vector2(x * 16 + 8, y * 16), Hall = hall });
-			base.Marker(hall, type, x, y);
+			else if (mark.Name == "chest") Things.Add(new Thing { Kind = ThingKind.Chest, Feet = mark.point.ToWorldCoordinates(8f, 0f), Hall = hall });
+			else base.Mark(hall, mark);
 		}
 
 		protected override void Doors(Hall hall, UnifiedRandom rand) {

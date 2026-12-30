@@ -64,7 +64,7 @@ namespace NotOriginal.Common.Dimensions
 		public override void Moved(Player p) => darkFor = -60;
 
 		protected override void Arrange(Hall hall, UnifiedRandom rand) {
-			hall.Air = hall.Air.OrderBy(a => hall.Flipped ? -a.X : a.X).ToList();
+			if (!hall.Numbered) hall.Air = hall.Air.OrderBy(a => hall.Flipped ? -a.X : a.X).ToList();
 			foreach (Vector2 at in hall.Spots) AddThing(hall, at, hall.Kind == "Arena" ? 1 : 0);
 		}
 

@@ -65,6 +65,7 @@ public class StructureSystem : ModSystem {
 	public Structure_XinimVer Get_Structure(string fileName) => byName.GetValueOrDefault(fileName);
 	public void LoadStructure(string fileName, StreamReader r) {
 		list_genPass.Clear();
+		marks.Clear();
 		StringBuilder strbld = new();
 		TileData tile = TileData.Default;
 		ushort amount = 1;
@@ -97,11 +98,23 @@ public class StructureSystem : ModSystem {
 			}
 			FileFormatVer1(ref currentchar, r, ref strbld, ref amount, ref tile);
 		}
-		Structure_XinimVer structure = new(fileName, list_genPass, width, height);
+		Structure_XinimVer structure = new(fileName, list_genPass, width, height, marks);
 		list_Structure.Add(structure);
 		byName[fileName] = structure;
 		dict_Struture[fileName] = new(list_genPass);
 		list_genPass.Clear();
+	}
+	readonly List<Marker> marks = new();
+	/// <summary>The end of a file: |door:36,20|mirage:48,7,3,5</summary>
+	void ReadMarks(StreamReader r) {
+		foreach (string text in r.ReadToEnd().Split('|')) {
+			if (Marker.TryParse(text.Trim(), out Marker marker)) {
+				marks.Add(marker);
+			}
+			else {
+				throw new FormatException($"Not a mark: {text}");
+			}
+		}
 	}
 	/// <summary>A key character means something else in each layer: a is layer 0, @1a is layer 1, and so on.</summary>
 	Dictionary<(int layer, char key), TileData> data = new();
@@ -169,6 +182,10 @@ public class StructureSystem : ModSystem {
 						list_genPass.Add(new(data[cached], result));
 						DataTileSaving = true;
 						strbld.Clear();
+					}
+					if (c == '|') {
+						ReadMarks(r);
+						break;
 					}
 				}
 			}
@@ -284,9 +301,14 @@ public class Structure_XinimVer {
 	/// <summary>0 for files from before the size was saved.</summary>
 	public readonly int Width, Height;
 	public string Get_FilePath => filePath;
-	public Structure_XinimVer(string path, List<GenPassData> gendata, int width = 0, int height = 0) {
+	private readonly Marker[] marks;
+	/// <summary>Its marks when it is placed with its top left corner here.</summary>
+	public Marker[] Get_Marks(Point at, GenerateStyle style = GenerateStyle.None) =>
+		Array.ConvertAll(marks, m => m.Mirrored(Width, Height, style).Moved(at.X, at.Y));
+	public Structure_XinimVer(string path, List<GenPassData> gendata, int width = 0, int height = 0, List<Marker> marks = null) {
 		filePath = path;
 		data = gendata.ToArray();
+		this.marks = marks?.ToArray() ?? Array.Empty<Marker>();
 		Width = width;
 		Height = height;
 		int total = 0;
