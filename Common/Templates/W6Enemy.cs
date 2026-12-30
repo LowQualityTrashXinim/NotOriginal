@@ -28,6 +28,7 @@ namespace NotOriginal.Common.Templates
 		protected virtual float Chance => 0.08f;
 		protected virtual EnemyShot? Shot => null;
 		protected virtual IBestiaryInfoElement Biome => BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface;
+		/// <summary>Moves through walls. It still has to see its target to attack.</summary>
 		protected virtual bool PhaseThrough => false;
 		protected virtual int DashRate => 0;
 		protected virtual float FlySpeed => 4f;
@@ -128,7 +129,7 @@ namespace NotOriginal.Common.Templates
 			Player player = Main.player[NPC.target];
 			if (Shot is EnemyShot shot && player.active && !player.dead && Main.netMode != NetmodeID.MultiplayerClient
 				&& Timer % shot.Rate == shot.Rate - 1 && Vector2.Distance(player.Center, NPC.Center) < 800f
-				&& (PhaseThrough || Collision.CanHitLine(NPC.Center, 1, 1, player.Center, 1, 1))) {
+				&& Sees(player)) {
 				Fire(player, shot);
 			}
 			Extra(player);
@@ -139,8 +140,7 @@ namespace NotOriginal.Common.Templates
 			float baseAngle = (player.Center - NPC.Center).ToRotation();
 			for (int i = 0; i < shot.Count; i++) {
 				float a = shot.Count == 1 ? baseAngle : baseAngle - shot.Spread / 2f + shot.Spread * i / (shot.Count - 1);
-				int p = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, a.ToRotationVector2() * shot.Speed, type, shot.Damage / 2, 0f, Main.myPlayer, shot.Color, shot.Behaviour);
-				Main.projectile[p].tileCollide = !PhaseThrough; // regular enemies' shots stop at walls; ghosts' phase like they do
+				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, a.ToRotationVector2() * shot.Speed, type, Harm(shot.Damage), 0f, Main.myPlayer, shot.Color, shot.Behaviour);
 			}
 		}
 
@@ -233,16 +233,40 @@ namespace NotOriginal.Common.Templates
 			}
 		}
 
+		// ------------------------------------------------------------------ rules for everything it shoots or places
+
+		/// <summary>How hard its projectiles hit, as a part of the damage given to them (usually NPC.damage, its touch).</summary>
+		protected virtual float ShotShare => 2f / 3f;
+
+		/// <summary>What Expert (2x) and Master (3x) do to an enemy's touch. The game does the same to hostile projectiles on its own.</summary>
+		public static int WorldDamage => Main.masterMode ? 3 : Main.expertMode ? 2 : 1;
+
+		/// <summary>
+		/// Projectile damage for a hit of `damage`, on the scale of NPC.damage. That already includes the Expert and Master
+		/// increase, so it's taken out here, along with the doubling every hostile projectile gets.
+		/// </summary>
+		protected int Harm(int damage) => Math.Max(1, (int)(damage * ShotShare / (2 * WorldDamage)));
+
+		/// <summary>A fixed Normal mode damage, on the scale of NPC.damage.</summary>
+		protected static int Flat(int damage) => damage * WorldDamage;
+
+		/// <summary>
+		/// No wall between them. Everything below needs it, ghosts included: they can come through walls, but have to be in
+		/// the open to attack. WalledShot stops the projectiles themselves at walls.
+		/// </summary>
+		protected bool Sees(Player p) => p.active && !p.dead && Sight.Clear(NPC.Center, p.Hitbox);
+
+		bool SeesTarget => Sees(Main.player[NPC.target]);
+
 		/// <summary>Fires a ring of hostile bolts from the server (for death bursts and specials).</summary>
 		protected void Burst(int count, float speed, int damage, int color, bool shards = false) {
-			if (Main.netMode == NetmodeID.MultiplayerClient) {
+			if (Main.netMode == NetmodeID.MultiplayerClient || NPC.life > 0 && !SeesTarget) {
 				return;
 			}
 			int type = shards ? ModContent.ProjectileType<HShard>() : ModContent.ProjectileType<HOrb>();
 			float off = Main.rand.NextFloat(MathHelper.TwoPi);
 			for (int i = 0; i < count; i++) {
-				int p = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, (off + MathHelper.TwoPi * i / count).ToRotationVector2() * speed, type, damage / 2, 0f, Main.myPlayer, color);
-				Main.projectile[p].tileCollide = !PhaseThrough;
+				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, (off + MathHelper.TwoPi * i / count).ToRotationVector2() * speed, type, Harm(damage), 0f, Main.myPlayer, color);
 			}
 		}
 
@@ -303,36 +327,46 @@ namespace NotOriginal.Common.Templates
 
 
 		/// <summary>A marked circle that detonates after `delay` ticks.</summary>
-		protected void Zone(Vector2 at, int damage, int color, float radius, int delay = 50) =>
-			Projectile.NewProjectile(NPC.GetSource_FromAI(), at, Vector2.Zero, ModContent.ProjectileType<HZone>(), damage / 2, 0f, Main.myPlayer, color, radius, delay);
+		protected void Zone(Vector2 at, int damage, int color, float radius, int delay = 50) {
+			if (!SeesTarget) return;
+			at = Sight.Near(at, Main.player[NPC.target].Hitbox);
+			Projectile.NewProjectile(NPC.GetSource_FromAI(), at, Vector2.Zero, ModContent.ProjectileType<HZone>(), Harm(damage), 0f, Main.myPlayer, color, radius, delay);
+		}
 
 		/// <summary>An expanding ring from the enemy.</summary>
-		protected void Ring(int damage, int color, float growth = 4f, float max = 300f) =>
-			Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Content.NPCs.Enemies.HRing>(), damage / 2, 0f, Main.myPlayer, color, growth, max);
+		protected void Ring(int damage, int color, float growth = 4f, float max = 300f) {
+			if (!SeesTarget) return;
+			Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Content.NPCs.Enemies.HRing>(), Harm(damage), 0f, Main.myPlayer, color, growth, max);
+		}
 
 		/// <summary>Shockwaves running along the ground both ways.</summary>
 		protected void Waves(int damage, int color, float speed = 7f) {
+			if (!SeesTarget) return;
 			for (int d = -1; d <= 1; d += 2) {
-				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Bottom - new Vector2(0f, 10f), new Vector2(d * speed, 0f), ModContent.ProjectileType<HWave>(), damage / 2, 0f, Main.myPlayer, color);
+				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Bottom - new Vector2(0f, 10f), new Vector2(d * speed, 0f), ModContent.ProjectileType<HWave>(), Harm(damage), 0f, Main.myPlayer, color);
 			}
 		}
 
-		/// <summary>A hazard that falls on this x after a column warning.</summary>
-		protected void Fall(float x, float y, int damage, int color, int warn = 50) =>
-			Projectile.NewProjectile(NPC.GetSource_FromAI(), new Vector2(x, y - 560f), Vector2.Zero, ModContent.ProjectileType<HFalling>(), damage / 2, 0f, Main.myPlayer, color, warn);
+		/// <summary>A hazard that falls on this x after a column warning, from the ceiling if there is one.</summary>
+		protected void Fall(float x, float y, int damage, int color, int warn = 50) {
+			if (!SeesTarget || !Sight.Above(x, y, 560f, out Vector2 start)) return;
+			Projectile.NewProjectile(NPC.GetSource_FromAI(), start, Vector2.Zero, ModContent.ProjectileType<HFalling>(), Harm(damage), 0f, Main.myPlayer, color, warn);
+		}
 
-		/// <summary>A beam from the enemy at this angle.</summary>
-		protected void Beam(float rotation, int damage, int color) =>
-			Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(0f, 1200f), ModContent.ProjectileType<HBeam>(), damage / 2, 0f, Main.myPlayer, rotation, color, NPC.whoAmI + 1);
+		/// <summary>A beam from the enemy at this angle, up to the first wall.</summary>
+		protected void Beam(float rotation, int damage, int color) {
+			if (!SeesTarget) return;
+			Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(0f, 1200f), ModContent.ProjectileType<HBeam>(), Harm(damage), 0f, Main.myPlayer, rotation, color, NPC.whoAmI + 1);
+		}
 
 		/// <summary>Bolts aimed at the player (HOrb, or HShard with shard).</summary>
 		protected void Aim(Player p, int count, float spread, float speed, int damage, int color, int behaviour = 0, bool shard = false) {
+			if (!Sees(p)) return;
 			int type = shard ? ModContent.ProjectileType<HShard>() : ModContent.ProjectileType<HOrb>();
 			float a0 = (p.Center - NPC.Center).ToRotation();
 			for (int i = 0; i < count; i++) {
 				float a = count == 1 ? a0 : a0 - spread / 2f + spread * i / (count - 1);
-				int pr = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, a.ToRotationVector2() * speed, type, damage / 2, 0f, Main.myPlayer, color, behaviour);
-				Main.projectile[pr].tileCollide = !PhaseThrough;
+				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, a.ToRotationVector2() * speed, type, Harm(damage), 0f, Main.myPlayer, color, behaviour);
 			}
 		}
 
@@ -390,9 +424,8 @@ namespace NotOriginal.Common.Templates
 			if (Reflecting && projectile.friendly && !projectile.minion && projectile.penetrate != -1 && Main.netMode != NetmodeID.MultiplayerClient) {
 				modifiers.FinalDamage *= 0.1f;
 				Player owner = Main.player[projectile.owner];
-				int pr = Projectile.NewProjectile(NPC.GetSource_FromAI(), projectile.Center, (owner.Center - projectile.Center).SafeNormalize(Vector2.UnitX) * 9f,
-					ModContent.ProjectileType<HShard>(), NPC.damage / 3, 0f, Main.myPlayer, HColor.Steel);
-				Main.projectile[pr].tileCollide = false;
+				Projectile.NewProjectile(NPC.GetSource_FromAI(), projectile.Center, (owner.Center - projectile.Center).SafeNormalize(Vector2.UnitX) * 9f,
+					ModContent.ProjectileType<HShard>(), Harm(NPC.damage * 2 / 3), 0f, Main.myPlayer, HColor.Steel);
 				projectile.Kill();
 			}
 		}
@@ -411,7 +444,7 @@ namespace NotOriginal.Common.Templates
 				if (Timer % 2 == 0) Timer++;
 				if (Main.rand.NextBool(6)) Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.Torch).noGravity = true;
 			}
-			if (AuraRange > 0f && AuraDebuff > 0 && Timer % 30 == 0 && player.active && Vector2.Distance(player.Center, NPC.Center) < AuraRange) {
+			if (AuraRange > 0f && AuraDebuff > 0 && Timer % 30 == 0 && player.active && Vector2.Distance(player.Center, NPC.Center) < AuraRange && Sees(player)) {
 				player.AddBuff(AuraDebuff, 60);
 			}
 			if (AuraRange > 0f && Main.netMode != NetmodeID.Server && Main.rand.NextBool(4)) {
@@ -452,6 +485,7 @@ namespace NotOriginal.Common.Templates
 
 		/// <summary>A telegraphed sniper shot: a dust line now, a fast shard `delay` ticks later.</summary>
 		protected void Snipe(Player p, int damage, int color, int delay = 40) {
+			if (!Sees(p)) return;
 			Vector2 at = p.Center + p.velocity * 10f;
 			Vector2 dir = (at - NPC.Center).SafeNormalize(Vector2.UnitX);
 			NPC.localAI[1] = delay;
@@ -466,8 +500,7 @@ namespace NotOriginal.Common.Templates
 		void SnipeTick() {
 			if (NPC.localAI[1] <= 0f) return;
 			if (--NPC.localAI[1] <= 0f && Main.netMode != NetmodeID.MultiplayerClient) {
-				int pr = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.localAI[0].ToRotationVector2() * 22f, ModContent.ProjectileType<HShard>(), snipeDamage / 2, 0f, Main.myPlayer, snipeColor);
-				Main.projectile[pr].tileCollide = false;
+				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.localAI[0].ToRotationVector2() * 22f, ModContent.ProjectileType<HShard>(), Harm(snipeDamage), 0f, Main.myPlayer, snipeColor);
 			}
 		}
 
@@ -488,7 +521,8 @@ namespace NotOriginal.Common.Templates
 			}
 			foreach (Player pl in Main.ActivePlayers) {
 				float point = 0f;
-				if (!pl.dead && pl.immuneTime <= 0 && Collision.CheckAABBvLineCollision(pl.position, pl.Size, NPC.Center, mate.Center, 8f, ref point)) {
+				if (!pl.dead && pl.immuneTime <= 0 && Collision.CheckAABBvLineCollision(pl.position, pl.Size, NPC.Center, mate.Center, 8f, ref point)
+					&& (Sees(pl) || Sight.Clear(mate.Center, pl.Hitbox))) {
 					pl.Hurt(Terraria.DataStructures.PlayerDeathReason.ByNPC(NPC.whoAmI), damage, 0);
 				}
 			}
@@ -496,7 +530,7 @@ namespace NotOriginal.Common.Templates
 
 		/// <summary>Kamikaze: once a player is within `range`, it stops, sparks for 0.75s and blows up (dying).</summary>
 		protected void Fuse(Player p, float range, int damage, float radius, int color) {
-			if (NPC.localAI[2] == 0f && p.active && Vector2.Distance(p.Center, NPC.Center) < range) {
+			if (NPC.localAI[2] == 0f && p.active && Vector2.Distance(p.Center, NPC.Center) < range && Sees(p)) {
 				NPC.localAI[2] = 45f;
 				SoundEngine.PlaySound(SoundID.Item13, NPC.Center);
 			}

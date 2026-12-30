@@ -67,7 +67,7 @@ namespace NotOriginal.Common.Edge
 			float dist = npc.Distance(p.Center);
 			if (dist < 70f || dist > (caster ? 640f : 400f)) return;
 			if (!npc.noGravity && !caster && npc.velocity.Y != 0f) return; // walkers pounce from the ground
-			if (!npc.noTileCollide && !Collision.CanHitLine(npc.position, npc.width, npc.height, p.position, p.width, p.height)) return;
+			if ((caster || !npc.noTileCollide) && !Collision.CanHitLine(npc.position, npc.width, npc.height, p.position, p.width, p.height)) return;
 			windup = Windup;
 			cooldown = Main.rand.Next(260, 400);
 			npc.netUpdate = true;
@@ -80,9 +80,10 @@ namespace NotOriginal.Common.Edge
 			if (caster) {
 				if (Main.netMode == NetmodeID.MultiplayerClient) return;
 				for (int i = -1; i <= 1; i++) {
-					// Hostile projectile damage is doubled by the game, so half the contact damage hits as hard as a touch.
-					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, to.SafeNormalize(Vector2.UnitY).RotatedBy(i * 0.28f) * 7f, ModContent.ProjectileType<HOrb>(),
-						Math.Max(1, ContactBase(npc) / 2), 0f, Main.myPlayer, HColor.Blood);
+					// Hostile projectile damage is doubled by the game, so a third of the contact damage hits for two thirds of a touch.
+					int orb = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, to.SafeNormalize(Vector2.UnitY).RotatedBy(i * 0.28f) * 7f, ModContent.ProjectileType<HOrb>(),
+						Math.Max(1, ContactBase(npc) / 3), 0f, Main.myPlayer, HColor.Blood);
+					Main.projectile[orb].tileCollide = true;
 				}
 				return;
 			}

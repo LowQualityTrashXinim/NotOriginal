@@ -8,6 +8,7 @@ using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Biomes = Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes;
+using NotOriginal.Common.GlobalProjectiles;
 using NotOriginal.Common.Templates;
 using NotOriginal.Common.Utilities;
 using NotOriginal.Content.Items.Weapons.Summon;
@@ -27,7 +28,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneDungeon;
 		protected override void Extra(Player player) {
 			if (Timer % 150 == 0 && Main.netMode != NetmodeID.MultiplayerClient && Vector2.Distance(player.Center, NPC.Center) < 500f) {
-				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<HRing>(), 13, 0f, Main.myPlayer, HColor.Brass, 5f, 320f);
+				Ring(Flat(26), HColor.Brass, 5f, 320f);
 			}
 		}
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<Wraithbell>(), 25);
@@ -49,6 +50,9 @@ namespace NotOriginal.Content.NPCs.Enemies
 
 		public override bool ShouldUpdatePosition() => false;
 
+		/// <summary>How far each piece of the ring gets before a wall (null = through walls, for bosses).</summary>
+		private float[] reach;
+
 		private float Radius => Projectile.localAI[0] * Math.Max(1f, Projectile.ai[1]);
 
 		public override void AI() {
@@ -68,7 +72,12 @@ namespace NotOriginal.Content.NPCs.Enemies
 			c.A = 0;
 			float fade = Math.Min(1f, (Math.Max(200f, Projectile.ai[2]) - Radius) / 60f);
 			int segments = 60;
+			if (reach == null && WalledShot.Is(Projectile)) {
+				reach = new float[segments];
+				for (int i = 0; i < segments; i++) reach[i] = Sight.Reach(Projectile.Center, MathHelper.TwoPi * (i + 0.5f) / segments, Math.Max(200f, Projectile.ai[2]));
+			}
 			for (int i = 0; i < segments; i++) {
+				if (reach != null && reach[i] < Radius) continue;
 				Vector2 a = Projectile.Center + (MathHelper.TwoPi * i / segments).ToRotationVector2() * Radius;
 				Vector2 b = Projectile.Center + (MathHelper.TwoPi * (i + 1) / segments).ToRotationVector2() * Radius;
 				W5.DrawLine(a, b, c * 0.8f * fade, 8f);

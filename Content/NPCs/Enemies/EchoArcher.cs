@@ -21,7 +21,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override IBestiaryInfoElement Biome => Biomes.Underground;
 		protected override bool Gate => Main.hardMode;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneRockLayerHeight;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Steel, 44, 80, 10f, 3, 0.25f, 0, true);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Steel, Flat(44), 80, 10f, 3, 0.25f, 0, true);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<HollowLongbow>(), 20);
 	}
 }

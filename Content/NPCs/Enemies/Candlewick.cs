@@ -23,7 +23,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneGraveyard || (!Main.dayTime && s.Player.ZoneOverworldHeight && Main.rand.NextBool(3));
 		protected override void Extra(Player player) {
 			if (Timer % 120 == 60 && Main.netMode != NetmodeID.MultiplayerClient) {
-				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Bottom - new Vector2(0, 10), Vector2.Zero, ModContent.ProjectileType<HZone>(), 8, 0f, Main.myPlayer, HColor.Brass, 24f, 50f);
+				Zone(NPC.Bottom - new Vector2(0, 10), Flat(16), HColor.Brass, 24f, 50);
 			}
 			Lighting.AddLight(NPC.Top, 0.6f, 0.4f, 0.1f);
 		}

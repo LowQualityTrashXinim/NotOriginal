@@ -1,4 +1,4 @@
-# Playtest guide (v0.36.3, single player)
+# Playtest guide (v0.37.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,13 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.37: fairer enemy shots
+Regular enemies and minibosses only; bosses are the same. A bot tried all 390 against a player behind a wall.
+- [ ] Master mode caves: no circles, rings, beams or falling things from an enemy on the other side of a wall. A closed door counts as a wall.
+- [ ] Ghosts still come through walls, but attack only once they're out in the open.
+- [ ] Rings have gaps where a wall blocks them, and beams stop at the wall. **Check:** does it read well?
+- [ ] **Check:** enemy shots hit for about two thirds of the enemy's touch now, on every difficulty. In Master that is a quarter of what it was. Too soft anywhere?
 
 ### v0.36.3: tested without graphics
 A bot has played every dimension with the real bosses, so rules, doors, rewards and coming back work. **What it can't see is how things look and feel**, so look at that first:

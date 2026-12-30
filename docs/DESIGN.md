@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.36.3.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.37.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `ELEMENTAL_ITEMS.md` (every elemental weapon and set, and what it is based on), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `STRUCTURES.md` (building rooms and structures), `roguelike/README.md` (run database).
 
@@ -129,6 +129,7 @@ An optional boss can have a small world of its own (Subworld Library). Seven do.
 - **Relics** start at 11 to 16 damage. Trophies add 3 / 5 / 7 / 9 / 12 / 16 by stage (+285 with all 40), and each also gives +1% critical strike chance and an effect of its own.
 - **Timed runes** ("while attacking, fires...") hit for a share of weapon damage on a fixed timer, whatever the weapon's speed. As a guide, total weapon damage per second if everything hits is about 40 to 90% at tier 1 and up to 100% at tier 2, 110% at tier 3, 120% at tier 4 and 150% at tier 5. Check new ones against this.
 - **Effects don't chain.** Attacks made by runes, relics, empowerments and Resonance use their own source, so they never set off more of the same.
+- **Enemy shots:** what a regular enemy shoots or places hits for 2/3 of its touch (minibosses 80%) on every difficulty, and nothing it does reaches through a wall. Use the `W6Enemy` helpers, which check for walls (`Sees`) and take the Expert and Master increase out of `NPC.damage` (`Harm`), because the game adds it to projectiles again. Write fixed damage as `Flat(n)`. `WalledShot` stops the projectiles at walls. Bosses don't follow any of this.
 - **Enemy spawns:** this mod's enemies take at most 40% of spawns (`Common/GlobalNPCs/SpawnShare.cs`). An enemy's own weight (0.08 for the first 40, usually 0.025 or 0.018 for later ones, 0.004 for minibosses) sets how common it is next to the others. In the Dungeon, only enemies made for the Dungeon spawn.
 - **Losing everything on death in a Roguelike Run is intended.**
 - **Living On Edge** makes the game harder with rules, attacks and places, not with more enemy life. New content should work under its healing rule: anything that heals does nothing above half life there.
@@ -2322,3 +2323,6 @@ The Mirage Matriarch's pyramid holds the Mirage Doorknob instead of a Shimmering
   - **Abandoned structures:** about half of the small worlds were missing one, mostly the Matriarch's or Heartbloom's, because rubble, fallen leaves and drips counted as obstacles. 20 of 20 new worlds have all ten now.
   - **Dimensions:** no second boss after dying, no locked door that can't open in a room with missing marks, and no "[Down]" on things that only have to be touched. On the Blank Page a locked door no longer takes the Down press for a pin, triangles are more forgiving next to walls, and its packs no longer fly through walls.
   - **Structure files:** plain blocks are saved without their frames, which halves the number of keys. Chests in placed structures can be opened.
+- **v0.37.0:** fairer regular enemies. Bosses are unchanged. Measured in the real game code with all 390 enemies.
+  - **Walls:** circles, rings, beams, waves, falling hazards, snipes, tethers and auras only checked the distance, and ghosts' bolts flew through blocks. 126 enemies could attack a player in a closed room and 84 could hit them; now none can. If you get behind a wall after the attack started, it doesn't reach you either. Falling hazards start under the ceiling. Bolts of Volatile elites and the orbs in Living On Edge stop at walls too.
+  - **Damage:** projectiles used `NPC.damage`, which already has the Expert and Master increase, and then the game added it again. An enemy's strongest shot, median before armor: Normal 49 to 32, Expert 196 to 72, Master 444 to 108. The hardest in Master went from 1392 to 456.

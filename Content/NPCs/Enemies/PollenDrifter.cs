@@ -22,7 +22,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneJungle;
 		protected override void Extra(Player player) {
 			if (Timer % 130 == 0 && Main.netMode != NetmodeID.MultiplayerClient && Vector2.Distance(player.Center, NPC.Center) < 500f) {
-				Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center, Vector2.Zero, ModContent.ProjectileType<HZone>(), 36, 0f, Main.myPlayer, HColor.Petal, 70f, 60f);
+				Zone(player.Center, Flat(72), HColor.Petal, 70f, 60);
 			}
 		}
 	}

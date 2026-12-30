@@ -18,6 +18,6 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override IBestiaryInfoElement Biome => Biomes.Snow;
 		protected override bool Gate => NPC.downedMechBossAny;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneSnow;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Ice, 55, 70, 9f, 1, 0f, 0, true);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Ice, Flat(55), 70, 9f, 1, 0f, 0, true);
 	}
 }

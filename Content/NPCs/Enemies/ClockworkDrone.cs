@@ -21,7 +21,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override bool Gate => NPC.downedMechBossAny;
 		protected override bool Where(NPCSpawnInfo s) => !Main.dayTime && s.Player.ZoneOverworldHeight;
 		protected override float Chance => 0.05f;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Brass, 50, 60, 12f, 1, 0f, 0, true);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Brass, Flat(50), 60, 12f, 1, 0f, 0, true);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) {
 			Drop(npcLoot, ModContent.ItemType<DroneRemote>(), 20);
 			Drop(npcLoot, ItemID.Cog, 2, 3, 6);

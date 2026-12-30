@@ -24,7 +24,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override void Extra(Player player) {
 			NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -1.2f, 1.2f);
 			if (Timer % 90 == 0 && Main.netMode != NetmodeID.MultiplayerClient) {
-				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Bottom - new Vector2(0, 8), Vector2.Zero, ModContent.ProjectileType<HZone>(), 14, 0f, Main.myPlayer, HColor.Blood, 26f, 45f);
+				Zone(NPC.Bottom - new Vector2(0, 8), Flat(28), HColor.Blood, 26f, 45);
 			}
 		}
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ItemID.Hellstone, 2, 2, 4);

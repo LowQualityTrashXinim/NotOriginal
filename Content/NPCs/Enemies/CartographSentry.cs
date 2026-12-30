@@ -19,7 +19,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override IBestiaryInfoElement Biome => Biomes.Underground;
 		protected override bool Gate => NPC.downedMoonlord;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneRockLayerHeight;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Star, 120, 90, 9f, 4, 0.8f, 0, true);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Star, Flat(120), 90, 9f, 4, 0.8f, 0, true);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<StarchartVellum>(), 8);
 	}
 }

@@ -21,7 +21,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override bool Gate => NPC.downedBoss1;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneGlowshroom;
 		protected override float Chance => 0.15f;
-		public override void OnKill() => Burst(5, 3f, 16, HColor.Wisp);
+		public override void OnKill() => Burst(5, 3f, Flat(16), HColor.Wisp);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) {
 			Drop(npcLoot, ModContent.ItemType<ShamblersClub>(), 25);
 			Drop(npcLoot, ItemID.GlowingMushroom, 2, 2, 5);

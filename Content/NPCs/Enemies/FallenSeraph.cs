@@ -27,7 +27,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override float Chance => 0.05f;
 		protected override void Extra(Player player) {
 			if (Timer % 150 == 75) {
-				Burst(10, 7f, 200, HColor.Holy, true);
+				Burst(10, 7f, Flat(200), HColor.Holy, true);
 			}
 		}
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<OriginFragment>(), 6);

@@ -19,7 +19,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override IBestiaryInfoElement Biome => Biomes.Jungle;
 		protected override bool Gate => NPC.downedBoss3;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneJungle;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Leaf, 24, 120, 8f, 1, 0f, 0, true);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Leaf, Flat(24), 120, 8f, 1, 0f, 0, true);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<Thornhide>(), 6);
 	}
 }

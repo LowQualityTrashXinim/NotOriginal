@@ -18,7 +18,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override int HitDust => DustID.Grass;
 		protected override bool Gate => true;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneForest && Main.dayTime && s.Player.ZoneOverworldHeight;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Leaf, 10, 110, 6f);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Leaf, Flat(10), 110, 6f);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<TwigsnapWand>(), 25);
 	}
 }

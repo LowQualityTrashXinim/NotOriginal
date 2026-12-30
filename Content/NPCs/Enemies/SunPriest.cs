@@ -24,7 +24,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneDesert || s.Player.ZoneUndergroundDesert;
 		protected override void Extra(Player player) {
 			if (Timer % 150 == 75 && Main.netMode != NetmodeID.MultiplayerClient && Vector2.Distance(player.Center, NPC.Center) < 600f) {
-				Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + player.velocity * 15f, Vector2.Zero, ModContent.ProjectileType<HZone>(), 45, 0f, Main.myPlayer, HColor.Sand, 90f, 55f);
+				Zone(player.Center + player.velocity * 15f, Flat(90), HColor.Sand, 90f, 55);
 			}
 		}
 		public override void ModifyNPCLoot(NPCLoot npcLoot) {

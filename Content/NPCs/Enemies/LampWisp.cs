@@ -21,7 +21,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override bool Gate => NPC.downedBoss1;
 		protected override bool Where(NPCSpawnInfo s) => !Main.dayTime && s.Player.ZoneOverworldHeight;
 		protected override float Chance => 0.06f;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Wisp, 14, 150, 4f, 1, 0f, 1);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Wisp, Flat(14), 150, 4f, 1, 0f, 1);
 		public override Color? GetAlpha(Color drawColor) => Color.White * 0.85f;
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<WispWax>(), 4);
 	}

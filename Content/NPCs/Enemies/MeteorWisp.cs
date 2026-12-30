@@ -20,6 +20,6 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override bool Gate => NPC.downedGolemBoss;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneSkyHeight;
 		protected override float Chance => 0.15f;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Blood, 80, 70, 6f, 1, 0f, 3);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Blood, Flat(80), 70, 6f, 1, 0f, 3);
 	}
 }

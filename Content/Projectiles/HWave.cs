@@ -6,6 +6,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.GlobalProjectiles;
 using NotOriginal.Common.Utilities;
 
 namespace NotOriginal.Content.Projectiles
@@ -24,8 +25,15 @@ namespace NotOriginal.Content.Projectiles
 
 		public override void AI() {
 			Projectile.velocity.Y = 0f;
-			if (WorldHelper.TryFindGround(Projectile.Center.X, Projectile.Bottom.Y - 8f, out float ground)) {
+			bool walled = WalledShot.Is(Projectile);
+			Vector2 before = Projectile.Center - Projectile.velocity;
+			// The search starts 10 tiles above the point it's given; a wave that stops at walls only looks 2 tiles up.
+			if (WorldHelper.TryFindGround(Projectile.Center.X, Projectile.Bottom.Y - 8f + (walled ? 128f : 0f), out float ground)) {
 				Projectile.Bottom = new Vector2(Projectile.Center.X, ground);
+			}
+			if (walled && !Collision.CanHitLine(before - new Vector2(0f, 14f), 1, 1, Projectile.Center - new Vector2(0f, 14f), 1, 1)) {
+				Projectile.Kill();
+				return;
 			}
 			if (Main.netMode != NetmodeID.Server && Main.rand.NextBool(2)) {
 				Dust.NewDustDirect(Projectile.BottomLeft - new Vector2(0, 6), Projectile.width, 6, DustID.Dirt, 0, -3f).noGravity = false;

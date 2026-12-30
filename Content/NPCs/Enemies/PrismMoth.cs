@@ -19,7 +19,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override IBestiaryInfoElement Biome => Biomes.TheHallow;
 		protected override bool Gate => Main.hardMode;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneHallow;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Holy, 40, 90, 6f, 3, 0.6f);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Holy, Flat(40), 90, 6f, 3, 0.6f);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<PrismShard>(), 6);
 	}
 }

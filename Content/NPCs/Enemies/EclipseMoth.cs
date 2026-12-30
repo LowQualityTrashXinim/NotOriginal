@@ -20,7 +20,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override bool Gate => NPC.downedAncientCultist;
 		protected override bool Where(NPCSpawnInfo s) => !Main.dayTime && s.Player.ZoneOverworldHeight;
 		protected override float Chance => 0.05f;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Eclipse, 110, 90, 6f, 3, 0.8f, 1);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Eclipse, Flat(110), 90, 6f, 3, 0.8f, 1);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<PenumbralSilk>(), 6);
 	}
 }

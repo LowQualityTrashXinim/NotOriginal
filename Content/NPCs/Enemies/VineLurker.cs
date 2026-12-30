@@ -18,6 +18,6 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override IBestiaryInfoElement Biome => Biomes.UndergroundJungle;
 		protected override bool Gate => NPC.downedBoss3;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneJungle && (s.Player.ZoneDirtLayerHeight || s.Player.ZoneRockLayerHeight);
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Leaf, 26, 110, 7f, 3, 0.5f, 0, true);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Leaf, Flat(26), 110, 7f, 3, 0.5f, 0, true);
 	}
 }

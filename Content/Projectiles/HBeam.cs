@@ -6,6 +6,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using NotOriginal.Common.GlobalProjectiles;
 using NotOriginal.Common.Utilities;
 
 namespace NotOriginal.Content.Projectiles
@@ -22,7 +23,10 @@ namespace NotOriginal.Content.Projectiles
 
 		public override string Texture => "NotOriginal/Content/Projectiles/HOrb";
 
-		private float Length => Projectile.velocity.Y > 0 ? Projectile.velocity.Y : 1400f;
+		private float FullLength => Projectile.velocity.Y > 0 ? Projectile.velocity.Y : 1400f;
+
+		/// <summary>localAI[1] is how far it gets before a wall, for regular enemies' beams.</summary>
+		private float Length => WalledShot.Is(Projectile) ? Projectile.localAI[1] : FullLength;
 
 		public override void SetDefaults() {
 			Projectile.width = 8;
@@ -41,6 +45,7 @@ namespace NotOriginal.Content.Projectiles
 				Projectile.Center = Main.npc[follow].Center;
 			}
 			Projectile.ai[0] += Projectile.velocity.X;
+			if (WalledShot.Is(Projectile)) Projectile.localAI[1] = Sight.Reach(Projectile.Center, Projectile.ai[0], FullLength);
 			Projectile.localAI[0]++;
 			if (Projectile.localAI[0] == Warning) {
 				SoundEngine.PlaySound(SoundID.Item122 with { Volume = 0.5f }, Projectile.Center);

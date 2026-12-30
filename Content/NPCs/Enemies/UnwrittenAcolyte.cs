@@ -22,7 +22,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override bool Gate => DownedBossSystem.downedOriginal;
 		protected override bool Where(NPCSpawnInfo s) => !Main.dayTime;
 		protected override float Chance => 0.05f;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Holy, 180, 100, 6f, 5, 1.2f, 1);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Holy, Flat(180), 100, 6f, 5, 1.2f, 1);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<Godspark>(), 10);
 	}
 }

@@ -26,8 +26,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override float Chance => 0.15f;
 		protected override void Extra(Player player) {
 			if (Timer % 180 == 0 && Main.netMode != NetmodeID.MultiplayerClient && Vector2.Distance(player.Center, NPC.Center) < 900f) {
-				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(0, 1200f), ModContent.ProjectileType<HBeam>(), 70, 0f, Main.myPlayer,
-					(player.Center - NPC.Center).ToRotation(), HColor.Star, NPC.whoAmI + 1);
+				Beam((player.Center - NPC.Center).ToRotation(), Flat(140), HColor.Star);
 			}
 		}
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<StarchartVellum>(), 8);

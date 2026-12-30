@@ -1,4 +1,4 @@
-# Structures and rooms (v0.36.3)
+# Structures and rooms (v0.37.0)
 
 The structure code is LowQualityTrashXinim's, from the Roguelike mod, with fixes: `Common/Structures/`. A structure is a text file in `Assets/Structures/`. Its name in code is the path without the ending, like `MirageHall/Doors1`.
 

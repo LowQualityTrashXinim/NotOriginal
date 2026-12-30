@@ -20,7 +20,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override IBestiaryInfoElement Biome => Biomes.Underground;
 		protected override bool Gate => true;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneRockLayerHeight;
-		public override void OnKill() => Burst(4, 5f, 12, HColor.Earth);
+		public override void OnKill() => Burst(4, 5f, Flat(12), HColor.Earth);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ItemID.StoneBlock, 1, 5, 12);
 	}
 }

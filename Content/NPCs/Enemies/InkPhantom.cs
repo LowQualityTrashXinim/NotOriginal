@@ -20,7 +20,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override IBestiaryInfoElement Biome => Biomes.TheDungeon;
 		protected override bool Gate => NPC.downedPlantBoss;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneDungeon;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Ink, 70, 120, 5f, 1, 0f, 1);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Ink, Flat(70), 120, 5f, 1, 0f, 1);
 		public override Color? GetAlpha(Color drawColor) => drawColor * 0.8f;
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<PhantomQuill>(), 20);
 	}

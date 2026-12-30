@@ -169,8 +169,9 @@ namespace NotOriginal.Common.GlobalNPCs
 			if (Has(EliteAffix.Volatile)) {
 				float off = Main.rand.NextFloat(MathHelper.TwoPi);
 				for (int i = 0; i < 8; i++) {
-					Projectile.NewProjectile(npc.GetSource_Death(), npc.Center, (off + MathHelper.TwoPi * i / 8).ToRotationVector2() * 6f,
-						ModContent.ProjectileType<HOrb>(), Math.Max(1, npc.damage / 3), 0f, Main.myPlayer, HColor.Blood);
+					int p = Projectile.NewProjectile(npc.GetSource_Death(), npc.Center, (off + MathHelper.TwoPi * i / 8).ToRotationVector2() * 6f,
+						ModContent.ProjectileType<HOrb>(), Math.Max(1, npc.damage / (3 * W6Enemy.WorldDamage)), 0f, Main.myPlayer, HColor.Blood);
+					Main.projectile[p].tileCollide = true;
 				}
 			}
 			if (Main.rand.NextBool(8)) {

@@ -21,7 +21,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override IBestiaryInfoElement Biome => Biomes.TheDungeon;
 		protected override bool Gate => NPC.downedPlantBoss;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneDungeon;
-		public override void OnKill() => Burst(8, 7f, 70, HColor.Steel, true);
+		public override void OnKill() => Burst(8, 7f, Flat(70), HColor.Steel, true);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<ArchiveFragment>(), 4);
 	}
 }

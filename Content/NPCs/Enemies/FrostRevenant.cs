@@ -20,7 +20,7 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override IBestiaryInfoElement Biome => Biomes.Snow;
 		protected override bool Gate => NPC.downedMechBossAny;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneSnow;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Ice, 60, 120, 6f, 5, 1.2f);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Ice, Flat(60), 120, 6f, 5, 1.2f);
 		public override void ModifyNPCLoot(NPCLoot npcLoot) => Drop(npcLoot, ModContent.ItemType<RimeShard>(), 5);
 	}
 }

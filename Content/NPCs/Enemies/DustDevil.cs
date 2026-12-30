@@ -20,6 +20,6 @@ namespace NotOriginal.Content.NPCs.Enemies
 		protected override IBestiaryInfoElement Biome => Biomes.Desert;
 		protected override bool Gate => NPC.downedBoss2;
 		protected override bool Where(NPCSpawnInfo s) => s.Player.ZoneDesert && s.Player.ZoneOverworldHeight;
-		protected override EnemyShot? Shot => new EnemyShot(HColor.Sand, 18, 100, 7f, 1, 0f, 0, true);
+		protected override EnemyShot? Shot => new EnemyShot(HColor.Sand, Flat(18), 100, 7f, 1, 0f, 0, true);
 	}
 }

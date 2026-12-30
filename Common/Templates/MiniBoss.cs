@@ -30,6 +30,7 @@ namespace NotOriginal.Common.Templates
 
 		protected override float Chance => 0.004f;
 		protected override int DeathBolts => 12;
+		protected override float ShotShare => 0.8f;
 
 		int step;
 		bool phase2;
