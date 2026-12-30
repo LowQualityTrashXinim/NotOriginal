@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.36.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.36.1.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `ELEMENTAL_ITEMS.md` (every elemental weapon and set, and what it is based on), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `STRUCTURES.md` (building rooms and structures), `roguelike/README.md` (run database).
 
@@ -2316,3 +2316,4 @@ The Mirage Matriarch's pyramid holds the Mirage Doorknob instead of a Shimmering
 - What the Mirage Hall was made of is shared now (`HallDimension`, `HallSystem`, `DimensionKey`). The hall itself plays as before.
 - No boss is enraged inside a dimension.
 - Checked by building 120 of each outside the game: every door, shell, plate, page, lamp and pod can be reached with a normal jump (and the caps), the Undercap's climbs need the caps, cover from the bell is always near, the walking light never leaves the floor, and every hidden place can be enclosed. How it feels is untested.
+- **v0.36.1:** structure files have layers of keys (`@1a`), LowQualityTrashXinim's idea, so a structure can have any number of different tiles in plain letters. See `STRUCTURES.md`.

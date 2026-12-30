@@ -85,12 +85,9 @@ public static class GenerationHelper {
 		SaveStructureV2(target, path, name);
 		Main.NewText("Structure saved as " + Path.Combine(path, name), Color.Yellow);
 	}
-	/// <summary>Names for the kinds of tile in a file: the old 50 letters first, then thousands from other alphabets.</summary>
-	private static IEnumerable<char> KindNames() {
-		for (char c = 'a'; c <= 'z'; c++) if (c != 'r') yield return c;
-		for (char c = 'A'; c <= 'Z'; c++) if (c != 'R') yield return c;
-		for (char c = '\u0400'; c < '\ud7ff'; c++) if (char.IsLetter(c)) yield return c;
-	}
+	private const string Keys = "abcdefghijklmnopqstuvwxyzABCDEFGHIJKLMNOPQSTUVWXYZ";
+	/// <summary>The key of the nth kind of tile in a file: 50 letters, then the same letters again in layer 1 (@1a), layer 2 (@2a) and so on.</summary>
+	private static string KeyOf(int n) => (n < Keys.Length ? "" : "@" + n / Keys.Length) + Keys[n % Keys.Length];
 	/// <summary>
 	/// Attempt to save a structure into a file. Width and Height count from 0, as before: 63 by 31 saves 64x32 tiles.
 	/// </summary>
@@ -99,34 +96,47 @@ public static class GenerationHelper {
 	/// <param name="name">File's name</param>
 	public static void SaveStructureV2(Rectangle target, string path, string name) {
 		try {
-			Dictionary<TileData, char> kinds = new();
-			using IEnumerator<char> names = KindNames().GetEnumerator();
-			StringBuilder td = new(), structureData = new();
-			char running = ' ';
-			int distance = 0;
+			// Which kinds of tile there are and how many runs each has.
+			Dictionary<TileData, int> kinds = new();
+			List<int> uses = new();
+			List<(int kind, int count)> runs = new();
+			int running = -1, distance = 0;
 			for (int x = target.X; x <= target.X + target.Width; x++) {
 				for (int y = target.Y; y <= target.Y + target.Height; y++) {
 					TileData tile = new(Framing.GetTileSafely(x, y));
-					if (!kinds.TryGetValue(tile, out char c)) {
-						if (!names.MoveNext()) {
-							throw new Exception("GenerationHelper.SaveStructureV2.ExceedTileVarityAllowing");
-						}
-						c = names.Current;
-						kinds.Add(tile, c);
-						td.Append(c).Append(tile.ToString());
+					if (!kinds.TryGetValue(tile, out int kind)) {
+						kind = kinds.Count;
+						kinds.Add(tile, kind);
+						uses.Add(0);
 					}
 					// The reader keeps amounts in a ushort and drops larger ones.
-					if (c != running || distance == ushort.MaxValue) {
+					if (kind != running || distance == ushort.MaxValue) {
 						if (distance > 0) {
-							structureData.Append(running).Append(distance);
+							runs.Add((running, distance));
 						}
-						running = c;
+						uses[kind]++;
+						running = kind;
 						distance = 0;
 					}
 					distance++;
 				}
 			}
-			structureData.Append(running).Append(distance);
+			runs.Add((running, distance));
+			// Keys in order of appearance. If one layer isn't enough, the most used kinds get the short keys without @.
+			TileData[] tiles = kinds.Keys.ToArray();
+			int[] order = Enumerable.Range(0, tiles.Length).ToArray();
+			if (tiles.Length > Keys.Length) {
+				order = order.OrderByDescending(k => uses[k]).ToArray();
+			}
+			string[] keys = new string[tiles.Length];
+			StringBuilder td = new(), structureData = new();
+			for (int i = 0; i < order.Length; i++) {
+				keys[order[i]] = KeyOf(i);
+				td.Append(KeyOf(i)).Append(tiles[order[i]].ToString());
+			}
+			foreach ((int kind, int count) in runs) {
+				structureData.Append(keys[kind]).Append(count);
+			}
 			File.WriteAllText(Path.Combine(path, name), $"2({target.Width + 1}x{target.Height + 1}){td}>{structureData}");
 		}
 		catch (Exception ex) {

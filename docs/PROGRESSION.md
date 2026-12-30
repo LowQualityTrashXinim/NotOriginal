@@ -1,4 +1,4 @@
-# Progression (v0.36.0)
+# Progression (v0.36.1)
 
 This is the progression map for Land of Original. Several of the mod's bosses hold the key to a biome, and every boss's gear is strongest in its own territory. Vanilla bosses are tougher to match, and the vanilla bosses that had no material of their own drop one. For life, defense and summon of every boss, see the table in `DESIGN.md`.
 

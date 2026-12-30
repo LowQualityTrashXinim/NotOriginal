@@ -1,4 +1,4 @@
-# Elemental items (v0.36.0)
+# Elemental items (v0.36.1)
 
 Every elemental weapon and artifact set in the mod, and what each one is adapted from in Genshin Impact. Names and art are this mod's own; only the kits and bonuses are based on it. Effects are in `DESIGN.md`, partner items in `CONSTELLATIONS.md`.
 

@@ -1,4 +1,4 @@
-# Structures and rooms (v0.36.0)
+# Structures and rooms (v0.36.1)
 
 The structure code is LowQualityTrashXinim's, from the Roguelike mod, with fixes: `Common/Structures/`. A structure is a text file in `Assets/Structures/`. Its name in code is the path without the ending, like `MirageHall/Doors1`.
 
@@ -15,6 +15,16 @@ Single player, in any world. Commands use the tile under the cursor.
 It saves blocks, walls, furniture, slopes, half blocks, wires, actuators, liquids, paint and coatings, also of other mods. Not what is inside chests, and mirroring breaks furniture larger than one tile.
 
 To put it in the mod, move the file into a folder in `Assets/Structures/` and build.
+
+## The file
+
+```
+2(4x2)a{T1X0Y0W0}b{NW34}@1a{T5X0Y0W0}>a1@1a2b1a4
+```
+
+`2` is the version, then width x height. Before the `>`, every kind of tile gets a key character. After it, each key is followed by how many of that tile come in a row, column by column from the top left.
+
+**Layers** are for when the letters run out. `@1a` is key `a` of layer 1, and has nothing to do with plain `a`. The `@1` counts for that one key only, so `@1a2b1` is two of layer 1's `a` and one of layer 0's `b`. Saving fills 50 letters per layer and adds as many layers as it needs, with the most used kinds in layer 0 to keep the file short.
 
 ## Rooms of the Mirage Hall
 

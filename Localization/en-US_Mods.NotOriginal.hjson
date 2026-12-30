@@ -30097,7 +30097,7 @@ Dimensions: {
 	DrownedChoir: {
 		Inscription: The sea sings. Sing it back, note for note.
 		Listen: Listen...
-		YourTurn: "Your turn:"
+		YourTurn: Your turn:
 		Again: And again
 		Wrong: Off key
 		Sings: He starts to sing
@@ -30124,7 +30124,7 @@ Dimensions: {
 
 	BlankPage: {
 		Inscription: Down sets a pin. What three pins enclose becomes real. A pin knows how far away it still is.
-		TooFar: "Too far: at most 26 blocks apart"
+		TooFar: Too far: at most 26 blocks apart
 		Pinned: Pinned!
 		Death: "{0} fell off the map."
 		TooEarly: The map stays blank. Bring down the celestial pillars first.

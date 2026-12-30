@@ -103,11 +103,20 @@ public class StructureSystem : ModSystem {
 		dict_Struture[fileName] = new(list_genPass);
 		list_genPass.Clear();
 	}
-	Dictionary<char, TileData> data = new();
+	/// <summary>A key character means something else in each layer: a is layer 0, @1a is layer 1, and so on.</summary>
+	Dictionary<(int layer, char key), TileData> data = new();
+	/// <summary>Reads the rest of @1a after the @. It only counts for this one key, the next one without @ is layer 0 again.</summary>
+	static (int layer, char key) ReadLayeredKey(StreamReader r) {
+		int layer = 0;
+		while (char.IsAsciiDigit((char)r.Peek())) {
+			layer = checked(layer * 10 + r.Read() - '0');
+		}
+		return (layer, (char)r.Read());
+	}
 	public void FileFormatVer2(ref int currentchar, StreamReader r, ref StringBuilder strbld, ref TileData tile) {
 		bool SwitchToTileMap = false;
 		bool DataTileSaving = true;
-		char cached = ' ';
+		(int layer, char key) cached = (0, ' ');
 		//Since the format is like a{}b{}c{}d{}
 		//We can safely assumed there are no missing symbol
 		while (currentchar != -1) {
@@ -170,7 +179,7 @@ public class StructureSystem : ModSystem {
 				//This should be handle delicately
 				//To ensure correct data enter
 				if (DataTileSaving) {
-					cached = c;
+					cached = c == '@' ? ReadLayeredKey(r) : (0, c);
 					DataTileSaving = false;
 				}
 				else {

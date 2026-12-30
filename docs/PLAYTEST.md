@@ -1,4 +1,4 @@
-# Playtest guide (v0.36.0, single player)
+# Playtest guide (v0.36.1, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
