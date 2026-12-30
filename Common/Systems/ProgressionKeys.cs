@@ -117,6 +117,15 @@ namespace NotOriginal.Common.Systems
 			_ => -1
 		};
 
+		/// <summary>The item that opens this boss's own dimension, or -1 if it has none yet.</summary>
+		public static int EntranceItem(Key key) => key switch {
+			Key.Matriarch => ModContent.ItemType<Content.Items.Dimensions.MirageDoorknob>(),
+			_ => -1
+		};
+
+		/// <summary>What the boss's abandoned structure holds: the way into its dimension, or its summon item if it has none.</summary>
+		public static int StructureItem(Key key) => EntranceItem(key) is > 0 and int entrance ? entrance : SummonItem(key);
+
 		/// <summary>One line on how to summon the boss, e.g. "Use an Ancient Acorn on the forest surface by day."</summary>
 		public static string SummonHint(Key key) => Language.GetTextValue("Mods.NotOriginal.Progression.SummonHint." + key);
 

@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.34.1.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.35.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `ELEMENTAL_ITEMS.md` (every elemental weapon and set, and what it is based on), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `STRUCTURES.md` (building rooms and structures), `roguelike/README.md` (run database).
 
@@ -101,6 +101,8 @@ Every item of the mod shows something when it works, through one place: `Common/
 ## Dimensions
 
 An optional boss can have a small world of its own (Subworld Library). So far one does, as a trial: the **Mirage Hall** of the Mirage Matriarch. The Shimmering Scarab still calls her in the desert.
+
+- **Abandoned structures hold the entrance** of a boss that has a dimension, and the materials for a summon item. For a new dimension, add its item to `ProgressionKeys.EntranceItem`; the chest and the map icon follow, also in old worlds.
 
 - **Each dimension has one rule that exists nowhere else, and the boss uses it too.** Here: only what is real casts a shadow, which has always been her tell.
 - An entrance, five halls in random order and the arena. A visit should take 5 to 10 minutes.
@@ -2290,3 +2292,7 @@ Built from four of LowQualityTrashXinim's own dust effects: `DustStar`, Annihili
 - **Subworld Library is now required.**
 - Checked by building 400 halls outside the game with a simulated player with a normal jump and no gear: every door, chest and exit can be reached, gates and plugs hold.
 - **v0.34.1:** the Underground Desert gate was closed in the hall and drained life. Gates are off in every subworld now.
+
+## v0.35.0: structures lead to dimensions
+
+The Mirage Matriarch's pyramid holds the Mirage Doorknob instead of a Shimmering Scarab, with the materials to craft one scarab. Untouched chests in existing worlds change too. Other bosses keep their summon item until they have a dimension.

@@ -1,4 +1,4 @@
-# Playtest guide (v0.34.0, single player)
+# Playtest guide (v0.35.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,11 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.35: structures lead to dimensions
+- [ ] The Matriarch's desert pyramid holds a Mirage Doorknob, and the map shows that icon. In an existing world too, if its chest was never touched.
+- [ ] The materials in the chest make one Shimmering Scarab, and that still calls her in the desert.
+- [ ] Every other structure still holds its summon item.
 
 ### v0.34: the Mirage Hall
 Needs **Subworld Library** enabled. Craft the Mirage Doorknob (5 gold or platinum bars, 50 sand, 10 glass, anvil) and use it in a desert after the evil boss.

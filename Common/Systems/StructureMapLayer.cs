@@ -11,14 +11,14 @@ using Terraria.UI;
 namespace NotOriginal.Common.Systems
 {
 	/// <summary>
-	/// Marks each abandoned structure on the map with its boss's summon item, shown from the start, even on unexplored parts of the map.
+	/// Marks each abandoned structure on the map with the item it holds, shown from the start, even on unexplored parts of the map.
 	/// Hovering the icon names the structure's boss.
 	/// </summary>
 	public class StructureMapLayer : ModMapLayer
 	{
 		public override void Draw(ref MapOverlayDrawContext context, ref string text) {
 			foreach (var (pos, key) in AbandonedStructures.structures) {
-				int item = ProgressionKeys.SummonItem(key);
+				int item = ProgressionKeys.StructureItem(key);
 				Main.instance.LoadItem(item);
 				Texture2D icon = TextureAssets.Item[item].Value;
 				Vector2 at = new Vector2(pos.X + 1f, pos.Y);

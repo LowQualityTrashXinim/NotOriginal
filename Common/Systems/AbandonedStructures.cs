@@ -18,7 +18,7 @@ namespace NotOriginal.Common.Systems
 {
 	/// <summary>
 	/// One abandoned structure per gate boss, generated with the world, holding that boss's summon item and the
-	/// materials for a second one. Pre-Hardmode bosses get an open chest where they're summoned. Hardmode bosses get a
+	/// materials for a second one, or the way into its dimension and the materials for a summon item. Pre-Hardmode bosses get an open chest where they're summoned. Hardmode bosses get a
 	/// Sealed Reliquary on the surface that can't be opened or broken until Hardmode starts; then it becomes a chest.
 	/// </summary>
 	public class AbandonedStructures : ModSystem
@@ -525,7 +525,7 @@ namespace NotOriginal.Common.Systems
 			return true;
 		}
 
-		/// <summary>The summon item, the boss's summon material for a second one, and a little help for the fight.</summary>
+		/// <summary>The summon item or the way into the boss's dimension, the materials to craft a summon item, and a little help for the fight.</summary>
 		static void Fill(Chest chest, Key key) {
 			int slot = 0;
 			void Put(int type, int stack = 1) {
@@ -535,7 +535,7 @@ namespace NotOriginal.Common.Systems
 					slot++;
 				}
 			}
-			Put(ProgressionKeys.SummonItem(key));
+			Put(ProgressionKeys.StructureItem(key));
 			switch (key) {
 				case Key.Rootwarden:
 					Put(ModContent.ItemType<Rootknot>(), 2); Put(ItemID.Acorn, 5); Put(ItemID.LesserHealingPotion, 5); Put(ItemID.Daybloom, 2);
@@ -628,6 +628,26 @@ namespace NotOriginal.Common.Systems
 				if (Enum.TryParse(t.GetString("key"), out Key key)) {
 					structures.Add((new Point16(t.GetShort("x"), t.GetShort("y")), key));
 				}
+			}
+			foreach (var (pos, key) in structures) {
+				RefreshChest(pos, key);
+			}
+		}
+
+		/// <summary>Worlds from before a boss got its dimension: its chest swaps the summon item for the entrance, unless someone has been in it.</summary>
+		static void RefreshChest(Point16 pos, Key key) {
+			int entrance = ProgressionKeys.EntranceItem(key), summon = ProgressionKeys.SummonItem(key);
+			if (entrance <= 0) {
+				return;
+			}
+			// pos is the chest's bottom left tile, the chest itself counts from the top.
+			int index = Chest.FindChest(pos.X, pos.Y - 1);
+			if (index < 0) {
+				return;
+			}
+			Item first = Main.chest[index].item[0], second = Main.chest[index].item[1];
+			if (first.type == summon && first.stack == 1 && !second.IsAir) {
+				first.SetDefaults(entrance);
 			}
 		}
 
