@@ -1178,6 +1178,17 @@ Items: {
 		Tooltip: The first of everything. It feels familiar, and it should.
 	}
 
+	MirageDoorknob: {
+		DisplayName: Mirage Doorknob
+		Tooltip:
+			'''
+			Opens a door to the Mirage Hall, where the Mirage Matriarch waits
+			Where: the Desert
+			When: after the Eater of Worlds or the Brain of Cthulhu
+			Not used up. Single player only
+			'''
+	}
+
 	ShimmeringScarab: {
 		DisplayName: Shimmering Scarab
 		Tooltip:
@@ -29982,6 +29993,25 @@ Style: {
 	ThornGrows: Damage is raised by Thorns
 	PowerGrows: Damage is raised by your damage bonuses and Might
 	ResistCap: At most +40% damage reduction from items like this together
+}
+
+MirageHall: {
+	Inscription: Only what is real casts a shadow.
+	Use: "[Down]"
+	Leave: Leave the hall
+	GateOpen: The gate opens
+	FalseDoor: It was never there
+	FalseChest: Only scarabs
+	Cleared: The hall is quiet. Take one of the three, and the others turn to sand.
+	NotHere: There is no door to open here.
+	SinglePlayer: The Mirage Hall only opens in single player.
+	TooEarly: The knob turns, but nothing opens. Defeat the Eater of Worlds or the Brain of Cthulhu first.
+	NeedDesert: It has to be held up in a desert.
+	BossNear: Not while a boss is near.
+}
+
+Subworlds: {
+	MirageHall.DisplayName: Mirage Hall
 }
 
 Elements: {

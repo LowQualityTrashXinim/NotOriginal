@@ -1,6 +1,7 @@
 displayName = Land of Original
 author = Claude
-version = 0.33.0
+version = 0.34.0
+modReferences = SubworldLibrary
 homepage =
 hideCode = false
 hideResources = false

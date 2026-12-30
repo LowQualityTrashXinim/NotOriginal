@@ -1,4 +1,4 @@
-# Playtest guide (v0.33.0, single player)
+# Playtest guide (v0.34.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,23 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.34: the Mirage Hall
+Needs **Subworld Library** enabled. Craft the Mirage Doorknob (5 gold or platinum bars, 50 sand, 10 glass, anvil) and use it in a desert after the evil boss.
+- [ ] You arrive between two doors under an inscription. The one with a shadow leads home, the other bursts.
+- [ ] **Check:** can you see the shadows? Under doors, chests, enemies, floors, platforms, and beside the plugs in the wall hall.
+- [ ] Real and false stone look the same, also where they touch the bricks around them and on the map.
+- [ ] Doors, Floor, Treasury, Pack and Wall each appear once, in a new order every visit.
+- [ ] False door: back to the start of the hall with a pack, and the doors change places. False chest: scarabs.
+- [ ] Copies of enemies can't be hurt, don't hurt on touch, and fade with the real one. Their shots are real, like the Matriarch's copies.
+- [ ] Dying puts you at the start of the hall you were in.
+- [ ] The fight starts by itself in the arena. Every 8 seconds platforms change after shimmering for 1 second.
+- [ ] After the fight: three items, one to take, and a door out. Are the choices worth it?
+- [ ] **Back home:** you stand where you used the knob, and the Matriarch counts as beaten (Boss Checklist, Underground Desert open).
+- [ ] No block can be dug or placed in there, and nothing spawns by itself.
+- [ ] Living On Edge stays on in there.
+- [ ] `/room` commands, see `STRUCTURES.md`.
+- [ ] **The question that matters:** would you go in a second time?
 
 ### v0.33: dust stars, rings and blasts
 - [ ] Slow weapons (0.65s or more a shot): rings, streaks and a star at the muzzle, and up to 3 rings behind the shot in flight.

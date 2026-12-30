@@ -2,9 +2,9 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.33.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.34.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
-Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `ELEMENTAL_ITEMS.md` (every elemental weapon and set, and what it is based on), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `roguelike/README.md` (run database).
+Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `ELEMENTAL_ITEMS.md` (every elemental weapon and set, and what it is based on), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `STRUCTURES.md` (building rooms and structures), `roguelike/README.md` (run database).
 
 # Part 1: the current build
 
@@ -97,6 +97,17 @@ Every item of the mod shows something when it works, through one place: `Common/
 - `Fx.As(player, item, true, target)` around a hook notices when that item did something: a projectile, healing, mana, barrier, a buff, or damage or a debuff on the target. Its picture then pops up above the player.
 - `DustArt.cs` draws pictures with dust: stars (2 to 8 arms, straight or curved, single or double), 7 ring layouts and 6 blasts. `LookOf` picks an item's combination from its shape and its name, so it needs no code and never changes. The dust is real dust (`LightDust`, `CrossDust`), but the mod draws it below projectiles like everything else here. At most 1800 at once, since Terraria drops dust from 3000.
 - `VisualConfig` is each player's own: strength from 0 to 150%, and a switch for each part.
+
+## Dimensions
+
+An optional boss can have a small world of its own (Subworld Library). So far one does, as a trial: the **Mirage Hall** of the Mirage Matriarch. The Shimmering Scarab still calls her in the desert.
+
+- **Each dimension has one rule that exists nowhere else, and the boss uses it too.** Here: only what is real casts a shadow, which has always been her tell.
+- An entrance, five halls in random order and the arena. A visit should take 5 to 10 minutes.
+- The way in costs nothing that has to drop, and the knob isn't used up.
+- At the end you choose 1 of 3 items: a weapon of the class you use, an accessory, and a rune, Empowerment or card, as strong as the world is far (`DimensionReward`).
+- It is built again on every visit. Boss kills and announcements come back with you, everything else stays (`DimensionData`). A new system that saves world data and matters in there has to be added to its lists.
+- Single player only: nothing inside is synced.
 
 ## Balance rules
 - **Trophies drop 1 in 10, like vanilla. This is intended**, for relics too: a fully upgraded relic is a long hunt.
@@ -2270,3 +2281,10 @@ Built from four of LowQualityTrashXinim's own dust effects: `DustStar`, Annihili
 - **By speed:** under 0.27s a shot, one small ring every third shot. Under 0.63s, a small layout, with a blast every other shot. Slower ones and right-clicks get everything.
 - **Limits:** one enemy shows at most about 8 stars a second. Dust thins out from 900 and stops at 1800.
 - **Code:** `Common/Effects/DustArt.cs`, `LightDust.cs`; textures `tools/sprites/gen29_dust.py`.
+
+## v0.34.0: the Mirage Hall, and structures
+
+- **Structures:** LowQualityTrashXinim's structure code from the Roguelike mod, with its saving fixed (furniture, liquids, paint, half blocks, modded blocks), real mirroring and the size in the file. `/room` saves and places them in game. See `STRUCTURES.md`.
+- **The Mirage Hall:** the first dimension, described in Part 1. 11 rooms, 2 blocks (`HallStone`, `MirageStone`), one item (Mirage Doorknob). Code in `Common/Dimensions/`, sprites `tools/sprites/gen30_mirage_hall.py`.
+- **Subworld Library is now required.**
+- Checked by building 400 halls outside the game with a simulated player with a normal jump and no gear: every door, chest and exit can be reached, gates and plugs hold.

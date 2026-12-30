@@ -62,7 +62,7 @@ namespace NotOriginal.Common.Systems
 			// Earlier bosses.
 			A<Rootwarden>(p => p.ZoneOverworldHeight);
 			A<GloomcapSovereign>(p => p.ZoneGlowshroom);
-			A<MirageMatriarch>(p => p.ZoneDesert || p.ZoneUndergroundDesert);
+			A<MirageMatriarch>(p => p.ZoneDesert || p.ZoneUndergroundDesert || Dimensions.MirageHallSystem.Active);
 			A<Cinderbell>(p => p.ZoneUnderworldHeight);
 			A<CantorOfTheDeep>(p => p.ZoneBeach);
 			A<Refractor>(p => p.ZoneHallow);

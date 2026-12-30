@@ -1,4 +1,4 @@
-# Progression (v0.33.0)
+# Progression (v0.34.0)
 
 This is the progression map for Land of Original. Several of the mod's bosses hold the key to a biome, and every boss's gear is strongest in its own territory. Vanilla bosses are tougher to match, and the vanilla bosses that had no material of their own drop one. For life, defense and summon of every boss, see the table in `DESIGN.md`.
 
@@ -46,6 +46,8 @@ After the Moon Lord
 ```
 
 So a full run has to go through Rootwarden, Burrowmother, Lanternkeeper, Refractor, Ser Mirrin, Heartbloom and Starfall Herald. Matriarch and Rimeheart gate optional areas, and the rest stay optional but give faction bonuses and the materials for their gear.
+
+The Mirage Matriarch can also be fought in the **Mirage Hall**: craft a Mirage Doorknob and use it in a desert after the evil boss. It counts the same and ends with a choice of 1 of 3 items.
 
 ## Biome gates
 
