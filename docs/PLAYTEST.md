@@ -20,7 +20,8 @@ Needs **Subworld Library** enabled. Craft the Mirage Doorknob (5 gold or platinu
 - [ ] After the fight: three items, one to take, and a door out. Are the choices worth it?
 - [ ] **Back home:** you stand where you used the knob, and the Matriarch counts as beaten (Boss Checklist, Underground Desert open).
 - [ ] No block can be dug or placed in there, and nothing spawns by itself.
-- [ ] Living On Edge stays on in there.
+- [ ] **Fixed in v0.34.1:** no "not welcome" message and no life drain in there.
+- [ ] Living On Edge: her extra attack stays on, the world hazards are off.
 - [ ] `/room` commands, see `STRUCTURES.md`.
 - [ ] **The question that matters:** would you go in a second time?
 

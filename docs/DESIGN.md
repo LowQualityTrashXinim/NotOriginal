@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.34.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.34.1.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `ELEMENTAL_ITEMS.md` (every elemental weapon and set, and what it is based on), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `STRUCTURES.md` (building rooms and structures), `roguelike/README.md` (run database).
 
@@ -107,6 +107,7 @@ An optional boss can have a small world of its own (Subworld Library). So far on
 - The way in costs nothing that has to drop, and the knob isn't used up.
 - At the end you choose 1 of 3 items: a weapon of the class you use, an accessory, and a rune, Empowerment or card, as strong as the world is far (`DimensionReward`).
 - It is built again on every visit. Boss kills and announcements come back with you, everything else stays (`DimensionData`). A new system that saves world data and matters in there has to be added to its lists.
+- Biome gates and the world hazards of Living On Edge are off in there. Her extra attack stays.
 - Single player only: nothing inside is synced.
 
 ## Balance rules
@@ -2288,3 +2289,4 @@ Built from four of LowQualityTrashXinim's own dust effects: `DustStar`, Annihili
 - **The Mirage Hall:** the first dimension, described in Part 1. 11 rooms, 2 blocks (`HallStone`, `MirageStone`), one item (Mirage Doorknob). Code in `Common/Dimensions/`, sprites `tools/sprites/gen30_mirage_hall.py`.
 - **Subworld Library is now required.**
 - Checked by building 400 halls outside the game with a simulated player with a normal jump and no gear: every door, chest and exit can be reached, gates and plugs hold.
+- **v0.34.1:** the Underground Desert gate was closed in the hall and drained life. Gates are off in every subworld now.

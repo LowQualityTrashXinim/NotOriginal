@@ -21,8 +21,8 @@ namespace NotOriginal.Common.Edge
 		/// <summary>Set by the world creation screen: the next world made has the mode on.</summary>
 		public static bool CreateNext;
 
-		/// <summary>World hazards are on (never in roguelike dungeons).</summary>
-		public static bool Hazards => Active && !Roguelike.RunSystem.Active;
+		/// <summary>World hazards are on (never in roguelike dungeons or dimensions).</summary>
+		public static bool Hazards => Active && !Roguelike.RunSystem.Active && !Dimensions.Dimension.AnyActive;
 
 		bool wasDay;
 

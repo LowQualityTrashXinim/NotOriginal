@@ -30010,9 +30010,7 @@ MirageHall: {
 	BossNear: Not while a boss is near.
 }
 
-Subworlds: {
-	MirageHall.DisplayName: Mirage Hall
-}
+Subworlds.MirageHall.DisplayName: Mirage Hall
 
 Elements: {
 	Fire: Fire
