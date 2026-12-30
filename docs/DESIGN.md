@@ -2,7 +2,7 @@
 
 *Living document. Updated as content is built.*
 
-**Current as of v0.35.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
+**Current as of v0.36.0.** Part 1 describes the mod as it is now and was checked against the code. Part 2 is the history: each wave as it was written, kept for the details of its bosses and items. Where they disagree, Part 1 is right.
 
 Related: `PROGRESSION.md` (gates, lines, boss order in play), `CLASS_GUIDE.md` (gear per stage), `ELEMENTAL_ITEMS.md` (every elemental weapon and set, and what it is based on), `PLAYTEST.md` (what to test), `LOCALIZATION.md` (tooltip rules), `STRUCTURES.md` (building rooms and structures), `roguelike/README.md` (run database).
 
@@ -100,17 +100,29 @@ Every item of the mod shows something when it works, through one place: `Common/
 
 ## Dimensions
 
-An optional boss can have a small world of its own (Subworld Library). So far one does, as a trial: the **Mirage Hall** of the Mirage Matriarch. The Shimmering Scarab still calls her in the desert.
+An optional boss can have a small world of its own (Subworld Library). Seven do. Their summon items still work outside.
+
+| Dimension | Boss | The rule | In the fight |
+|---|---|---|---|
+| Mirage Hall | Mirage Matriarch | Only what is real casts a shadow | Platforms trade places with mirages |
+| Undercap | Gloomcap Sovereign | Caps throw you, higher the deeper you fall | The floor rots in patches, up to five of eight |
+| Belfry | Cinderbell | Every 6 seconds the bell tolls and hurts whoever it can see | She is the bell (every 8 seconds), and the slab that took a toll breaks for 30 seconds |
+| Drowned Choir | Cantor of the Deep | The sea sings notes on shells, you sing them back | He sings every 20 seconds. Answer in 15: he is stunned and loses 5% life. Don't: you lose 30% |
+| Endless Archive | Archivist | An echo walks your way 3 seconds behind you. It hurts you if you move into it, hurts enemies, and holds plates down | It hits him for 0.4% of his life, three times a second |
+| Totality | Penumbra | Only light is safe | Five lamps burn down and have to be lit again. Her own circles count as light |
+| Blank Page | Cartographer | Three pins (Down) make a triangle, and what is inside becomes real | A triangle around him stuns him for 3 seconds and takes 4%, every 10 seconds |
 
 - **Abandoned structures hold the entrance** of a boss that has a dimension, and the materials for a summon item. For a new dimension, add its item to `ProgressionKeys.EntranceItem`; the chest and the map icon follow, also in old worlds.
 
-- **Each dimension has one rule that exists nowhere else, and the boss uses it too.** Here: only what is real casts a shadow, which has always been her tell.
-- An entrance, five halls in random order and the arena. A visit should take 5 to 10 minutes.
-- The way in costs nothing that has to drop, and the knob isn't used up.
+- **Each dimension has one rule that exists nowhere else, taken from the boss's own fight and used in it.**
+- An entrance, four or five halls in random order and the arena. In each, one hall is a plain fight and the others ask for the rule in a different way. A visit should take 5 to 10 minutes.
+- The way in costs nothing that has to drop, and the item isn't used up.
 - At the end you choose 1 of 3 items: a weapon of the class you use, an accessory, and a rune, Empowerment or card, as strong as the world is far (`DimensionReward`).
 - It is built again on every visit. Boss kills and announcements come back with you, everything else stays (`DimensionData`). A new system that saves world data and matters in there has to be added to its lists.
-- Biome gates and the world hazards of Living On Edge are off in there. Her extra attack stays.
+- Biome gates and the world hazards of Living On Edge are off in there. The bosses' extra attacks stay.
+- Damage from the place is a share of max life (10 to 35%) and ignores defense, so a rule matters at every stage.
 - Single player only: nothing inside is synced.
+- **Code:** `HallDimension` builds the rooms and has a hook for everything a rule might need, `HallSystem` runs it, and each dimension is one class. A new one needs that class, rooms, a door and a pedestal in `Common/Dimensions/Art/`, a `DimensionKey` item, texts under `Dimensions.<Name>`, and its line in `ProgressionKeys.EntranceItem`.
 
 ## Balance rules
 - **Trophies drop 1 in 10, like vanilla. This is intended**, for relics too: a fully upgraded relic is a long hunt.
@@ -2296,3 +2308,11 @@ Built from four of LowQualityTrashXinim's own dust effects: `DustStar`, Annihili
 ## v0.35.0: structures lead to dimensions
 
 The Mirage Matriarch's pyramid holds the Mirage Doorknob instead of a Shimmering Scarab, with the materials to craft one scarab. Untouched chests in existing worlds change too. Other bosses keep their summon item until they have a dimension.
+
+## v0.36.0: six more dimensions
+
+- **Undercap, Belfry, Drowned Choir, Endless Archive, Totality and Blank Page**, described in Part 1. 48 rooms (`tools/structures/dimensions.py`), 28 sprites (`tools/sprites/gen31_dimensions.py`).
+- **Entrance items:** Cap Parasol, Belfry Rope, Choirmaster's Baton, Library Card, Darkroom Lantern, Blank Map. The baton and the card need the same line item in the inventory as the boss's summon item. Gloomcap's mushroom house holds the parasol.
+- What the Mirage Hall was made of is shared now (`HallDimension`, `HallSystem`, `DimensionKey`). The hall itself plays as before.
+- No boss is enraged inside a dimension.
+- Checked by building 120 of each outside the game: every door, shell, plate, page, lamp and pod can be reached with a normal jump (and the caps), the Undercap's climbs need the caps, cover from the bell is always near, the walking light never leaves the floor, and every hidden place can be enclosed. How it feels is untested.

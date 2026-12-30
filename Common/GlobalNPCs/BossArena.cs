@@ -31,7 +31,8 @@ namespace NotOriginal.Common.GlobalNPCs
 			if (!player.active || player.dead) {
 				return;
 			}
-			bool now = !inArena(player);
+			// A dimension is made for its boss.
+			bool now = !inArena(player) && !Dimensions.Dimension.AnyActive;
 			if (now && !enraged && Main.netMode != NetmodeID.Server && player.whoAmI == Main.myPlayer) {
 				Main.NewText(Language.GetTextValue("Mods.NotOriginal.Misc.Enraged", npc.GivenOrTypeName), 255, 90, 70);
 			}

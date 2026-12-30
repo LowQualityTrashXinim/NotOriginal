@@ -119,7 +119,13 @@ namespace NotOriginal.Common.Systems
 
 		/// <summary>The item that opens this boss's own dimension, or -1 if it has none yet.</summary>
 		public static int EntranceItem(Key key) => key switch {
+			Key.Gloomcap => ModContent.ItemType<Content.Items.Dimensions.CapParasol>(),
 			Key.Matriarch => ModContent.ItemType<Content.Items.Dimensions.MirageDoorknob>(),
+			Key.Cinderbell => ModContent.ItemType<Content.Items.Dimensions.BelfryRope>(),
+			Key.Cantor => ModContent.ItemType<Content.Items.Dimensions.ChoirBaton>(),
+			Key.Archivist => ModContent.ItemType<Content.Items.Dimensions.LibraryCard>(),
+			Key.Penumbra => ModContent.ItemType<Content.Items.Dimensions.DarkroomLantern>(),
+			Key.Cartographer => ModContent.ItemType<Content.Items.Dimensions.BlankMap>(),
 			_ => -1
 		};
 

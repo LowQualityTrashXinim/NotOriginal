@@ -1,4 +1,4 @@
-# Structures and rooms (v0.34.0)
+# Structures and rooms (v0.36.0)
 
 The structure code is LowQualityTrashXinim's, from the Roguelike mod, with fixes: `Common/Structures/`. A structure is a text file in `Assets/Structures/`. Its name in code is the path without the ending, like `MirageHall/Doors1`.
 
@@ -48,6 +48,23 @@ Files in `Assets/Structures/MirageHall/`. **The start of the name decides what a
 Use sandstone brick around sapphire, or it will stand out. `Floor`, `Treasury` and `Pack` rooms are sometimes mirrored left-right.
 
 The first rooms were written by `tools/structures/mirage_hall.py`. Running it again overwrites them.
+
+## Rooms of the other dimensions
+
+Folders `Undercap`, `Belfry`, `DrownedChoir`, `EndlessArchive`, `Totality` and `BlankPage`. These rooms are closed: no openings, you leave through a door. **Every room needs a diamond** (where you arrive, on the floor) **and a ruby** (the door). `Entrance` has two rubies, and the left one leads home. `Arena` has one, and three emeralds. Amethyst is a pack everywhere. A room may be up to 200 high. All six together may be up to 700 wide.
+
+| Folder | Names (besides `Entrance`, `Pack`, `Arena`) | Sapphire | Topaz (on the ground) | Amber (in the air) |
+|---|---|---|---|---|
+| Undercap | `Climb`, `Gulf`, `Pods` | A cap, 5 wide and 1 high | | `Pods`: a pod |
+| Belfry | `March`, `Tower`, `Hush` | `Arena`: a slab that breaks | `Hush`: a brazier | The bell (also in `Pack`) |
+| DrownedChoir | `Verse`, `Round`, `Undertow` | | A shell, 2 to 5. The arena needs 5 | |
+| EndlessArchive | `Plates`, `Gate`, `Pages` | `Gate`: a gate, opened by the plate with the same place in the row | A plate. In `Gate` keep it 14 to 30 blocks from its gate | `Pages`: a page |
+| Totality | `Procession`, `Lamps`, `Crossing` | | A lamp (also in `Arena`) | `Procession`: the way of the light, from left to right. `Crossing`: a blinking light, at most 12 apart |
+| BlankPage | `Survey`, `Seals`, `Drift` | | | `Seals`: places for a seal, 3 are used |
+
+In `Survey` every ruby is a place where the door could be. In `Gulf` the low floor has to be exactly 6 below the diamond.
+
+They were written by `tools/structures/dimensions.py`. Running it again overwrites them.
 
 ## In code
 

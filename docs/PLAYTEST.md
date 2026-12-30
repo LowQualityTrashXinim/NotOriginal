@@ -1,4 +1,4 @@
-# Playtest guide (v0.35.0, single player)
+# Playtest guide (v0.36.0, single player)
 
 A checklist for a full single-player playthrough, in progression order. Each stage lists the bosses to fight and the gear to try,
 with the things I'm least sure about marked **Check**. Multiplayer isn't covered.
@@ -6,6 +6,18 @@ with the things I'm least sure about marked **Check**. Multiplayer isn't covered
 Everything is built and compiles. Little of what came after v0.9 has a confirmed playtest, so the lists right below matter most. Tick things off as you go.
 
 ## Newest first
+
+### v0.36: six more dimensions
+Recipes and places are in `PROGRESSION.md`. For each: does the sign at the start explain enough, is the rule still fun in the fourth hall, and does the fight feel different from the one outside?
+- [ ] **The Mirage Hall still plays as before.** Its code was moved around.
+- [ ] **Undercap:** throws grow by 5 blocks a time up to 22, holding Down lands softly, no fall damage. The pit in the gulf and rotten floor in the fight sting. **Check:** the caps are easy to hit.
+- [ ] **Belfry:** in the last 2 seconds a line shows whether the bell sees you (red) or not (blue). A toll costs 35% life. Slabs in the fight break and come back.
+- [ ] **Drowned Choir:** shells sing, then "Your turn". A wrong note costs 12% and it sings again. **Check:** can you tell the notes apart, and is 15 seconds in the fight fair?
+- [ ] **Endless Archive:** your echo appears after 3 seconds and looks like you. **Check:** it draws right with armor, dyes and wings. Plates, gates and pages work with it, and it hurts enemies and the boss.
+- [ ] **Totality:** dark outside the lights, and half a second to get back in before you lose life. **Check:** can you still see enemies and the floor?
+- [ ] **Blank Page:** pins show the distance in blocks. Two pins more than 26 apart start over. Enemies are ghosts until drawn. **Check:** dropping through platforms sets pins too. Is that annoying?
+- [ ] In all: doors lock until the hall is solved (some never do), dying puts you back at the start of the hall, three rewards at the end, and you come out where you went in with the boss counted.
+- [ ] The mushroom house of Gloomcap Sovereign holds a Cap Parasol.
 
 ### v0.35: structures lead to dimensions
 - [ ] The Matriarch's desert pyramid holds a Mirage Doorknob, and the map shows that icon. In an existing world too, if its chest was never touched.

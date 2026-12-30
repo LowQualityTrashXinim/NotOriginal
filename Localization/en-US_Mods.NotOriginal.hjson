@@ -1178,6 +1178,71 @@ Items: {
 		Tooltip: The first of everything. It feels familiar, and it should.
 	}
 
+	CapParasol: {
+		DisplayName: Cap Parasol
+		Tooltip:
+			'''
+			Drops you into the Undercap, where the Gloomcap Sovereign waits
+			Where: the Glowing Mushroom biome
+			When: after the Eye of Cthulhu
+			Not used up. Single player only
+			'''
+	}
+
+	BelfryRope: {
+		DisplayName: Belfry Rope
+		Tooltip:
+			'''
+			Pulls you up into the Belfry, where Cinderbell waits
+			Where: the Underworld
+			When: after Skeletron
+			Not used up. Single player only
+			'''
+	}
+
+	ChoirBaton: {
+		DisplayName: Choirmaster's Baton
+		Tooltip:
+			'''
+			Leads you down to the Drowned Choir, where the Cantor waits
+			Where: the Ocean
+			When: Hardmode
+			Not used up. Single player only
+			'''
+	}
+
+	LibraryCard: {
+		DisplayName: Library Card
+		Tooltip:
+			'''
+			Lets you into the Endless Archive, where the Archivist waits
+			Where: the Dungeon
+			When: after Plantera
+			Not used up. Single player only
+			'''
+	}
+
+	DarkroomLantern: {
+		DisplayName: Darkroom Lantern
+		Tooltip:
+			'''
+			Shows the way to Totality, where Penumbra waits
+			Where: anywhere, at night
+			When: after the Lunatic Cultist
+			Not used up. Single player only
+			'''
+	}
+
+	BlankMap: {
+		DisplayName: Blank Map
+		Tooltip:
+			'''
+			Takes you to the Blank Page, where the Cartographer waits
+			When: after the celestial pillars
+			Not used up. Single player only
+			'''
+	}
+
 	MirageDoorknob: {
 		DisplayName: Mirage Doorknob
 		Tooltip:
@@ -29127,8 +29192,8 @@ Progression: {
 	Available: {
 		Rootwarden: The oldest roots of the forest stir. An Ancient Acorn would wake them, and a hollow shrine somewhere on the surface keeps one.
 		Burrowmother: Something large is digging beneath your feet. Its warren lies deep under the place you first woke up.
-		Gloomcap: Spores drift up from the glowing mushroom caves. A mushroom house down there keeps a Luminous Spore Bulb.
-		Cinderbell: A bell is ringing in the Underworld for no one. With Skeletron gone, a Tarnished Clapper could answer it.
+		Gloomcap: Spores drift up from the glowing mushroom caves. A mushroom house down there keeps a parasol that opens the way to them.
+		Cinderbell: A bell is ringing in the Underworld for no one. With Skeletron gone, a Tarnished Clapper could answer it, or a Belfry Rope take you there.
 		Matriarch: The desert air shimmers with things that are not there. A ruin in the sand keeps the knob of a door.
 		Lanternkeeper: A cold light walks the surface at night, looking for its lantern. An abandoned graveyard keeps one.
 		Refractor: Light itself has started to think. Somewhere in the Hallow, it waits to be focused through a Prismatic Lens.
@@ -29995,22 +30060,87 @@ Style: {
 	ResistCap: At most +40% damage reduction from items like this together
 }
 
-MirageHall: {
-	Inscription: Only what is real casts a shadow.
+Dimensions: {
 	Use: "[Down]"
-	Leave: Leave the hall
-	GateOpen: The gate opens
-	FalseDoor: It was never there
-	FalseChest: Only scarabs
-	Cleared: The hall is quiet. Take one of the three, and the others turn to sand.
+	Leave: Leave
+	Opens: The way is open
+	Locked: Locked
+	Cleared: It is quiet now. Take one of the three, and the others are gone.
 	NotHere: There is no door to open here.
-	SinglePlayer: The Mirage Hall only opens in single player.
-	TooEarly: The knob turns, but nothing opens. Defeat the Eater of Worlds or the Brain of Cthulhu first.
-	NeedDesert: It has to be held up in a desert.
+	SinglePlayer: Dimensions only open in single player.
 	BossNear: Not while a boss is near.
+
+	MirageHall: {
+		Inscription: Only what is real casts a shadow.
+		FalseDoor: It was never there
+		FalseChest: Only scarabs
+		Death: "{0} believed in a mirage."
+		TooEarly: The knob turns, but nothing opens. Defeat the Eater of Worlds or the Brain of Cthulhu first.
+		WrongPlace: It has to be held up in a desert.
+	}
+
+	Undercap: {
+		Inscription: The deeper you fall onto a cap, the higher it throws you. Hold Down to land.
+		Death: "{0} went back to the soil."
+		TooEarly: The parasol stays shut. Defeat the Eye of Cthulhu first.
+		WrongPlace: It only opens among glowing mushrooms.
+	}
+
+	Belfry: {
+		Inscription: When the bell tolls, do not let it see you.
+		Snuff: Snuff it out
+		Death: The bell tolled for {0}.
+		TooEarly: Something is still holding on to the other end of the rope. Defeat Skeletron first.
+		WrongPlace: The bell hangs in the Underworld.
+	}
+
+	DrownedChoir: {
+		Inscription: The sea sings. Sing it back, note for note.
+		Listen: Listen...
+		YourTurn: "Your turn:"
+		Again: And again
+		Wrong: Off key
+		Sings: He starts to sing
+		Dumb: Speechless!
+		Death: "{0} was out of tune."
+		TooEarly: The sea is not in the mood to sing. Defeat the Wall of Flesh first.
+		WrongPlace: There is no one to conduct here. Try the Ocean.
+	}
+
+	EndlessArchive: {
+		Inscription: All you do is written down, and read out again 3 seconds later. Hold still and it passes through you.
+		Death: "{0} caught up with their past."
+		TooEarly: Your card is not valid yet. Defeat Plantera first.
+		WrongPlace: The library has its entrance in the Dungeon.
+	}
+
+	Totality: {
+		Inscription: Only light is safe.
+		Light: Light it
+		Death: "{0} stayed in the dark."
+		TooEarly: The sun is still in one piece. Defeat the Lunatic Cultist first.
+		WrongPlace: It is too bright. Wait for the night.
+	}
+
+	BlankPage: {
+		Inscription: Down sets a pin. What three pins enclose becomes real. A pin knows how far away it still is.
+		TooFar: "Too far: at most 26 blocks apart"
+		Pinned: Pinned!
+		Death: "{0} fell off the map."
+		TooEarly: The map stays blank. Bring down the celestial pillars first.
+		WrongPlace: Not here.
+	}
 }
 
-Subworlds.MirageHall.DisplayName: Mirage Hall
+Subworlds: {
+	MirageHall.DisplayName: Mirage Hall
+	Undercap.DisplayName: The Undercap
+	Belfry.DisplayName: The Belfry
+	DrownedChoir.DisplayName: The Drowned Choir
+	EndlessArchive.DisplayName: The Endless Archive
+	Totality.DisplayName: Totality
+	BlankPage.DisplayName: The Blank Page
+}
 
 Elements: {
 	Fire: Fire

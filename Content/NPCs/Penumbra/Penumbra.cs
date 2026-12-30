@@ -66,6 +66,9 @@ namespace NotOriginal.Content.NPCs.Penumbra
 		private float RadiusA => FirstGoesOut ? Radius * OutScale : Radius;
 		private float RadiusB => FirstGoesOut ? Radius : Radius * OutScale;
 
+		/// <summary>Her two circles while it is dark: x, y and radius. In her own dimension they count as lights.</summary>
+		public Vector3[] Circles => dark ? new[] { new Vector3(safeA, RadiusA), new Vector3(safeB, RadiusB) } : System.Array.Empty<Vector3>();
+
 		public override void SendExtraAI(BinaryWriter writer) {
 			writer.Write(dark);
 			writer.WriteVector2(safeA);
@@ -108,7 +111,7 @@ namespace NotOriginal.Content.NPCs.Penumbra
 			if (dark && Main.netMode != NetmodeID.Server) {
 				Player me = Main.LocalPlayer;
 				if (me.active && !me.dead && Vector2.Distance(me.Center, NPC.Center) < 2500f
-					&& Vector2.Distance(me.Center, safeA) > RadiusA && Vector2.Distance(me.Center, safeB) > RadiusB) {
+					&& Vector2.Distance(me.Center, safeA) > RadiusA && Vector2.Distance(me.Center, safeB) > RadiusB && !Common.Dimensions.Totality.Lit(me.Center)) {
 					me.AddBuff(ModContent.BuffType<Umbral>(), 2);
 				}
 			}

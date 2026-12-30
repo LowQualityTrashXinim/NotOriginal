@@ -1,4 +1,4 @@
-# Progression (v0.35.0)
+# Progression (v0.36.0)
 
 This is the progression map for Land of Original. Several of the mod's bosses hold the key to a biome, and every boss's gear is strongest in its own territory. Vanilla bosses are tougher to match, and the vanilla bosses that had no material of their own drop one. For life, defense and summon of every boss, see the table in `DESIGN.md`.
 
@@ -47,7 +47,17 @@ After the Moon Lord
 
 So a full run has to go through Rootwarden, Burrowmother, Lanternkeeper, Refractor, Ser Mirrin, Heartbloom and Starfall Herald. Matriarch and Rimeheart gate optional areas, and the rest stay optional but give faction bonuses and the materials for their gear.
 
-The Mirage Matriarch can also be fought in the **Mirage Hall**: craft a Mirage Doorknob and use it in a desert after the evil boss. It counts the same and ends with a choice of 1 of 3 items.
+Seven optional bosses can also be fought in a **dimension** of their own. It counts the same and ends with a choice of 1 of 3 items. The items aren't used up.
+
+| Boss | Dimension | Item | Made from | Use it |
+|---|---|---|---|---|
+| Gloomcap Sovereign | Undercap | Cap Parasol | 5 iron or lead bars, 20 glowing mushrooms (Work Bench) | Glowing Mushroom biome, after the Eye |
+| Mirage Matriarch | Mirage Hall | Mirage Doorknob | 5 gold or platinum bars, 50 sand, 10 glass (Anvil) | Desert, after the evil boss |
+| Cinderbell | Belfry | Belfry Rope | 5 hellstone bars, 50 rope, 10 obsidian (Anvil) | Underworld, after Skeletron |
+| Cantor of the Deep | Drowned Choir | Choirmaster's Baton | 5 cobalt or palladium bars, 5 coral, 3 seashells, with the Ember Tuning Fork (Anvil) | Ocean, Hardmode |
+| Archivist | Endless Archive | Library Card | 5 books, 5 chlorophyte bars, with the Mirage Page (Bookcase) | Dungeon, after Plantera |
+| Penumbra | Totality | Darkroom Lantern | 20 glass, 20 obsidian, 10 chlorophyte bars (Ancient Manipulator) | At night, after the Lunatic Cultist |
+| Cartographer | Blank Page | Blank Map | 2 of each lunar fragment, 1 book (Ancient Manipulator) | Anywhere, after the pillars |
 
 ## Biome gates
 
@@ -149,7 +159,7 @@ Each recipe keeps its old ingredients and adds 4–6 of the new material. The Du
 The mod now tells you who to fight and how:
 - **Gate messages** name the boss, its summon item and where to use it: *"You are not welcome in the Underworld. Defeat Burrowmother first: use a Wriggling Lure underground."* The Unwelcome debuff's tooltip says the same.
 - **Announcements:** each gate boss gets a one-time chat line when it can first be summoned (Rootwarden a few seconds into a new world, Burrowmother after King Slime, and so on). The pre-Hardmode lines hint at the boss's abandoned structure.
-- **Abandoned structures** (new worlds only), one per gate boss plus one for Gloomcap Sovereign, each holding its summon item, the summon material for a second one, and a few potions. The Mirage Matriarch's holds the **Mirage Doorknob** instead, the way into her dimension, and the materials for one Shimmering Scarab to fight her outside. Since v0.8.3 each has its own shape and materials, and its own bright accent blocks so it stands out on the map. Once you've seen a structure's spot, the map shows the item it holds there; hover it for the name.
+- **Abandoned structures** (new worlds only), one per gate boss plus one for Gloomcap Sovereign, each holding its summon item, the summon material for a second one, and a few potions. The Mirage Matriarch's and Gloomcap's hold the way into their dimension instead (**Mirage Doorknob**, **Cap Parasol**) and the materials for one summon item to fight them outside. Since v0.8.3 each has its own shape and materials, and its own bright accent blocks so it stands out on the map. Once you've seen a structure's spot, the map shows the item it holds there; hover it for the name.
 
 | Boss | Structure | Where |
 |---|---|---|

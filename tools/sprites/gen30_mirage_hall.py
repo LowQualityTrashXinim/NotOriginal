@@ -1,7 +1,7 @@
 """Mirage Hall: door, chest (closed over open), pedestal and the Mirage Doorknob. Drawn at half size and doubled, like the rest."""
 import os
 from PIL import Image, ImageDraw
-D, I = 'Common/Dimensions/', 'Content/Items/Dimensions/'
+D, I = 'Common/Dimensions/Art/', 'Content/Items/Dimensions/'
 OUT, STONE, LIT, DIM, DARK = (44, 28, 22, 255), (196, 158, 98, 255), (230, 200, 138, 255), (150, 112, 68, 255), (98, 70, 46, 255)
 TEAL, TEAL_L, TEAL_D = (62, 150, 150, 255), (128, 214, 200, 255), (34, 92, 100, 255)
 GOLD, GOLD_L, GOLD_D = (240, 188, 70, 255), (255, 236, 158, 255), (172, 112, 34, 255)
@@ -31,7 +31,7 @@ d.ellipse([8, 11, 17, 17], fill=GOLD_D); d.ellipse([9, 12, 16, 16], fill=GOLD_L)
 for x in (10, 15): d.rectangle([x, 22, x, 24], fill=GOLD); d.point((x, 22), fill=GOLD_L)
 d.rectangle([8, 28, 10, 29], fill=TEAL_D); d.rectangle([15, 28, 17, 29], fill=TEAL_D)
 d.rectangle([0, 32, 25, 33], fill=OUT); d.line([(1, 32), (24, 32)], fill=DIM)
-door = save(im, D + 'HallDoor.png')
+door = save(im, D + 'MirageHallDoor.png')
 
 # chest: closed over open
 im, d = new(20, 36)
@@ -57,7 +57,7 @@ d.rectangle([0, 0, 21, 4], fill=OUT); d.rectangle([1, 1, 20, 3], fill=STONE); d.
 d.rectangle([4, 4, 17, 11], fill=OUT); d.rectangle([5, 5, 16, 11], fill=STONE); d.line([(5, 5), (16, 5)], fill=DIM); d.line([(16, 5), (16, 11)], fill=DIM)
 d.rectangle([9, 6, 12, 9], fill=TEAL_D); d.rectangle([10, 7, 11, 8], fill=TEAL_L)
 d.rectangle([1, 11, 20, 14], fill=OUT); d.rectangle([2, 12, 19, 13], fill=STONE); d.line([(2, 12), (19, 12)], fill=LIT)
-ped = save(im, D + 'HallPedestal.png')
+ped = save(im, D + 'MirageHallPedestal.png')
 
 # doorknob on its plate
 im, d = new(15, 15)
